@@ -116,9 +116,8 @@ tr:last-child td{border-bottom:0}
 .lookup-panel .profile-address button:hover{color:var(--accent);background:#fff}
 .lookup-panel .result .row{align-items:center;gap:14px}
 .lookup-panel .result .glyph{box-shadow:0 4px 12px rgba(22,24,29,.08);animation:emojiPop .35s cubic-bezier(.2,.8,.2,1) both}
-@keyframes emojiPop{from{transform:scale(.65) rotate(-12deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}.lookup-panel .result .row{padding-bottom:16px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.lookup-panel .result .kv .v{font-size:.94rem;overflow-wrap:anywhere}.lookup-panel .result .glyph{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:6px;font-size:1.6rem}.lookup-panel .result .tname{font-size:1.35rem}.lookup-panel .result .kl{font-size:.68rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.lookup-panel .result .bar{margin-top:18px}.lookup-panel .result .next{line-height:1.5}
+@keyframes emojiPop{from{transform:scale(.65) rotate(-12deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}.lookup-panel .result .row{padding-bottom:16px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv{display:flex;flex-direction:column;gap:0;margin-top:8px}.lookup-panel .result .kv>div{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv>div:last-child{border-bottom:0}.lookup-panel .result .kv .kl{flex:0 0 42%;font-size:.68rem;line-height:1.45;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.lookup-panel .result .kv .v{flex:1;min-width:0;text-align:right;font-size:.9rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lookup-panel .result .glyph{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:6px;font-size:1.6rem}.lookup-panel .result .tname{font-size:1.35rem}.lookup-panel .result .kl{font-size:.68rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.lookup-panel .result .bar{margin-top:18px}.lookup-panel .result .next{line-height:1.5}
 .wallet-copy{display:inline-flex;align-items:center;gap:7px;padding:2px 4px;margin:-2px -4px;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;cursor:pointer}
-.wallet-copy .wallet-emoji{font-family:var(--sans);font-size:.9rem}
 .wallet-copy .copy-icon{opacity:0;color:var(--muted);font-family:var(--sans);font-size:.9rem;transition:opacity .12s ease}
 .wallet-copy:hover .copy-icon,.wallet-copy:focus-visible .copy-icon{opacity:1}
 .wallet-copy:hover{color:var(--accent)}
@@ -127,7 +126,7 @@ tr:last-child td{border-bottom:0}
 #rows tr.selected-wallet .wallet-copy{color:var(--accent);font-weight:700}
 #rows tr.selected-wallet td{border-bottom-color:#f0d5cf}
 @media(max-width:850px){.board-layout{grid-template-columns:1fr}.lookup-panel{order:0;position:static}}
-@media(max-width:560px){.lookup-panel .lookup{grid-template-columns:1fr}.lookup-panel .lookup .btn{width:100%}}
+@media(max-width:560px){.lookup-panel .lookup{grid-template-columns:1fr}.lookup-panel .lookup .btn{width:100%}.lookup-panel .result{padding:16px}.lookup-panel .result .kv>div{gap:10px}.lookup-panel .result .kv .kl{flex-basis:40%}}
 
 .chartbox{background:var(--surface);border-radius:6px;border:1px solid var(--line);padding:20px 16px 12px}
 .legend{display:flex;gap:20px;font-size:.82rem;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
@@ -366,7 +365,7 @@ function renderFilters(){
 }
 function renderRows(){
   const list=DATA.holders.filter(h=>filter<0||h.tier===filter);
-  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr class="${selectedWallet===h.wallet?"selected-wallet":""}" aria-selected="${selectedWallet===h.wallet}"><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span class="wallet-emoji" aria-hidden="true">${TIER_EMOJI[h.tier]}</span><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td><span class="tg">${TIER_EMOJI[h.tier]}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td><td class="r num">${usd(positionValue(h.balance))}</td></tr>`).join("");
+  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr class="${selectedWallet===h.wallet?"selected-wallet":""}" aria-selected="${selectedWallet===h.wallet}"><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td><span class="tg">${TIER_EMOJI[h.tier]}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td><td class="r num">${usd(positionValue(h.balance))}</td></tr>`).join("");
   $("more").hidden=list.length<=shown;
 }
 function renderResult(addr){
@@ -376,7 +375,7 @@ function renderResult(addr){
   if(!h){box.innerHTML=`<p class="miss" style="margin:0">${t("notFound")}</p>`;return}
   const next=h.tier<4?THRESH[h.tier+1]:null;
   const base=THRESH[h.tier],pct=next?Math.min(100,(h.hours-base)/(next-base)*100):100;
-  box.innerHTML=`<div class="profile-address"><span><b aria-hidden="true">${TIER_EMOJI[h.tier]}</b> &nbsp;${short(h.wallet)}</span><button type="button" data-profile-copy="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}">⧉</button></div><div class="row"><div class="glyph">${TIER_EMOJI[h.tier]}</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("tiers")[h.tier]}</div></div></div>
+  box.innerHTML=`<div class="profile-address"><span>${short(h.wallet)}</span><button type="button" data-profile-copy="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}">⧉</button></div><div class="row"><div class="glyph">${TIER_EMOJI[h.tier]}</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("tiers")[h.tier]}</div></div></div>
   <div class="kv"><div><div class="kl">${t("held")}</div><div class="v num">${dur(h.hours)}</div></div><div><div class="kl">${t("firstBuy")}</div><div class="v num">${whenFull(h.firstBuy)}</div></div><div><div class="kl">${t("bought")}</div><div class="v num">${fmt(h.bought)}</div></div><div><div class="kl">${t("sold")}</div><div class="v num">${fmt(h.sold)}</div></div><div><div class="kl">${t("balance")}</div><div class="v num">${fmt(h.balance)}</div></div><div><div class="kl">${t("positionValue")}</div><div class="v num">${usd(positionValue(h.balance))}</div></div><div><div class="kl">${t("buyCount")} / ${t("sellCount")}</div><div class="v num">${h.buys} / ${h.sells}</div></div></div>
   <div class="bar"><i style="width:${pct}%"></i></div>
   <div class="next">${next?t("toNext")(dur(Math.max(0,next-h.hours)),t("tiers")[h.tier+1]):t("top")}${h.dropped?" "+t("dropped"):""}</div>`;
