@@ -1,3 +1,4 @@
+
 // Builds holders.json for the Punch site from live Solana data.
 // Runs every 15 minutes in GitHub Actions. Needs HELIUS_API_KEY in the environment.
 import fs from "node:fs";
@@ -16,15 +17,48 @@ const launchMs = Date.parse(LAUNCH);
 const HOUR = 3600000;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function getJson(url, opts, tries = 4) {
+// Improved API handling: retries rate limits, server errors and network failures.
+async function getJson(url, opts, tries = 6) {
+  let lastError;
+
   for (let i = 0; i < tries; i++) {
-    const res = await fetch(url, opts);
+    let res;
+
+    try {
+      res = await fetch(url, opts);
+    } catch (err) {
+      lastError = err;
+      const delay = Math.min(2000 * (2 ** i), 20000);
+      console.warn(`Network error, retry ${i + 1}/${tries}: ${err.message}`);
+      await sleep(delay);
+      continue;
+    }
+
     if (res.ok) return res.json();
-    if (res.status === 429 || res.status >= 500) { await sleep(1500 * (i + 1)); continue; }
-    throw new Error(`${res.status} ${url.replace(KEY, "***")}: ${(await res.text()).slice(0, 200)}`);
+
+    const status = res.status;
+    const body = (await res.text()).slice(0, 200);
+
+    if (status !== 429 && status < 500) {
+      throw new Error(`${status} ${url.replace(KEY, "***")}: ${body}`);
+    }
+
+    lastError = new Error(`HTTP ${status}: ${body}`);
+
+    const retryAfter = Number(res.headers.get("retry-after"));
+    const delay = retryAfter > 0
+      ? retryAfter * 1000
+      : Math.min(2000 * (2 ** i), 20000);
+
+    console.warn(`API error ${status}, retry ${i + 1}/${tries} in ${delay}ms`);
+    await sleep(delay);
   }
-  throw new Error(`Gave up on ${url.replace(KEY, "***")}`);
+
+  throw new Error(
+    `Gave up on ${url.replace(KEY, "***")}: ${lastError?.message || "Unknown error"}`
+  );
 }
+
 const rpc = (method, params) => getJson(RPC, {
   method: "POST", headers: { "content-type": "application/json" },
   body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
@@ -71,40 +105,70 @@ function applyTx(tx) {
   const iso = new Date(ms).toISOString();
   const w = (state.wallets[trader] ||= { first: null, bought: 0, sold: 0, buys: 0, sells: 0 });
   const hr = (state.hourly[Math.floor(ms / HOUR) * HOUR] ||= { buys: 0, sells: 0 });
-  if (net > 0) { w.bought += net; w.buys++; hr.buys += net; if (!w.first || iso < w.first) w.first = iso; }
-  else { w.sold += -net; w.sells++; hr.sells += -net; }
+  if (net > 0) {
+    w.bought += net;
+    w.buys++;
+    hr.buys += net;
+    if (!w.first || iso < w.first) w.first = iso;
+  } else {
+    w.sold += -net;
+    w.sells++;
+    hr.sells += -net;
+  }
 }
 
-// walk back from `before` until `stopSig`, launch, the end, or the time budget. Returns {newest, last, done}
+// Walk back from before until stopSig, launch, the end, or the time budget.
 async function walk(before, stopSig, label) {
   let pages = 0, count = 0, newest = null, last = before, done = false;
+
   while (Date.now() - startedAt < BUDGET_MS) {
     const url = `${API}/addresses/${MINT}/transactions?api-key=${KEY}&type=SWAP&limit=100` + (last ? `&before=${last}` : "");
     const page = await getJson(url);
-    if (!page.length) { done = true; break; }
+
+    if (!page.length) {
+      done = true;
+      break;
+    }
+
     if (!newest) newest = page[0].signature;
+
     let hit = false;
     for (const tx of page) {
-      if (tx.signature === stopSig || tx.timestamp * 1000 < launchMs - HOUR) { hit = true; break; }
-      applyTx(tx); count++;
+      if (tx.signature === stopSig || tx.timestamp * 1000 < launchMs - HOUR) {
+        hit = true;
+        break;
+      }
+      applyTx(tx);
+      count++;
     }
+
     last = page[page.length - 1].signature;
     pages++;
-    if (pages % 10 === 0) console.log(label, "pages", pages, "swaps", count, "at", new Date(page[page.length - 1].timestamp * 1000).toISOString());
-    if (hit) { done = true; break; }
+
+    if (pages % 10 === 0) {
+      console.log(label, "pages", pages, "swaps", count, "at", new Date(page[page.length - 1].timestamp * 1000).toISOString());
+    }
+
+    if (hit) {
+      done = true;
+      break;
+    }
+
     await sleep(120);
   }
+
   console.log(label, "finished", { pages, swaps: count, done });
   return { newest, last, done };
 }
 
-// 3a. anything newer than the last run
+// 3a. Anything newer than the last run.
 if (state.newestSig) {
   const r = await walk(null, state.newestSig, "forward");
   if (r.newest && r.done) state.newestSig = r.newest;
   save();
 }
-// 3b. backfill older history until launch (may take several runs)
+
+// 3b. Backfill older history until launch (may take several runs).
 if (!state.backfillDone) {
   const r = await walk(state.oldestSig, null, "backfill");
   if (!state.newestSig && r.newest) state.newestSig = r.newest;
@@ -112,16 +176,23 @@ if (!state.backfillDone) {
   state.backfillDone = r.done;
   save();
 }
+
 console.log("backfillDone", state.backfillDone);
 
 // ---- 4. current balances ----
 const balances = {};
+
 for (let page = 1; ; page++) {
   const r = await rpc("getTokenAccounts", { mint: MINT, page, limit: 1000 });
   if (!r.token_accounts?.length) break;
-  for (const a of r.token_accounts) balances[a.owner] = (balances[a.owner] || 0) + Number(a.amount) / 1e6;
+
+  for (const a of r.token_accounts) {
+    balances[a.owner] = (balances[a.owner] || 0) + Number(a.amount) / 1e6;
+  }
+
   await sleep(120);
 }
+
 const holdersNow = Object.entries(balances).filter(([w, b]) => b > 0 && !EXCLUDE.has(w));
 
 // ---- 5. write holders.json ----
@@ -129,16 +200,41 @@ const holders = holdersNow
   .filter(([w]) => state.wallets[w]?.first)
   .map(([w, bal]) => {
     const s = state.wallets[w];
-    return { wallet: w, firstBuy: s.first.slice(0, 19) + "Z", bought: Math.round(s.bought), sold: Math.round(s.sold), balance: Math.round(bal), buys: s.buys, sells: s.sells };
+    return {
+      wallet: w,
+      firstBuy: s.first.slice(0, 19) + "Z",
+      bought: Math.round(s.bought),
+      sold: Math.round(s.sold),
+      balance: Math.round(bal),
+      buys: s.buys,
+      sells: s.sells
+    };
   });
 
 const series = [...candles.keys()].sort((a, b) => a - b).map(ms => {
   const c = candles.get(ms), v = state.hourly[ms] || { buys: 0, sells: 0 };
-  return { t: new Date(ms).toISOString().slice(0, 19) + "Z", buys: Math.round(v.buys), sells: Math.round(v.sells), o: Math.round(c.o), h: Math.round(c.h), l: Math.round(c.l), c: Math.round(c.c) };
+  return {
+    t: new Date(ms).toISOString().slice(0, 19) + "Z",
+    buys: Math.round(v.buys),
+    sells: Math.round(v.sells),
+    o: Math.round(c.o),
+    h: Math.round(c.h),
+    l: Math.round(c.l),
+    c: Math.round(c.c)
+  };
 });
 
 fs.writeFileSync(OUT_FILE, JSON.stringify({
-  meta: { sample: false, backfillDone: state.backfillDone, launch: LAUNCH, updated: new Date().toISOString().slice(0, 19) + "Z", totalHolders: holdersNow.length, supply },
-  holders, series
+  meta: {
+    sample: false,
+    backfillDone: state.backfillDone,
+    launch: LAUNCH,
+    updated: new Date().toISOString().slice(0, 19) + "Z",
+    totalHolders: holdersNow.length,
+    supply
+  },
+  holders,
+  series
 }));
+
 console.log("holders", holders.length, "of", holdersNow.length, "candles", series.length);
