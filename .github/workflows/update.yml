@@ -1,25 +1,34 @@
 name: Update Punch data
+
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
   group: update
   cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - run: node scripts/update.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
           EXCLUDE_WALLETS: ${{ vars.EXCLUDE_WALLETS }}
+
       - name: Commit data
         run: |
           git config user.name "punch-bot"
@@ -27,3 +36,5 @@ jobs:
           git add holders.json state.json
           git diff --cached --quiet || git commit -m "Update data [skip ci]"
           git push
+
+
