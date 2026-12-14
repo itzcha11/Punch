@@ -96,6 +96,22 @@ tr:last-child td{border-bottom:0}
 .tg{font-family:var(--serif);font-weight:600;color:var(--accent);margin-right:8px}
 .more{margin-top:14px}
 
+/* Leaderboard with wallet lookup alongside it */
+.board-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:28px;align-items:start}
+.board-main,.lookup-panel{min-width:0}
+.lookup-panel{border:1px solid var(--line);background:var(--soft);padding:22px;border-radius:6px}
+.lookup-panel h3{font-size:1.05rem;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+.lookup-panel .sub{font-size:.86rem;margin:0 0 18px}
+.lookup-panel .lookup{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.lookup-panel .lookup input{width:100%;min-width:0;background:var(--surface)}
+.lookup-panel .result{padding:18px;margin-top:16px;background:var(--surface)}
+.wallet-copy{display:inline-flex;align-items:center;gap:7px;padding:2px 4px;margin:-2px -4px;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.wallet-copy .copy-icon{opacity:0;color:var(--muted);font-family:var(--sans);font-size:.9rem;transition:opacity .12s ease}
+.wallet-copy:hover .copy-icon,.wallet-copy:focus-visible .copy-icon{opacity:1}
+.wallet-copy:hover{color:var(--accent)}
+@media(max-width:850px){.board-layout{grid-template-columns:1fr}.lookup-panel{order:0}}
+@media(max-width:560px){.lookup-panel .lookup{grid-template-columns:1fr}.lookup-panel .lookup .btn{width:100%}}
+
 .chartbox{background:var(--surface);border-radius:6px;border:1px solid var(--line);padding:20px 16px 12px}
 .legend{display:flex;gap:20px;font-size:.82rem;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:baseline}
@@ -170,30 +186,34 @@ svg text{fill:var(--muted);font:400 11px var(--mono)}
     <p class="note" data-i18n="tierRule"></p>
   </section>
 
-  <section id="lookup">
-    <h2><span data-i18n="lookH"></span></h2>
-    <p class="sub" data-i18n="lookSub"></p>
-    <form class="lookup" id="lookForm">
-      <label for="addr" style="position:absolute;left:-9999px" data-i18n="lookLabel"></label>
-      <input id="addr" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="lookPh">
-      <button class="btn solid" type="submit" data-i18n="check"></button>
-    </form>
-    <div class="result" id="result" hidden></div>
-  </section>
-
   <section id="board">
     <h2><span data-i18n="boardH"></span></h2>
     <p class="sub" data-i18n="boardSub"></p>
-    <div class="filters" id="filters"></div>
-    <div class="scroll"><table>
-      <thead><tr>
-        <th>#</th><th data-i18n="thWallet"></th><th data-i18n="thTier"></th>
-        <th class="r" data-i18n="thDays"></th><th class="r" data-i18n="thBought"></th>
-        <th class="r" data-i18n="thSold"></th><th class="r" data-i18n="thBal"></th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table></div>
-    <button class="btn more" id="more" type="button" hidden data-i18n="showMore"></button>
+    <div class="board-layout">
+      <div class="board-main">
+        <div class="filters" id="filters"></div>
+        <div class="scroll"><table>
+          <thead><tr>
+            <th>#</th><th data-i18n="thWallet"></th><th data-i18n="thTier"></th>
+            <th class="r" data-i18n="thDays"></th><th class="r" data-i18n="thBought"></th>
+            <th class="r" data-i18n="thSold"></th><th class="r" data-i18n="thBal"></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <button class="btn more" id="more" type="button" hidden data-i18n="showMore"></button>
+      </div>
+
+      <aside class="lookup-panel" id="lookup">
+        <h3 data-i18n="lookH"></h3>
+        <p class="sub" data-i18n="lookSub"></p>
+        <form class="lookup" id="lookForm">
+          <label for="addr" style="position:absolute;left:-9999px" data-i18n="lookLabel"></label>
+          <input id="addr" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="lookPh">
+          <button class="btn solid" type="submit" data-i18n="check"></button>
+        </form>
+        <div class="result" id="result" hidden></div>
+      </aside>
+    </div>
   </section>
 
   <section id="flow">
@@ -225,7 +245,7 @@ const T={
 en:{brandName:"Punch",title:"Punch",tagline:"$PUNCH · Solana",
 lead:"A community page for $Punch. See how long you have held, how much you have sold, and which tier that puts you in.",
 launched:"Launched 11 Dec 2026, 09:29 GMT",
-copy:"Copy address",copied:"Address copied",
+copy:"Copy address",copied:"Address copied",copyWallet:"Copy wallet address",walletCopied:"Wallet address copied",
 sample:"Example data. These wallets and figures are placeholders until the live holder data is connected.",
 tiersH:"Holder tiers",tiersSub:"Tiers follow how long a wallet has held since launch, not how much. Patience moves you up. Selling moves you down.",
 tierRule:"Rule: your tier comes from the hours since your first buy. If you have sold more than half of everything you bought, you drop one tier. Sell all of it and you start again at Leaf.",
@@ -251,7 +271,7 @@ d:"d",h:"h",loc:"en-GB",nloc:"en-US"},
 ja:{brandName:"パンチ",title:"パンチ",tagline:"$PUNCH · ソラナ",
 lead:"$Punchのコミュニティページです。保有期間、売却量、そしてあなたの段位を確認できます。",
 launched:"2026年12月11日 09:29 GMT にローンチ",
-copy:"アドレスをコピー",copied:"コピーしました",
+copy:"アドレスをコピー",copied:"コピーしました",copyWallet:"ウォレットアドレスをコピー",walletCopied:"ウォレットアドレスをコピーしました",
 sample:"サンプルデータです。実際のデータに接続するまで、ウォレットと数値は仮のものです。",
 tiersH:"ホルダー段位",tiersSub:"段位は保有量ではなく、ローンチからの保有時間で決まります。持ち続けると上がり、売ると下がります。",
 tierRule:"ルール：初回購入からの経過時間で段位が決まります。購入量の半分を超えて売却すると一段下がり、全て売却すると「葉っぱ」からやり直しです。",
@@ -326,7 +346,7 @@ function renderFilters(){
 }
 function renderRows(){
   const list=DATA.holders.filter(h=>filter<0||h.tier===filter);
-  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr><td class="num">${i+1}</td><td class="mono">${short(h.wallet)}</td><td><span class="tg">${G(h.tier)}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td></tr>`).join("");
+  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td><span class="tg">${G(h.tier)}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td></tr>`).join("");
   $("more").hidden=list.length<=shown;
 }
 function renderResult(addr){
@@ -426,10 +446,26 @@ function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");setTi
 
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
   lang=b.dataset.lang;try{localStorage.setItem("punch-lang",lang)}catch(e){}renderAll()}));
-$("copy").addEventListener("click",async()=>{
-  const v=$("ca").textContent;
-  try{await navigator.clipboard.writeText(v);toast(t("copied"))}
-  catch(e){const r=document.createRange();r.selectNodeContents($("ca"));const s=getSelection();s.removeAllRanges();s.addRange(r)}});
+async function copyText(value,message){
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value)}
+    else{
+      const input=document.createElement("textarea");
+      input.value=value;input.setAttribute("readonly","");
+      input.style.position="fixed";input.style.opacity="0";
+      document.body.appendChild(input);input.select();
+      const copied=document.execCommand("copy");input.remove();
+      if(!copied)throw new Error("Clipboard copy failed");
+    }
+    toast(message);
+  }catch(e){toast(lang==="ja"?"コピーできませんでした":"Could not copy address");}
+}
+$("copy").addEventListener("click",()=>copyText($("ca").textContent,t("copied")));
+$("rows").addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy-wallet]");
+  if(!b)return;
+  copyText(b.dataset.copyWallet,t("walletCopied"));
+});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=+b.dataset.f;shown=15;renderFilters();renderRows()});
 $("rangeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;range=b.dataset.r;renderFlow()});
 $("modeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;renderFlow()});
