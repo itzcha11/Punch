@@ -1,10 +1,18 @@
-
 import fs from "node:fs";
 
 // Punch holder and market-data updater.
-// Tracks holding time for every current positive-balance PUNCH wallet.
-// Purchases and transfers count. A wallet's timer resets only when
-// its total PUNCH balance reaches zero.
+//
+// Holding time rules (per owner wallet, all token accounts summed):
+//   - timer starts when total PUNCH balance goes from 0 to positive (buy OR transfer)
+//   - receiving more, selling some, or sending some does NOT reset it
+//   - timer ends when total balance reaches 0; a later receipt starts a new timer
+//
+// History comes from the Helius Parsed Events Scan API (mint-wide scan, oldest first).
+// Every scanned transaction changes a running balance per owner. When the scan has
+// reached the present, that running balance is compared with the real on-chain balance.
+// Wallets that do not reconcile are re-scanned individually (wallet + mint scan, the
+// documented way to get one wallet's PUNCH history). Nothing is marked "tracked"
+// unless the history reconciles with the chain.
 
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const LAUNCH = "2026-12-11T09:29:00Z";
@@ -14,10 +22,24 @@ if (!KEY) throw new Error("HELIUS_API_KEY is not set");
 
 const RPC = `https://mainnet.helius-rpc.com/?api-key=${KEY}`;
 const API = "https://api.helius.xyz/v0";
+const SCAN_URL = `https://mainnet.helius-rpc.com/v1/parsed-events/scan?api-key=${KEY}`;
 const STATE_FILE = "state.json";
 const OUT_FILE = "holders.json";
 
-const SCANNER_VERSION = 5;
+const SCANNER_VERSION = 6;
+
+// Run limits. Progress is saved, so a run that stops early simply resumes next time.
+const BUDGET_MS = Number(process.env.BUDGET_MINUTES || 20) * 60000;
+const MAX_SCAN_PAGES_PER_RUN = Number(process.env.MAX_SCAN_PAGES_PER_RUN || 1e9);
+const MAX_REPAIRS_PER_RUN = Number(process.env.MAX_REPAIRS_PER_RUN || 300);
+const REPAIR_MAX_PAGES_PER_WALLET = 60;
+const RECENT_SIGNATURES_KEPT = 3000;
+const SLOT_OVERLAP = 64;
+const SAVE_EVERY_PAGES = 10;
+const REQUEST_INTERVAL_MS = Number(process.env.REQUEST_INTERVAL_MS ?? 350);
+
+const startedAt = Date.now();
+const timeLeft = () => BUDGET_MS - (Date.now() - startedAt);
 
 const EXCLUDE = new Set(
   (process.env.EXCLUDE_WALLETS || "")
@@ -36,7 +58,6 @@ const sleep = ms =>
 // ---- Request pacing ----
 
 let nextRequestAt = 0;
-const REQUEST_INTERVAL_MS = 350;
 
 async function paceRequest() {
   const now = Date.now();
@@ -58,7 +79,7 @@ async function getJson(url, opts = {}, tries = 6) {
     try {
       res = await fetch(url, {
         ...opts,
-        signal: AbortSignal.timeout(30000)
+        signal: AbortSignal.timeout(60000)
       });
     } catch (err) {
       lastError = err;
@@ -151,10 +172,19 @@ try {
 state.wallets ||= {};
 state.hourly ||= {};
 state.holdingHistory ||= {};
+state.firstObserved ||= {};
 
 const save = () => {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state));
 };
+
+// Save progress if the workflow is cancelled or times out.
+for (const signal of ["SIGTERM", "SIGINT"]) {
+  process.on(signal, () => {
+    try { save(); } catch {}
+    process.exit(1);
+  });
+}
 
 // ---- 2. Supply and decimals ----
 
@@ -249,7 +279,7 @@ try {
   console.warn("GeckoTerminal unavailable:", err.message);
 }
 
-// ---- 4. Existing swap tracking ----
+// ---- 4. Existing swap tracking (unchanged) ----
 
 function applyTx(tx) {
   const trader = tx.feePayer;
@@ -392,71 +422,93 @@ if (!state.backfillDone) {
 
 console.log("Swap backfill complete:", state.backfillDone);
 
-// ---- 5. Current balances ----
+// ---- 5. Current balances (all token accounts of an owner are summed) ----
 
-const balances = {};
+// Raw integer units are used for every balance comparison so that
+// reconciliation is exact. Max supply x 10^6 is far below 2^53.
 
-for (let page = 1; ; page++) {
-  const result = await rpc("getTokenAccounts", {
-    mint: MINT,
-    page,
-    limit: 1000
-  });
+async function readCurrentBalances() {
+  const raw = {};
 
-  if (!result.token_accounts?.length) break;
+  for (let page = 1; ; page++) {
+    const result = await rpc("getTokenAccounts", {
+      mint: MINT,
+      page,
+      limit: 1000
+    });
 
-  for (const account of result.token_accounts) {
-    const amount = Number(account.amount) / (10 ** decimals);
+    if (!result.token_accounts?.length) break;
 
-    balances[account.owner] =
-      (balances[account.owner] || 0) + amount;
+    for (const account of result.token_accounts) {
+      raw[account.owner] =
+        (raw[account.owner] || 0) + Number(account.amount);
+    }
   }
+
+  return raw;
 }
 
-const holdersNow = Object.entries(balances).filter(
-  ([wallet, balance]) => balance > 0 && !EXCLUDE.has(wallet)
-);
+let balancesRaw = await readCurrentBalances();
+
+const holdersFrom = raw =>
+  Object.entries(raw).filter(
+    ([wallet, balance]) => balance > 0 && !EXCLUDE.has(wallet)
+  );
+
+let holdersNow = holdersFrom(balancesRaw);
 
 console.log("Current positive-balance holders:", holdersNow.length);
 
-// ---- 6. Global PUNCH holding history ----
+// Conservative fallback clock: the first time this updater saw the wallet holding.
+const observedNow = new Date().toISOString();
+for (const [wallet] of holdersNow) {
+  state.firstObserved[wallet] ||= observedNow;
+}
 
-// IMPORTANT:
-// This section uses the Helius Parsed Events Scan API.
-// Its global mint-address query must be validated against the live API
-// before its results are treated as complete.
+// ---- 6. Holding history ----
+
+const EMPTY_SCAN = () => ({
+  paginationToken: null,
+  range: null,
+  caughtUp: false,
+  caughtUpAt: null,
+  resume: null,
+  scannedThrough: null,
+  pagesProcessed: 0,
+  transactionsProcessed: 0,
+  recent: []
+});
 
 if (state.holdingScannerVersion !== SCANNER_VERSION) {
-  state.legacyHoldingHistory = state.holdingHistory || {};
-  state.holdingHistory = {};
+  // Keep earlier results for reference, but do not reuse them: they did not
+  // record per-wallet balances, so they cannot be reconciled with the chain.
+  if (state.punchHoldingScan) {
+    const { seenSignatures, ...rest } = state.punchHoldingScan;
+    state.legacyScanSummary = {
+      ...rest,
+      seenSignatureCount: (seenSignatures || []).length
+    };
+  }
 
-  state.punchHoldingScan = {
-    paginationToken: null,
-    complete: false,
-    transactionsProcessed: 0,
-    pagesProcessed: 0,
-    seenSignatures: []
+  state.legacyHoldingHistory = {
+    ...(state.legacyHoldingHistory || {}),
+    ...(state.holdingHistory || {})
   };
 
+  state.holdingHistory = {};
+  state.punchHoldingScan = EMPTY_SCAN();
   state.holdingScannerVersion = SCANNER_VERSION;
+
   save();
 
-  console.log("Initialised global PUNCH holding scan");
+  console.log("Initialised holding scan, scanner version", SCANNER_VERSION);
 }
 
 state.holdingHistory ||= {};
+state.punchHoldingScan ||= EMPTY_SCAN();
 
-state.punchHoldingScan ||= {
-  paginationToken: null,
-  complete: false,
-  transactionsProcessed: 0,
-  pagesProcessed: 0,
-  seenSignatures: []
-};
-
-const holdingScan = state.punchHoldingScan;
-
-const MAX_GLOBAL_SCAN_PAGES_PER_RUN = 50;
+const scan = state.punchHoldingScan;
+scan.recent ||= [];
 
 function getOwnerBalances(entries) {
   const result = {};
@@ -465,20 +517,62 @@ function getOwnerBalances(entries) {
     if (entry.mint !== MINT || !entry.owner) continue;
 
     const rawAmount = Number(entry.uiTokenAmount?.amount || 0);
-    const amount = rawAmount / (10 ** decimals);
 
-    result[entry.owner] = (result[entry.owner] || 0) + amount;
+    result[entry.owner] = (result[entry.owner] || 0) + rawAmount;
   }
 
   return result;
 }
 
-async function getGlobalPunchHistoryPage(paginationToken) {
-  const url =
-    `https://mainnet.helius-rpc.com/v1/parsed-events/scan?api-key=${KEY}`;
+// Applies one balance change to a history record.
+//   before/after are the owner's total raw balances around the transaction.
+function applyBalanceChange(record, before, after, iso) {
+  if (before > 0 && !record.firstHeld) {
+    // The wallet already held tokens, but we never saw the balance start.
+    // This is the earliest evidence we have, so it is an upper bound only.
+    record.firstHeld = iso;
+    record.evidence = "inferred";
+  }
 
+  if (before <= 0 && after > 0) {
+    record.firstHeld = iso;
+    record.evidence = "transition";
+  } else if (before > 0 && after <= 0) {
+    record.firstHeld = null;
+    record.evidence = null;
+  }
+
+  record.bal = (record.bal || 0) + (after - before);
+}
+
+function txTimeIso(tx) {
+  const blockTime = tx.parsed?.blockTime ?? tx.blockTime;
+
+  if (!blockTime) {
+    throw new Error(`Missing blockTime for transaction ${tx.signature}`);
+  }
+
+  return new Date(blockTime * 1000).toISOString();
+}
+
+function txMeta(tx) {
+  const meta = tx.rawTransaction?.meta;
+
+  if (!meta) {
+    throw new Error(`Missing transaction metadata for ${tx.signature}`);
+  }
+
+  return meta;
+}
+
+function parseToken(token) {
+  const slot = Number(String(token).split(":")[0]);
+  return Number.isFinite(slot) ? slot : null;
+}
+
+function scanBody(address, range, paginationToken) {
   const body = {
-    address: MINT,
+    address,
 
     match: {
       mints: [
@@ -488,12 +582,9 @@ async function getGlobalPunchHistoryPage(paginationToken) {
 
     tokenAccounts: "balanceChanged",
 
-    time: {
-      gte: launchSeconds
-    },
-
     sortOrder: "asc",
     status: "succeeded",
+    commitment: "finalized",
     returnShape: "transactions",
     rawTransaction: "json",
 
@@ -504,178 +595,369 @@ async function getGlobalPunchHistoryPage(paginationToken) {
     }
   };
 
-  if (paginationToken) {
-    body.paginationToken = paginationToken;
-  }
+  if (range.slot != null) body.slot = { gte: range.slot };
+  else body.time = { gte: range.time };
 
-  return getJson(url, {
+  if (paginationToken) body.paginationToken = paginationToken;
+
+  return body;
+}
+
+const postScan = body =>
+  getJson(SCAN_URL, {
     method: "POST",
-    headers: {
-      "content-type": "application/json"
-    },
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(body)
   });
-}
 
-function processGlobalPunchTransaction(tx) {
-  const blockTime = tx.parsed?.blockTime;
+// ---- 6a. Mint-wide scan, oldest first, resumable ----
 
-  if (!blockTime) {
-    throw new Error(
-      `Missing blockTime for transaction ${tx.signature}`
-    );
-  }
+async function runGlobalScan() {
+  let pagesThisRun = 0;
+  let lastToken = scan.paginationToken;
+  let lastSlot = lastToken ? parseToken(lastToken) : null;
 
-  const meta = tx.rawTransaction?.meta;
-
-  if (!meta) {
-    throw new Error(
-      `Missing transaction metadata for ${tx.signature}`
-    );
-  }
-
-  if (meta.err) return;
-
-  const beforeBalances = getOwnerBalances(meta.preTokenBalances);
-  const afterBalances = getOwnerBalances(meta.postTokenBalances);
-
-  const owners = new Set([
-    ...Object.keys(beforeBalances),
-    ...Object.keys(afterBalances)
-  ]);
-
-  const transactionTime = new Date(blockTime * 1000).toISOString();
-
-  for (const wallet of owners) {
-    if (EXCLUDE.has(wallet)) continue;
-
-    const before = beforeBalances[wallet] || 0;
-    const after = afterBalances[wallet] || 0;
-
-    if (Math.abs(after - before) < 0.0000001) continue;
-
-    const history = state.holdingHistory[wallet] ||= {
-      firstHeld: null,
-      scanned: false,
-      scannerVersion: SCANNER_VERSION
-    };
-
-    if (before <= 0 && after > 0) {
-      history.firstHeld = transactionTime;
+  while (timeLeft() > 60000 && pagesThisRun < MAX_SCAN_PAGES_PER_RUN) {
+    if (!scan.paginationToken) {
+      // Start a pass: first pass from launch, later passes from where the last one ended.
+      scan.range = scan.resume?.slot != null
+        ? { slot: Math.max(0, scan.resume.slot - SLOT_OVERLAP) }
+        : scan.resume?.blockTime != null
+          ? { time: Math.max(launchSeconds, scan.resume.blockTime - 120) }
+          : { time: launchSeconds };
     }
 
-    if (before > 0 && after <= 0) {
-      history.firstHeld = null;
+    const response = await postScan(
+      scanBody(MINT, scan.range, scan.paginationToken)
+    );
+
+    if (response.error) {
+      throw new Error(JSON.stringify(response.error));
     }
-  }
-}
 
-let pagesThisRun = 0;
+    const transactions = response.data || [];
 
-while (
-  !holdingScan.complete &&
-  pagesThisRun < MAX_GLOBAL_SCAN_PAGES_PER_RUN
-) {
-  console.log(
-    "Fetching global PUNCH activity page",
-    holdingScan.pagesProcessed + 1
-  );
+    if (!Array.isArray(transactions)) {
+      throw new Error("Helius returned an unexpected scan data format");
+    }
 
-  const response = await getGlobalPunchHistoryPage(
-    holdingScan.paginationToken
-  );
+    const recentSet = new Set(scan.recent);
+    let applied = 0;
 
-  if (response.error) {
-    throw new Error(JSON.stringify(response.error));
-  }
+    for (const tx of transactions) {
+      if (!tx.signature || recentSet.has(tx.signature)) continue;
 
-  const transactions = response.data || [];
+      const meta = txMeta(tx);
+      const iso = txTimeIso(tx);
 
-  if (!Array.isArray(transactions)) {
-    throw new Error("Helius returned an unexpected scan data format");
-  }
+      if (!meta.err) {
+        const before = getOwnerBalances(meta.preTokenBalances);
+        const after = getOwnerBalances(meta.postTokenBalances);
 
-  // Detect repeated pages before applying them twice.
-  const signatures = transactions
-    .map(tx => tx.signature)
-    .filter(Boolean);
+        for (const wallet of new Set([
+          ...Object.keys(before),
+          ...Object.keys(after)
+        ])) {
+          if (EXCLUDE.has(wallet)) continue;
 
-  const seen = new Set(holdingScan.seenSignatures || []);
-  const newSignatures = signatures.filter(sig => !seen.has(sig));
+          const b = before[wallet] || 0;
+          const a = after[wallet] || 0;
 
-  if (transactions.length > 0 && newSignatures.length === 0) {
-    throw new Error(
-      "Global scan returned no new signatures. Stopping to prevent repeated pagination."
+          if (a === b) continue;
+
+          const record = state.holdingHistory[wallet] ||= {
+            firstHeld: null,
+            evidence: null,
+            bal: 0
+          };
+
+          applyBalanceChange(record, b, a, iso);
+        }
+      }
+
+      recentSet.add(tx.signature);
+      scan.recent.push(tx.signature);
+      applied++;
+    }
+
+    if (scan.recent.length > RECENT_SIGNATURES_KEPT) {
+      scan.recent = scan.recent.slice(-RECENT_SIGNATURES_KEPT);
+    }
+
+    scan.transactionsProcessed += applied;
+    scan.pagesProcessed++;
+    pagesThisRun++;
+
+    const through = response.scan?.scannedThrough;
+    if (through) {
+      scan.scannedThrough = {
+        slot: through.slot ?? null,
+        blockTime: through.blockTime ?? null
+      };
+    }
+
+    const nextToken = response.paginationToken || null;
+    const stoppedOn = response.scan?.stoppedOn;
+
+    console.log(
+      "Global scan page", scan.pagesProcessed,
+      "| returned", transactions.length,
+      "| applied", applied,
+      "| total", scan.transactionsProcessed,
+      "| scanned through",
+      through?.blockTime
+        ? new Date(through.blockTime * 1000).toISOString()
+        : "n/a",
+      "| credits", response.scan?.creditsCharged,
+      "| stopped on", stoppedOn
     );
-  }
 
-  for (const tx of transactions) {
-    if (!tx.signature || seen.has(tx.signature)) continue;
+    if (nextToken) {
+      // Cursor safety: it must change and must never move backwards.
+      const slot = parseToken(nextToken);
 
-    processGlobalPunchTransaction(tx);
-    seen.add(tx.signature);
-    holdingScan.transactionsProcessed++;
-  }
+      if (nextToken === lastToken) {
+        throw new Error(`Scan returned the same pagination token twice: ${nextToken}`);
+      }
 
-  holdingScan.seenSignatures = [...seen];
+      if (slot != null && lastSlot != null && slot < lastSlot) {
+        throw new Error(`Scan cursor moved backwards: ${lastToken} -> ${nextToken}`);
+      }
 
-  pagesThisRun++;
-  holdingScan.pagesProcessed++;
+      lastToken = nextToken;
+      lastSlot = slot;
+      scan.paginationToken = nextToken;
+    } else {
+      if (stoppedOn !== "windowEnd") {
+        throw new Error(
+          `Scan ended without a continuation token. stoppedOn=${stoppedOn}`
+        );
+      }
 
-  const nextToken = response.paginationToken || null;
-  const stoppedOn = response.scan?.stoppedOn;
+      // Reached the present. The next run continues from here.
+      scan.paginationToken = null;
+      scan.range = null;
+      scan.caughtUp = true;
+      scan.caughtUpAt = new Date().toISOString();
 
-  console.log(
-    "Global PUNCH scan:",
-    "page", holdingScan.pagesProcessed,
-    "| returned", transactions.length,
-    "| new signatures", newSignatures.length,
-    "| total processed", holdingScan.transactionsProcessed,
-    "| scanned", response.scan?.scannedTransactions,
-    "| credits", response.scan?.creditsCharged,
-    "| stopped on", stoppedOn
-  );
+      if (scan.scannedThrough?.slot != null || scan.scannedThrough?.blockTime != null) {
+        scan.resume = {
+          slot: scan.scannedThrough.slot,
+          blockTime: scan.scannedThrough.blockTime
+        };
+      }
 
-  if (!nextToken && stoppedOn !== "windowEnd") {
-    throw new Error(
-      `Scan ended without a continuation token. stoppedOn=${stoppedOn}`
-    );
-  }
+      save();
+      break;
+    }
 
-  holdingScan.paginationToken = nextToken;
-
-  if (!nextToken && stoppedOn === "windowEnd") {
-    holdingScan.complete = true;
+    if (pagesThisRun % SAVE_EVERY_PAGES === 0) save();
   }
 
   save();
 }
 
-if (holdingScan.complete) {
+await runGlobalScan();
+
+// A scan that stopped early has not reached the present yet.
+const scanCaughtUpThisRun =
+  scan.caughtUp && !scan.paginationToken;
+
+if (scanCaughtUpThisRun) {
+  // Refresh balances so reconciliation compares like with like.
+  balancesRaw = await readCurrentBalances();
+  holdersNow = holdersFrom(balancesRaw);
+
   for (const [wallet] of holdersNow) {
-    const history = state.holdingHistory[wallet] ||= {
-      firstHeld: null
-    };
-
-    history.scanned = true;
-    history.scannerVersion = SCANNER_VERSION;
-    history.scannedAt = new Date().toISOString();
+    state.firstObserved[wallet] ||= observedNow;
   }
 
-  save();
-
-  console.log(
-    "Global PUNCH history scan complete:",
-    holdingScan.transactionsProcessed,
-    "transactions across",
-    holdingScan.pagesProcessed,
-    "pages"
-  );
+  console.log("Holders after scan:", holdersNow.length);
 } else {
   console.log(
-    "Global PUNCH history scan paused safely.",
-    "It will resume on the next workflow run."
+    "Global holding scan paused. It resumes on the next run.",
+    "Pages so far:", scan.pagesProcessed,
+    "| transactions:", scan.transactionsProcessed
   );
+}
+
+// ---- 6b. Reconcile with the chain and repair single wallets ----
+
+const reconcile = {
+  matched: 0,
+  mismatched: 0,
+  noEvidence: 0,
+  repaired: 0,
+  repairFailed: 0,
+  repairPending: 0
+};
+
+async function repairWallet(wallet, record) {
+  const live = balancesRaw[wallet] || 0;
+
+  const rep = record.rep ||= {
+    token: null,
+    pages: 0,
+    bal: 0,
+    firstHeld: null,
+    evidence: null,
+    done: false
+  };
+
+  const range = { time: launchSeconds };
+  let lastToken = rep.token;
+
+  while (!rep.done && timeLeft() > 60000) {
+    if (rep.pages >= REPAIR_MAX_PAGES_PER_WALLET) {
+      record.repairFailed = "too-much-history";
+      rep.done = true;
+      break;
+    }
+
+    const response = await postScan(
+      scanBody(wallet, range, rep.token)
+    );
+
+    if (response.error) {
+      throw new Error(JSON.stringify(response.error));
+    }
+
+    const transactions = response.data || [];
+
+    for (const tx of transactions) {
+      const meta = txMeta(tx);
+      if (meta.err) continue;
+
+      const b = getOwnerBalances(meta.preTokenBalances)[wallet] || 0;
+      const a = getOwnerBalances(meta.postTokenBalances)[wallet] || 0;
+
+      if (a === b) continue;
+
+      applyBalanceChange(rep, b, a, txTimeIso(tx));
+    }
+
+    rep.pages++;
+
+    const nextToken = response.paginationToken || null;
+    const stoppedOn = response.scan?.stoppedOn;
+
+    if (nextToken) {
+      if (nextToken === lastToken) {
+        throw new Error(`Wallet scan repeated token for ${wallet}`);
+      }
+
+      lastToken = nextToken;
+      rep.token = nextToken;
+      continue;
+    }
+
+    if (stoppedOn !== "windowEnd") {
+      throw new Error(
+        `Wallet scan ended without a token for ${wallet}. stoppedOn=${stoppedOn}`
+      );
+    }
+
+    rep.token = null;
+    rep.done = true;
+  }
+
+  if (!rep.done) return false;
+
+  record.repairedAt = new Date().toISOString();
+
+  if (!record.repairFailed && rep.bal === live && rep.firstHeld) {
+    // record.bal is left alone: it belongs to the mint-wide scan, which is still
+    // moving forward and will apply any newer transactions itself.
+    record.firstHeld = rep.firstHeld;
+    record.evidence = "transition";
+    record.verified = true;
+    record.verifiedLive = live;
+    delete record.repairFailed;
+    delete record.failedLive;
+    delete record.rep;
+    return true;
+  }
+
+  record.repairFailed ||= "did-not-reconcile";
+  record.failedLive = live;
+  record.verified = false;
+  delete record.rep;
+  return true;
+}
+
+if (scanCaughtUpThisRun) {
+  let repairsThisRun = 0;
+
+  for (const [wallet] of holdersNow) {
+    const record = state.holdingHistory[wallet] ||= {
+      firstHeld: null,
+      evidence: null,
+      bal: 0
+    };
+
+    const live = balancesRaw[wallet] || 0;
+    const matches = record.bal === live;
+
+    // A failed repair is retried when the wallet's balance has changed since,
+    // or after 24 hours. Wallets with too much history are not retried.
+    if (
+      record.repairFailed === "did-not-reconcile" &&
+      (record.failedLive !== live ||
+        Date.now() - Date.parse(record.repairedAt || 0) > 24 * HOUR)
+    ) {
+      delete record.repairFailed;
+      delete record.rep;
+    }
+
+    // Verified by a single-wallet scan and the balance has not moved since.
+    if (record.verified && record.repairedAt && record.verifiedLive === live) {
+      reconcile.matched++;
+      continue;
+    }
+
+    if (matches && record.firstHeld && record.evidence === "transition") {
+      record.verified = true;
+      record.mismatchRuns = 0;
+      reconcile.matched++;
+      continue;
+    }
+
+    if (!record.firstHeld) reconcile.noEvidence++;
+    else reconcile.mismatched++;
+
+    record.verified = false;
+    record.mismatchRuns = matches ? 0 : (record.mismatchRuns || 0) + 1;
+
+    // Wallets with no evidence are repaired straight away. Balance mismatches
+    // must persist for two runs, so ordinary trades made while the scan was
+    // finishing do not trigger needless repairs.
+    const due = !record.firstHeld || record.mismatchRuns >= 2 || record.evidence === "inferred";
+
+    if (!due || record.repairFailed) continue;
+
+    if (repairsThisRun >= MAX_REPAIRS_PER_RUN || timeLeft() < 60000) {
+      reconcile.repairPending++;
+      continue;
+    }
+
+    repairsThisRun++;
+
+    const finished = await repairWallet(wallet, record);
+
+    if (finished && record.verified) {
+      reconcile.repaired++;
+    } else if (finished) {
+      reconcile.repairFailed++;
+    } else {
+      reconcile.repairPending++;
+    }
+
+    if (repairsThisRun % 25 === 0) save();
+  }
+
+  save();
+
+  console.log("Reconciliation:", JSON.stringify(reconcile));
 }
 
 // ---- 7. Market price ----
@@ -724,32 +1006,52 @@ function getTier(firstHeld) {
 }
 
 // ---- 9. Build complete current holder list ----
+//
+// holdingStatus:
+//   tracked      start of the current holding period seen on chain, and the history
+//                adds up to the wallet's real balance
+//   unreconciled the start of the holding period was seen on chain, but the scanned
+//                history does not yet add up to the wallet's balance (a transaction
+//                may be missing); it is re-checked on later runs
+//   inferred     the wallet was seen holding, but its start was not seen; firstHeld is
+//                the earliest evidence, so the real time held is at least this long
+//   observed     no on-chain history found; firstHeld is when this updater first saw the
+//                wallet holding, so the real time held is at least this long
+//   provisional  the history scan has not reached the present yet; the tier may change
 
-const holders = holdersNow.map(([wallet, balance]) => {
+const holders = holdersNow.map(([wallet, rawBalance]) => {
   const trading = state.wallets[wallet] || {};
-  const history = state.holdingHistory[wallet] || {};
+  const record = state.holdingHistory[wallet] || {};
 
-  const firstHeld = history.firstHeld || null;
-  const tier = getTier(firstHeld);
+  let firstHeld = record.firstHeld || null;
+  let status;
+
+  if (!scanCaughtUpThisRun) {
+    status = "provisional";
+  } else if (record.verified && firstHeld) {
+    status = "tracked";
+  } else if (firstHeld && record.evidence === "inferred") {
+    status = "inferred";
+  } else if (firstHeld) {
+    status = "unreconciled";
+  } else {
+    firstHeld = state.firstObserved[wallet] || null;
+    status = "observed";
+  }
 
   return {
     wallet,
     firstBuy: trading.first || null,
     firstHeld,
-
-    holdingStatus: history.scanned && firstHeld
-      ? "tracked"
-      : history.scanned
-        ? "no-history-found"
-        : "pending",
-
-    historyScanned: Boolean(history.scanned),
-    tier,
+    holdingStatus: status,
+    historyScanned: scanCaughtUpThisRun,
+    tier: getTier(firstHeld),
+    tierProvisional: status === "provisional",
 
     bought: Math.round(trading.bought || 0),
     sold: Math.round(trading.sold || 0),
 
-    balance: Number(balance.toFixed(decimals)),
+    balance: Number((rawBalance / (10 ** decimals)).toFixed(decimals)),
 
     buys: trading.buys || 0,
     sells: trading.sells || 0
@@ -765,20 +1067,27 @@ const tierCounts = {
 };
 
 for (const holder of holders) {
-  if (holder.tier) tierCounts[holder.tier]++;
+  if (holder.tier && !holder.tierProvisional) tierCounts[holder.tier]++;
 }
 
-const trackedHolders = holders.filter(
-  holder => holder.holdingStatus === "tracked"
-).length;
+const statusCounts = { tracked: 0, unreconciled: 0, inferred: 0, observed: 0, provisional: 0 };
 
-const pendingHolders = holders.filter(
-  holder => holder.holdingStatus === "pending"
-).length;
+for (const holder of holders) {
+  statusCounts[holder.holdingStatus]++;
+}
 
-const noHistoryHolders = holders.filter(
-  holder => holder.holdingStatus === "no-history-found"
-).length;
+const noTierHolders = holders.filter(holder => !holder.tier).length;
+
+const nowMs = Date.now();
+const scannedMs = scan.scannedThrough?.blockTime
+  ? scan.scannedThrough.blockTime * 1000
+  : null;
+
+const scanProgress = scan.caughtUp && !scan.paginationToken
+  ? 1
+  : scannedMs
+    ? Math.max(0, Math.min(1, (scannedMs - launchMs) / (nowMs - launchMs)))
+    : 0;
 
 const series = [...candles.keys()]
   .sort((a, b) => a - b)
@@ -819,9 +1128,23 @@ fs.writeFileSync(
         : null,
 
       totalHolders: holders.length,
-      trackedHolders,
-      pendingHolders,
-      noHistoryHolders,
+      trackedHolders: statusCounts.tracked,
+      pendingHolders: statusCounts.provisional,
+      noHistoryHolders: statusCounts.observed,
+      inferredHolders: statusCounts.inferred,
+      unreconciledHolders: statusCounts.unreconciled,
+      noTierHolders,
+
+      holdingScan: {
+        complete: scanCaughtUpThisRun,
+        progress: Number(scanProgress.toFixed(4)),
+        scannedThrough: scannedMs
+          ? new Date(scannedMs).toISOString().slice(0, 19) + "Z"
+          : null,
+        pages: scan.pagesProcessed,
+        transactions: scan.transactionsProcessed,
+        reconcile
+      },
 
       tierCounts,
       supply,
@@ -833,11 +1156,17 @@ fs.writeFileSync(
   })
 );
 
+save();
+
 console.log(
   "Holders:", holders.length,
-  "| tracked:", trackedHolders,
-  "| pending:", pendingHolders,
-  "| no history:", noHistoryHolders,
+  "| tracked:", statusCounts.tracked,
+  "| unreconciled:", statusCounts.unreconciled,
+  "| inferred:", statusCounts.inferred,
+  "| observed:", statusCounts.observed,
+  "| provisional:", statusCounts.provisional,
+  "| without tier:", noTierHolders,
+  "| scan:", scanCaughtUpThisRun ? "complete" : `${Math.round(scanProgress * 100)}%`,
   "| tiers:", JSON.stringify(tierCounts),
   "| candles:", series.length
 );
