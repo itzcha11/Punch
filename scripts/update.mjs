@@ -511,7 +511,7 @@ async function scanWalletHistory(wallet, tokenAccounts) {
 // Only scan wallets without a saved history record.
 // This avoids rescanning every wallet on every 15-minute update.
 // The batch limit prevents overwhelming Helius Free.
-const HISTORY_BATCH = 1700;
+const HISTORY_BATCH = 100;
 
 const walletsToScan = holdersNow
   .filter(([wallet]) => !state.holdingHistory[wallet]?.scanned)
