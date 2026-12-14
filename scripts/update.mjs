@@ -30,9 +30,13 @@ const rpc = (method, params) => getJson(RPC, {
   body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
 }).then(j => { if (j.error) throw new Error(JSON.stringify(j.error)); return j.result; });
 
-// ---- state (incremental trade history) ----
-let state = { newestSig: null, wallets: {}, hourly: {} };
-try { state = JSON.parse(fs.readFileSync(STATE_FILE, "utf8")); } catch {}
+// ---- state (incremental trade history, resumable) ----
+// newestSig: newest swap already processed. oldestSig: how far the backfill has reached.
+let state = { newestSig: null, oldestSig: null, backfillDone: false, wallets: {}, hourly: {} };
+try { state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) }; } catch {}
+const BUDGET_MS = Number(process.env.BUDGET_MINUTES || 12) * 60000;
+const startedAt = Date.now();
+const save = () => fs.writeFileSync(STATE_FILE, JSON.stringify(state));
 
 // ---- 1. supply, for market cap ----
 const sup = await rpc("getTokenSupply", [MINT]);
@@ -52,44 +56,63 @@ for (const [ts, o, h, l, c] of oh.data.attributes.ohlcv_list) {
 }
 console.log("candles", candles.size, "pool", pool);
 
-// ---- 3. new swaps since last run ----
-const fresh = [];
-let before = null, stop = false, firstNew = null;
-while (!stop) {
-  const url = `${API}/addresses/${MINT}/transactions?api-key=${KEY}&type=SWAP&limit=100` + (before ? `&before=${before}` : "");
-  const page = await getJson(url);
-  if (!page.length) break;
-  for (const tx of page) {
-    if (tx.signature === state.newestSig) { stop = true; break; }
-    if (tx.timestamp * 1000 < launchMs - HOUR) { stop = true; break; }
-    fresh.push(tx);
-  }
-  before = page[page.length - 1].signature;
-  if (!firstNew) firstNew = page[0].signature;
-  await sleep(120);
-}
-console.log("new swaps", fresh.length);
-
-fresh.reverse(); // oldest first
-for (const tx of fresh) {
+// ---- 3. swaps: newest first, resumable ----
+function applyTx(tx) {
   const trader = tx.feePayer;
-  if (!trader || EXCLUDE.has(trader)) continue;
+  if (!trader || EXCLUDE.has(trader)) return;
   let net = 0;
   for (const t of tx.tokenTransfers || []) {
     if (t.mint !== MINT) continue;
     if (t.toUserAccount === trader) net += t.tokenAmount;
     if (t.fromUserAccount === trader) net -= t.tokenAmount;
   }
-  if (!net) continue;
+  if (!net) return;
   const ms = tx.timestamp * 1000;
-  const w = state.wallets[trader] ||= { first: null, bought: 0, sold: 0, buys: 0, sells: 0 };
-  const hour = Math.floor(ms / HOUR) * HOUR;
-  const hr = state.hourly[hour] ||= { buys: 0, sells: 0 };
-  if (net > 0) { w.bought += net; w.buys++; hr.buys += net; w.first ||= new Date(ms).toISOString(); }
+  const iso = new Date(ms).toISOString();
+  const w = (state.wallets[trader] ||= { first: null, bought: 0, sold: 0, buys: 0, sells: 0 });
+  const hr = (state.hourly[Math.floor(ms / HOUR) * HOUR] ||= { buys: 0, sells: 0 });
+  if (net > 0) { w.bought += net; w.buys++; hr.buys += net; if (!w.first || iso < w.first) w.first = iso; }
   else { w.sold += -net; w.sells++; hr.sells += -net; }
 }
-if (firstNew) state.newestSig = firstNew;
-fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+
+// walk back from `before` until `stopSig`, launch, the end, or the time budget. Returns {newest, last, done}
+async function walk(before, stopSig, label) {
+  let pages = 0, count = 0, newest = null, last = before, done = false;
+  while (Date.now() - startedAt < BUDGET_MS) {
+    const url = `${API}/addresses/${MINT}/transactions?api-key=${KEY}&type=SWAP&limit=100` + (last ? `&before=${last}` : "");
+    const page = await getJson(url);
+    if (!page.length) { done = true; break; }
+    if (!newest) newest = page[0].signature;
+    let hit = false;
+    for (const tx of page) {
+      if (tx.signature === stopSig || tx.timestamp * 1000 < launchMs - HOUR) { hit = true; break; }
+      applyTx(tx); count++;
+    }
+    last = page[page.length - 1].signature;
+    pages++;
+    if (pages % 10 === 0) console.log(label, "pages", pages, "swaps", count, "at", new Date(page[page.length - 1].timestamp * 1000).toISOString());
+    if (hit) { done = true; break; }
+    await sleep(120);
+  }
+  console.log(label, "finished", { pages, swaps: count, done });
+  return { newest, last, done };
+}
+
+// 3a. anything newer than the last run
+if (state.newestSig) {
+  const r = await walk(null, state.newestSig, "forward");
+  if (r.newest && r.done) state.newestSig = r.newest;
+  save();
+}
+// 3b. backfill older history until launch (may take several runs)
+if (!state.backfillDone) {
+  const r = await walk(state.oldestSig, null, "backfill");
+  if (!state.newestSig && r.newest) state.newestSig = r.newest;
+  state.oldestSig = r.last;
+  state.backfillDone = r.done;
+  save();
+}
+console.log("backfillDone", state.backfillDone);
 
 // ---- 4. current balances ----
 const balances = {};
@@ -115,7 +138,7 @@ const series = [...candles.keys()].sort((a, b) => a - b).map(ms => {
 });
 
 fs.writeFileSync(OUT_FILE, JSON.stringify({
-  meta: { sample: false, launch: LAUNCH, updated: new Date().toISOString().slice(0, 19) + "Z", totalHolders: holdersNow.length, supply },
+  meta: { sample: false, backfillDone: state.backfillDone, launch: LAUNCH, updated: new Date().toISOString().slice(0, 19) + "Z", totalHolders: holdersNow.length, supply },
   holders, series
 }));
 console.log("holders", holders.length, "of", holdersNow.length, "candles", series.length);
