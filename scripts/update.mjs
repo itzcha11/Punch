@@ -1,0 +1,121 @@
+// Builds holders.json for the Punch site from live Solana data.
+// Runs every 15 minutes in GitHub Actions. Needs HELIUS_API_KEY in the environment.
+import fs from "node:fs";
+
+const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
+const LAUNCH = "2026-12-11T09:29:00Z";
+const KEY = process.env.HELIUS_API_KEY;
+if (!KEY) throw new Error("HELIUS_API_KEY is not set");
+
+const RPC = `https://mainnet.helius-rpc.com/?api-key=${KEY}`;
+const API = `https://api.helius.xyz/v0`;
+const STATE_FILE = "state.json";
+const OUT_FILE = "holders.json";
+const EXCLUDE = new Set((process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)); // pool / bonding curve owners
+const launchMs = Date.parse(LAUNCH);
+const HOUR = 3600000;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function getJson(url, opts, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    const res = await fetch(url, opts);
+    if (res.ok) return res.json();
+    if (res.status === 429 || res.status >= 500) { await sleep(1500 * (i + 1)); continue; }
+    throw new Error(`${res.status} ${url.replace(KEY, "***")}: ${(await res.text()).slice(0, 200)}`);
+  }
+  throw new Error(`Gave up on ${url.replace(KEY, "***")}`);
+}
+const rpc = (method, params) => getJson(RPC, {
+  method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+}).then(j => { if (j.error) throw new Error(JSON.stringify(j.error)); return j.result; });
+
+// ---- state (incremental trade history) ----
+let state = { newestSig: null, wallets: {}, hourly: {} };
+try { state = JSON.parse(fs.readFileSync(STATE_FILE, "utf8")); } catch {}
+
+// ---- 1. supply, for market cap ----
+const sup = await rpc("getTokenSupply", [MINT]);
+const supply = sup.value.uiAmount;
+console.log("supply", supply);
+
+// ---- 2. candles (GeckoTerminal, free, no key) ----
+const pools = await getJson(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${MINT}/pools`);
+const pool = pools.data?.[0]?.attributes?.address;
+if (!pool) throw new Error("No pool found on GeckoTerminal yet");
+await sleep(2100);
+const oh = await getJson(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/hour?aggregate=1&limit=1000&currency=usd`);
+const candles = new Map();
+for (const [ts, o, h, l, c] of oh.data.attributes.ohlcv_list) {
+  if (ts * 1000 < Math.floor(launchMs / HOUR) * HOUR) continue;
+  candles.set(ts * 1000, { o: o * supply, h: h * supply, l: l * supply, c: c * supply });
+}
+console.log("candles", candles.size, "pool", pool);
+
+// ---- 3. new swaps since last run ----
+const fresh = [];
+let before = null, stop = false, firstNew = null;
+while (!stop) {
+  const url = `${API}/addresses/${MINT}/transactions?api-key=${KEY}&type=SWAP&limit=100` + (before ? `&before=${before}` : "");
+  const page = await getJson(url);
+  if (!page.length) break;
+  for (const tx of page) {
+    if (tx.signature === state.newestSig) { stop = true; break; }
+    if (tx.timestamp * 1000 < launchMs - HOUR) { stop = true; break; }
+    fresh.push(tx);
+  }
+  before = page[page.length - 1].signature;
+  if (!firstNew) firstNew = page[0].signature;
+  await sleep(120);
+}
+console.log("new swaps", fresh.length);
+
+fresh.reverse(); // oldest first
+for (const tx of fresh) {
+  const trader = tx.feePayer;
+  if (!trader || EXCLUDE.has(trader)) continue;
+  let net = 0;
+  for (const t of tx.tokenTransfers || []) {
+    if (t.mint !== MINT) continue;
+    if (t.toUserAccount === trader) net += t.tokenAmount;
+    if (t.fromUserAccount === trader) net -= t.tokenAmount;
+  }
+  if (!net) continue;
+  const ms = tx.timestamp * 1000;
+  const w = state.wallets[trader] ||= { first: null, bought: 0, sold: 0, buys: 0, sells: 0 };
+  const hour = Math.floor(ms / HOUR) * HOUR;
+  const hr = state.hourly[hour] ||= { buys: 0, sells: 0 };
+  if (net > 0) { w.bought += net; w.buys++; hr.buys += net; w.first ||= new Date(ms).toISOString(); }
+  else { w.sold += -net; w.sells++; hr.sells += -net; }
+}
+if (firstNew) state.newestSig = firstNew;
+fs.writeFileSync(STATE_FILE, JSON.stringify(state));
+
+// ---- 4. current balances ----
+const balances = {};
+for (let page = 1; ; page++) {
+  const r = await rpc("getTokenAccounts", { mint: MINT, page, limit: 1000 });
+  if (!r.token_accounts?.length) break;
+  for (const a of r.token_accounts) balances[a.owner] = (balances[a.owner] || 0) + Number(a.amount) / 1e6;
+  await sleep(120);
+}
+const holdersNow = Object.entries(balances).filter(([w, b]) => b > 0 && !EXCLUDE.has(w));
+
+// ---- 5. write holders.json ----
+const holders = holdersNow
+  .filter(([w]) => state.wallets[w]?.first)
+  .map(([w, bal]) => {
+    const s = state.wallets[w];
+    return { wallet: w, firstBuy: s.first.slice(0, 19) + "Z", bought: Math.round(s.bought), sold: Math.round(s.sold), balance: Math.round(bal), buys: s.buys, sells: s.sells };
+  });
+
+const series = [...candles.keys()].sort((a, b) => a - b).map(ms => {
+  const c = candles.get(ms), v = state.hourly[ms] || { buys: 0, sells: 0 };
+  return { t: new Date(ms).toISOString().slice(0, 19) + "Z", buys: Math.round(v.buys), sells: Math.round(v.sells), o: Math.round(c.o), h: Math.round(c.h), l: Math.round(c.l), c: Math.round(c.c) };
+});
+
+fs.writeFileSync(OUT_FILE, JSON.stringify({
+  meta: { sample: false, launch: LAUNCH, updated: new Date().toISOString().slice(0, 19) + "Z", totalHolders: holdersNow.length, supply },
+  holders, series
+}));
+console.log("holders", holders.length, "of", holdersNow.length, "candles", series.length);
