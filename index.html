@@ -334,8 +334,11 @@ function tierOf(h){
   const hours=hoursSince(h.firstBuy);
   let i=0;THRESH.forEach((x,k)=>{if(hours>=x)i=k});
   let dropped=false;
-  if(h.bought>0&&h.sold>=h.bought)i=0;
-  else if(h.sold>h.bought/2&&i>0){i--;dropped=true}
+  // Only reset to Leaf when the wallet currently holds no PUNCH.
+  // Sold can exceed bought when tokens were transferred into the wallet;
+  // that must not be mistaken for selling the entire position.
+  if(h.balance<=0)i=0;
+  else if(h.bought>0&&h.sold>h.bought/2&&i>0){i--;dropped=true}
   return {hours,tier:i,dropped};
 }
 function enrich(){DATA.holders.forEach(h=>Object.assign(h,tierOf(h)));
