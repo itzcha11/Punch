@@ -63,7 +63,8 @@ h2 .jp{font-size:.85rem;color:var(--muted);font-family:var(--sans);font-weight:4
 
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .tier{appearance:none;text-align:left;width:100%;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);padding:20px 18px;border-radius:6px;display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
-.tier .glyph{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1;color:var(--muted)}
+.tier .glyph{font-size:2rem;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.08));transition:transform .2s ease}
+.tier:hover .glyph{transform:translateY(-3px) rotate(-5deg)}
 .tier .name{font-weight:700}
 .tier .rule{color:var(--muted);font-size:.85rem}
 .tier .count{margin-top:auto;padding-top:12px;font-size:.82rem;color:var(--muted)}
@@ -102,13 +103,29 @@ tr:last-child td{border-bottom:0}
 .lookup-panel{border:1px solid var(--line);background:#fafaf9;padding:22px;border-radius:8px;position:sticky;top:18px;box-shadow:0 8px 28px rgba(22,24,29,.045)}
 .lookup-panel h3{font-size:1.05rem;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
 .lookup-panel .sub{font-size:.86rem;margin:0 0 18px}
-.lookup-panel .lookup{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.lookup-panel .lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.lookup-panel .lookup label{grid-column:1/-1;position:static!important;left:auto!important;width:auto;height:auto;clip:auto;overflow:visible;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lookup-panel .lookup input{min-height:44px;font-size:.78rem;padding:10px 11px}
+.lookup-panel .lookup .btn{padding:9px 13px;white-space:nowrap;min-height:44px}
 .lookup-panel .lookup input{width:100%;min-width:0;background:var(--surface)}
-.lookup-panel .result{padding:20px;margin-top:18px;background:var(--surface);border-radius:6px}.lookup-panel .result .row{padding-bottom:16px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.lookup-panel .result .kv .v{font-size:.94rem;overflow-wrap:anywhere}.lookup-panel .result .glyph{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:6px;font-size:1.6rem}.lookup-panel .result .tname{font-size:1.35rem}.lookup-panel .result .kl{font-size:.68rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.lookup-panel .result .bar{margin-top:18px}.lookup-panel .result .next{line-height:1.5}
+.lookup-panel .result{padding:18px;margin-top:18px;background:var(--surface);border-radius:10px;box-shadow:0 5px 18px rgba(22,24,29,.045);animation:profileIn .28s ease both}
+@keyframes profileIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.lookup-panel .profile-address{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:9px 11px;background:var(--soft);border:1px solid var(--line);border-radius:7px;font: .72rem var(--mono);overflow-wrap:anywhere}
+.lookup-panel .profile-address span{min-width:0;overflow-wrap:anywhere}
+.lookup-panel .profile-address button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;padding:2px 5px;border-radius:4px}
+.lookup-panel .profile-address button:hover{color:var(--accent);background:#fff}
+.lookup-panel .result .row{align-items:center;gap:14px}
+.lookup-panel .result .glyph{box-shadow:0 4px 12px rgba(22,24,29,.08);animation:emojiPop .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes emojiPop{from{transform:scale(.65) rotate(-12deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}.lookup-panel .result .row{padding-bottom:16px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.lookup-panel .result .kv .v{font-size:.94rem;overflow-wrap:anywhere}.lookup-panel .result .glyph{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:6px;font-size:1.6rem}.lookup-panel .result .tname{font-size:1.35rem}.lookup-panel .result .kl{font-size:.68rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.lookup-panel .result .bar{margin-top:18px}.lookup-panel .result .next{line-height:1.5}
 .wallet-copy{display:inline-flex;align-items:center;gap:7px;padding:2px 4px;margin:-2px -4px;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.wallet-copy .wallet-emoji{font-family:var(--sans);font-size:.9rem}
 .wallet-copy .copy-icon{opacity:0;color:var(--muted);font-family:var(--sans);font-size:.9rem;transition:opacity .12s ease}
 .wallet-copy:hover .copy-icon,.wallet-copy:focus-visible .copy-icon{opacity:1}
 .wallet-copy:hover{color:var(--accent)}
+#rows tr{transition:background .18s ease,box-shadow .18s ease}
+#rows tr.selected-wallet{background:#fff5f2;box-shadow:inset 3px 0 0 var(--accent)}
+#rows tr.selected-wallet .wallet-copy{color:var(--accent);font-weight:700}
+#rows tr.selected-wallet td{border-bottom-color:#f0d5cf}
 @media(max-width:850px){.board-layout{grid-template-columns:1fr}.lookup-panel{order:0;position:static}}
 @media(max-width:560px){.lookup-panel .lookup{grid-template-columns:1fr}.lookup-panel .lookup .btn{width:100%}}
 
@@ -296,7 +313,8 @@ upd:d=>`スナップショット ${d} GMT`,priceUpdated:d=>`PUNCH価格更新 ${
 d:"日",h:"時間",loc:"ja-JP",nloc:"ja-JP"}
 };
 const THRESH=[0,6,24,48,72]; // hours since first buy
-let lang="en",DATA=null,filter=-1,shown=15,range="all",mode="candles";
+let lang="en",DATA=null,filter=-1,shown=15,range="all",mode="candles",selectedWallet="";
+const TIER_EMOJI=["🍃","🌿","🧸","🍌","🍎"];
 
 const $=id=>document.getElementById(id);
 const t=k=>T[lang][k];
@@ -340,7 +358,7 @@ function renderStats(){
 }
 function renderTiers(){
   const counts=[0,0,0,0,0];DATA.holders.forEach(h=>counts[h.tier]++);
-  $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>`<button class="tier" type="button" data-tier="${i}" aria-pressed="${filter===i}" aria-label="${n}: ${counts[i]} ${t("wallets")}"><div class="glyph">${G(i)}</div><div class="name">${n}</div><div class="rule">${t("tierRules")[i]}</div><div class="count num">${counts[i]} ${t("wallets")}</div></button>`).join("");
+  $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>`<button class="tier" type="button" data-tier="${i}" aria-pressed="${filter===i}" aria-label="${n}: ${counts[i]} ${t("wallets")}"><div class="glyph" aria-hidden="true">${TIER_EMOJI[i]}</div><div class="name">${n}</div><div class="rule">${t("tierRules")[i]}</div><div class="count num">${counts[i]} ${t("wallets")}</div></button>`).join("");
 }
 function renderFilters(){
   const names=["all",...T[lang].tiers];
@@ -348,7 +366,7 @@ function renderFilters(){
 }
 function renderRows(){
   const list=DATA.holders.filter(h=>filter<0||h.tier===filter);
-  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td><span class="tg">${G(h.tier)}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td><td class="r num">${usd(positionValue(h.balance))}</td></tr>`).join("");
+  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr class="${selectedWallet===h.wallet?"selected-wallet":""}" aria-selected="${selectedWallet===h.wallet}"><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span class="wallet-emoji" aria-hidden="true">${TIER_EMOJI[h.tier]}</span><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td><span class="tg">${TIER_EMOJI[h.tier]}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td><td class="r num">${usd(positionValue(h.balance))}</td></tr>`).join("");
   $("more").hidden=list.length<=shown;
 }
 function renderResult(addr){
@@ -358,7 +376,7 @@ function renderResult(addr){
   if(!h){box.innerHTML=`<p class="miss" style="margin:0">${t("notFound")}</p>`;return}
   const next=h.tier<4?THRESH[h.tier+1]:null;
   const base=THRESH[h.tier],pct=next?Math.min(100,(h.hours-base)/(next-base)*100):100;
-  box.innerHTML=`<div class="row"><div class="glyph">${G(h.tier)}</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("tiers")[h.tier]}</div></div></div>
+  box.innerHTML=`<div class="profile-address"><span><b aria-hidden="true">${TIER_EMOJI[h.tier]}</b> &nbsp;${short(h.wallet)}</span><button type="button" data-profile-copy="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}">⧉</button></div><div class="row"><div class="glyph">${TIER_EMOJI[h.tier]}</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("tiers")[h.tier]}</div></div></div>
   <div class="kv"><div><div class="kl">${t("held")}</div><div class="v num">${dur(h.hours)}</div></div><div><div class="kl">${t("firstBuy")}</div><div class="v num">${whenFull(h.firstBuy)}</div></div><div><div class="kl">${t("bought")}</div><div class="v num">${fmt(h.bought)}</div></div><div><div class="kl">${t("sold")}</div><div class="v num">${fmt(h.sold)}</div></div><div><div class="kl">${t("balance")}</div><div class="v num">${fmt(h.balance)}</div></div><div><div class="kl">${t("positionValue")}</div><div class="v num">${usd(positionValue(h.balance))}</div></div><div><div class="kl">${t("buyCount")} / ${t("sellCount")}</div><div class="v num">${h.buys} / ${h.sells}</div></div></div>
   <div class="bar"><i style="width:${pct}%"></i></div>
   <div class="next">${next?t("toNext")(dur(Math.max(0,next-h.hours)),t("tiers")[h.tier+1]):t("top")}${h.dropped?" "+t("dropped"):""}</div>`;
@@ -445,6 +463,7 @@ function renderAll(){
   $("updated").textContent=snapshotText+" · "+priceText;
   renderStats();renderTiers();renderFilters();renderRows();renderFlow();
   renderResult($("addr").value);
+  renderRows();
 }
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
 
@@ -469,8 +488,10 @@ $("rows").addEventListener("click",e=>{
   const b=e.target.closest("[data-copy-wallet]");
   if(!b)return;
   const wallet=b.dataset.copyWallet;
+  selectedWallet=wallet;
   $("addr").value=wallet;
   renderResult(wallet);
+  renderRows();
   copyText(wallet,t("walletCopied"));
   if(window.matchMedia("(max-width: 850px)").matches)$("lookup").scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -479,7 +500,8 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");i
 $("rangeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;range=b.dataset.r;renderFlow()});
 $("modeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;renderFlow()});
 $("more").addEventListener("click",()=>{shown+=15;renderRows()});
-$("lookForm").addEventListener("submit",e=>{e.preventDefault();renderResult($("addr").value)});
+$("lookForm").addEventListener("submit",e=>{e.preventDefault();selectedWallet=$("addr").value.trim();renderResult(selectedWallet);renderRows()});
+$("result").addEventListener("click",e=>{const b=e.target.closest("[data-profile-copy]");if(b)copyText(b.dataset.profileCopy,t("walletCopied"))});
 
 try{const s=localStorage.getItem("punch-lang");if(s==="ja"||s==="en")lang=s}catch(e){}
 applyStatic();
