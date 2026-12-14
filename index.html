@@ -97,26 +97,11 @@ tr:last-child td{border-bottom:0}
 .tg{font-family:var(--serif);font-weight:600;color:var(--accent);margin-right:8px}
 .more{margin-top:14px}
 
-/* Leaderboard with wallet lookup alongside it */
-.board-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:28px;align-items:start}
-.board-main,.lookup-panel{min-width:0}
-.lookup-panel{border:1px solid var(--line);background:#fafaf9;padding:22px;border-radius:8px;position:sticky;top:18px;box-shadow:0 8px 28px rgba(22,24,29,.045)}
-.lookup-panel h3{font-size:1.05rem;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
-.lookup-panel .sub{font-size:.86rem;margin:0 0 18px}
-.lookup-panel .lookup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
-.lookup-panel .lookup label{grid-column:1/-1;position:static!important;left:auto!important;width:auto;height:auto;clip:auto;overflow:visible;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.lookup-panel .lookup input{min-height:44px;font-size:.78rem;padding:10px 11px}
-.lookup-panel .lookup .btn{padding:9px 13px;white-space:nowrap;min-height:44px}
-.lookup-panel .lookup input{width:100%;min-width:0;background:var(--surface)}
-.lookup-panel .result{padding:18px;margin-top:18px;background:var(--surface);border-radius:10px;box-shadow:0 5px 18px rgba(22,24,29,.045);animation:profileIn .28s ease both}
-@keyframes profileIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.lookup-panel .profile-address{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:9px 11px;background:var(--soft);border:1px solid var(--line);border-radius:7px;font: .72rem var(--mono);overflow-wrap:anywhere}
-.lookup-panel .profile-address span{min-width:0;overflow-wrap:anywhere}
-.lookup-panel .profile-address button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;padding:2px 5px;border-radius:4px}
-.lookup-panel .profile-address button:hover{color:var(--accent);background:#fff}
-.lookup-panel .result .row{align-items:center;gap:14px}
-.lookup-panel .result .glyph{box-shadow:0 4px 12px rgba(22,24,29,.08);animation:emojiPop .35s cubic-bezier(.2,.8,.2,1) both}
-@keyframes emojiPop{from{transform:scale(.65) rotate(-12deg);opacity:.3}to{transform:scale(1) rotate(0);opacity:1}}.lookup-panel .result .row{padding-bottom:16px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv{display:flex;flex-direction:column;gap:0;margin-top:8px}.lookup-panel .result .kv>div{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv>div:last-child{border-bottom:0}.lookup-panel .result .kv .kl{flex:0 0 42%;font-size:.68rem;line-height:1.45;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.lookup-panel .result .kv .v{flex:1;min-width:0;text-align:right;font-size:.9rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.lookup-panel .result .glyph{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:6px;font-size:1.6rem}.lookup-panel .result .tname{font-size:1.35rem}.lookup-panel .result .kl{font-size:.68rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.lookup-panel .result .bar{margin-top:18px}.lookup-panel .result .next{line-height:1.5}
+/* Wallet profile modal */
+.board-layout{display:block}
+.board-main{min-width:0}
+.wallet-lookup{display:flex;gap:10px;max-width:680px;margin:18px 0 22px}
+.wallet-lookup input{flex:1;min-width:0;font:400 .86rem var(--mono);background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:12px 14px;border-radius:5px}
 .wallet-copy{display:inline-flex;align-items:center;gap:7px;padding:2px 4px;margin:-2px -4px;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .wallet-copy .copy-icon{opacity:0;color:var(--muted);font-family:var(--sans);font-size:.9rem;transition:opacity .12s ease}
 .wallet-copy:hover .copy-icon,.wallet-copy:focus-visible .copy-icon{opacity:1}
@@ -125,8 +110,32 @@ tr:last-child td{border-bottom:0}
 #rows tr.selected-wallet{background:#fff5f2;box-shadow:inset 3px 0 0 var(--accent)}
 #rows tr.selected-wallet .wallet-copy{color:var(--accent);font-weight:700}
 #rows tr.selected-wallet td{border-bottom-color:#f0d5cf}
-@media(max-width:850px){.board-layout{grid-template-columns:1fr}.lookup-panel{order:0;position:static}}
-@media(max-width:560px){.lookup-panel .lookup{grid-template-columns:1fr}.lookup-panel .lookup .btn{width:100%}.lookup-panel .result{padding:16px}.lookup-panel .result .kv>div{gap:10px}.lookup-panel .result .kv .kl{flex-basis:40%}}
+.wallet-modal{width:min(560px,calc(100% - 28px));max-height:min(86vh,780px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);box-shadow:0 28px 90px rgba(10,15,25,.28);overflow:hidden}
+.wallet-modal::backdrop{background:rgba(15,18,24,.48);backdrop-filter:blur(3px)}
+.wallet-modal[open]{animation:modalIn .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.modal-head strong{font-size:.9rem;letter-spacing:.01em}
+.modal-close{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
+.modal-close:hover{background:var(--soft);color:var(--fg)}
+.modal-body{padding:22px;max-height:calc(min(86vh,780px) - 72px);overflow:auto}
+.modal-body .result{display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none;animation:none}
+.modal-body .result[hidden]{display:none}
+.modal-body .result .profile-address{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 20px;padding:11px 13px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font:.74rem var(--mono);overflow-wrap:anywhere}
+.profile-address span{min-width:0;overflow-wrap:anywhere}
+.profile-address button{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;padding:3px 6px;border-radius:5px}
+.profile-address button:hover{color:var(--accent);background:#fff}
+.modal-body .result .row{align-items:center;gap:14px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.modal-body .result .glyph{width:54px;height:54px;display:grid;place-items:center;background:var(--soft);border-radius:10px;font-size:1.8rem;box-shadow:0 4px 12px rgba(22,24,29,.06)}
+.modal-body .result .tname{font-family:var(--serif);font-size:1.55rem;font-weight:700}
+.modal-body .result .kv{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.modal-body .result .kv>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.modal-body .result .kv>div:last-child{border-bottom:0}
+.modal-body .result .kv .kl{flex:0 0 44%;font-size:.68rem;line-height:1.4;color:var(--muted);letter-spacing:.075em;text-transform:uppercase}
+.modal-body .result .kv .v{flex:1;min-width:0;text-align:right;font-size:.92rem;line-height:1.4;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.modal-body .result .bar{margin-top:20px;height:5px}
+.modal-body .result .next{line-height:1.55;margin-top:10px}
+@media(max-width:560px){.wallet-lookup{display:grid;grid-template-columns:1fr}.wallet-lookup .btn{width:100%}.modal-head{padding:15px 17px}.modal-body{padding:17px}.modal-body .result .kv>div{gap:10px}.modal-body .result .kv .kl{flex-basis:40%}}
 
 .chartbox{background:var(--surface);border-radius:6px;border:1px solid var(--line);padding:20px 16px 12px}
 .legend{display:flex;gap:20px;font-size:.82rem;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
@@ -205,6 +214,11 @@ svg text{fill:var(--muted);font:400 11px var(--mono)}
   <section id="board">
     <h2><span data-i18n="boardH"></span></h2>
     <p class="sub" data-i18n="boardSub"></p>
+    <form class="wallet-lookup" id="lookForm">
+      <label for="addr" style="position:absolute;left:-9999px" data-i18n="lookLabel"></label>
+      <input id="addr" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="lookPh">
+      <button class="btn solid" type="submit" data-i18n="check"></button>
+    </form>
     <div class="board-layout">
       <div class="board-main">
         <div class="filters" id="filters"></div>
@@ -218,17 +232,6 @@ svg text{fill:var(--muted);font:400 11px var(--mono)}
         </table></div>
         <button class="btn more" id="more" type="button" hidden data-i18n="showMore"></button>
       </div>
-
-      <aside class="lookup-panel" id="lookup">
-        <h3 data-i18n="lookH"></h3>
-        <p class="sub" data-i18n="lookSub"></p>
-        <form class="lookup" id="lookForm">
-          <label for="addr" style="position:absolute;left:-9999px" data-i18n="lookLabel"></label>
-          <input id="addr" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="lookPh">
-          <button class="btn solid" type="submit" data-i18n="check"></button>
-        </form>
-        <div class="result" id="result" hidden></div>
-      </aside>
     </div>
   </section>
 
@@ -255,6 +258,10 @@ svg text{fill:var(--muted);font:400 11px var(--mono)}
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<dialog class="wallet-modal" id="walletModal" aria-labelledby="walletModalTitle">
+  <div class="modal-head"><strong id="walletModalTitle" data-i18n="lookH">Wallet details</strong><button class="modal-close" id="closeWallet" type="button" aria-label="Close wallet details">×</button></div>
+  <div class="modal-body"><div class="result" id="result" hidden></div></div>
+</dialog>
 
 <script>
 const T={
@@ -494,16 +501,20 @@ $("rows").addEventListener("click",e=>{
   $("addr").value=wallet;
   renderResult(wallet);
   renderRows();
-  copyText(wallet,t("walletCopied"));
-  if(window.matchMedia("(max-width: 850px)").matches)$("lookup").scrollIntoView({behavior:"smooth",block:"start"});
+  openWalletModal();
 });
 $("tierGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tier]");if(!b)return;filter=+b.dataset.tier;shown=15;renderTiers();renderFilters();renderRows();$("board").scrollIntoView({behavior:"smooth",block:"start"})});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=+b.dataset.f;shown=15;renderTiers();renderFilters();renderRows()});
 $("rangeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;range=b.dataset.r;renderFlow()});
 $("modeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;renderFlow()});
 $("more").addEventListener("click",()=>{shown+=15;renderRows()});
-$("lookForm").addEventListener("submit",e=>{e.preventDefault();selectedWallet=$("addr").value.trim();renderResult(selectedWallet);renderRows()});
+function openWalletModal(){const d=$("walletModal");if(!d.open)d.showModal()}
+function closeWalletModal(){const d=$("walletModal");if(d.open)d.close()}
+$("lookForm").addEventListener("submit",e=>{e.preventDefault();selectedWallet=$("addr").value.trim();renderResult(selectedWallet);renderRows();if(selectedWallet)openWalletModal()});
 $("result").addEventListener("click",e=>{const b=e.target.closest("[data-profile-copy]");if(b)copyText(b.dataset.profileCopy,t("walletCopied"))});
+$("closeWallet").addEventListener("click",closeWalletModal);
+$("walletModal").addEventListener("click",e=>{if(e.target===$("walletModal"))closeWalletModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("walletModal").open)closeWalletModal()});
 
 try{const s=localStorage.getItem("punch-lang");if(s==="ja"||s==="en")lang=s}catch(e){}
 applyStatic();
