@@ -68,8 +68,6 @@ const rpc = (method, params) => getJson(RPC, {
 // newestSig: newest swap already processed. oldestSig: how far the backfill has reached.
 let state = { newestSig: null, oldestSig: null, backfillDone: false, wallets: {}, hourly: {} };
 try { state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) }; } catch {}
-const BUDGET_MS = Number(process.env.BUDGET_MINUTES || 12) * 60000;
-const startedAt = Date.now();
 const save = () => fs.writeFileSync(STATE_FILE, JSON.stringify(state));
 
 // ---- 1. supply, for market cap ----
@@ -157,11 +155,12 @@ function applyTx(tx) {
   }
 }
 
-// Walk back from before until stopSig, launch, the end, or the time budget.
+// Walk back from before until stopSig, launch, or the end.
+// Progress is saved after every page so interrupted runs can resume.
 async function walk(before, stopSig, label) {
   let pages = 0, count = 0, newest = null, last = before, done = false;
 
-  while (Date.now() - startedAt < BUDGET_MS) {
+  while (true) {
     const url = `${API}/addresses/${MINT}/transactions?api-key=${KEY}&type=SWAP&limit=100` + (last ? `&before=${last}` : "");
     const page = await getJson(url);
 
@@ -184,6 +183,18 @@ async function walk(before, stopSig, label) {
 
     last = page[page.length - 1].signature;
     pages++;
+
+    // Save the forward checkpoint after processing each page.
+    if (label === "forward") {
+      state.newestSig = page[0].signature;
+      save();
+    }
+
+    // Save the historical backfill checkpoint after each page.
+    if (label === "backfill") {
+      state.oldestSig = last;
+      save();
+    }
 
     if (pages % 10 === 0) {
       console.log(label, "pages", pages, "swaps", count, "at", new Date(page[page.length - 1].timestamp * 1000).toISOString());
