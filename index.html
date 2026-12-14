@@ -270,8 +270,8 @@ lead:"A community page for $Punch. See how long you have held, how much you have
 launched:"Launched 11 Dec 2026, 09:29 GMT",
 copy:"Copy address",copied:"Address copied",copyWallet:"Open wallet details and copy address",walletCopied:"Wallet address copied",
 sample:"Example data. These wallets and figures are placeholders until the live holder data is connected.",
-tiersH:"Holder tiers",tiersSub:"Tiers follow how long a wallet has held since launch, not how much. Patience moves you up. Selling moves you down.",
-tierRule:"Rule: your tier comes from the hours since your first buy. If you have sold more than half of everything you bought, you drop one tier. Sell all of it and you start again at Leaf.",
+tiersH:"Holder tiers",tiersSub:"Tiers are based on holding time. Your tier is not reduced because you have made partial sales.",
+tierRule:"Your tier is based on holding time: Leaf under 6 hours, Branch 6–23 hours, Plush 24–47 hours, Banana 48–71 hours and Apple 72 hours or more. Partial sales do not cause an automatic tier penalty.",
 tiers:["Leaf","Branch","Plush","Banana","Apple"],
 tierRules:["Under 6 hours","6 to 23 hours","24 to 47 hours","48 to 71 hours","72 hours or more"],
 wallets:"wallets",
@@ -297,7 +297,7 @@ launched:"2026年12月11日 09:29 GMT にローンチ",
 copy:"アドレスをコピー",copied:"コピーしました",copyWallet:"詳細を表示してアドレスをコピー",walletCopied:"ウォレットアドレスをコピーしました",
 sample:"サンプルデータです。実際のデータに接続するまで、ウォレットと数値は仮のものです。",
 tiersH:"ホルダー段位",tiersSub:"段位は保有量ではなく、ローンチからの保有時間で決まります。持ち続けると上がり、売ると下がります。",
-tierRule:"ルール：初回購入からの経過時間で段位が決まります。購入量の半分を超えて売却すると一段下がり、全て売却すると「葉っぱ」からやり直しです。",
+tierRule:"段位は保有時間で決まります。6時間未満はLeaf、6〜23時間はBranch、24〜47時間はPlush、48〜71時間はBanana、72時間以上はAppleです。一部売却による自動降格はありません。",
 tiers:["葉っぱ","枝","ぬいぐるみ","バナナ","りんご"],
 tierRules:["6時間未満","6〜23時間","24〜47時間","48〜71時間","72時間以上"],
 wallets:"ウォレット",
@@ -318,7 +318,7 @@ disc:"これはコミュニティによるファンページであり、投資�
 upd:d=>`スナップショット ${d} GMT`,priceUpdated:d=>`PUNCH価格更新 ${d} GMT`,
 d:"日",h:"時間",loc:"ja-JP",nloc:"ja-JP"}
 };
-const THRESH=[0,6,24,48,72]; // hours since first buy
+const THRESH=[0,6,24,48,72]; // holding-time tier thresholds
 let lang="en",DATA=null,filter=-1,shown=15,range="all",mode="candles",selectedWallet="";
 const TIER_EMOJI=["🍃","🌿","🧸","🍌","🍎"];
 
@@ -338,15 +338,13 @@ const usd=v=>Number.isFinite(v)&&v>=0?new Intl.NumberFormat(t("nloc"),{style:"cu
 const positionValue=balance=>Number.isFinite(DATA?.meta?.priceUsd)?balance*DATA.meta.priceUsd:null;
 
 function tierOf(h){
-  const hours=hoursSince(h.firstBuy);
-  let i=0;THRESH.forEach((x,k)=>{if(hours>=x)i=k});
-  let dropped=false;
-  // Only reset to Leaf when the wallet currently holds no PUNCH.
-  // Sold can exceed bought when tokens were transferred into the wallet;
-  // that must not be mistaken for selling the entire position.
-  if(h.balance<=0)i=0;
-  else if(h.bought>0&&h.sold>h.bought/2&&i>0){i--;dropped=true}
-  return {hours,tier:i,dropped};
+  // Prefer the backend's continuous holding timestamp when available.
+  // Until that field is added, firstBuy is a legacy approximation.
+  const holdingSince=h.holdingSince||h.firstBuy;
+  const hours=hoursSince(holdingSince);
+  let i=0;
+  THRESH.forEach((x,k)=>{if(hours>=x)i=k});
+  return {hours,tier:i,holdingSince};
 }
 function enrich(){DATA.holders.forEach(h=>Object.assign(h,tierOf(h)));
   DATA.holders.sort((a,b)=>b.tier-a.tier||b.hours-a.hours||b.balance-a.balance);}
@@ -388,7 +386,7 @@ function renderResult(addr){
   box.innerHTML=`<div class="profile-address"><span>${short(h.wallet)}</span><button type="button" data-profile-copy="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}">⧉</button></div><div class="row"><div class="glyph">${TIER_EMOJI[h.tier]}</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("tiers")[h.tier]}</div></div></div>
   <div class="kv"><div><div class="kl">${t("held")}</div><div class="v num">${dur(h.hours)}</div></div><div><div class="kl">${t("firstBuy")}</div><div class="v num">${whenFull(h.firstBuy)}</div></div><div><div class="kl">${t("bought")}</div><div class="v num">${fmt(h.bought)}</div></div><div><div class="kl">${t("sold")}</div><div class="v num">${fmt(h.sold)}</div></div><div><div class="kl">${t("balance")}</div><div class="v num">${fmt(h.balance)}</div></div><div><div class="kl">${t("positionValue")}</div><div class="v num">${usd(positionValue(h.balance))}</div></div><div><div class="kl">${t("buyCount")} / ${t("sellCount")}</div><div class="v num">${h.buys} / ${h.sells}</div></div></div>
   <div class="bar"><i style="width:${pct}%"></i></div>
-  <div class="next">${next?t("toNext")(dur(Math.max(0,next-h.hours)),t("tiers")[h.tier+1]):t("top")}${h.dropped?" "+t("dropped"):""}</div>`;
+  <div class="next">${next?t("toNext")(dur(Math.max(0,next-h.hours)),t("tiers")[h.tier+1]):t("top")}</div>`;
 }
 
 /* ---------- market activity ---------- */
