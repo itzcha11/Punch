@@ -17,7 +17,7 @@ const STATE_FILE = "state.json";
 const OUT_FILE = "holders.json";
 
 // Version 3 replaces the old per-token-account history scanner.
-const SCANNER_VERSION = 3;
+const SCANNER_VERSION = 4;
 
 const EXCLUDE = new Set(
   (process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)
