@@ -225,23 +225,35 @@ if (priceUsd !== null) console.log("PUNCH USD price", priceUsd, "source", priceS
 else console.warn("No valid PUNCH USD price available; frontend should show — rather than inventing a value.");
 
 // ---- 6. write holders.json ----
-const holders = holdersNow
-  .filter(([w]) => state.wallets[w]?.first)
-  .map(([w, bal]) => {
-    const s = state.wallets[w];
-    return {
-      wallet: w,
-      firstBuy: s.first.slice(0, 19) + "Z",
-      bought: Math.round(s.bought),
-      sold: Math.round(s.sold),
-      balance: Number(bal.toFixed(decimals)),
-      buys: s.buys,
-      sells: s.sells
-    };
-  });
+// Include EVERY current positive-balance wallet.
+// Wallets without a recorded first buy are marked untracked,
+// rather than being excluded or incorrectly assigned to Leaf.
+
+const holders = holdersNow.map(([w, bal]) => {
+  const s = state.wallets[w];
+  const hasTrackedFirstBuy = Boolean(s?.first);
+
+  return {
+    wallet: w,
+    firstBuy: hasTrackedFirstBuy ? s.first : null,
+    holdingStatus: hasTrackedFirstBuy ? "tracked" : "untracked",
+    bought: Math.round(s?.bought || 0),
+    sold: Math.round(s?.sold || 0),
+    balance: Number(bal.toFixed(decimals)),
+    buys: s?.buys || 0,
+    sells: s?.sells || 0
+  };
+});
+
+const trackedHolders = holders.filter(
+  h => h.holdingStatus === "tracked"
+).length;
+
+const untrackedHolders = holders.length - trackedHolders;
 
 const series = [...candles.keys()].sort((a, b) => a - b).map(ms => {
   const c = candles.get(ms), v = state.hourly[ms] || { buys: 0, sells: 0 };
+
   return {
     t: new Date(ms).toISOString().slice(0, 19) + "Z",
     buys: Math.round(v.buys),
@@ -264,7 +276,12 @@ fs.writeFileSync(OUT_FILE, JSON.stringify({
     priceSource,
     pricePool: state.pricePool || null,
     marketCapUsd: Number.isFinite(marketCapUsd) ? marketCapUsd : null,
-    totalHolders: holdersNow.length,
+
+    // Every current positive-balance wallet is included.
+    totalHolders: holders.length,
+    trackedHolders,
+    untrackedHolders,
+
     supply,
     decimals
   },
@@ -272,4 +289,9 @@ fs.writeFileSync(OUT_FILE, JSON.stringify({
   series
 }));
 
-console.log("holders", holders.length, "of", holdersNow.length, "candles", series.length);
+console.log(
+  "holders", holders.length,
+  "total | tracked", trackedHolders,
+  "| untracked", untrackedHolders,
+  "| candles", series.length
+);
