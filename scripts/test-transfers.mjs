@@ -15,10 +15,11 @@ const STATE_FILE = 'state.json';
 const SAMPLE_SIZE = 10;
 const SIGNATURE_LIMIT_PER_ACCOUNT = 100;
 const DELAY_MS = 150;
+const MAX_RETRIES = 5;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-async function rpc(method, params, tries = 5) {
+async function rpc(method, params, tries = MAX_RETRIES) {
   let lastError;
 
   for (let attempt = 0; attempt < tries; attempt++) {
@@ -34,35 +35,58 @@ async function rpc(method, params, tries = 5) {
         })
       });
 
-      if (response.ok) {
+      if (!response.ok) {
+        const body = (await response.text()).slice(0, 250);
+        const error = new Error(
+          `${method}: HTTP ${response.status}: ${body}`
+        );
+
+        // Retry rate limits and server errors only.
+        if (response.status !== 429 && response.status < 500) {
+          throw error;
+        }
+
+        lastError = error;
+      } else {
         const json = await response.json();
 
         if (json.error) {
-          throw new Error(`${method}: ${JSON.stringify(json.error)}`);
+          const error = new Error(
+            `${method}: ${JSON.stringify(json.error)}`
+          );
+
+          // Retry only temporary RPC errors.
+          const code = json.error.code;
+          if (code !== -32005 && code !== -32603) {
+            throw error;
+          }
+
+          lastError = error;
+        } else {
+          return json.result;
         }
-
-        return json.result;
       }
-
-      const body = (await response.text()).slice(0, 250);
-
-      if (response.status !== 429 && response.status < 500) {
-        throw new Error(`${method}: HTTP ${response.status}: ${body}`);
-      }
-
-      lastError = new Error(`${method}: HTTP ${response.status}: ${body}`);
-
     } catch (error) {
+      // Do not retry permanent RPC or HTTP errors.
+      if (
+        error.message.includes('Transaction version') ||
+        error.message.includes('HTTP 4')
+      ) {
+        throw error;
+      }
+
       lastError = error;
     }
 
-    const wait = Math.min(1000 * (2 ** attempt), 12000);
+    if (attempt < tries - 1) {
+      const wait = Math.min(1000 * (2 ** attempt), 12000);
 
-    console.warn(
-      `Retrying ${method} (${attempt + 1}/${tries}) in ${wait}ms: ${lastError.message}`
-    );
+      console.warn(
+        `Retrying ${method} (${attempt + 1}/${tries}) in ${wait}ms: ${lastError.message}`
+      );
 
-    await sleep(wait);
+      await sleep(wait);
+    }
   }
 
   throw lastError || new Error(`${method} failed`);
@@ -73,6 +97,8 @@ function amountForOwner(balances, owner, mint) {
 
   for (const entry of balances || []) {
     if (entry.mint !== mint) continue;
+
+    // Ignore entries explicitly belonging to another wallet.
     if (entry.owner && entry.owner !== owner) continue;
 
     const raw =
@@ -200,7 +226,7 @@ for (let index = 0; index < sample.length; index++) {
         {
           encoding: 'jsonParsed',
           commitment: 'confirmed',
-          maxSupportedTransactionVersion: 0
+          maxSupportedTransactionVersion: 1
         }
       ]);
 
@@ -235,7 +261,6 @@ for (let index = 0; index < sample.length; index++) {
           });
         }
       }
-
     } catch (error) {
       errors.push({
         signature: signatureInfo.signature,
@@ -283,7 +308,8 @@ for (let index = 0; index < sample.length; index++) {
     signaturesFound: result.signaturesFound,
     inbound: result.inboundTransfersOrAcquisitions,
     outbound: result.outboundTransfersOrDisposals,
-    earliestObservedInbound: result.earliestObservedInbound
+    earliestObservedInbound: result.earliestObservedInbound,
+    transactionsWithErrors: result.transactionsWithErrors
   }, null, 2));
 }
 
