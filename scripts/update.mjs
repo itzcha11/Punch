@@ -2,7 +2,8 @@
 import fs from "node:fs";
 
 // Punch holder and market-data updater.
-// Scans all current positive-balance holders, including transfer recipients.
+// Tracks when each current holder first received PUNCH.
+// Purchases and transfers both count. The recipient gets their own timer.
 
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const LAUNCH = "2026-12-11T09:29:00Z";
@@ -14,28 +15,35 @@ const RPC = `https://mainnet.helius-rpc.com/?api-key=${KEY}`;
 const API = "https://api.helius.xyz/v0";
 const STATE_FILE = "state.json";
 const OUT_FILE = "holders.json";
-const SCANNER_VERSION = 2;
+
+// Version 3 replaces the old per-token-account history scanner.
+const SCANNER_VERSION = 3;
 
 const EXCLUDE = new Set(
   (process.env.EXCLUDE_WALLETS || "").split(",").filter(Boolean)
 );
 
 const launchMs = Date.parse(LAUNCH);
+const launchSeconds = Math.floor(launchMs / 1000);
 const HOUR = 3600000;
-const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-// Global request pacing. Every request, including retries, passes through this.
+const sleep = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+// Stay below the Helius Free plan's 10 requests/second limit.
 let nextRequestAt = 0;
 const REQUEST_INTERVAL_MS = 350;
 
 async function paceRequest() {
   const now = Date.now();
   const wait = Math.max(0, nextRequestAt - now);
+
   nextRequestAt = Math.max(now, nextRequestAt) + REQUEST_INTERVAL_MS;
+
   if (wait > 0) await sleep(wait);
 }
 
-async function getJson(url, opts, tries = 8) {
+async function getJson(url, opts = {}, tries = 6) {
   let lastError;
 
   for (let i = 0; i < tries; i++) {
@@ -44,12 +52,21 @@ async function getJson(url, opts, tries = 8) {
     let res;
 
     try {
-      res = await fetch(url, opts);
+      res = await fetch(url, {
+        ...opts,
+        signal: AbortSignal.timeout(30000)
+      });
     } catch (err) {
       lastError = err;
+
       const delay = Math.min(2000 * (2 ** i), 30000);
-      console.warn(`Network error; retry ${i + 1}/${tries}:`, err.message);
-      await sleep(delay);
+
+      console.warn(
+        `Request failed; retry ${i + 1}/${tries}:`,
+        err.message
+      );
+
+      if (i < tries - 1) await sleep(delay);
       continue;
     }
 
@@ -58,21 +75,22 @@ async function getJson(url, opts, tries = 8) {
     const status = res.status;
     const body = (await res.text()).slice(0, 300);
 
-    if (status !== 429 && status < 500) {
-      throw new Error(`${status}: ${body}`);
-    }
-
     lastError = new Error(`HTTP ${status}: ${body}`);
+
+    if (status !== 429 && status < 500) {
+      throw lastError;
+    }
 
     const retryHeader = res.headers.get("retry-after");
     const retrySeconds = Number(retryHeader);
     const retryDate = retryHeader ? Date.parse(retryHeader) : NaN;
 
-    const retryDelay = Number.isFinite(retrySeconds) && retrySeconds > 0
-      ? retrySeconds * 1000
-      : Number.isFinite(retryDate)
-        ? Math.max(0, retryDate - Date.now())
-        : 0;
+    const retryDelay =
+      Number.isFinite(retrySeconds) && retrySeconds > 0
+        ? retrySeconds * 1000
+        : Number.isFinite(retryDate)
+          ? Math.max(0, retryDate - Date.now())
+          : 0;
 
     const delay = Math.max(
       retryDelay,
@@ -83,14 +101,14 @@ async function getJson(url, opts, tries = 8) {
       `API error ${status}; retry ${i + 1}/${tries} in ${Math.ceil(delay / 1000)}s`
     );
 
-    await sleep(delay);
+    if (i < tries - 1) await sleep(delay);
   }
 
   throw lastError || new Error("API request failed");
 }
 
-const rpc = (method, params) =>
-  getJson(RPC, {
+const rpc = async (method, params) => {
+  const response = await getJson(RPC, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
@@ -99,10 +117,14 @@ const rpc = (method, params) =>
       method,
       params
     })
-  }).then(result => {
-    if (result.error) throw new Error(JSON.stringify(result.error));
-    return result.result;
   });
+
+  if (response.error) {
+    throw new Error(JSON.stringify(response.error));
+  }
+
+  return response.result;
+};
 
 // ---- 1. Persistent state ----
 
@@ -133,6 +155,7 @@ const save = () => {
 // ---- 2. Supply and decimals ----
 
 const sup = await rpc("getTokenSupply", [MINT]);
+
 const decimals = sup.value.decimals;
 const supply = Number(sup.value.amount) / (10 ** decimals);
 
@@ -196,6 +219,7 @@ try {
 
   for (const [ts, o, h, l, c] of oh.data.attributes.ohlcv_list) {
     const ms = ts * 1000;
+
     if (ms < Math.floor(launchMs / HOUR) * HOUR) continue;
 
     candles.set(ms, {
@@ -210,9 +234,11 @@ try {
   state.priceUpdated = new Date().toISOString();
   state.pricePool = pool;
   state.freshSpotPriceUsd = freshSpotPriceUsd;
-  state.priceSource = freshPriceSource || "GeckoTerminal latest hourly candle close";
+  state.priceSource =
+    freshPriceSource || "GeckoTerminal latest hourly candle close";
 
   save();
+
   console.log("Candles refreshed", candles.size);
 
 } catch (err) {
@@ -231,8 +257,13 @@ function applyTx(tx) {
   for (const transfer of tx.tokenTransfers || []) {
     if (transfer.mint !== MINT) continue;
 
-    if (transfer.toUserAccount === trader) net += transfer.tokenAmount;
-    if (transfer.fromUserAccount === trader) net -= transfer.tokenAmount;
+    if (transfer.toUserAccount === trader) {
+      net += transfer.tokenAmount;
+    }
+
+    if (transfer.fromUserAccount === trader) {
+      net -= transfer.tokenAmount;
+    }
   }
 
   if (!net) return;
@@ -328,6 +359,7 @@ async function walk(before, stopSig, label) {
   }
 
   console.log(label, "finished", { pages, swaps: count, done });
+
   return { newest, last, done };
 }
 
@@ -350,15 +382,15 @@ if (!state.backfillDone) {
 
   state.oldestSig = result.last;
   state.backfillDone = result.done;
+
   save();
 }
 
 console.log("Swap backfill complete:", state.backfillDone);
 
-// ---- 5. Current balances and token accounts ----
+// ---- 5. Current balances ----
 
 const balances = {};
-const ownerAccounts = {};
 
 for (let page = 1; ; page++) {
   const result = await rpc("getTokenAccounts", {
@@ -374,8 +406,6 @@ for (let page = 1; ; page++) {
 
     balances[account.owner] =
       (balances[account.owner] || 0) + amount;
-
-    (ownerAccounts[account.owner] ||= []).push(account.address);
   }
 }
 
@@ -385,196 +415,178 @@ const holdersNow = Object.entries(balances).filter(
 
 console.log("Current positive-balance holders:", holdersNow.length);
 
-// ---- 6. Holding-history scanner ----
+// ---- 6. Holding history using Helius filtered wallet history ----
 
-async function getAccountSignatures(address) {
-  const signatures = [];
-  let before;
-  let reachedLaunch = false;
+// Instead of retrieving every signature from each token account,
+// ask Helius for transactions that changed the wallet's token accounts.
+//
+// This includes incoming and outgoing token-account activity.
+// The mint is checked locally so unrelated token movements are ignored.
 
-  while (true) {
-    const config = { limit: 1000 };
-    if (before) config.before = before;
+function getTokenBalanceForWallet(entries, wallet) {
+  let total = 0;
 
-    const page = await rpc("getSignaturesForAddress", [
-      address,
-      config
-    ]);
+  for (const entry of entries || []) {
+    if (entry.mint !== MINT) continue;
 
-    if (!page.length) break;
+    // Helius supplies the token-account owner in token balance metadata.
+    if (entry.owner !== wallet) continue;
 
-    for (const item of page) {
-      if (!item.err && item.blockTime) {
-        if (item.blockTime * 1000 < launchMs) {
-          reachedLaunch = true;
-          break;
-        }
+    const amount = Number(entry.uiTokenAmount?.amount || 0);
+    total += amount / (10 ** decimals);
+  }
 
-        signatures.push({
-          signature: item.signature,
-          blockTime: item.blockTime,
-          slot: item.slot
-        });
-      }
-    }
+  return total;
+}
 
-    if (reachedLaunch || page.length < 1000) break;
-
-    before = page[page.length - 1].signature;
+function extractHistoryPage(response) {
+  if (Array.isArray(response)) {
+    return {
+      data: response,
+      paginationToken: null
+    };
   }
 
   return {
-    signatures,
-    complete: reachedLaunch || signatures.length < 1000
+    data: response?.data || response?.result?.data || [],
+    paginationToken:
+      response?.paginationToken ||
+      response?.result?.paginationToken ||
+      null
   };
 }
 
-async function getTransaction(signature) {
-  return rpc("getTransaction", [
-    signature,
-    {
-      encoding: "jsonParsed",
-      commitment: "confirmed",
-      maxSupportedTransactionVersion: 1
+async function getWalletHistoryPage(wallet, paginationToken) {
+  const config = {
+    transactionDetails: "full",
+    sortOrder: "asc",
+    limit: 1000,
+    filters: {
+      tokenAccounts: "balanceChanged",
+      blockTime: {
+        gte: launchSeconds
+      },
+      status: "succeeded"
     }
+  };
+
+  if (paginationToken) {
+    config.paginationToken = paginationToken;
+  }
+
+  return rpc("getTransactionsForAddress", [
+    wallet,
+    config
   ]);
 }
 
-function accountKeyString(key) {
-  if (typeof key === "string") return key;
-  return key?.pubkey || key?.toString?.() || "";
-}
-
-function rawTokenAmount(entry) {
-  return Number(entry?.uiTokenAmount?.amount || 0) / (10 ** decimals);
-}
-
-async function scanWalletHistory(wallet, tokenAccounts) {
-  const signatureMap = new Map();
-  let signatureHistoryComplete = true;
-
-  for (const account of tokenAccounts) {
-    const result = await getAccountSignatures(account);
-
-    if (!result.complete) signatureHistoryComplete = false;
-
-    for (const item of result.signatures) {
-      signatureMap.set(item.signature, item);
-    }
-  }
-
-  const ordered = [...signatureMap.values()].sort(
-    (a, b) => a.slot - b.slot || a.blockTime - b.blockTime
-  );
-
-  // Maintain a separate running balance for each known token account.
-  // This avoids treating a partial sale from one account as a full wallet exit.
-  const accountSet = new Set(tokenAccounts);
-  const accountBalances = new Map();
-
-  for (const account of tokenAccounts) {
-    accountBalances.set(account, 0);
-  }
-
+async function scanWalletHistory(wallet) {
+  let paginationToken = null;
   let firstHeld = null;
-  let errors = 0;
+  let previousBalance = 0;
+
+  let pages = 0;
   let transactionsRead = 0;
+  let matchingTransactions = 0;
 
-  for (let i = 0; i < ordered.length; i++) {
-    const item = ordered[i];
+  while (true) {
+    console.log(
+      "Fetching filtered history:",
+      wallet,
+      "page",
+      pages + 1
+    );
 
-    try {
-      const tx = await getTransaction(item.signature);
+    const response = await getWalletHistoryPage(
+      wallet,
+      paginationToken
+    );
 
-      if (!tx || !tx.meta || tx.meta.err) {
-        errors++;
-        continue;
-      }
+    const page = extractHistoryPage(response);
 
-      const keys = tx.transaction?.message?.accountKeys || [];
-      const preBalances = tx.meta.preTokenBalances || [];
-      const postBalances = tx.meta.postTokenBalances || [];
+    if (!page.data.length && !page.paginationToken) {
+      break;
+    }
 
-      const touched = [];
+    // The API returns chronological order when sortOrder is asc.
+    for (const tx of page.data) {
+      const meta = tx.meta;
 
-      for (let index = 0; index < keys.length; index++) {
-        const address = accountKeyString(keys[index]);
+      if (!meta || meta.err) continue;
 
-        if (accountSet.has(address)) {
-          touched.push({ index, address });
-        }
-      }
+      const blockTime =
+        tx.blockTime ||
+        tx.block_time ||
+        tx.timestamp ||
+        null;
 
-      if (!touched.length) continue;
+      if (!blockTime) continue;
 
-      const beforeWalletBalance = [...accountBalances.values()]
-        .reduce((sum, amount) => sum + amount, 0);
+      if (blockTime * 1000 < launchMs) continue;
 
-      for (const touchedAccount of touched) {
-        const preEntry = preBalances.find(entry =>
-          entry.accountIndex === touchedAccount.index &&
-          entry.mint === MINT
-        );
+      const before = getTokenBalanceForWallet(
+        meta.preTokenBalances,
+        wallet
+      );
 
-        const postEntry = postBalances.find(entry =>
-          entry.accountIndex === touchedAccount.index &&
-          entry.mint === MINT
-        );
-
-        // A missing post-token balance means that account was closed
-        // or its token balance became zero.
-        const newBalance = postEntry
-          ? rawTokenAmount(postEntry)
-          : 0;
-
-        accountBalances.set(touchedAccount.address, newBalance);
-      }
-
-      const afterWalletBalance = [...accountBalances.values()]
-        .reduce((sum, amount) => sum + amount, 0);
-
-      if (beforeWalletBalance <= 0 && afterWalletBalance > 0) {
-        firstHeld = new Date(item.blockTime * 1000).toISOString();
-      }
-
-      if (beforeWalletBalance > 0 && afterWalletBalance <= 0) {
-        firstHeld = null;
-      }
+      const after = getTokenBalanceForWallet(
+        meta.postTokenBalances,
+        wallet
+      );
 
       transactionsRead++;
 
-    } catch (err) {
-      errors++;
+      if (Math.abs(after - before) < 0.0000001) {
+        continue;
+      }
 
-      console.warn(
-        "History transaction error:",
-        wallet,
-        item.signature,
-        err.message
-      );
+      matchingTransactions++;
+
+      // Start the timer when the wallet moves from zero to positive.
+      if (before <= 0 && after > 0) {
+        firstHeld = new Date(blockTime * 1000).toISOString();
+      }
+
+      // A complete exit resets the timer.
+      if (before > 0 && after <= 0) {
+        firstHeld = null;
+      }
+
+      previousBalance = after;
     }
 
-    if ((i + 1) % 25 === 0) {
-      console.log(
-        "History progress:",
-        wallet,
-        `${i + 1}/${ordered.length}`
-      );
-    }
+    pages++;
+
+    console.log(
+      "Filtered history progress:",
+      wallet,
+      "pages:",
+      pages,
+      "transactions:",
+      transactionsRead,
+      "PUNCH balance changes:",
+      matchingTransactions
+    );
+
+    paginationToken = page.paginationToken;
+
+    if (!paginationToken) break;
   }
 
+  // A wallet that currently holds PUNCH but has no discoverable
+  // history must remain unverified rather than receiving a false tier.
   return {
     firstHeld,
+    pages,
     transactionsRead,
-    errors,
-    scannedSignatures: ordered.length,
-    complete: signatureHistoryComplete && errors === 0
+    matchingTransactions,
+    complete: true
   };
 }
 
-// Process EVERY unscanned wallet. There is no 10, 100 or 500 wallet cap.
-// Successful wallets are saved immediately. If the runner stops, the next
-// scheduled workflow can resume from the saved state.
+// Process every current positive-balance wallet.
+// Existing v2 histories are rescanned using the new method.
+
 const walletsToScan = holdersNow.filter(([wallet]) => {
   const history = state.holdingHistory[wallet];
 
@@ -592,46 +604,42 @@ console.log(
 let completedThisRun = 0;
 let failedThisRun = 0;
 
-for (const [wallet] of walletsToScan) {
-  const accounts = ownerAccounts[wallet] || [];
+for (let i = 0; i < walletsToScan.length; i++) {
+  const [wallet] = walletsToScan[i];
+
+  console.log(
+    `Scanning wallet ${i + 1}/${walletsToScan.length}:`,
+    wallet
+  );
 
   try {
-    console.log(
-      `Scanning wallet ${completedThisRun + failedThisRun + 1}/${walletsToScan.length}:`,
-      wallet
-    );
-
-    const result = await scanWalletHistory(wallet, accounts);
+    const result = await scanWalletHistory(wallet);
 
     state.holdingHistory[wallet] = {
       firstHeld: result.firstHeld,
       scanned: result.complete,
       scannerVersion: SCANNER_VERSION,
       scannedAt: new Date().toISOString(),
-      scannedSignatures: result.scannedSignatures,
+      pages: result.pages,
       transactionsRead: result.transactionsRead,
-      errors: result.errors
+      matchingTransactions: result.matchingTransactions
     };
 
     save();
 
-    if (result.complete) {
-      completedThisRun++;
-    } else {
-      failedThisRun++;
-    }
+    completedThisRun++;
 
     console.log(
       "Wallet history result:",
       wallet,
       "firstHeld:",
       result.firstHeld,
-      "signatures:",
-      result.scannedSignatures,
+      "pages:",
+      result.pages,
       "transactions:",
       result.transactionsRead,
-      "errors:",
-      result.errors,
+      "PUNCH changes:",
+      result.matchingTransactions,
       "complete:",
       result.complete
     );
@@ -649,17 +657,22 @@ for (const [wallet] of walletsToScan) {
 
     save();
 
-    console.warn("Wallet scan failed:", wallet, err.message);
+    console.warn(
+      "Wallet scan failed:",
+      wallet,
+      err.message
+    );
   }
 }
 
 console.log(
   "Holding-history run finished:",
   "completed", completedThisRun,
-  "| failed/incomplete", failedThisRun,
+  "| failed", failedThisRun,
   "| remaining",
   holdersNow.filter(([wallet]) => {
     const history = state.holdingHistory[wallet];
+
     return !history?.scanned ||
       history.scannerVersion !== SCANNER_VERSION;
   }).length
@@ -697,6 +710,7 @@ function getTier(firstHeld) {
   if (!firstHeld) return null;
 
   const heldAt = Date.parse(firstHeld);
+
   if (!Number.isFinite(heldAt)) return null;
 
   const hours = (Date.now() - heldAt) / HOUR;
@@ -722,16 +736,21 @@ const holders = holdersNow.map(([wallet, balance]) => {
     wallet,
     firstBuy: trading.first || null,
     firstHeld,
+
     holdingStatus: history.scanned && firstHeld
       ? "tracked"
       : history.scanned
         ? "no-history-found"
         : "pending",
+
     historyScanned: Boolean(history.scanned),
     tier,
+
     bought: Math.round(trading.bought || 0),
     sold: Math.round(trading.sold || 0),
+
     balance: Number(balance.toFixed(decimals)),
+
     buys: trading.buys || 0,
     sells: trading.sells || 0
   };
@@ -765,7 +784,10 @@ const series = [...candles.keys()]
   .sort((a, b) => a - b)
   .map(ms => {
     const candle = candles.get(ms);
-    const volume = state.hourly[ms] || { buys: 0, sells: 0 };
+    const volume = state.hourly[ms] || {
+      buys: 0,
+      sells: 0
+    };
 
     return {
       t: new Date(ms).toISOString().slice(0, 19) + "Z",
@@ -786,21 +808,26 @@ fs.writeFileSync(
       backfillDone: state.backfillDone,
       launch: LAUNCH,
       updated: new Date().toISOString().slice(0, 19) + "Z",
+
       priceUsd,
       priceUpdated,
       priceSource,
       pricePool: state.pricePool || null,
+
       marketCapUsd: Number.isFinite(marketCapUsd)
         ? marketCapUsd
         : null,
+
       totalHolders: holders.length,
       trackedHolders,
       pendingHolders,
       noHistoryHolders,
+
       tierCounts,
       supply,
       decimals
     },
+
     holders,
     series
   })
