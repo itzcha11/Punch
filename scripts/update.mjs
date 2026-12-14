@@ -77,18 +77,58 @@ const sup = await rpc("getTokenSupply", [MINT]);
 const supply = sup.value.uiAmount;
 console.log("supply", supply);
 
-// ---- 2. candles (GeckoTerminal, free, no key) ----
-const pools = await getJson(`https://api.geckoterminal.com/api/v2/networks/solana/tokens/${MINT}/pools`);
-const pool = pools.data?.[0]?.attributes?.address;
-if (!pool) throw new Error("No pool found on GeckoTerminal yet");
-await sleep(2100);
-const oh = await getJson(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/hour?aggregate=1&limit=1000&currency=usd`);
-const candles = new Map();
-for (const [ts, o, h, l, c] of oh.data.attributes.ohlcv_list) {
-  if (ts * 1000 < Math.floor(launchMs / HOUR) * HOUR) continue;
-  candles.set(ts * 1000, { o: o * supply, h: h * supply, l: l * supply, c: c * supply });
+
+// ---- 2. candles (GeckoTerminal, optional) ----
+// Cached candles are retained if GeckoTerminal is unavailable.
+const candles = new Map(
+  Object.entries(state.candles || {}).map(([ts, candle]) => [
+    Number(ts),
+    candle
+  ])
+);
+
+try {
+  const pools = await getJson(
+    `https://api.geckoterminal.com/api/v2/networks/solana/tokens/${MINT}/pools`
+  );
+
+  const pool = pools.data?.[0]?.attributes?.address;
+
+  if (!pool) {
+    throw new Error("No pool found on GeckoTerminal");
+  }
+
+  await sleep(2100);
+
+  const oh = await getJson(
+    `https://api.geckoterminal.com/api/v2/networks/solana/pools/${pool}/ohlcv/hour?aggregate=1&limit=1000&currency=usd`
+  );
+
+  for (const [ts, o, h, l, c] of oh.data.attributes.ohlcv_list) {
+    const ms = ts * 1000;
+
+    if (ms < Math.floor(launchMs / HOUR) * HOUR) continue;
+
+    candles.set(ms, {
+      o: o * supply,
+      h: h * supply,
+      l: l * supply,
+      c: c * supply
+    });
+  }
+
+  // Persist candles so future runs can survive API outages.
+  state.candles = Object.fromEntries(candles);
+  save();
+
+  console.log("GeckoTerminal candles refreshed", candles.size, "pool", pool);
+
+} catch (err) {
+  console.warn("GeckoTerminal unavailable; continuing with holder analytics.");
+  console.warn(err.message);
+  console.log("Using cached candles:", candles.size);
 }
-console.log("candles", candles.size, "pool", pool);
+
 
 // ---- 3. swaps: newest first, resumable ----
 function applyTx(tx) {
