@@ -415,21 +415,14 @@ const holdersNow = Object.entries(balances).filter(
 
 console.log("Current positive-balance holders:", holdersNow.length);
 
-// ---- 6. Holding history using Helius filtered wallet history ----
 
-// Instead of retrieving every signature from each token account,
-// ask Helius for transactions that changed the wallet's token accounts.
-//
-// This includes incoming and outgoing token-account activity.
-// The mint is checked locally so unrelated token movements are ignored.
+// ---- 6. Holding history using Helius Parsed Events Scan API ----
 
 function getTokenBalanceForWallet(entries, wallet) {
   let total = 0;
 
   for (const entry of entries || []) {
     if (entry.mint !== MINT) continue;
-
-    // Helius supplies the token-account owner in token balance metadata.
     if (entry.owner !== wallet) continue;
 
     const amount = Number(entry.uiTokenAmount?.amount || 0);
@@ -439,59 +432,61 @@ function getTokenBalanceForWallet(entries, wallet) {
   return total;
 }
 
-function extractHistoryPage(response) {
-  if (Array.isArray(response)) {
-    return {
-      data: response,
-      paginationToken: null
-    };
-  }
-
-  return {
-    data: response?.data || response?.result?.data || [],
-    paginationToken:
-      response?.paginationToken ||
-      response?.result?.paginationToken ||
-      null
-  };
-}
-
 async function getWalletHistoryPage(wallet, paginationToken) {
-  const config = {
-    transactionDetails: "full",
+  const url =
+    `https://mainnet.helius-rpc.com/v1/parsed-events/scan?api-key=${KEY}`;
+
+  const body = {
+    address: wallet,
+
+    match: {
+      mints: [
+        { mint: MINT }
+      ]
+    },
+
+    tokenAccounts: "balanceChanged",
+
+    time: {
+      gte: launchSeconds
+    },
+
     sortOrder: "asc",
-    limit: 1000,
-    filters: {
-      tokenAccounts: "balanceChanged",
-      blockTime: {
-        gte: launchSeconds
-      },
-      status: "succeeded"
+    status: "succeeded",
+    returnShape: "transactions",
+    rawTransaction: "json",
+
+    limit: 100,
+
+    budget: {
+      maxScannedTransactions: 10000
     }
   };
 
   if (paginationToken) {
-    config.paginationToken = paginationToken;
+    body.paginationToken = paginationToken;
   }
 
-  return rpc("getTransactionsForAddress", [
-    wallet,
-    config
-  ]);
+  return getJson(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
 }
 
 async function scanWalletHistory(wallet) {
   let paginationToken = null;
   let firstHeld = null;
-  let previousBalance = 0;
 
   let pages = 0;
   let transactionsRead = 0;
   let matchingTransactions = 0;
 
-  while (true) {
+  do {
     console.log(
-      "Fetching filtered history:",
+      "Fetching PUNCH-only history:",
       wallet,
       "page",
       pages + 1
@@ -502,27 +497,30 @@ async function scanWalletHistory(wallet) {
       paginationToken
     );
 
-    const page = extractHistoryPage(response);
-
-    if (!page.data.length && !page.paginationToken) {
-      break;
+    if (response.error) {
+      throw new Error(JSON.stringify(response.error));
     }
 
-    // The API returns chronological order when sortOrder is asc.
-    for (const tx of page.data) {
-      const meta = tx.meta;
+    const transactions = response.data || [];
 
-      if (!meta || meta.err) continue;
+    for (const tx of transactions) {
+      const blockTime = tx.parsed?.blockTime;
 
-      const blockTime =
-        tx.blockTime ||
-        tx.block_time ||
-        tx.timestamp ||
-        null;
+      if (!blockTime) {
+        throw new Error(
+          `Missing blockTime for transaction ${tx.signature}`
+        );
+      }
 
-      if (!blockTime) continue;
+      const meta = tx.rawTransaction?.meta;
 
-      if (blockTime * 1000 < launchMs) continue;
+      if (!meta) {
+        throw new Error(
+          `Missing raw transaction metadata for ${tx.signature}`
+        );
+      }
+
+      if (meta.err) continue;
 
       const before = getTokenBalanceForWallet(
         meta.preTokenBalances,
@@ -542,39 +540,44 @@ async function scanWalletHistory(wallet) {
 
       matchingTransactions++;
 
-      // Start the timer when the wallet moves from zero to positive.
+      // Wallet starts holding PUNCH.
       if (before <= 0 && after > 0) {
-        firstHeld = new Date(blockTime * 1000).toISOString();
+        firstHeld = new Date(
+          blockTime * 1000
+        ).toISOString();
       }
 
-      // A complete exit resets the timer.
+      // Wallet completely exits its PUNCH position.
       if (before > 0 && after <= 0) {
         firstHeld = null;
       }
-
-      previousBalance = after;
     }
 
     pages++;
 
     console.log(
-      "Filtered history progress:",
+      "PUNCH history progress:",
       wallet,
       "pages:",
       pages,
       "transactions:",
       transactionsRead,
-      "PUNCH balance changes:",
-      matchingTransactions
+      "balance changes:",
+      matchingTransactions,
+      "scanned:",
+      response.scan?.scannedTransactions,
+      "credits:",
+      response.scan?.creditsCharged,
+      "stopped on:",
+      response.scan?.stoppedOn
     );
 
-    paginationToken = page.paginationToken;
+    // Continue even if a page contains no matches,
+    // provided Helius supplies another pagination token.
+    paginationToken = response.paginationToken || null;
 
-    if (!paginationToken) break;
-  }
+  } while (paginationToken);
 
-  // A wallet that currently holds PUNCH but has no discoverable
-  // history must remain unverified rather than receiving a false tier.
   return {
     firstHeld,
     pages,
@@ -585,7 +588,6 @@ async function scanWalletHistory(wallet) {
 }
 
 // Process every current positive-balance wallet.
-// Existing v2 histories are rescanned using the new method.
 
 const walletsToScan = holdersNow.filter(([wallet]) => {
   const history = state.holdingHistory[wallet];
@@ -677,6 +679,7 @@ console.log(
       history.scannerVersion !== SCANNER_VERSION;
   }).length
 );
+
 
 // ---- 7. Market price ----
 
