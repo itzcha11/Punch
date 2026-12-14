@@ -271,23 +271,23 @@ launched:"Launched 11 Dec 2026, 09:29 GMT",
 copy:"Copy address",copied:"Address copied",copyWallet:"Open wallet details and copy address",walletCopied:"Wallet address copied",
 sample:"Example data. These wallets and figures are placeholders until the live holder data is connected.",
 tiersH:"Holder tiers",tiersSub:"Tiers are based on holding time. Your tier is not reduced because you have made partial sales.",
-tierRule:"Your tier is based on holding time: Leaf under 6 hours, Branch 6–23 hours, Plush 24–47 hours, Banana 48–71 hours and Apple 72 hours or more. Partial sales do not cause an automatic tier penalty.",
+tierRule:"Tiers use the earliest tracked buy timestamp available: Leaf under 6 hours, Branch 6–23 hours, Plush 24–47 hours, Banana 48–71 hours and Apple 72 hours or more. Partial sales do not cause an automatic tier penalty. A tracked buy is an estimate, not proof of uninterrupted holding.",
 tiers:["Leaf","Branch","Plush","Banana","Apple"],
 tierRules:["Under 6 hours","6 to 23 hours","24 to 47 hours","48 to 71 hours","72 hours or more"],
 wallets:"wallets",
 lookH:"Wallet details",lookSub:"Select a wallet from the leaderboard or paste an address to view its holder profile.",lookLabel:"Wallet address",lookPh:"Paste wallet address",check:"Check",
 notFound:"This wallet is not in the current snapshot. It may not hold Punch, or the snapshot predates its first buy.",
-tier:"Tier",held:"Time held",firstBuy:"First buy (GMT)",bought:"Bought",sold:"Sold",balance:"Balance",positionValue:"Position value",buyCount:"Buys",sellCount:"Sells",
+tier:"Tier",held:"Estimated time since tracked buy",firstBuy:"First tracked buy (GMT)",untracked:"Untracked",trackingNote:"No first-buy timestamp was found in the available swap history. This wallet is included in the holder total but is not assigned a tier.",trackedNote:"Based on the earliest buy found in the available swap history; this does not prove uninterrupted holding.",bought:"Bought",sold:"Sold",balance:"Balance",positionValue:"Position value",buyCount:"Buys",sellCount:"Sells",
 dropped:"Dropped one tier because more than half was sold.",
 toNext:(n,t)=>`${n} more to reach ${t}.`,top:"Highest tier reached.",
-boardH:"Leaderboard",boardSub:"Wallets ranked by tier, then time held, then balance.",
+boardH:"Leaderboard",boardSub:"All current positive-balance wallets are listed. Tiered wallets are ranked by estimated time since their first tracked buy; wallets without a tracked timestamp are shown as Untracked.",
 all:"All",thWallet:"Wallet",thTier:"Tier",thDays:"Time held",thBought:"Bought",thSold:"Sold",thBal:"Balance",thValue:"Value (USD)",showMore:"Show more",
 flowH:"Market activity",liveLink:"Example data · see the live chart ↗",flowSub:"Hourly buying and selling since launch, with market cap alongside. Times are in GMT.",
 r_all:"Since launch",r_24:"Last 24 hours",r_6:"Last 6 hours",
 buys:"Buys",sells:"Sells",net:"Net",price:"Market cap (USD)",line:"Line",candles:"Candles",mo:"Open",mh:"High",ml:"Low",mc:"Close",volume:"Hourly volume",
 cBought:"Bought",cSold:"Sold",cNet:"Net flow",cShare:"Sell share",
 launchMark:"Launch 09:29",
-stHolders:"Holders",stMedian:"Median time held",stDiamond:"Never sold",stSince:"Since launch",
+stHolders:"Holders",stMedian:"Median estimated time",stDiamond:"Never sold",stSince:"Since launch",stUntracked:"Untracked wallets",
 disc:"This is a community fan page, not financial advice. Tiers are a thank-you system for holders and promise no return or price movement.",
 upd:d=>`Snapshot ${d} GMT`,priceUpdated:d=>`PUNCH price updated ${d} GMT`,
 d:"d",h:"h",loc:"en-GB",nloc:"en-US"},
@@ -296,17 +296,17 @@ lead:"$Punchのコミュニティページです。保有期間、売却量、�
 launched:"2026年12月11日 09:29 GMT にローンチ",
 copy:"アドレスをコピー",copied:"コピーしました",copyWallet:"詳細を表示してアドレスをコピー",walletCopied:"ウォレットアドレスをコピーしました",
 sample:"サンプルデータです。実際のデータに接続するまで、ウォレットと数値は仮のものです。",
-tiersH:"ホルダー段位",tiersSub:"段位は保有量ではなく、ローンチからの保有時間で決まります。持ち続けると上がり、売ると下がります。",
-tierRule:"段位は保有時間で決まります。6時間未満はLeaf、6〜23時間はBranch、24〜47時間はPlush、48〜71時間はBanana、72時間以上はAppleです。一部売却による自動降格はありません。",
+tiersH:"ホルダー段位",tiersSub:"段位は追跡できた最初の購入時刻を基準にした推定時間で決まります。一部売却による自動降格はありません。",
+tierRule:"段位は追跡できた最初の購入時刻を基準にした推定時間で決まります。6時間未満はLeaf、6〜23時間はBranch、24〜47時間はPlush、48〜71時間はBanana、72時間以上はAppleです。継続保有を証明するものではありません。",
 tiers:["葉っぱ","枝","ぬいぐるみ","バナナ","りんご"],
 tierRules:["6時間未満","6〜23時間","24〜47時間","48〜71時間","72時間以上"],
 wallets:"ウォレット",
 lookH:"ウォレット詳細",lookSub:"ランキングからウォレットを選択するか、アドレスを入力して保有状況を確認できます。",lookLabel:"ウォレットアドレス",lookPh:"ウォレットアドレスを貼り付け",check:"照会",
 notFound:"このウォレットは現在のスナップショットにありません。Punchを保有していないか、初回購入がスナップショットより後の可能性があります。",
-tier:"段位",held:"保有時間",firstBuy:"初回購入 (GMT)",bought:"購入量",sold:"売却量",balance:"残高",positionValue:"評価額",buyCount:"購入回数",sellCount:"売却回数",
+tier:"段位",held:"追跡購入からの推定時間",firstBuy:"最初に追跡された購入 (GMT)",untracked:"未追跡",trackingNote:"利用可能なスワップ履歴に初回購入時刻がありません。ホルダー総数には含まれますが、段位は割り当てられていません。",trackedNote:"利用可能なスワップ履歴で見つかった最初の購入に基づく推定です。継続保有を証明するものではありません。",bought:"購入量",sold:"売却量",balance:"残高",positionValue:"評価額",buyCount:"購入回数",sellCount:"売却回数",
 dropped:"半分を超えて売却したため、一段下がっています。",
 toNext:(n,t)=>`あと${n}で「${t}」です。`,top:"最高段位に到達しています。",
-boardH:"ランキング",boardSub:"段位、保有時間、残高の順に並べています。",
+boardH:"ランキング",boardSub:"現在残高があるすべてのウォレットを表示します。追跡購入時刻がないウォレットは「未追跡」として表示されます。",
 all:"すべて",thWallet:"ウォレット",thTier:"段位",thDays:"保有時間",thBought:"購入量",thSold:"売却量",thBal:"残高",thValue:"評価額 (USD)",showMore:"もっと見る",
 flowH:"マーケット動向",liveLink:"サンプルデータ · ライブチャートを見る ↗",flowSub:"ローンチ以降の1時間ごとの購入量と売却量、および時価総額です。時刻はGMTです。",
 r_all:"ローンチから",r_24:"過去24時間",r_6:"過去6時間",
@@ -329,26 +329,30 @@ const compact=n=>new Intl.NumberFormat(t("nloc"),{notation:"compact",maximumFrac
 const short=w=>w.slice(0,4)+"…"+w.slice(-4);
 const G=i=>String(i+1);
 const snap=()=>Date.parse(DATA.meta.updated);
-const hoursSince=iso=>Math.max(0,(snap()-Date.parse(iso))/3600000);
-const dur=h=>{const d=Math.floor(h/24),r=Math.floor(h%24);return d>0?`${d}${t("d")} ${r}${t("h")}`.replace(" ",lang==="ja"?"":" "):`${r}${t("h")}`};
+const validDate=iso=>typeof iso==="string"&&Number.isFinite(Date.parse(iso));
+const hoursSince=iso=>validDate(iso)?Math.max(0,(snap()-Date.parse(iso))/3600000):null;
+const dur=h=>{if(!Number.isFinite(h))return "—";const d=Math.floor(h/24),r=Math.floor(h%24);return d>0?`${d}${t("d")} ${r}${t("h")}`.replace(" ",lang==="ja"?"":" "):`${r}${t("h")}`};
 const when=(iso,o)=>new Intl.DateTimeFormat(t("loc"),Object.assign({timeZone:"UTC"},o)).format(new Date(iso));
-const whenFull=iso=>when(iso,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false});
+const whenFull=iso=>validDate(iso)?when(iso,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}):"—";
 const mc=v=>"$"+new Intl.NumberFormat(t("nloc"),{notation:"compact",maximumFractionDigits:v>=1e6?2:1}).format(v);
 const usd=v=>Number.isFinite(v)&&v>=0?new Intl.NumberFormat(t("nloc"),{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2}).format(v):"—";
 const positionValue=balance=>Number.isFinite(DATA?.meta?.priceUsd)?balance*DATA.meta.priceUsd:null;
 
 function tierOf(h){
-  // Prefer the backend's continuous holding timestamp when available.
-  // Until that field is added, firstBuy is a legacy approximation.
-  const holdingSince=h.holdingSince||h.firstBuy;
+  // A tier is assigned only when the backend has a usable tracked first-buy timestamp.
+  // This timestamp is an estimate and does not prove uninterrupted holding.
+  const tracked= h.holdingStatus!=="untracked" && validDate(h.firstBuy);
+  if(!tracked)return {hours:null,tier:null,holdingSince:null,untracked:true};
+  const holdingSince=h.firstBuy;
   const hours=hoursSince(holdingSince);
   let i=0;
   THRESH.forEach((x,k)=>{if(hours>=x)i=k});
-  return {hours,tier:i,holdingSince};
+  return {hours,tier:i,holdingSince,untracked:false};
 }
-function enrich(){DATA.holders.forEach(h=>Object.assign(h,tierOf(h)));
-  DATA.holders.sort((a,b)=>b.tier-a.tier||b.hours-a.hours||b.balance-a.balance);}
-
+function enrich(){
+  DATA.holders.forEach(h=>Object.assign(h,tierOf(h)));
+  DATA.holders.sort((a,b)=>(b.tier??-1)-(a.tier??-1)||(Number(b.hours)||0)-(Number(a.hours)||0)||(Number(b.balance)||0)-(Number(a.balance)||0));
+}
 function applyStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=t(e.dataset.i18n);if(typeof v==="string")e.textContent=v});
@@ -356,15 +360,18 @@ function applyStatic(){
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
 }
 function renderStats(){
-  const hs=DATA.holders,hrs=hs.map(h=>h.hours).sort((a,b)=>a-b);
-  const med=hrs[Math.floor(hrs.length/2)]||0;
+  const hs=DATA.holders,tracked=hs.filter(h=>h.tier!==null);
+  const hrs=tracked.map(h=>h.hours).sort((a,b)=>a-b);
+  const med=hrs.length?hrs[Math.floor((hrs.length-1)/2)]:null;
   const never=hs.filter(h=>h.sold===0).length;
   const since=(snap()-Date.parse(DATA.meta.launch))/3600000;
-  const items=[[t("stHolders"),fmt(DATA.meta.totalHolders||hs.length)],[t("stMedian"),dur(med)],[t("stDiamond"),Math.round(never/hs.length*100)+"%"],[t("stSince"),dur(since)]];
+  const untracked=hs.length-tracked.length;
+  const items=[[t("stHolders"),fmt(DATA.meta.totalHolders??hs.length)],[t("stMedian"),dur(med)],[t("stDiamond"),hs.length?Math.round(never/hs.length*100)+"%":"—"],[t("stSince"),dur(since)],[t("stUntracked"),fmt(untracked)]];
   $("stats").innerHTML=items.map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v num">${v}</div></div>`).join("");
 }
 function renderTiers(){
-  const counts=[0,0,0,0,0];DATA.holders.forEach(h=>counts[h.tier]++);
+  const counts=[0,0,0,0,0];
+  DATA.holders.forEach(h=>{if(Number.isInteger(h.tier)&&h.tier>=0&&h.tier<5)counts[h.tier]++});
   $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>`<button class="tier" type="button" data-tier="${i}" aria-pressed="${filter===i}" aria-label="${n}: ${counts[i]} ${t("wallets")}"><div class="glyph" aria-hidden="true">${TIER_EMOJI[i]}</div><div class="name">${n}</div><div class="rule">${t("tierRules")[i]}</div><div class="count num">${counts[i]} ${t("wallets")}</div></button>`).join("");
 }
 function renderFilters(){
@@ -373,7 +380,11 @@ function renderFilters(){
 }
 function renderRows(){
   const list=DATA.holders.filter(h=>filter<0||h.tier===filter);
-  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>`<tr class="${selectedWallet===h.wallet?"selected-wallet":""}" aria-selected="${selectedWallet===h.wallet}"><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td><span class="tg">${TIER_EMOJI[h.tier]}</span>${t("tiers")[h.tier]}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td><td class="r num">${usd(positionValue(h.balance))}</td></tr>`).join("");
+  $("rows").innerHTML=list.slice(0,shown).map((h,i)=>{
+    const untracked=h.tier===null;
+    const tierCell=untracked?t("untracked"):`<span class="tg">${TIER_EMOJI[h.tier]}</span>${t("tiers")[h.tier]}`;
+    return `<tr class="${selectedWallet===h.wallet?"selected-wallet":""}" aria-selected="${selectedWallet===h.wallet}"><td class="num">${i+1}</td><td class="mono"><button class="wallet-copy" type="button" data-copy-wallet="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}"><span>${short(h.wallet)}</span><span class="copy-icon" aria-hidden="true">⧉</span></button></td><td>${tierCell}</td><td class="r num">${dur(h.hours)}</td><td class="r num">${compact(h.bought)}</td><td class="r num">${compact(h.sold)}</td><td class="r num">${compact(h.balance)}</td><td class="r num">${usd(positionValue(h.balance))}</td></tr>`;
+  }).join("");
   $("more").hidden=list.length<=shown;
 }
 function renderResult(addr){
@@ -381,10 +392,15 @@ function renderResult(addr){
   const h=DATA.holders.find(x=>x.wallet===addr.trim());
   box.hidden=false;
   if(!h){box.innerHTML=`<p class="miss" style="margin:0">${t("notFound")}</p>`;return}
+  if(h.tier===null){
+    box.innerHTML=`<div class="profile-address"><span>${short(h.wallet)}</span><button type="button" data-profile-copy="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}">⧉</button></div><div class="row"><div class="glyph">◌</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("untracked")}</div></div></div><p class="miss" style="margin:16px 0">${t("trackingNote")}</p><div class="kv"><div><div class="kl">${t("bought")}</div><div class="v num">${fmt(h.bought)}</div></div><div><div class="kl">${t("sold")}</div><div class="v num">${fmt(h.sold)}</div></div><div><div class="kl">${t("balance")}</div><div class="v num">${fmt(h.balance)}</div></div><div><div class="kl">${t("positionValue")}</div><div class="v num">${usd(positionValue(h.balance))}</div></div><div><div class="kl">${t("buyCount")} / ${t("sellCount")}</div><div class="v num">${h.buys} / ${h.sells}</div></div></div>`;
+    return;
+  }
   const next=h.tier<4?THRESH[h.tier+1]:null;
   const base=THRESH[h.tier],pct=next?Math.min(100,(h.hours-base)/(next-base)*100):100;
   box.innerHTML=`<div class="profile-address"><span>${short(h.wallet)}</span><button type="button" data-profile-copy="${h.wallet}" aria-label="${t("copyWallet")}" title="${t("copyWallet")}">⧉</button></div><div class="row"><div class="glyph">${TIER_EMOJI[h.tier]}</div><div><div class="kl">${t("tier")}</div><div class="tname">${t("tiers")[h.tier]}</div></div></div>
   <div class="kv"><div><div class="kl">${t("held")}</div><div class="v num">${dur(h.hours)}</div></div><div><div class="kl">${t("firstBuy")}</div><div class="v num">${whenFull(h.firstBuy)}</div></div><div><div class="kl">${t("bought")}</div><div class="v num">${fmt(h.bought)}</div></div><div><div class="kl">${t("sold")}</div><div class="v num">${fmt(h.sold)}</div></div><div><div class="kl">${t("balance")}</div><div class="v num">${fmt(h.balance)}</div></div><div><div class="kl">${t("positionValue")}</div><div class="v num">${usd(positionValue(h.balance))}</div></div><div><div class="kl">${t("buyCount")} / ${t("sellCount")}</div><div class="v num">${h.buys} / ${h.sells}</div></div></div>
+  <p class="miss" style="margin:14px 0 0">${t("trackedNote")}</p>
   <div class="bar"><i style="width:${pct}%"></i></div>
   <div class="next">${next?t("toNext")(dur(Math.max(0,next-h.hours)),t("tiers")[h.tier+1]):t("top")}</div>`;
 }
