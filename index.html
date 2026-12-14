@@ -62,12 +62,12 @@ h2 .jp{font-size:.85rem;color:var(--muted);font-family:var(--sans);font-weight:4
 @media(max-width:560px){.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}}
 
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.tier{background:var(--soft);border:1px solid var(--line);padding:20px 18px;border-radius:4px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tier{appearance:none;text-align:left;width:100%;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);padding:20px 18px;border-radius:6px;display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .tier .glyph{font-family:var(--serif);font-weight:600;font-size:2rem;line-height:1;color:var(--muted)}
 .tier .name{font-weight:700}
 .tier .rule{color:var(--muted);font-size:.85rem}
 .tier .count{margin-top:auto;padding-top:12px;font-size:.82rem;color:var(--muted)}
-.tier.t5{border-color:var(--accent);background:var(--surface)}.tier.t5 .glyph{color:var(--accent)}
+.tier:hover{border-color:#aeb2b8;background:#fff}.tier[aria-pressed="true"]{border-color:var(--accent);background:#fff;box-shadow:inset 0 0 0 1px var(--accent)}.tier[aria-pressed="true"] .glyph{color:var(--accent)}.tier:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .note{font-size:.85rem;color:var(--muted);margin-top:16px;max-width:70ch}
 
 .lookup{display:flex;gap:10px;flex-wrap:wrap}
@@ -99,17 +99,17 @@ tr:last-child td{border-bottom:0}
 /* Leaderboard with wallet lookup alongside it */
 .board-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:28px;align-items:start}
 .board-main,.lookup-panel{min-width:0}
-.lookup-panel{border:1px solid var(--line);background:var(--soft);padding:22px;border-radius:6px}
+.lookup-panel{border:1px solid var(--line);background:#fafaf9;padding:22px;border-radius:8px;position:sticky;top:18px;box-shadow:0 8px 28px rgba(22,24,29,.045)}
 .lookup-panel h3{font-size:1.05rem;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
 .lookup-panel .sub{font-size:.86rem;margin:0 0 18px}
 .lookup-panel .lookup{display:grid;grid-template-columns:minmax(0,1fr) auto}
 .lookup-panel .lookup input{width:100%;min-width:0;background:var(--surface)}
-.lookup-panel .result{padding:18px;margin-top:16px;background:var(--surface)}
+.lookup-panel .result{padding:20px;margin-top:18px;background:var(--surface);border-radius:6px}.lookup-panel .result .row{padding-bottom:16px;border-bottom:1px solid var(--line)}.lookup-panel .result .kv{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.lookup-panel .result .kv .v{font-size:.94rem;overflow-wrap:anywhere}.lookup-panel .result .glyph{width:48px;height:48px;display:grid;place-items:center;background:var(--soft);border-radius:6px;font-size:1.6rem}.lookup-panel .result .tname{font-size:1.35rem}.lookup-panel .result .kl{font-size:.68rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}.lookup-panel .result .bar{margin-top:18px}.lookup-panel .result .next{line-height:1.5}
 .wallet-copy{display:inline-flex;align-items:center;gap:7px;padding:2px 4px;margin:-2px -4px;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;cursor:pointer}
 .wallet-copy .copy-icon{opacity:0;color:var(--muted);font-family:var(--sans);font-size:.9rem;transition:opacity .12s ease}
 .wallet-copy:hover .copy-icon,.wallet-copy:focus-visible .copy-icon{opacity:1}
 .wallet-copy:hover{color:var(--accent)}
-@media(max-width:850px){.board-layout{grid-template-columns:1fr}.lookup-panel{order:0}}
+@media(max-width:850px){.board-layout{grid-template-columns:1fr}.lookup-panel{order:0;position:static}}
 @media(max-width:560px){.lookup-panel .lookup{grid-template-columns:1fr}.lookup-panel .lookup .btn{width:100%}}
 
 .chartbox{background:var(--surface);border-radius:6px;border:1px solid var(--line);padding:20px 16px 12px}
@@ -245,14 +245,14 @@ const T={
 en:{brandName:"Punch",title:"Punch",tagline:"$PUNCH · Solana",
 lead:"A community page for $Punch. See how long you have held, how much you have sold, and which tier that puts you in.",
 launched:"Launched 11 Dec 2026, 09:29 GMT",
-copy:"Copy address",copied:"Address copied",copyWallet:"Copy wallet address",walletCopied:"Wallet address copied",
+copy:"Copy address",copied:"Address copied",copyWallet:"Open wallet details and copy address",walletCopied:"Wallet address copied",
 sample:"Example data. These wallets and figures are placeholders until the live holder data is connected.",
 tiersH:"Holder tiers",tiersSub:"Tiers follow how long a wallet has held since launch, not how much. Patience moves you up. Selling moves you down.",
 tierRule:"Rule: your tier comes from the hours since your first buy. If you have sold more than half of everything you bought, you drop one tier. Sell all of it and you start again at Leaf.",
 tiers:["Leaf","Branch","Plush","Banana","Apple"],
 tierRules:["Under 6 hours","6 to 23 hours","24 to 47 hours","48 to 71 hours","72 hours or more"],
 wallets:"wallets",
-lookH:"Check a wallet",lookSub:"Paste a wallet address to see its holding time, trading history and tier.",lookLabel:"Wallet address",lookPh:"Paste wallet address",check:"Check",
+lookH:"Wallet details",lookSub:"Select a wallet from the leaderboard or paste an address to view its holder profile.",lookLabel:"Wallet address",lookPh:"Paste wallet address",check:"Check",
 notFound:"This wallet is not in the current snapshot. It may not hold Punch, or the snapshot predates its first buy.",
 tier:"Tier",held:"Time held",firstBuy:"First buy (GMT)",bought:"Bought",sold:"Sold",balance:"Balance",positionValue:"Position value",buyCount:"Buys",sellCount:"Sells",
 dropped:"Dropped one tier because more than half was sold.",
@@ -271,14 +271,14 @@ d:"d",h:"h",loc:"en-GB",nloc:"en-US"},
 ja:{brandName:"パンチ",title:"パンチ",tagline:"$PUNCH · ソラナ",
 lead:"$Punchのコミュニティページです。保有期間、売却量、そしてあなたの段位を確認できます。",
 launched:"2026年12月11日 09:29 GMT にローンチ",
-copy:"アドレスをコピー",copied:"コピーしました",copyWallet:"ウォレットアドレスをコピー",walletCopied:"ウォレットアドレスをコピーしました",
+copy:"アドレスをコピー",copied:"コピーしました",copyWallet:"詳細を表示してアドレスをコピー",walletCopied:"ウォレットアドレスをコピーしました",
 sample:"サンプルデータです。実際のデータに接続するまで、ウォレットと数値は仮のものです。",
 tiersH:"ホルダー段位",tiersSub:"段位は保有量ではなく、ローンチからの保有時間で決まります。持ち続けると上がり、売ると下がります。",
 tierRule:"ルール：初回購入からの経過時間で段位が決まります。購入量の半分を超えて売却すると一段下がり、全て売却すると「葉っぱ」からやり直しです。",
 tiers:["葉っぱ","枝","ぬいぐるみ","バナナ","りんご"],
 tierRules:["6時間未満","6〜23時間","24〜47時間","48〜71時間","72時間以上"],
 wallets:"ウォレット",
-lookH:"ウォレット照会",lookSub:"ウォレットアドレスを貼り付けて、保有期間・取引履歴・段位を確認します。",lookLabel:"ウォレットアドレス",lookPh:"ウォレットアドレスを貼り付け",check:"照会",
+lookH:"ウォレット詳細",lookSub:"ランキングからウォレットを選択するか、アドレスを入力して保有状況を確認できます。",lookLabel:"ウォレットアドレス",lookPh:"ウォレットアドレスを貼り付け",check:"照会",
 notFound:"このウォレットは現在のスナップショットにありません。Punchを保有していないか、初回購入がスナップショットより後の可能性があります。",
 tier:"段位",held:"保有時間",firstBuy:"初回購入 (GMT)",bought:"購入量",sold:"売却量",balance:"残高",positionValue:"評価額",buyCount:"購入回数",sellCount:"売却回数",
 dropped:"半分を超えて売却したため、一段下がっています。",
@@ -340,7 +340,7 @@ function renderStats(){
 }
 function renderTiers(){
   const counts=[0,0,0,0,0];DATA.holders.forEach(h=>counts[h.tier]++);
-  $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>`<div class="tier t${i+1}"><div class="glyph">${G(i)}</div><div class="name">${n}</div><div class="rule">${t("tierRules")[i]}</div><div class="count num">${counts[i]} ${t("wallets")}</div></div>`).join("");
+  $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>`<button class="tier" type="button" data-tier="${i}" aria-pressed="${filter===i}" aria-label="${n}: ${counts[i]} ${t("wallets")}"><div class="glyph">${G(i)}</div><div class="name">${n}</div><div class="rule">${t("tierRules")[i]}</div><div class="count num">${counts[i]} ${t("wallets")}</div></button>`).join("");
 }
 function renderFilters(){
   const names=["all",...T[lang].tiers];
@@ -468,9 +468,14 @@ $("copy").addEventListener("click",()=>copyText($("ca").textContent,t("copied"))
 $("rows").addEventListener("click",e=>{
   const b=e.target.closest("[data-copy-wallet]");
   if(!b)return;
-  copyText(b.dataset.copyWallet,t("walletCopied"));
+  const wallet=b.dataset.copyWallet;
+  $("addr").value=wallet;
+  renderResult(wallet);
+  copyText(wallet,t("walletCopied"));
+  if(window.matchMedia("(max-width: 850px)").matches)$("lookup").scrollIntoView({behavior:"smooth",block:"start"});
 });
-$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=+b.dataset.f;shown=15;renderFilters();renderRows()});
+$("tierGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tier]");if(!b)return;filter=+b.dataset.tier;shown=15;renderTiers();renderFilters();renderRows();$("board").scrollIntoView({behavior:"smooth",block:"start"})});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=+b.dataset.f;shown=15;renderTiers();renderFilters();renderRows()});
 $("rangeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;range=b.dataset.r;renderFlow()});
 $("modeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;renderFlow()});
 $("more").addEventListener("click",()=>{shown+=15;renderRows()});
