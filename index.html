@@ -659,7 +659,7 @@ all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"PUNCH Balanc
 neverSold:"Never sold",soldPct:p=>`Sold ${p}%`,
 close:"Close",rankOf:(r,n)=>`Rank #${r} of ${n}`,longer:p=>`Held longer than ${p}% of holders`,
 holdingSince:"Holding since",timeHeld:"Time held",toNext:(d,n)=>`${d} until ${n}`,topTier:"Top tier reached",tierPath:"Tier path",
-balance:"Balance",value:"Position value",supply:"Share of supply",bought:"Bought",currentPriceEstimate:"Estimated at current price",sold:"Sold",tradeCount:"Buys / sells",sinceBuy:"vs avg buy",sellHistory:"Recent PUNCH sales",hourlyEstimate:"Approximate value using hourly market price",historyLoading:"Building transaction history…",salePriceUnavailable:"Price unavailable",
+balance:"Balance",exactBalance:"Exact token balance",value:"Position value",supply:"Share of supply",bought:"Bought",currentPriceEstimate:"Estimated at current price",sold:"Sold",tradeCount:"Buys / sells",sinceBuy:"vs avg buy",sellHistory:"Recent PUNCH sales",hourlyEstimate:"Approximate value using hourly market price",historyLoading:"Building transaction history…",salePriceUnavailable:"Price unavailable",
 timeline:"First held PUNCH",joinedLabel:"JOINED",launchWord:"Launch",nowWord:"Now",joined:d=>`Joined ${d} after launch`,joinedFirst:"Joined at launch",
 flow:"Buy and sell flow",stillHeld:"Still held",soldWord:"Sold",viaTransfer:"Received by transfer, no swap buys",
 openSolscan:"View on Solscan",
@@ -723,7 +723,7 @@ all:"すべて",thWallet:"ウォレット",thTier:"段位",thHeld:"保有時間"
 neverSold:"売却なし",soldPct:p=>`${p}%売却`,
 close:"閉じる",rankOf:(r,n)=>`${n}人中 ${r}位`,longer:p=>`ホルダーの${p}%より長く保有`,
 holdingSince:"保有開始",timeHeld:"保有時間",toNext:(d,n)=>`「${n}」まであと${d}`,topTier:"最高段位に到達",tierPath:"段位の道のり",
-balance:"残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",currentPriceEstimate:"現在価格での推定額",sold:"売却量",tradeCount:"購入 / 売却回数",sinceBuy:"平均購入価格比",sellHistory:"最近のPUNCH売却",hourlyEstimate:"時間足の市場価格に基づく概算",historyLoading:"取引履歴を取得中…",salePriceUnavailable:"価格データなし",
+balance:"残高",exactBalance:"正確なトークン残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",currentPriceEstimate:"現在価格での推定額",sold:"売却量",tradeCount:"購入 / 売却回数",sinceBuy:"平均購入価格比",sellHistory:"最近のPUNCH売却",hourlyEstimate:"時間足の市場価格に基づく概算",historyLoading:"取引履歴を取得中…",salePriceUnavailable:"価格データなし",
 timeline:"初めてPUNCHを保有",joinedLabel:"参加時期",launchWord:"ローンチ",nowWord:"現在",joined:d=>`ローンチから${d}後に参加`,joinedFirst:"ローンチ時に参加",
 flow:"購入と売却の流れ",stillHeld:"保有中",soldWord:"売却",viaTransfer:"送金で受け取り、スワップ購入なし",
 openSolscan:"Solscanで見る",
@@ -782,6 +782,8 @@ const t=k=>T[lang][k];
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt=n=>new Intl.NumberFormat(t("nloc")).format(Math.round(n));
 const compact=n=>new Intl.NumberFormat(t("nloc"),{notation:"compact",maximumFractionDigits:1}).format(n);
+const exactTokens=n=>new Intl.NumberFormat(t("nloc"),{minimumFractionDigits:0,maximumFractionDigits:6,useGrouping:true}).format(Number(n)||0);
+const positionLabel=n=>n>0&&n<1?"< $1":usd(n);
 const short=w=>w.slice(0,4)+"…"+w.slice(-4);
 const walletLabelsHTML=h=>(h.novicheckLabels||[]).length?'<span class="wallet-tags">'+h.novicheckLabels.slice(0,3).map(label=>{const detail=[label.count?label.count+" occurrences":"",label.days?label.days+" days":""].filter(Boolean).join(" · ");return '<span class="wallet-tag" title="'+esc(detail||"NoviCheck public label")+'">'+esc(String(label.id||"").replace(/_/g," "))+'</span>'}).join("")+'</span>':"";
 const pumpFomoProfilesHTML=h=>{const p=h.pumpFomoProfiles||{};const items=[...(p.pump||[]).map(x=>["Pump.fun",x]),...(p.fomo||[]).map(x=>["FOMO",x])];return items.length?'<span class="pf-profile-tags">'+items.map(([platform,profile])=>'<span class="pf-profile-tag '+(platform==="FOMO"?"fomo":"pump")+'" title="'+esc(profile.displayName||platform+" profile")+'">'+esc(platform+" "+(profile.handle?"@"+profile.handle:profile.displayName))+'</span>').join("")+"</span>":"";};
@@ -1034,8 +1036,8 @@ function sheetHTML(h){
     </div>
     <div class="steps t${ti+1}" aria-label="${t("tierPath")}">${steps}</div>
     <div class="grid">
-      <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${compact(h.balance)} <span class="token-unit">PUNCH</span></div><div class="s">${fmt(h.balance)}</div></div>
-      <div class="cell"><div class="k">${t("value")}</div><div class="v num">${usd(positionValue(h.balance))}</div>${Number(h.profitMultiple)>1?'<div class="s position-multiple">'+'≈'+Number(h.profitMultiple).toFixed(2)+'x+ '+t("sinceBuy")+'</div>':''}</div>
+      <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${exactTokens(h.balance)} <span class="token-unit">PUNCH</span></div><div class="s">${t("exactBalance")}</div></div>
+      <div class="cell"><div class="k">${t("value")}</div><div class="v num">${positionLabel(positionValue(h.balance))}</div>${Number(h.profitMultiple)>1?'<div class="s position-multiple">'+'≈'+Number(h.profitMultiple).toFixed(2)+'x+ '+t("sinceBuy")+'</div>':''}</div>
       <div class="cell"><div class="k">${t("supply")}</div><div class="v num">${sup===null?"—":(sup<0.01?"<0.01":sup.toFixed(2))+"%"}</div></div>
       <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${compact(boughtTokens)} <span class="token-unit">PUNCH</span></div></div>
       <div class="cell"><div class="k">${t("sold")}</div><div class="v num ${h.sold?"sell":""}">${compact(h.sold)}</div></div>
