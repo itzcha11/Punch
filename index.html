@@ -583,7 +583,11 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
     </div>
   </section>
 
-  <footer>
+  <section id="publicPast" class="block rv">
+  <div class="sec-head"><div><h2 data-i18n="adPast"></h2><p class="sub" data-i18n="adPastHint"></p></div></div>
+  <div class="card"><div class="past" id="publicPastList"></div></div>
+</section>
+<footer>
     <div data-i18n="disc"></div>
     <div class="mono" id="updated"></div>
   </footer>
@@ -1402,6 +1406,10 @@ $("adWinners").addEventListener("click",adOpen);
 $("adRows").addEventListener("click",adOpen);
 $("adWinners").addEventListener("keydown",e=>{if(e.key==="Enter"){adOpen(e)}});
 
+function renderPublicPast(){
+  const draws=(AIRDROPS?.draws||[]).slice().reverse();
+  $("publicPastList").innerHTML=draws.length?draws.map(d=>`<details><summary>${esc(d.label||d.id||"")} · ${esc(String(d.date||"").slice(0,10))} · ${(d.winners||[]).length}</summary><ul>${(d.winners||[]).map(w=>`<li><span class="pp">${esc(w.pool||"")}</span><a href="https://solscan.io/account/${esc(w.wallet)}" target="_blank" rel="noopener">${esc(w.wallet)}</a></li>`).join("")}</ul></details>`).join(""):`<div class="note" style="margin:0">${t("adNoPast")}</div>`;
+}
 function renderAll(){
   applyStatic();
   if(!DATA)return;
@@ -1412,7 +1420,7 @@ function renderAll(){
   const f={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false};
   $("updated").textContent=t("upd")(when(DATA.meta.updated,f))+(DATA.meta.priceUpdated?" · "+t("priceUpdated")(when(DATA.meta.priceUpdated,f)):"");
   closePop();
-  renderStats();renderTiers();renderFilters();renderHead();renderRows();renderFlow();renderAirdrop();
+  renderStats();renderTiers();renderFilters();renderHead();renderRows();renderFlow();renderAirdrop();renderPublicPast();
   if($("sheet").open&&selected){const h=DATA.holders.find(x=>x.wallet===selected);if(h){$("sheetBody").innerHTML=sheetHTML(h);requestAnimationFrame(()=>{const r=$("sheetBody").querySelector(".ring .fg");if(r)r.style.strokeDashoffset=r.dataset.off;$("sheetBody").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");$("sheetBody").querySelectorAll("[data-l]").forEach(e=>e.style.left=e.dataset.l+"%")})}}
   firstPaint=false;
 }
