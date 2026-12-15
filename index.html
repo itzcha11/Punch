@@ -614,13 +614,13 @@ adStep:["All holders","Balance at least the minimum","Not on the exclude list","
 adTopPool:"Top pool",adLowPool:"Lower pool",adPicked:"Picked",
 adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",adPublish:"Save results",adClear:"Clear results",
 adRecheck:"Not checked: one person with several wallets. Re-check balances right before sending. Any outgoing transfer counts as sending out, so moving tokens to a cold wallet disqualifies a holder.",
-adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>`${fmt(n)} Candidates`,adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"The eligibility group: Top pool or Lower pool. Each pool has its own winner count.",adTipRank:"The wallet’s balance position across all holders. #1 has the largest PUNCH balance.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
+adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>`${fmt(n)} Candidates`,adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"The eligibility group: Top pool or Lower pool. Each pool has its own winner count.",adTipRank:"The wallet’s position among all holders by the dollar value of its PUNCH balance. #1 is the highest-value holder.",adTipValue:"Estimated USD value of this wallet’s current PUNCH balance, using the snapshot price.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
 adPast:"Past airdrops",adPastHint:"Recorded draws from airdrops.json. These wallets are skipped in new draws.",adNoPast:"No recorded draws yet.",
 adWinTop:"Top",adWinLow:"Lower",adNoWinners:"Not enough candidates in a pool.",
 adBackfill:p=>`Airdrop data is still loading (${p}% complete). Pools may be incomplete until it finishes.`,
 adNoData:"Airdrop data is not available in this snapshot yet.",
 adVerified:(n,m)=>`${n} of ${m} wallets verified for airdrops`,
-cRank:"Balance rank",cIn:"Received",cOut:"Sent out",cOutPct:"Sent out %",cTx:"Txs",cFirst:"First received",cPool:"Pool",
+cRank:"Value position",cValue:"Value (USD)",cIn:"Received",cOut:"Sent out",cOutPct:"Sent out %",cTx:"Txs",cFirst:"First received",cPool:"Pool",
 flowH:"Market activity",liveLink:"Example data · see the live chart ↗",flowSub:"Hourly buying and selling since launch, with market cap alongside. Times are in GMT.",
 r_all:"Since launch",r_24:"Last 24 hours",r_6:"Last 6 hours",
 buys:"Buys",sells:"Sells",net:"Net",price:"Market cap (USD)",line:"Line",candles:"Candles",mo:"Open",mh:"High",ml:"Low",mc:"Close",volume:"Hourly volume",
@@ -678,13 +678,13 @@ adStep:["全ホルダー","最小残高以上","除外リストにない","通�
 adTopPool:"上位プール",adLowPool:"下位プール",adPicked:"当選",
 adDraw:"抽選する",adCsv:"CSVをダウンロード",adRecord:"抽選記録をダウンロード",adPublish:"結果を保存",adClear:"結果をクリア",
 adRecheck:"未確認：1人が複数のウォレットを持つケース。送付直前に残高を再確認してください。送出はすべて対象になるため、コールドウォレットへ移すと失格になります。",
-adCands:"候補者",adCandsHint:"条件を満たした候補者です。ウォレットや順位で検索し、チェックを外すと抽選対象から除外できます。見出しにカーソルを合わせると説明が表示されます。",adCandidateCount:n=>`${fmt(n)}人の候補者`,adSearchPh:"ウォレット、順位、プールを検索…",adInclude:"対象",adTipInclude:"チェックが入っているウォレットは抽選対象です。チェックを外すと手動で除外されます。検索は表の表示だけを絞り込みます。",adTipPool:"抽選対象のグループです。上位プールまたは下位プールに分かれ、それぞれ当選人数が設定されています。",adTipRank:"全ホルダーの残高順位です。#1がPUNCH残高最多です。",adTipWallet:"Solanaウォレットの公開アドレスです。行をクリックすると詳細を開きます。",adTipBal:"このスナップショット時点のPUNCH残高です。",adTipFirst:"このウォレットが初めてPUNCHを受け取った日時です（GMT）。",adTipTx:"このウォレットで記録された取引数です。",adTipIn:"このウォレットが受け取ったPUNCHの合計です。",adTipOut:"受け取ったPUNCHのうち送出した割合です。この条件では低いほど有利です。",
+adCands:"候補者",adCandsHint:"条件を満たした候補者です。ウォレットや順位で検索し、チェックを外すと抽選対象から除外できます。見出しにカーソルを合わせると説明が表示されます。",adCandidateCount:n=>`${fmt(n)}人の候補者`,adSearchPh:"ウォレット、順位、プールを検索…",adInclude:"対象",adTipInclude:"チェックが入っているウォレットは抽選対象です。チェックを外すと手動で除外されます。検索は表の表示だけを絞り込みます。",adTipPool:"抽選対象のグループです。上位プールまたは下位プールに分かれ、それぞれ当選人数が設定されています。",adTipRank:"PUNCH残高の米ドル換算額による全ホルダー内の順位です。#1が最も価値の高いホルダーです。",adTipValue:"スナップショット価格に基づく、このウォレットのPUNCH残高の推定米ドル価値です。",adTipWallet:"Solanaウォレットの公開アドレスです。行をクリックすると詳細を開きます。",adTipBal:"このスナップショット時点のPUNCH残高です。",adTipFirst:"このウォレットが初めてPUNCHを受け取った日時です（GMT）。",adTipTx:"このウォレットで記録された取引数です。",adTipIn:"このウォレットが受け取ったPUNCHの合計です。",adTipOut:"受け取ったPUNCHのうち送出した割合です。この条件では低いほど有利です。",
 adPast:"過去のエアドロップ",adPastHint:"airdrops.json に記録された抽選です。これらのウォレットは新しい抽選から除外されます。",adNoPast:"記録された抽選はまだありません。",
 adWinTop:"上位",adWinLow:"下位",adNoWinners:"プールの候補者が足りません。",
 adBackfill:p=>`エアドロップのデータを読み込み中です（${p}%完了）。完了するまでプールが不完全な場合があります。`,
 adNoData:"このスナップショットにはエアドロップのデータがまだありません。",
 adVerified:(n,m)=>`${m}ウォレット中${n}件がエアドロップ用に確認済み`,
-cRank:"残高順位",cIn:"受取量",cOut:"送出量",cOutPct:"送出 %",cTx:"取引数",cFirst:"最初の受取",cPool:"プール",
+cRank:"価値順位",cValue:"価値（USD）",cIn:"受取量",cOut:"送出量",cOutPct:"送出 %",cTx:"取引数",cFirst:"最初の受取",cPool:"プール",
 flowH:"マーケット動向",liveLink:"サンプルデータ · ライブチャートを見る ↗",flowSub:"ローンチ以降の1時間ごとの購入量と売却量、および時価総額です。時刻はGMTです。",
 r_all:"ローンチから",r_24:"過去24時間",r_6:"過去6時間",
 buys:"購入",sells:"売却",net:"純流入",price:"時価総額 (USD)",line:"ライン",candles:"ローソク足",mo:"始値",mh:"高値",ml:"安値",mc:"終値",volume:"1時間あたりの取引量",
@@ -1115,15 +1115,15 @@ function adDraw(){
   ADDRAW={at:new Date().toISOString(),snapshot:DATA.meta.updated,top:wt,lower:wl,saved:false,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
   renderAirdropBody();
 }
-const ADCOLS=[["pool","cPool","adTipPool"],["balRank","cRank","adTipRank"],["wallet","thWallet","adTipWallet"],["bal","thBal","adTipBal"],["first","cFirst","adTipFirst"],["tx","cTx","adTipTx"],["in","cIn","adTipIn"],["outPct","cOutPct","adTipOut"]];
-const ADV={pool:c=>c.pool==="top"?0:1,balRank:c=>c.h.balRank,wallet:c=>c.h.wallet,bal:c=>Number(c.h.balance)||0,first:c=>c.first,tx:c=>c.h.txCount,in:c=>c.h.totalIn,outPct:c=>c.outPct};
+const ADCOLS=[["pool","cPool","adTipPool"],["balRank","cRank","adTipRank"],["valueUsd","cValue","adTipValue"],["wallet","thWallet","adTipWallet"],["bal","thBal","adTipBal"],["first","cFirst","adTipFirst"],["tx","cTx","adTipTx"],["in","cIn","adTipIn"],["outPct","cOutPct","adTipOut"]];
+const ADV={pool:c=>c.pool==="top"?0:1,balRank:c=>c.h.balRank,valueUsd:c=>positionValue(Number(c.h.balance)||0)||0,wallet:c=>c.h.wallet,bal:c=>Number(c.h.balance)||0,first:c=>c.first,tx:c=>c.h.txCount,in:c=>c.h.totalIn,outPct:c=>c.outPct};
 function dl(name,text,type){
   const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type}));
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
 function adCsv(){
-  const r=adCompute(),rows=[["pool","balance_rank","wallet","balance","first_received_utc","tx_count","total_received","total_sent_out","sent_out_ratio","picked"]];
-  r.cands.sort((a,b)=>a.pool===b.pool?a.h.balRank-b.h.balRank:(a.pool==="top"?-1:1)).forEach(c=>rows.push([c.pool,c.h.balRank,c.h.wallet,Math.round(c.h.balance),c.h.firstIn,c.h.txCount,Math.round(c.h.totalIn),Math.round(c.h.totalOut),(c.outPct/100).toFixed(4),ADDRAW?ADDRAW.set.has(c.h.wallet):false]));
+  const r=adCompute(),rows=[["pool","balance_rank","value_usd","wallet","balance","first_received_utc","tx_count","total_received","total_sent_out","sent_out_ratio","picked"]];
+  r.cands.sort((a,b)=>a.pool===b.pool?a.h.balRank-b.h.balRank:(a.pool==="top"?-1:1)).forEach(c=>rows.push([c.pool,c.h.balRank,positionValue(Number(c.h.balance)||0),c.h.wallet,Math.round(c.h.balance),c.h.firstIn,c.h.txCount,Math.round(c.h.totalIn),Math.round(c.h.totalOut),(c.outPct/100).toFixed(4),ADDRAW?ADDRAW.set.has(c.h.wallet):false]));
   dl("punch-airdrop-candidates.csv",rows.map(x=>x.join(",")).join("\n"),"text/csv");
 }
 function adMakeRecord(){
@@ -1220,7 +1220,7 @@ function renderAirdropBody(){
   const available=sorted.filter(c=>!adManualExcluded.has(c.h.wallet));
   const visible=sorted.filter(c=>{if(!q)return true;return [c.h.wallet,String(c.h.balRank),String(c.pool),c.pool==="top"?t("adWinTop"):t("adWinLow")].join(" ").toLowerCase().includes(q)});
   $("adCandidateCount").textContent=t("adCandidateCount")(available.length);
-  $("adRows").innerHTML=visible.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""} ${adManualExcluded.has(c.h.wallet)?"ad-manually-excluded":""}" data-wallet="${esc(c.h.wallet)}"><td><input class="ad-include-check" type="checkbox" data-adinclude="${esc(c.h.wallet)}" ${adManualExcluded.has(c.h.wallet)?"":"checked"} aria-label="${esc(t("adInclude")+" "+c.h.wallet)}"></td><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">#${c.h.balRank}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
+  $("adRows").innerHTML=visible.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""} ${adManualExcluded.has(c.h.wallet)?"ad-manually-excluded":""}" data-wallet="${esc(c.h.wallet)}"><td><input class="ad-include-check" type="checkbox" data-adinclude="${esc(c.h.wallet)}" ${adManualExcluded.has(c.h.wallet)?"":"checked"} aria-label="${esc(t("adInclude")+" "+c.h.wallet)}"></td><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">#${c.h.balRank}</td><td class="r num">${usd(positionValue(Number(c.h.balance)||0))}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="10" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
   $("adMore").hidden=visible.length<=adShown;
   // past draws
   const draws=(AIRDROPS?.draws||[]).slice().reverse();
