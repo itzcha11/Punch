@@ -17,7 +17,7 @@ import fs from "node:fs";
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const LAUNCH = "2026-12-11T09:29:00Z";
 const KEY = process.env.HELIUS_API_KEY;
-const SOLSCAN_KEY = process.env.SOLSCAN_API_KEY;
+const NOVICHECK_KEY = process.env.NOVICHECK_API_KEY;
 
 if (!KEY) throw new Error("HELIUS_API_KEY is not set");
 
@@ -1194,84 +1194,61 @@ async function classifyOwners(wallets) {
 
 await classifyOwners(holdersNow.map(([wallet]) => wallet));
 
-// ---- 6d. Solscan public account labels and tags ----
-// Metadata is cached in state.json and refreshed weekly. New holders are checked
-// on the next run. Solscan's multi endpoint accepts up to 50 addresses per request.
-state.solscanMetadata ||= {};
-const SOLSCAN_REFRESH_MS = 7 * 24 * 60 * 60 * 1000;
-const MAX_SOLSCAN_BATCHES_PER_RUN = 40;
+// ---- 6d. NoviCheck public wallet labels ----
+// Cached for 24 hours. The trial allows 2,000 checks/day; current holder
+// count is below that, and requests contain at most 100 wallets each.
+state.novicheckMetadata ||= {};
+const NOVICHECK_REFRESH_MS = 24 * 60 * 60 * 1000;
+const NOVICHECK_BATCH_SIZE = 100;
 
-async function refreshSolscanMetadata(wallets) {
-  if (!SOLSCAN_KEY) {
-    console.log("Solscan metadata skipped: SOLSCAN_API_KEY is not configured");
+async function refreshNoviCheckMetadata(wallets) {
+  if (!NOVICHECK_KEY) {
+    console.log("NoviCheck metadata skipped: NOVICHECK_API_KEY is not configured");
     return;
   }
-
   const now = Date.now();
-  const due = wallets.filter(wallet => {
-    const cached = state.solscanMetadata[wallet];
-    return !cached || !cached.checkedAt ||
-      now - Date.parse(cached.checkedAt) >= SOLSCAN_REFRESH_MS;
+  const due = [...new Set(wallets)].filter(wallet => {
+    const cached = state.novicheckMetadata[wallet];
+    const checkedAt = cached?.checkedAt ? Date.parse(cached.checkedAt) : NaN;
+    return !Number.isFinite(checkedAt) || now - checkedAt >= NOVICHECK_REFRESH_MS;
   });
-
-  const batches = due.slice(0, MAX_SOLSCAN_BATCHES_PER_RUN * 50);
-  console.log("Solscan metadata due:", due.length, "| checking this run:", batches.length);
-
-  for (let i = 0; i < batches.length; i += 50) {
-    if (timeLeft() < 45000) break;
-
-    const chunk = batches.slice(i, i + 50);
-    const params = new URLSearchParams();
-    for (const address of chunk) params.append("address[]", address);
-
+  console.log("NoviCheck wallets due:", due.length, "| daily trial allowance: 2000");
+  for (let i = 0; i < due.length; i += NOVICHECK_BATCH_SIZE) {
+    if (timeLeft() < 45000) {
+      console.warn("NoviCheck metadata paused: not enough workflow time; remaining wallets will resume next run");
+      break;
+    }
+    const chunk = due.slice(i, i + NOVICHECK_BATCH_SIZE);
+    const params = new URLSearchParams({ wallets: chunk.join(",") });
     try {
       const result = await getJson(
-        `https://pro-api.solscan.io/v2.0/account/metadata/multi?${params.toString()}`,
-        { headers: { token: SOLSCAN_KEY } }
+        `https://novicheck.com/api/v1/check?${params.toString()}`,
+        { headers: { "X-API-Key": NOVICHECK_KEY } }
       );
-
-      if (!result?.success || !Array.isArray(result.data)) {
-        throw new Error("Unexpected Solscan metadata response");
-      }
-
-      for (const item of result.data) {
-        if (!item?.account_address) continue;
-        const tags = Array.isArray(item.account_tags)
-          ? item.account_tags.filter(tag => typeof tag === "string" && tag.trim()).slice(0, 5)
-          : [];
-
-        state.solscanMetadata[item.account_address] = {
-          label: typeof item.account_label === "string" ? item.account_label.trim() : "",
-          domain: typeof item.account_domain === "string" ? item.account_domain.trim() : "",
-          tags,
-          checkedAt: new Date().toISOString()
-        };
-      }
-
-      // Cache no-label results too, preventing repeated lookups for the same address.
+      if (!Array.isArray(result?.results)) throw new Error("Unexpected NoviCheck response: results array missing");
+      const checkedAt = new Date().toISOString();
+      const byWallet = new Map(result.results.filter(item => item && typeof item.wallet === "string").map(item => [item.wallet, item]));
       for (const address of chunk) {
-        if (!state.solscanMetadata[address]) {
-          state.solscanMetadata[address] = {
-            label: "",
-            domain: "",
-            tags: [],
-            checkedAt: new Date().toISOString()
-          };
-        }
+        const item = byWallet.get(address);
+        const labels = Array.isArray(item?.labels) ? item.labels.filter(label => label && typeof label.id === "string").map(label => ({
+          id: label.id,
+          count: Number.isFinite(Number(label.count)) ? Number(label.count) : null,
+          days: Number.isFinite(Number(label.days)) ? Number(label.days) : null,
+          evidence: label.evidence && typeof label.evidence === "object" ? label.evidence : null
+        })) : [];
+        state.novicheckMetadata[address] = { listed: Boolean(item?.listed), live: Boolean(item?.live), labels, listDate: result.list_date || null, checkedAt };
       }
-
       save();
+      console.log(`NoviCheck checked ${Math.min(i + chunk.length, due.length)}/${due.length} due wallets`);
     } catch (err) {
-      console.warn("Solscan metadata batch failed:", err.message);
-      // Leave this batch uncached so the next scheduled run can retry it.
+      console.warn("NoviCheck metadata batch failed:", err.message);
       break;
     }
   }
-
   save();
 }
 
-await refreshSolscanMetadata(holdersNow.map(([wallet]) => wallet));
+await refreshNoviCheckMetadata(holdersNow.map(([wallet]) => wallet));
 
 const kindCounts = { wallet: 0, program: 0, empty: 0, unknown: 0 };
 
@@ -1381,9 +1358,10 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
 
   return {
     wallet,
-    solscanLabel: state.solscanMetadata?.[wallet]?.label || "",
-    solscanDomain: state.solscanMetadata?.[wallet]?.domain || "",
-    solscanTags: state.solscanMetadata?.[wallet]?.tags || [],
+    novicheckLabels: state.novicheckMetadata?.[wallet]?.labels || [],
+    novicheckListed: Boolean(state.novicheckMetadata?.[wallet]?.listed),
+    novicheckLive: Boolean(state.novicheckMetadata?.[wallet]?.live),
+    novicheckListDate: state.novicheckMetadata?.[wallet]?.listDate || null,
     isWallet: kind === "wallet" ? true : kind === "program" ? false : null,
     totalIn: flow ? toTokens(flow.inRaw) : null,
     totalOut: flow ? toTokens(flow.outRaw) : null,
