@@ -1383,7 +1383,7 @@ fs.writeFileSync(
       launch: LAUNCH,
       updated: new Date().toISOString().slice(0, 19) + "Z",
 
-      intervalMinutes: Number(process.env.UPDATE_INTERVAL_MINUTES || 15),
+      intervalMinutes: Number(process.env.UPDATE_INTERVAL_MINUTES || 30),
 
       priceUsd,
       priceUpdated,
