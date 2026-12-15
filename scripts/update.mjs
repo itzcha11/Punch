@@ -43,12 +43,14 @@ const REQUEST_INTERVAL_MS = Number(process.env.REQUEST_INTERVAL_MS ?? 350);
 const startedAt = Date.now();
 const timeLeft = () => BUDGET_MS - (Date.now() - startedAt);
 
-const EXCLUDE = new Set(
-  (process.env.EXCLUDE_WALLETS || "")
+const EXCLUDE = new Set([
+  ...(process.env.EXCLUDE_WALLETS || "")
     .split(",")
     .map(x => x.trim())
-    .filter(Boolean)
-);
+    .filter(Boolean),
+  // Known non-human liquidity pool: Pump AMM.
+  "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT"
+]);
 
 const launchMs = Date.parse(LAUNCH);
 const launchSeconds = Math.floor(launchMs / 1000);
