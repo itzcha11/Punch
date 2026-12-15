@@ -149,6 +149,10 @@ tbody tr.sel{background:var(--orange-soft)}
 .medal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 .82rem var(--sans);color:var(--muted);background:var(--paper)}
 .medal.m1{background:#ffe08a;color:#7a5600}.medal.m2{background:#e3e6ea;color:#4b5563}.medal.m3{background:#f4c7a1;color:#7a3f10}
 .wcell{display:flex;align-items:center;gap:10px}
+.wallet-tags{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wallet-tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#fff0df;color:#92501f;border:1px solid #f1d2b4;font:600 .64rem/1.2 var(--sans);letter-spacing:.01em;text-transform:capitalize;white-space:nowrap}
+.wcell{flex-wrap:wrap;row-gap:5px}
+.sh-wallet-tags{margin-top:5px}
 .av{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
 .addr{font:500 .85rem var(--mono)}
 .tpill{--tc:var(--t1);--tcs:var(--t1s);display:inline-flex;align-items:center;gap:6px;background:var(--tcs);color:var(--ink);font:600 .8rem var(--sans);padding:5px 12px 5px 9px;border-radius:999px}
@@ -753,6 +757,7 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmt=n=>new Intl.NumberFormat(t("nloc")).format(Math.round(n));
 const compact=n=>new Intl.NumberFormat(t("nloc"),{notation:"compact",maximumFractionDigits:1}).format(n);
 const short=w=>w.slice(0,4)+"…"+w.slice(-4);
+const walletLabelsHTML=h=>(h.novicheckLabels||[]).length?'<span class="wallet-tags">'+h.novicheckLabels.slice(0,3).map(label=>{const detail=[label.count?label.count+" occurrences":"",label.days?label.days+" days":""].filter(Boolean).join(" · ");return '<span class="wallet-tag" title="'+esc(detail||"NoviCheck public label")+'">'+esc(String(label.id||"").replace(/_/g," "))+'</span>'}).join("")+'</span>':"";
 const snap=()=>Date.parse(DATA.meta.updated);
 const validDate=iso=>typeof iso==="string"&&Number.isFinite(Date.parse(iso));
 const hoursSince=iso=>validDate(iso)?Math.max(0,(snap()-Date.parse(iso))/3600000):null;
@@ -918,7 +923,7 @@ function renderRows(){
     const rk=h.rank;
     return `<tr class="${selected===h.wallet?"sel":""} ${has?"t"+(ti+1):""}" data-wallet="${esc(h.wallet)}" tabindex="0" aria-label="${esc(short(h.wallet))}">
       <td><span class="medal ${rk<=3?"m"+rk:""}">${rk}</span></td>
-      <td><div class="wcell"><span class="av" style="${avatar(h.wallet)}"></span><span class="addr">${esc(short(h.wallet))}</span></div></td>
+      <td><div class="wcell"><span class="av" style="${avatar(h.wallet)}"></span><span class="addr">${esc(short(h.wallet))}</span>${walletLabelsHTML(h)}</div></td>
       <td>${has?`<span class="tpill t${ti+1}"><b>${ti+1}</b>${EMOJI[ti]} ${t("tiers")[ti]}</span>`:"—"}</td>
       <td class="held"><div class="hnum">${atLeast(h)?"≥ ":""}${dur(h.hours)}</div><div class="hbar"><i style="width:${Math.min(100,(h.hours||0)/span*100)}%"></i></div></td>
       <td class="r"><div class="b1 num">${compact(h.balance)}</div><div class="b2 num">${usd(positionValue(h.balance))}</div></td>
@@ -985,7 +990,7 @@ function sheetHTML(h){
   ].join("");
   return `<div class="sh-head t${ti+1}">
     <span class="sh-av" style="${avatar(h.wallet)}"></span>
-    <div class="sh-id"><div class="sh-addr" id="shAddr">${esc(short(h.wallet))}</div><div class="sh-sub">${esc(h.wallet)}</div></div>
+    <div class="sh-id"><div class="sh-addr" id="shAddr">${esc(short(h.wallet))}</div><div class="sh-sub">${esc(h.wallet)}</div><div class="sh-wallet-tags">${walletLabelsHTML(h)}</div></div>
     <button class="x" type="button" id="shClose" aria-label="${t("close")}">×</button>
   </div>
   <div class="sh-body">
