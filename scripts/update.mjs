@@ -18,6 +18,7 @@ const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const LAUNCH = "2026-12-11T09:29:00Z";
 const KEY = process.env.HELIUS_API_KEY;
 const NOVICHECK_KEY = process.env.NOVICHECK_API_KEY;
+const PUMPFOMO_KEY = process.env.PUMP_FOMO_API_KEY;
 
 if (!KEY) throw new Error("HELIUS_API_KEY is not set");
 
@@ -1250,6 +1251,112 @@ async function refreshNoviCheckMetadata(wallets) {
 
 await refreshNoviCheckMetadata(holdersNow.map(([wallet]) => wallet));
 
+// ---- 6e. PumpFomo public profile reverse lookup ----
+state.pumpFomoMetadata ||= {};
+const PUMPFOMO_FOUND_REFRESH_MS = 7 * 24 * 60 * 60 * 1000;
+const PUMPFOMO_MISS_REFRESH_MS = 30 * 24 * 60 * 60 * 1000;
+const PUMPFOMO_BATCH_MAX = 5;
+const PUMPFOMO_MAX_PER_RUN = 100;
+
+function pumpFomoProfiles(value) {
+  const clean = list => Array.isArray(list) ? list.slice(0, 5).map(profile => ({
+    handle: typeof profile?.handle === "string" ? profile.handle.slice(0, 100) : null,
+    displayName: typeof profile?.displayName === "string" ? profile.displayName.slice(0, 120) : null,
+    role: typeof profile?.role === "string" ? profile.role.slice(0, 40) : null
+  })).filter(profile => profile.handle || profile.displayName) : [];
+  return { pump: clean(value?.pump), fomo: clean(value?.fomo) };
+}
+
+async function refreshPumpFomoMetadata(entries) {
+  if (!PUMPFOMO_KEY) {
+    console.log("PumpFomo lookup skipped: PUMP_FOMO_API_KEY is not configured");
+    return;
+  }
+  const month = new Date().toISOString().slice(0, 7);
+  const now = Date.now();
+  const due = entries.slice().sort((a, b) => b[1] - a[1]).filter(([wallet]) => {
+    const cached = state.pumpFomoMetadata[wallet];
+    if (!cached) return true;
+    if (cached.status === "limited") return cached.limitedMonth !== month;
+    const checkedAt = Date.parse(cached.checkedAt || "");
+    if (!Number.isFinite(checkedAt)) return true;
+    const ttl = cached.status === "found" ? PUMPFOMO_FOUND_REFRESH_MS : PUMPFOMO_MISS_REFRESH_MS;
+    return now - checkedAt >= ttl;
+  }).slice(0, PUMPFOMO_MAX_PER_RUN);
+
+  console.log("PumpFomo wallets due:", due.length, "| max this run:", PUMPFOMO_MAX_PER_RUN);
+  let creditsRemaining = null;
+  let checked = 0;
+
+  for (let i = 0; i < due.length;) {
+    if (timeLeft() < 45000) break;
+    const safeBatch = creditsRemaining == null
+      ? PUMPFOMO_BATCH_MAX
+      : Math.min(PUMPFOMO_BATCH_MAX, Math.floor(creditsRemaining / 500));
+    if (safeBatch < 1) {
+      console.log("PumpFomo lookup paused: fewer than 500 credits remain");
+      break;
+    }
+    const chunk = due.slice(i, i + safeBatch).map(([wallet]) => wallet);
+    await sleep(600);
+    try {
+      const response = await fetch("https://api.pumpfomo.com/v1/wallets/batch", {
+        method: "POST",
+        headers: { "authorization": "Bearer " + PUMPFOMO_KEY, "content-type": "application/json" },
+        body: JSON.stringify({ addresses: chunk }),
+        signal: AbortSignal.timeout(30000)
+      });
+      const remainingHeader = response.headers.get("x-credits-remaining");
+      if (remainingHeader != null && Number.isFinite(Number(remainingHeader))) creditsRemaining = Number(remainingHeader);
+      const bodyText = await response.text();
+      let payload = {};
+      try { payload = bodyText ? JSON.parse(bodyText) : {}; } catch { throw new Error("PumpFomo returned invalid JSON"); }
+      if (!response.ok) {
+        const apiError = payload?.error?.message || payload?.error?.code || bodyText.slice(0, 200);
+        if (response.status === 402) {
+          console.warn("PumpFomo lookup paused by plan limits:", apiError);
+          break;
+        }
+        throw new Error("HTTP " + response.status + ": " + apiError);
+      }
+      const data = payload?.data || {};
+      const results = data.results && typeof data.results === "object" ? data.results : {};
+      const notFound = new Set(Array.isArray(data.notFound) ? data.notFound : []);
+      const limited = new Set(Array.isArray(data.limited) ? data.limited : []);
+      const checkedAt = new Date().toISOString();
+
+      for (const address of chunk) {
+        const match = results[address] || results[address.toLowerCase()];
+        if (match) {
+          const profiles = pumpFomoProfiles(match);
+          state.pumpFomoMetadata[address] = {
+            status: profiles.pump.length || profiles.fomo.length ? "found" : "no_profile",
+            pump: profiles.pump, fomo: profiles.fomo, checkedAt
+          };
+        } else if (notFound.has(address)) {
+          state.pumpFomoMetadata[address] = { status: "not_found", pump: [], fomo: [], checkedAt };
+        } else if (limited.has(address)) {
+          state.pumpFomoMetadata[address] = { status: "limited", limitedMonth: month, pump: [], fomo: [] };
+        }
+      }
+      save();
+      checked += chunk.length;
+      i += chunk.length;
+      console.log("PumpFomo checked " + checked + "/" + due.length + "; credits remaining: " + (creditsRemaining == null ? "not reported" : creditsRemaining));
+      if (creditsRemaining == null) {
+        console.warn("PumpFomo credit balance was not reported; stopping after one batch");
+        break;
+      }
+    } catch (err) {
+      console.warn("PumpFomo lookup batch failed:", err.message);
+      break;
+    }
+  }
+  save();
+}
+
+await refreshPumpFomoMetadata(holdersNow);
+
 const kindCounts = { wallet: 0, program: 0, empty: 0, unknown: 0 };
 
 for (const [wallet] of holdersNow) {
@@ -1362,6 +1469,11 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
     novicheckListed: Boolean(state.novicheckMetadata?.[wallet]?.listed),
     novicheckLive: Boolean(state.novicheckMetadata?.[wallet]?.live),
     novicheckListDate: state.novicheckMetadata?.[wallet]?.listDate || null,
+    pumpFomoProfiles: {
+      pump: state.pumpFomoMetadata?.[wallet]?.pump || [],
+      fomo: state.pumpFomoMetadata?.[wallet]?.fomo || []
+    },
+    pumpFomoStatus: state.pumpFomoMetadata?.[wallet]?.status || null,
     isWallet: kind === "wallet" ? true : kind === "program" ? false : null,
     totalIn: flow ? toTokens(flow.inRaw) : null,
     totalOut: flow ? toTokens(flow.outRaw) : null,
