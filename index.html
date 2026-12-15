@@ -652,7 +652,7 @@ all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"PUNCH Balanc
 neverSold:"Never sold",soldPct:p=>`Sold ${p}%`,
 close:"Close",rankOf:(r,n)=>`Rank #${r} of ${n}`,longer:p=>`Held longer than ${p}% of holders`,
 holdingSince:"Holding since",timeHeld:"Time held",toNext:(d,n)=>`${d} until ${n}`,topTier:"Top tier reached",tierPath:"Tier path",
-balance:"Balance",value:"Position value",supply:"Share of supply",bought:"Bought",currentPriceEstimate:"Estimated at current price",sold:"Sold",tradeCount:"Buys / sells",sinceBuy:"estimated since buy",sellHistory:"Recent PUNCH sales",hourlyEstimate:"Approximate value using hourly market price",salePriceUnavailable:"Price unavailable",
+balance:"Balance",value:"Position value",supply:"Share of supply",bought:"Bought",currentPriceEstimate:"Estimated at current price",sold:"Sold",tradeCount:"Buys / sells",sinceBuy:"estimated since buy",sellHistory:"Recent PUNCH sales",hourlyEstimate:"Approximate value using hourly market price",historyLoading:"Building transaction history…",salePriceUnavailable:"Price unavailable",
 timeline:"Holding timeline",launchWord:"Launch",nowWord:"Now",joined:d=>`Joined ${d} after launch`,joinedFirst:"Joined at launch",
 flow:"Buy and sell flow",stillHeld:"Still held",soldWord:"Sold",viaTransfer:"Received by transfer, no swap buys",
 openSolscan:"View on Solscan",
@@ -716,7 +716,7 @@ all:"すべて",thWallet:"ウォレット",thTier:"段位",thHeld:"保有時間"
 neverSold:"売却なし",soldPct:p=>`${p}%売却`,
 close:"閉じる",rankOf:(r,n)=>`${n}人中 ${r}位`,longer:p=>`ホルダーの${p}%より長く保有`,
 holdingSince:"保有開始",timeHeld:"保有時間",toNext:(d,n)=>`「${n}」まであと${d}`,topTier:"最高段位に到達",tierPath:"段位の道のり",
-balance:"残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",currentPriceEstimate:"現在価格での推定額",sold:"売却量",tradeCount:"購入 / 売却回数",sinceBuy:"購入時からの概算",sellHistory:"最近のPUNCH売却",hourlyEstimate:"時間足の市場価格に基づく概算",salePriceUnavailable:"価格データなし",
+balance:"残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",currentPriceEstimate:"現在価格での推定額",sold:"売却量",tradeCount:"購入 / 売却回数",sinceBuy:"購入時からの概算",sellHistory:"最近のPUNCH売却",hourlyEstimate:"時間足の市場価格に基づく概算",historyLoading:"取引履歴を取得中…",salePriceUnavailable:"価格データなし",
 timeline:"保有タイムライン",launchWord:"ローンチ",nowWord:"現在",joined:d=>`ローンチから${d}後に参加`,joinedFirst:"ローンチ時に参加",
 flow:"購入と売却の流れ",stillHeld:"保有中",soldWord:"売却",viaTransfer:"送金で受け取り、スワップ購入なし",
 openSolscan:"Solscanで見る",
@@ -1039,7 +1039,7 @@ function sheetHTML(h){
     <div class="panel"><div class="ph"><span>${t("flow")}</span><span>${h.sold===0?t("neverSold"):t("soldPct")(Math.max(1,Math.round(soldShare)))}</span></div>
       <div class="flow"><i data-w="${keptShare}" style="width:0;background:var(--green)"></i><i data-w="${soldShare}" style="width:0;background:var(--rose)"></i></div>
       <div class="fl"><span><i style="background:var(--green)"></i>${t("stillHeld")} ${Math.round(keptShare)}%</span><span><i style="background:var(--rose)"></i>${t("soldWord")} ${Math.round(soldShare)}%</span></div></div>
-    ${Array.isArray(h.sellEvents)&&h.sellEvents.length?'<div class="panel"><div class="ph"><span>'+t("sellHistory")+'</span><span>'+t("hourlyEstimate")+'</span></div><div class="sell-history">'+h.sellEvents.slice(0,20).map(e=>'<div class="sell-event"><time>'+esc(whenFull(e.at))+' GMT</time><strong>'+compact(e.tokens)+' PUNCH</strong><span class="sale-value">'+(Number.isFinite(e.valueUsd)?'≈'+usd(e.valueUsd):t("salePriceUnavailable"))+'</span></div>').join("")+'</div></div>':''}
+    ${Array.isArray(h.sellEvents)&&h.sellEvents.length?'<div class="panel"><div class="ph"><span>'+t("sellHistory")+'</span><span>'+(h.tradeHistoryComplete===true?t("hourlyEstimate"):t("historyLoading"))+'</span></div><div class="sell-history">'+h.sellEvents.slice(0,20).map(e=>'<div class="sell-event"><time>'+esc(whenFull(e.at))+' GMT</time><strong>'+compact(e.tokens)+' PUNCH</strong><span class="sale-value">'+(Number.isFinite(e.valueUsd)?'≈'+usd(e.valueUsd):t("salePriceUnavailable"))+'</span></div>').join("")+'</div></div>':''}
     <div class="vnote ${ok?"ok":"warn"}"><span class="ic">${ok?"✓":"i"}</span><span>${statusNote(h)}</span></div>
     <div class="sh-actions"><button class="btn orange" type="button" data-copy="${esc(h.wallet)}">${t("copyAddr")}</button>
       <a class="btn ghost" href="https://solscan.io/account/${esc(h.wallet)}" target="_blank" rel="noopener">${t("openSolscan")} ↗</a></div>
