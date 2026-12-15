@@ -1555,8 +1555,12 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
     historyScanned: scanCaughtUpThisRun,
     tier: getTier(firstHeld),
     tierProvisional: status === "provisional",
+    tradeHistoryComplete: state.tradeHistoryScan?.done === true,
     profitMultiple: (
+      state.tradeHistoryScan?.done === true &&
       Number(trading.pricedBuyTokens) > 0 &&
+      Number(trading.buyTokens) > 0 &&
+      Number(trading.pricedBuyTokens) >= Number(trading.buyTokens) * 0.8 &&
       Number(trading.buyCostUsd) > 0 &&
       Number.isFinite(priceUsd) &&
       priceUsd > trading.buyCostUsd / trading.pricedBuyTokens
