@@ -545,14 +545,73 @@ function applyBalanceChange(record, before, after, iso) {
   record.bal = (record.bal || 0) + (after - before);
 }
 
-function txTimeIso(tx) {
+function txBlockTime(tx) {
   const blockTime = tx.parsed?.blockTime ?? tx.blockTime;
 
   if (!blockTime) {
     throw new Error(`Missing blockTime for transaction ${tx.signature}`);
   }
 
-  return new Date(blockTime * 1000).toISOString();
+  return Number(blockTime);
+}
+
+function txTimeIso(tx) {
+  return new Date(txBlockTime(tx) * 1000).toISOString();
+}
+
+// ---- 6-flow. Airdrop flow ledger (lifetime in / out per owner) ----
+//
+// Used by the Airdrop section. Per owner wallet, all token accounts summed:
+//   inRaw / outRaw  total raw PUNCH received / sent (buys AND transfers)
+//   firstIn         time of the first balance increase ever seen
+//   txs             number of balance-changing transactions
+//
+// The ledger is split by block time so nothing is ever counted twice:
+//   - the live mint-wide scan counts transactions with blockTime  > flow.boundary
+//   - a one-off backfill counts transactions with blockTime      <= flow.boundary
+// A fresh install has boundary 0 and needs no backfill. An install that already
+// had scan progress when this feature arrived gets boundary = "now" once, and the
+// backfill fills in everything up to that moment. No holding-scan data is touched.
+
+state.flowLedger ||= {};
+state.ownerKind ||= {};
+
+if (!state.flow) {
+  const hadProgress = (state.punchHoldingScan?.pagesProcessed || 0) > 0;
+
+  state.flow = {
+    version: 1,
+    boundary: hadProgress ? Math.floor(Date.now() / 1000) : 0,
+    backfillDone: !hadProgress,
+    token: null,
+    pages: 0,
+    scannedThrough: null
+  };
+
+  save();
+
+  console.log(
+    "Airdrop flow ledger initialised.",
+    hadProgress ? "Backfill needed up to block time " + state.flow.boundary : "No backfill needed."
+  );
+}
+
+function applyFlow(wallet, before, after, iso) {
+  const f = state.flowLedger[wallet] ||= {
+    inRaw: 0,
+    outRaw: 0,
+    firstIn: null,
+    txs: 0
+  };
+
+  if (after > before) {
+    f.inRaw += after - before;
+    if (!f.firstIn || iso < f.firstIn) f.firstIn = iso;
+  } else {
+    f.outRaw += before - after;
+  }
+
+  f.txs++;
 }
 
 function txMeta(tx) {
@@ -672,6 +731,11 @@ async function runGlobalScan() {
           };
 
           applyBalanceChange(record, b, a, iso);
+
+          // Lifetime flow for the Airdrop section (newer than the backfill boundary only).
+          if (txBlockTime(tx) > state.flow.boundary) {
+            applyFlow(wallet, b, a, iso);
+          }
         }
       }
 
@@ -779,6 +843,134 @@ if (scanCaughtUpThisRun) {
     "Pages so far:", scan.pagesProcessed,
     "| transactions:", scan.transactionsProcessed
   );
+}
+
+// ---- 6a-2. One-off flow backfill (airdrop data for history before this feature) ----
+//
+// Same scan, same body, same cursor safety as the mint-wide scan. It only counts
+// transactions with blockTime <= flow.boundary, and stops once it is clearly past it.
+
+async function runFlowBackfill() {
+  const fb = state.flow;
+
+  if (fb.backfillDone) return;
+
+  let lastToken = fb.token;
+  let lastSlot = lastToken ? parseToken(lastToken) : null;
+  let pagesThisRun = 0;
+
+  while (!fb.backfillDone && timeLeft() > 60000) {
+    const response = await postScan(
+      scanBody(MINT, { time: launchSeconds }, fb.token)
+    );
+
+    if (response.error) {
+      throw new Error(JSON.stringify(response.error));
+    }
+
+    const transactions = response.data || [];
+
+    if (!Array.isArray(transactions)) {
+      throw new Error("Helius returned an unexpected scan data format");
+    }
+
+    let pastBoundary = false;
+    let counted = 0;
+
+    for (const tx of transactions) {
+      if (!tx.signature) continue;
+
+      const blockTime = txBlockTime(tx);
+
+      if (blockTime > fb.boundary + 300) pastBoundary = true;
+      if (blockTime > fb.boundary) continue;
+
+      const meta = txMeta(tx);
+      if (meta.err) continue;
+
+      const iso = new Date(blockTime * 1000).toISOString();
+      const before = getOwnerBalances(meta.preTokenBalances);
+      const after = getOwnerBalances(meta.postTokenBalances);
+
+      for (const wallet of new Set([
+        ...Object.keys(before),
+        ...Object.keys(after)
+      ])) {
+        if (EXCLUDE.has(wallet)) continue;
+
+        const b = before[wallet] || 0;
+        const a = after[wallet] || 0;
+
+        if (a === b) continue;
+
+        applyFlow(wallet, b, a, iso);
+      }
+
+      counted++;
+    }
+
+    fb.pages++;
+    pagesThisRun++;
+
+    const through = response.scan?.scannedThrough;
+    if (through?.blockTime) fb.scannedThrough = through.blockTime;
+
+    const nextToken = response.paginationToken || null;
+    const stoppedOn = response.scan?.stoppedOn;
+
+    console.log(
+      "Flow backfill page", fb.pages,
+      "| returned", transactions.length,
+      "| counted", counted,
+      "| scanned through",
+      through?.blockTime ? new Date(through.blockTime * 1000).toISOString() : "n/a",
+      "| credits", response.scan?.creditsCharged
+    );
+
+    if (pastBoundary) {
+      fb.backfillDone = true;
+      fb.token = null;
+      save();
+      break;
+    }
+
+    if (nextToken) {
+      const slot = parseToken(nextToken);
+
+      if (nextToken === lastToken) {
+        throw new Error(`Flow backfill returned the same pagination token twice: ${nextToken}`);
+      }
+
+      if (slot != null && lastSlot != null && slot < lastSlot) {
+        throw new Error(`Flow backfill cursor moved backwards: ${lastToken} -> ${nextToken}`);
+      }
+
+      lastToken = nextToken;
+      lastSlot = slot;
+      fb.token = nextToken;
+    } else {
+      if (stoppedOn !== "windowEnd") {
+        throw new Error(`Flow backfill ended without a token. stoppedOn=${stoppedOn}`);
+      }
+
+      fb.backfillDone = true;
+      fb.token = null;
+      save();
+      break;
+    }
+
+    if (pagesThisRun % SAVE_EVERY_PAGES === 0) save();
+  }
+
+  save();
+}
+
+// Hands-off for the mint-wide scan: only run the backfill once the live scan
+// has caught up, so tiers always get priority over airdrop data.
+if (scan.caughtUp && !scan.paginationToken) {
+  await runFlowBackfill();
+} else if (!state.flow.backfillDone) {
+  console.log("Flow backfill waits until the holding scan has caught up.");
 }
 
 // ---- 6b. Reconcile with the chain and repair single wallets ----
@@ -960,6 +1152,55 @@ if (scanCaughtUpThisRun) {
   console.log("Reconciliation:", JSON.stringify(reconcile));
 }
 
+// ---- 6c. Owner kind: normal wallet or program-owned (pool, curve, locker) ----
+//
+// An owner whose account is owned by the System Program is a normal wallet.
+// Anything else (AMM pool, bonding curve, vesting/locker PDA) is not eligible for
+// airdrops. Results are cached in state.ownerKind; "program" and "wallet" are kept,
+// "empty" (account not found) is re-checked on later runs.
+
+const SYSTEM_PROGRAM = "11111111111111111111111111111111";
+
+async function classifyOwners(wallets) {
+  const todo = wallets.filter(
+    wallet => !state.ownerKind[wallet] || state.ownerKind[wallet] === "empty"
+  );
+
+  for (let i = 0; i < todo.length; i += 100) {
+    if (timeLeft() < 30000) break;
+
+    const chunk = todo.slice(i, i + 100);
+
+    try {
+      const result = await rpc("getMultipleAccounts", [
+        chunk,
+        { encoding: "base64", dataSlice: { offset: 0, length: 0 } }
+      ]);
+
+      result.value.forEach((account, j) => {
+        state.ownerKind[chunk[j]] = account
+          ? (account.owner === SYSTEM_PROGRAM ? "wallet" : "program")
+          : "empty";
+      });
+    } catch (err) {
+      console.warn("Owner classification failed:", err.message);
+      break;
+    }
+  }
+
+  save();
+}
+
+await classifyOwners(holdersNow.map(([wallet]) => wallet));
+
+const kindCounts = { wallet: 0, program: 0, empty: 0, unknown: 0 };
+
+for (const [wallet] of holdersNow) {
+  kindCounts[state.ownerKind[wallet] || "unknown"]++;
+}
+
+console.log("Owner kinds:", JSON.stringify(kindCounts));
+
 // ---- 7. Market price ----
 
 const latestCandle = [...candles.entries()]
@@ -1018,6 +1259,14 @@ function getTier(firstHeld) {
 //                wallet holding, so the real time held is at least this long
 //   provisional  the history scan has not reached the present yet; the tier may change
 
+const flowComplete = Boolean(state.flow.backfillDone && scanCaughtUpThisRun);
+
+const flowProgress = state.flow.backfillDone
+  ? 1
+  : state.flow.scannedThrough
+    ? Math.max(0, Math.min(1, (state.flow.scannedThrough - launchSeconds) / Math.max(1, state.flow.boundary - launchSeconds)))
+    : 0;
+
 const holders = holdersNow.map(([wallet, rawBalance]) => {
   const trading = state.wallets[wallet] || {};
   const record = state.holdingHistory[wallet] || {};
@@ -1038,8 +1287,26 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
     status = "observed";
   }
 
+  // Airdrop data: lifetime in/out across every transfer and swap.
+  // flowOk means the ledger is complete AND adds up to the real balance.
+  const flow = state.flowLedger[wallet] || null;
+  const kind = state.ownerKind[wallet] || null;
+  const toTokens = rawAmount => Number((rawAmount / (10 ** decimals)).toFixed(decimals));
+
+  const flowOk = Boolean(
+    flowComplete &&
+    flow &&
+    flow.inRaw - flow.outRaw === rawBalance
+  );
+
   return {
     wallet,
+    isWallet: kind === "wallet" ? true : kind === "program" ? false : null,
+    totalIn: flow ? toTokens(flow.inRaw) : null,
+    totalOut: flow ? toTokens(flow.outRaw) : null,
+    firstIn: flow?.firstIn || null,
+    txCount: flow ? flow.txs : null,
+    flowOk,
     firstBuy: trading.first || null,
     firstHeld,
     holdingStatus: status,
@@ -1142,6 +1409,15 @@ fs.writeFileSync(
         pages: scan.pagesProcessed,
         transactions: scan.transactionsProcessed,
         reconcile
+      },
+
+      flow: {
+        complete: flowComplete,
+        backfillDone: state.flow.backfillDone,
+        progress: Number(flowProgress.toFixed(4)),
+        pages: state.flow.pages,
+        verifiedHolders: holders.filter(holder => holder.flowOk).length,
+        programOwnedHolders: kindCounts.program
       },
 
       tierCounts,
