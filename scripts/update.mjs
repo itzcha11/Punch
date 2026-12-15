@@ -1610,23 +1610,22 @@ const scanProgress = scan.caughtUp && !scan.paginationToken
     ? Math.max(0, Math.min(1, (scannedMs - launchMs) / (nowMs - launchMs)))
     : 0;
 
-const series = [...candles.keys()]
+const series = [...new Set([
+  ...candles.keys(),
+  ...Object.keys(state.hourly || {}).map(Number)
+])]
   .sort((a, b) => a - b)
   .map(ms => {
     const candle = candles.get(ms);
-    const volume = state.hourly[ms] || {
-      buys: 0,
-      sells: 0
-    };
-
+    const volume = state.hourly[ms] || { buys: 0, sells: 0 };
     return {
       t: new Date(ms).toISOString().slice(0, 19) + "Z",
       buys: Math.round(volume.buys),
       sells: Math.round(volume.sells),
-      o: Math.round(candle.o),
-      h: Math.round(candle.h),
-      l: Math.round(candle.l),
-      c: Math.round(candle.c)
+      o: candle ? Math.round(candle.o) : null,
+      h: candle ? Math.round(candle.h) : null,
+      l: candle ? Math.round(candle.l) : null,
+      c: candle ? Math.round(candle.c) : null
     };
   });
 
