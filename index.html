@@ -456,6 +456,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
           <button class="btn orange" type="button" id="adDraw" data-i18n="adDraw"></button>
           <button class="btn ghost" type="button" id="adCsv" data-i18n="adCsv"></button>
           <button class="btn ghost" type="button" id="adRecord" data-i18n="adRecord" hidden></button>
+          <button class="btn orange" type="button" id="adPublish" data-i18n="adPublish" hidden></button>
         </div>
         <div class="winners" id="adWinners" aria-live="polite"></div>
         <p class="note" data-i18n="adRecheck"></p>
@@ -554,7 +555,7 @@ adReset:"Reset to defaults",
 adPreview:"Preview",adSnapAt:d=>`Snapshot ${d} GMT. Balances change, so re-check winners before sending.`,
 adStep:["All holders","Balance at least the minimum","Not on the exclude list","Normal wallets","History verified on chain","Within the transaction limit","Sent out no more than the limit","Bought after the sniper window"],
 adTopPool:"Top pool",adLowPool:"Lower pool",adPicked:"Picked",
-adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",
+adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",adPublish:"Publish draw to website",
 adRecheck:"Not checked: one person with several wallets. Re-check balances right before sending. Any outgoing transfer counts as sending out, so moving tokens to a cold wallet disqualifies a holder.",
 adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Click a header to sort.",
 adPast:"Past airdrops",adPastHint:"Recorded draws from airdrops.json. These wallets are skipped in new draws.",adNoPast:"No recorded draws yet.",
@@ -618,7 +619,7 @@ adReset:"初期値に戻す",
 adPreview:"プレビュー",adSnapAt:d=>`スナップショット ${d} GMT。残高は変動するため、送付前に再確認してください。`,
 adStep:["全ホルダー","最小残高以上","除外リストにない","通常のウォレット","履歴をオンチェーンで確認済み","取引回数の上限内","送出が上限以内","スナイパー時間より後に購入"],
 adTopPool:"上位プール",adLowPool:"下位プール",adPicked:"当選",
-adDraw:"抽選する",adCsv:"CSVをダウンロード",adRecord:"抽選記録をダウンロード",
+adDraw:"抽選する",adCsv:"CSVをダウンロード",adRecord:"抽選記録をダウンロード",adPublish:"抽選結果をサイトに公開",
 adRecheck:"未確認：1人が複数のウォレットを持つケース。送付直前に残高を再確認してください。送出はすべて対象になるため、コールドウォレットへ移すと失格になります。",
 adCands:"候補者",adCandsHint:"条件を満たした全員です。見出しをクリックすると並べ替えできます。",
 adPast:"過去のエアドロップ",adPastHint:"airdrops.json に記録された抽選です。これらのウォレットは新しい抽選から除外されます。",adNoPast:"記録された抽選はまだありません。",
@@ -992,6 +993,7 @@ function renderFlow(){
 }
 
 /* airdrop picker */
+const AIRDROP_PUBLISH_URL=""; // Set this to the deployed Cloudflare Worker URL after deployment.
 const AD0={minBal:100000,maxSold:1,maxTx:40,sniper:300,topN:50,topH:24,lowerH:"",tz:9,pickTop:5,pickLow:5,seed:"punch-airdrop-1",exclude:"",walletsOnly:true,verifiedOnly:true};
 let AD=Object.assign({},AD0),ADDRAW=null,adShown=25,adSort={key:"balRank",dir:"asc"};
 try{const s=JSON.parse(localStorage.getItem("punch-airdrop")||"null");if(s&&typeof s==="object")AD=Object.assign({},AD0,s)}catch(e){}
@@ -1047,7 +1049,7 @@ function adCompute(){
 function adDraw(){
   const r=adCompute(),rng=mulberry32(xmur3(String(AD.seed))());
   const wt=pickN(r.top,n0(AD.pickTop),rng),wl=pickN(r.lower,n0(AD.pickLow),rng);
-  ADDRAW={at:new Date().toISOString(),top:wt,lower:wl,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
+  ADDRAW={at:new Date().toISOString(),snapshot:DATA.meta.updated,top:wt,lower:wl,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
   renderAirdropBody();
 }
 const ADCOLS=[["pool","cPool"],["balRank","cRank"],["wallet","thWallet"],["bal","thBal"],["first","cFirst"],["tx","cTx"],["in","cIn"],["outPct","cOutPct"]];
@@ -1061,12 +1063,30 @@ function adCsv(){
   r.cands.sort((a,b)=>a.pool===b.pool?a.h.balRank-b.h.balRank:(a.pool==="top"?-1:1)).forEach(c=>rows.push([c.pool,c.h.balRank,c.h.wallet,Math.round(c.h.balance),c.h.firstIn,c.h.txCount,Math.round(c.h.totalIn),Math.round(c.h.totalOut),(c.outPct/100).toFixed(4),ADDRAW?ADDRAW.set.has(c.h.wallet):false]));
   dl("punch-airdrop-candidates.csv",rows.map(x=>x.join(",")).join("\n"),"text/csv");
 }
-function adRecord(){
-  if(!ADDRAW)return;
+function adMakeRecord(){
+  if(!ADDRAW)return null;
   const c=Object.assign({},AD);delete c.exclude;
-  const rec={id:"draw-"+ADDRAW.at.slice(0,10)+"-"+String(AD.seed).replace(/[^\w-]+/g,"-"),label:"",date:ADDRAW.at,seed:String(AD.seed),snapshot:DATA.meta.updated,criteria:c,
+  return {id:"draw-"+ADDRAW.at.replace(/[^0-9]/g,"").slice(0,14)+"-"+String(AD.seed).replace(/[^\w-]+/g,"-"),label:"",date:ADDRAW.at,seed:String(AD.seed),snapshot:ADDRAW.snapshot||DATA.meta.updated,criteria:c,
     winners:ADDRAW.top.map(x=>({wallet:x.h.wallet,pool:"top",balRank:x.h.balRank})).concat(ADDRAW.lower.map(x=>({wallet:x.h.wallet,pool:"lower",balRank:x.h.balRank})))};
+}
+function adRecord(){
+  const rec=adMakeRecord();if(!rec)return;
   dl("airdrop-draw-record.json",JSON.stringify(rec,null,2),"application/json");
+}
+async function adPublish(){
+  const rec=adMakeRecord();if(!rec)return;
+  if(!AIRDROP_PUBLISH_URL){alert("Airdrop publishing is not configured yet. Deploy the worker and set AIRDROP_PUBLISH_URL in index.html.");return;}
+  const btn=$("adPublish"),old=btn.textContent;btn.disabled=true;btn.textContent="Publishing…";
+  try{
+    const res=await fetch(AIRDROP_PUBLISH_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({draw:rec})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error||"Publishing failed (HTTP "+res.status+")");
+    await loadAirdrops();
+    if(DATA)renderAirdropBody();
+    btn.textContent="Published ✓";
+    setTimeout(()=>{btn.textContent=old;},2500);
+  }catch(err){alert("Could not publish the draw: "+err.message);btn.textContent=old;}
+  finally{btn.disabled=false;}
 }
 function renderAirdropBody(){
   const fl=DATA.meta.flow,has=!!fl&&!DATA.meta.sample;
@@ -1081,6 +1101,7 @@ function renderAirdropBody(){
   $("adFunnel").innerHTML=r.steps.map(([l,n])=>`<li><i style="width:${n/max*100}%"></i><span>${esc(l)}</span><b class="num">${fmt(n)}</b></li>`).join("");
   $("adPools").innerHTML=`<div class="stat"><div class="k">${t("adTopPool")}</div><div class="v num">${fmt(r.top.length)}</div></div><div class="stat"><div class="k">${t("adLowPool")}</div><div class="v num">${fmt(r.lower.length)}</div></div>`;
   $("adRecord").hidden=!ADDRAW;
+  $("adPublish").hidden=!ADDRAW;
   const wl=$("adWinners");
   if(!ADDRAW)wl.innerHTML="";
   else{
@@ -1105,6 +1126,7 @@ $("adReset").addEventListener("click",()=>{AD=Object.assign({},AD0);try{localSto
 $("adDraw").addEventListener("click",()=>{if(DATA)adDraw()});
 $("adCsv").addEventListener("click",()=>{if(DATA)adCsv()});
 $("adRecord").addEventListener("click",adRecord);
+$("adPublish").addEventListener("click",adPublish);
 $("adMore").addEventListener("click",()=>{adShown+=25;renderAirdropBody()});
 $("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
   adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
