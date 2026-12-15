@@ -1160,11 +1160,15 @@ async function adPublish(){
     const res=await fetch(AIRDROP_PUBLISH_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({draw:rec})});
     const data=await res.json().catch(()=>({}));
     if(!res.ok)throw new Error(data.error||"Publishing failed (HTTP "+res.status+")");
-    await loadAirdrops();
-    if(!AIRDROPS||typeof AIRDROPS!=="object")AIRDROPS={excluded:[],draws:[]};
-    if(!Array.isArray(AIRDROPS.excluded))AIRDROPS.excluded=[];
-    if(!Array.isArray(AIRDROPS.draws))AIRDROPS.draws=[];
-    if(!AIRDROPS.draws.some(d=>d&&d.id===rec.id))AIRDROPS.draws.push(rec);
+    if(Array.isArray(data.draws)&&Array.isArray(data.excluded)){
+      AIRDROPS={excluded:data.excluded,draws:data.draws};
+    }else{
+      await loadAirdrops();
+      if(!AIRDROPS||typeof AIRDROPS!=="object")AIRDROPS={excluded:[],draws:[]};
+      if(!Array.isArray(AIRDROPS.excluded))AIRDROPS.excluded=[];
+      if(!Array.isArray(AIRDROPS.draws))AIRDROPS.draws=[];
+      if(!AIRDROPS.draws.some(d=>d&&d.id===rec.id))AIRDROPS.draws.push(rec);
+    }
     ADDRAW.saved=true;
     if(DATA)renderAirdropBody();
     btn.textContent="Saved ✓";
