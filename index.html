@@ -1162,7 +1162,6 @@ function adRecord(){
 let adConfirmResolve=null;
 function askAdConfirm({title,sub,message,confirmText="Confirm",danger=false}){
   const dlg=$("adConfirm");
-  const dlg=$("adConfirm");
   dlg.classList.toggle("is-danger",!!danger);
   dlg.querySelector(".ad-confirm-mark").textContent=danger?"!":"✓";
   $("adConfirmTitle").textContent=title;
