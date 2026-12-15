@@ -352,10 +352,20 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .past li{font:500 .82rem var(--mono);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .past li a{color:var(--ink)}
 .cands{margin-top:18px}
-.cands table{min-width:640px}
-.cands td,.cands th{padding:10px 14px}
+.cands table{min-width:760px}
+.cands td,.cands th{padding:10px 12px}
 .cands tr.pick td{background:var(--orange-soft)}
 .cands tbody tr{cursor:default}
+.ad-candidate-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0 12px}
+.ad-candidate-tools strong{font:700 .9rem var(--mono);color:var(--orange-deep)}
+.ad-candidate-tools input{width:min(320px,100%);min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 .84rem var(--sans)}
+.ad-include-check{width:17px;height:17px;accent-color:var(--orange);cursor:pointer}
+.ad-manually-excluded td{opacity:.48}
+.ad-th-label,.ad-th-i{font-size:.76rem;color:var(--muted)}
+.ad-th-label{white-space:nowrap}
+.sortb .ad-th-i{margin-left:3px}
+.ad-header-tooltip{position:fixed;z-index:1000;max-width:calc(100vw - 24px);padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 .78rem/1.5 var(--sans);box-shadow:0 12px 32px rgba(29,23,18,.18);pointer-events:none}
+.ad-header-tooltip[hidden]{display:none}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -490,9 +500,11 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
     </div>
     <div class="card cands">
       <h3 data-i18n="adCands"></h3><p class="hint" data-i18n="adCandsHint"></p>
+      <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0 Candidates</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
       <div class="board" style="box-shadow:none"><div class="scroll"><table>
         <thead><tr id="adHead"></tr></thead><tbody id="adRows"></tbody>
       </table></div></div>
+      <div class="ad-header-tooltip" id="adHeaderTooltip" role="tooltip" hidden></div>
       <button class="btn ghost more" id="adMore" type="button" hidden data-i18n="showMore"></button>
     </div>
     <div class="card" style="margin-top:18px">
@@ -602,7 +614,7 @@ adStep:["All holders","Balance at least the minimum","Not on the exclude list","
 adTopPool:"Top pool",adLowPool:"Lower pool",adPicked:"Picked",
 adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",adPublish:"Save results",adClear:"Clear results",
 adRecheck:"Not checked: one person with several wallets. Re-check balances right before sending. Any outgoing transfer counts as sending out, so moving tokens to a cold wallet disqualifies a holder.",
-adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Click a header to sort.",
+adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>`${fmt(n)} Candidates`,adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"The eligibility group: Top pool or Lower pool. Each pool has its own winner count.",adTipRank:"The wallet’s balance position across all holders. #1 has the largest PUNCH balance.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
 adPast:"Past airdrops",adPastHint:"Recorded draws from airdrops.json. These wallets are skipped in new draws.",adNoPast:"No recorded draws yet.",
 adWinTop:"Top",adWinLow:"Lower",adNoWinners:"Not enough candidates in a pool.",
 adBackfill:p=>`Airdrop data is still loading (${p}% complete). Pools may be incomplete until it finishes.`,
@@ -666,7 +678,7 @@ adStep:["全ホルダー","最小残高以上","除外リストにない","通�
 adTopPool:"上位プール",adLowPool:"下位プール",adPicked:"当選",
 adDraw:"抽選する",adCsv:"CSVをダウンロード",adRecord:"抽選記録をダウンロード",adPublish:"結果を保存",adClear:"結果をクリア",
 adRecheck:"未確認：1人が複数のウォレットを持つケース。送付直前に残高を再確認してください。送出はすべて対象になるため、コールドウォレットへ移すと失格になります。",
-adCands:"候補者",adCandsHint:"条件を満たした全員です。見出しをクリックすると並べ替えできます。",
+adCands:"候補者",adCandsHint:"条件を満たした候補者です。ウォレットや順位で検索し、チェックを外すと抽選対象から除外できます。見出しにカーソルを合わせると説明が表示されます。",adCandidateCount:n=>`${fmt(n)}人の候補者`,adSearchPh:"ウォレット、順位、プールを検索…",adInclude:"対象",adTipInclude:"チェックが入っているウォレットは抽選対象です。チェックを外すと手動で除外されます。検索は表の表示だけを絞り込みます。",adTipPool:"抽選対象のグループです。上位プールまたは下位プールに分かれ、それぞれ当選人数が設定されています。",adTipRank:"全ホルダーの残高順位です。#1がPUNCH残高最多です。",adTipWallet:"Solanaウォレットの公開アドレスです。行をクリックすると詳細を開きます。",adTipBal:"このスナップショット時点のPUNCH残高です。",adTipFirst:"このウォレットが初めてPUNCHを受け取った日時です（GMT）。",adTipTx:"このウォレットで記録された取引数です。",adTipIn:"このウォレットが受け取ったPUNCHの合計です。",adTipOut:"受け取ったPUNCHのうち送出した割合です。この条件では低いほど有利です。",
 adPast:"過去のエアドロップ",adPastHint:"airdrops.json に記録された抽選です。これらのウォレットは新しい抽選から除外されます。",adNoPast:"記録された抽選はまだありません。",
 adWinTop:"上位",adWinLow:"下位",adNoWinners:"プールの候補者が足りません。",
 adBackfill:p=>`エアドロップのデータを読み込み中です（${p}%完了）。完了するまでプールが不完全な場合があります。`,
@@ -1040,7 +1052,7 @@ function renderFlow(){
 /* airdrop picker */
 const AIRDROP_PUBLISH_URL="https://punch-airdrop-publisher.brandimoore112.workers.dev";
 const AD0={minBal:100000,maxSold:1,maxTx:40,sniper:300,topN:50,topH:24,lowerH:"",tz:9,pickTop:5,pickLow:5,seed:"punch-airdrop-1",exclude:"",walletsOnly:true,verifiedOnly:true};
-let AD=Object.assign({},AD0),ADDRAW=null,adShown=25,adSort={key:"balRank",dir:"asc"};
+let AD=Object.assign({},AD0),ADDRAW=null,adShown=25,adSort={key:"balRank",dir:"asc"},adCandidateSearch="",adManualExcluded=new Set();
 try{const s=JSON.parse(localStorage.getItem("punch-airdrop")||"null");if(s&&typeof s==="object")AD=Object.assign({},AD0,s)}catch(e){}
 const AD_NUM=["minBal","maxSold","maxTx","sniper","topN","topH","lowerH","tz","pickTop","pickLow"];
 const AD_TXT=["seed","exclude"],AD_CHK=["walletsOnly","verifiedOnly"];
@@ -1099,11 +1111,11 @@ function adDraw(){
   $("ad_seed").value=AD.seed;
   try{localStorage.setItem("punch-airdrop",JSON.stringify(AD))}catch(e){}
   const r=adCompute(),rng=mulberry32(xmur3(String(AD.seed))());
-  const wt=pickN(r.top,n0(AD.pickTop),rng),wl=pickN(r.lower,n0(AD.pickLow),rng);
+  const wt=pickN(r.top.filter(c=>!adManualExcluded.has(c.h.wallet)),n0(AD.pickTop),rng),wl=pickN(r.lower.filter(c=>!adManualExcluded.has(c.h.wallet)),n0(AD.pickLow),rng);
   ADDRAW={at:new Date().toISOString(),snapshot:DATA.meta.updated,top:wt,lower:wl,saved:false,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
   renderAirdropBody();
 }
-const ADCOLS=[["pool","cPool"],["balRank","cRank"],["wallet","thWallet"],["bal","thBal"],["first","cFirst"],["tx","cTx"],["in","cIn"],["outPct","cOutPct"]];
+const ADCOLS=[["pool","cPool","adTipPool"],["balRank","cRank","adTipRank"],["wallet","thWallet","adTipWallet"],["bal","thBal","adTipBal"],["first","cFirst","adTipFirst"],["tx","cTx","adTipTx"],["in","cIn","adTipIn"],["outPct","cOutPct","adTipOut"]];
 const ADV={pool:c=>c.pool==="top"?0:1,balRank:c=>c.h.balRank,wallet:c=>c.h.wallet,bal:c=>Number(c.h.balance)||0,first:c=>c.first,tx:c=>c.h.txCount,in:c=>c.h.totalIn,outPct:c=>c.outPct};
 function dl(name,text,type){
   const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type}));
@@ -1200,28 +1212,40 @@ function renderAirdropBody(){
     if((ADDRAW.top.length<n0(AD.pickTop)||ADDRAW.lower.length<n0(AD.pickLow))&&(ADDRAW.top.length||ADDRAW.lower.length))wl.insertAdjacentHTML("beforeend",`<div class="note">${t("adNoWinners")}</div>`);
   }
   // candidates table
-  $("adHead").innerHTML=ADCOLS.map(([k,l])=>{const on=adSort.key===k;
-    return `<th class="${["bal","tx","in","outPct","balRank"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="th"><button class="sortb" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button></div></th>`}).join("");
+  $("adHead").innerHTML=`<th><span class="ad-th-label" data-tip="${esc(t("adTipInclude"))}">${t("adInclude")} <span aria-hidden="true">ⓘ</span></span></th>`+ADCOLS.map(([k,l,tip])=>{const on=adSort.key===k;
+    return `<th class="${["bal","tx","in","outPct","balRank"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="th"><button class="sortb" type="button" data-adsort="${k}" data-tip="${esc(t(tip))}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span> <span class="ad-th-i" aria-hidden="true">ⓘ</span></button></div></th>`}).join("");
   const f=ADV[adSort.key],d=adSort.dir==="asc"?1:-1;
   const sorted=r.cands.slice().sort((a,b)=>{const x=f(a),y=f(b),c=typeof x==="string"?x.localeCompare(y):(x-y);return c?c*d:a.h.balRank-b.h.balRank});
-  $("adRows").innerHTML=sorted.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""}" data-wallet="${esc(c.h.wallet)}"><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">${c.h.balRank}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="8" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
-  $("adMore").hidden=sorted.length<=adShown;
+  const q=adCandidateSearch.trim().toLowerCase();
+  const available=sorted.filter(c=>!adManualExcluded.has(c.h.wallet));
+  const visible=sorted.filter(c=>{if(!q)return true;return [c.h.wallet,String(c.h.balRank),String(c.pool),c.pool==="top"?t("adWinTop"):t("adWinLow")].join(" ").toLowerCase().includes(q)});
+  $("adCandidateCount").textContent=t("adCandidateCount")(available.length);
+  $("adRows").innerHTML=visible.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""} ${adManualExcluded.has(c.h.wallet)?"ad-manually-excluded":""}" data-wallet="${esc(c.h.wallet)}"><td><input class="ad-include-check" type="checkbox" data-adinclude="${esc(c.h.wallet)}" ${adManualExcluded.has(c.h.wallet)?"":"checked"} aria-label="${esc(t("adInclude")+" "+c.h.wallet)}"></td><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">#${c.h.balRank}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
+  $("adMore").hidden=visible.length<=adShown;
   // past draws
   const draws=(AIRDROPS?.draws||[]).slice().reverse();
   $("adPastList").innerHTML=draws.length?draws.map(d=>`<details><summary>${esc(d.label||d.id||"")} · ${esc(String(d.date||"").slice(0,10))} · ${(d.winners||[]).length}</summary><ul>${(d.winners||[]).map(w=>`<li><span class="pp">${esc(w.pool||"")}</span><a href="https://solscan.io/account/${esc(w.wallet)}" target="_blank" rel="noopener">${esc(w.wallet)}</a></li>`).join("")}</ul></details>`).join(""):`<div class="note" style="margin:0">${t("adNoPast")}</div>`;
 }
 function renderAirdrop(){fillForm();renderAirdropBody()}
 $("adForm").addEventListener("input",()=>{readForm();ADDRAW=null;adShown=25;if(DATA)renderAirdropBody()});
-$("adReset").addEventListener("click",()=>{AD=Object.assign({},AD0);try{localStorage.removeItem("punch-airdrop")}catch(e){}ADDRAW=null;fillForm();if(DATA)renderAirdropBody()});
+$("adReset").addEventListener("click",()=>{AD=Object.assign({},AD0);adManualExcluded.clear();adCandidateSearch="";$("adCandidateSearch").value="";try{localStorage.removeItem("punch-airdrop")}catch(e){}ADDRAW=null;fillForm();if(DATA)renderAirdropBody()});
 $("adDraw").addEventListener("click",()=>{if(DATA)adDraw()});
 $("adCsv").addEventListener("click",()=>{if(DATA)adCsv()});
 $("adRecord").addEventListener("click",adRecord);
 $("adPublish").addEventListener("click",adPublish);
 $("adClear").addEventListener("click",async()=>{if(!ADDRAW||!ADDRAW.saved)return;const approved=await askAdConfirm({title:"Clear these results?",sub:"This only changes what is displayed on this page.",message:"Only clear results if you want to select different wallets for another airdrop, or simply hide the current results. The saved wallets will still remain excluded from future airdrops.",confirmText:"Clear results",danger:true});if(!approved)return;ADDRAW=null;adShown=25;if(DATA)renderAirdropBody();});
 $("adMore").addEventListener("click",()=>{adShown+=25;renderAirdropBody()});
+$("adCandidateSearch").addEventListener("input",e=>{adCandidateSearch=e.target.value;adShown=25;if(DATA)renderAirdropBody()});
+$("adRows").addEventListener("change",e=>{const cb=e.target.closest("[data-adinclude]");if(!cb)return;const w=cb.dataset.adinclude;if(cb.checked)adManualExcluded.delete(w);else adManualExcluded.add(w);if(DATA)renderAirdropBody()});
 $("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
   adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
-const adOpen=e=>{const r=e.target.closest("[data-wallet]");if(r&&DATA)openSheet(r.dataset.wallet)};
+const adHeaderTip=$("adHeaderTooltip");
+function showAdHeaderTip(el){if(!el||!el.dataset.tip)return;adHeaderTip.textContent=el.dataset.tip;adHeaderTip.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(300,window.innerWidth-24);let left=Math.max(12,Math.min(r.left,window.innerWidth-w-12));let top=r.bottom+8;if(top+adHeaderTip.offsetHeight>window.innerHeight-12)top=Math.max(12,r.top-adHeaderTip.offsetHeight-8);adHeaderTip.style.width=w+"px";adHeaderTip.style.left=left+"px";adHeaderTip.style.top=top+"px"}
+$("adHead").addEventListener("mouseover",e=>showAdHeaderTip(e.target.closest("[data-tip]")));
+$("adHead").addEventListener("mouseout",e=>{if(e.target.closest("[data-tip]")&&!e.relatedTarget?.closest?.("[data-tip]"))adHeaderTip.hidden=true});
+$("adHead").addEventListener("focusin",e=>showAdHeaderTip(e.target.closest("[data-tip]")));
+$("adHead").addEventListener("focusout",()=>{adHeaderTip.hidden=true});
+const adOpen=e=>{if(e.target.closest("[data-adinclude]"))return;const r=e.target.closest("[data-wallet]");if(r&&DATA)openSheet(r.dataset.wallet)};
 $("adWinners").addEventListener("click",adOpen);
 $("adRows").addEventListener("click",adOpen);
 $("adWinners").addEventListener("keydown",e=>{if(e.key==="Enter"){adOpen(e)}});
