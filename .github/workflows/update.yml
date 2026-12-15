@@ -27,7 +27,7 @@ jobs:
       - run: node scripts/update.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
-          SOLSCAN_API_KEY: ${{ secrets.SOLSCAN_API_KEY }}
+          NOVICHECK_API_KEY: ${{ secrets.NOVICHECK_API_KEY }}
           EXCLUDE_WALLETS: ${{ vars.EXCLUDE_WALLETS }}
 
       - name: Commit data
