@@ -366,13 +366,13 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .sortb .ad-th-i{margin-left:3px}
 .ad-header-tooltip{display:none}
 .cands th{vertical-align:top;min-width:118px;white-space:normal;letter-spacing:0;text-transform:none;padding:13px 12px;background:#f8f3ec}
-.cands th:first-child{min-width:105px}.cands th:nth-child(2){min-width:170px}.cands th:nth-child(4){min-width:185px}
+.cands th:first-child{min-width:105px}.cands th:nth-child(2){min-width:170px}.cands th:nth-child(5){min-width:185px}
 .ad-th-copy{display:grid;gap:7px;min-width:0}
 .ad-th-title{display:flex;align-items:center;gap:5px;font:700 .76rem/1.25 var(--sans);letter-spacing:.035em;text-transform:uppercase;color:var(--ink);border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .ad-th-title .arr{font-size:.85rem;color:var(--orange-deep)}
 .ad-th-help{display:block;font:400 .72rem/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);max-width:220px}
 .ad-candidate-tools strong{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;background:var(--orange-soft);font:700 .88rem var(--sans);color:var(--orange-deep)}
-.ad-candidate-tools strong::after{content:"eligible";font:500 .75rem var(--sans);color:var(--muted)}
+
 .ad-confirm .sh-head{padding:24px 64px 24px 24px;align-items:center;background:linear-gradient(135deg,#fff0e4 0%,#fffaf5 62%,#fff 100%);border-bottom:1px solid var(--line)}
 .ad-confirm-mark{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:16px;background:var(--orange);color:#fff;font:800 1.5rem var(--display);box-shadow:0 7px 18px rgba(242,106,33,.22)}
 .ad-confirm .sh-id{display:grid;gap:4px}.ad-confirm-kicker{font:700 .68rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--orange-deep)}
@@ -637,7 +637,7 @@ adStep:["All holders","Balance at least the minimum","Not on the exclude list","
 adTopPool:"Top pool",adLowPool:"Lower pool",adPicked:"Picked",
 adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",adPublish:"Save results",adClear:"Clear results",
 adRecheck:"Not checked: one person with several wallets. Re-check balances right before sending. Any outgoing transfer counts as sending out, so moving tokens to a cold wallet disqualifies a holder.",
-adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>fmt(n),adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"Top pool: wallets ranked inside your top-rank cutoff and meeting the top-pool holding-time rule. Lower pool: other eligible wallets outside that rank cutoff that meet the lower-pool holding-time rule.",adTipRank:"The wallet’s position among all holders by the dollar value of its PUNCH balance. #1 is the highest-value holder.",adTipValue:"Estimated USD value of this wallet’s current PUNCH balance, using the snapshot price.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
+adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>`${fmt(n)} eligible`,adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"Top pool = wallets ranked #1 up to your Top pool rank limit, who first received PUNCH within the Top pool time limit. Lower pool = wallets ranked below that limit, who first received PUNCH before the Lower pool deadline.",adTipRank:"The wallet’s position among all holders by the dollar value of its PUNCH balance. #1 is the highest-value holder.",adTipValue:"Estimated USD value of this wallet’s current PUNCH balance, using the snapshot price.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
 adPast:"Past airdrops",adPastHint:"Recorded draws from airdrops.json. These wallets are skipped in new draws.",adNoPast:"No recorded draws yet.",
 adWinTop:"Top pool",adWinLow:"Lower pool",adNoWinners:"Not enough candidates in a pool.",
 adBackfill:p=>`Airdrop data is still loading (${p}% complete). Pools may be incomplete until it finishes.`,
@@ -701,9 +701,9 @@ adStep:["全ホルダー","最小残高以上","除外リストにない","通�
 adTopPool:"上位プール",adLowPool:"下位プール",adPicked:"当選",
 adDraw:"抽選する",adCsv:"CSVをダウンロード",adRecord:"抽選記録をダウンロード",adPublish:"結果を保存",adClear:"結果をクリア",
 adRecheck:"未確認：1人が複数のウォレットを持つケース。送付直前に残高を再確認してください。送出はすべて対象になるため、コールドウォレットへ移すと失格になります。",
-adCands:"候補者",adCandsHint:"条件を満たした候補者です。ウォレットや順位で検索し、チェックを外すと抽選対象から除外できます。見出しにカーソルを合わせると説明が表示されます。",adCandidateCount:n=>`${fmt(n)}人の候補者`,adSearchPh:"ウォレット、順位、プールを検索…",adInclude:"対象",adTipInclude:"チェックが入っているウォレットは抽選対象です。チェックを外すと手動で除外されます。検索は表の表示だけを絞り込みます。",adTipPool:"抽選対象のグループです。上位プールまたは下位プールに分かれ、それぞれ当選人数が設定されています。",adTipRank:"PUNCH残高の米ドル換算額による全ホルダー内の順位です。#1が最も価値の高いホルダーです。",adTipValue:"スナップショット価格に基づく、このウォレットのPUNCH残高の推定米ドル価値です。",adTipWallet:"Solanaウォレットの公開アドレスです。行をクリックすると詳細を開きます。",adTipBal:"このスナップショット時点のPUNCH残高です。",adTipFirst:"このウォレットが初めてPUNCHを受け取った日時です（GMT）。",adTipTx:"このウォレットで記録された取引数です。",adTipIn:"このウォレットが受け取ったPUNCHの合計です。",adTipOut:"受け取ったPUNCHのうち送出した割合です。この条件では低いほど有利です。",
+adCands:"候補者",adCandsHint:"条件を満たした候補者です。ウォレットや順位で検索し、チェックを外すと抽選対象から除外できます。見出しにカーソルを合わせると説明が表示されます。",adCandidateCount:n=>`${fmt(n)}件が対象`,adSearchPh:"ウォレット、順位、プールを検索…",adInclude:"対象",adTipInclude:"チェックが入っているウォレットは抽選対象です。チェックを外すと手動で除外されます。検索は表の表示だけを絞り込みます。",adTipPool:"上位プールは、設定した順位上限内で、上位プールの時間条件を満たすウォレットです。下位プールは、その順位上限より下で、下位プールの期限までにPUNCHを受け取った対象ウォレットです。",adTipRank:"PUNCH残高の米ドル換算額による全ホルダー内の順位です。#1が最も価値の高いホルダーです。",adTipValue:"スナップショット価格に基づく、このウォレットのPUNCH残高の推定米ドル価値です。",adTipWallet:"Solanaウォレットの公開アドレスです。行をクリックすると詳細を開きます。",adTipBal:"このスナップショット時点のPUNCH残高です。",adTipFirst:"このウォレットが初めてPUNCHを受け取った日時です（GMT）。",adTipTx:"このウォレットで記録された取引数です。",adTipIn:"このウォレットが受け取ったPUNCHの合計です。",adTipOut:"受け取ったPUNCHのうち送出した割合です。この条件では低いほど有利です。",
 adPast:"過去のエアドロップ",adPastHint:"airdrops.json に記録された抽選です。これらのウォレットは新しい抽選から除外されます。",adNoPast:"記録された抽選はまだありません。",
-adWinTop:"上位",adWinLow:"下位",adNoWinners:"プールの候補者が足りません。",
+adWinTop:"上位プール",adWinLow:"下位プール",adNoWinners:"プールの候補者が足りません。",
 adBackfill:p=>`エアドロップのデータを読み込み中です（${p}%完了）。完了するまでプールが不完全な場合があります。`,
 adNoData:"このスナップショットにはエアドロップのデータがまだありません。",
 adVerified:(n,m)=>`${m}ウォレット中${n}件がエアドロップ用に確認済み`,
