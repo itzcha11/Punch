@@ -356,7 +356,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .past ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .past li{font:500 .82rem var(--mono);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .past li a{color:var(--ink)}
-.ad-section-tools{display:flex;align-items:center;gap:12px}.ad-card-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.ad-card-title h3{margin:0}
+.ad-heading-title{display:flex;align-items:center;gap:12px;min-width:0}.ad-heading-title h2{margin:0}.ad-heading .sub{margin-top:10px}
 .help-icon{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #f0dfcf;border-radius:50%;background:#fff8f1;color:var(--orange-deep);font:800 .95rem var(--sans);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
 .help-icon:hover{transform:translateY(-2px);background:var(--orange-soft);box-shadow:0 5px 14px rgba(212,82,12,.12)}
 .help-dialog{width:min(720px,calc(100vw - 24px))}
@@ -495,7 +495,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
   </section>
 
   <section id="airdrop" class="block rv">
-    <div class="sec-head"><div><h2 data-i18n="adH"></h2><p class="sub" data-i18n="adSub"></p></div><div class="ad-section-tools"><button class="help-icon" type="button" data-help="airdrop" aria-label="Airdrop guide" title="How the airdrop picker works">i</button><span class="pill" id="adPill" hidden></span></div></div>
+    <div class="sec-head"><div class="ad-heading"><div class="ad-heading-title"><h2 data-i18n="adH"></h2><button class="help-icon" type="button" data-help="airdrop" aria-label="Airdrop guide" title="How the airdrop picker works">i</button></div><p class="sub" data-i18n="adSub"></p></div><span class="pill" id="adPill" hidden></span></div>
     <div class="banner" id="adBanner" hidden></div>
     <div class="adgrid">
       <div class="card">
@@ -537,8 +537,8 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
         <p class="note" data-i18n="adRecheck"></p>
       </div>
     </div>
+    <div class="sec-head"><div class="ad-heading-title"><h2 data-i18n="adCands"></h2><button class="help-icon" type="button" data-help="candidates" aria-label="Candidate guide" title="What the candidate list means">i</button></div></div>
     <div class="card cands">
-      <div class="ad-card-title"><h3 data-i18n="adCands"></h3><button class="help-icon" type="button" data-help="candidates" aria-label="Candidate guide" title="What the candidate list means">i</button></div>
       <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
       <div class="board" style="box-shadow:none"><div class="scroll"><table>
         <thead><tr id="adHead"></tr></thead><tbody id="adRows"></tbody>
