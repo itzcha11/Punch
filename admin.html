@@ -431,12 +431,14 @@ body:not(.admin-authenticated) .wrap{visibility:hidden}
 .admin-gate-card h1{font:800 2rem/1.1 var(--display);margin:0 0 10px}
 .admin-gate-card p{color:var(--muted);margin:0 0 20px}
 .admin-gate-status{min-height:24px;margin-top:14px;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
-.admin-session{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 16px;color:var(--muted);font-size:.8rem}
+.admin-session{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:48px;margin:18px 0 14px;padding-top:4px;color:var(--muted);font-size:.8rem}
 .admin-session code{font:500 .72rem var(--mono)}
-.admin-session .btn.disconnect{background:#d9473f;color:#fff;border:0;padding:10px 17px;box-shadow:0 2px 8px rgba(217,71,63,.16);animation:disconnectPulse 4.5s ease-in-out infinite}
-.admin-session .btn.disconnect:hover{background:#c83b34;box-shadow:0 4px 14px rgba(217,71,63,.24)}
-@keyframes disconnectPulse{0%,82%,100%{box-shadow:0 2px 8px rgba(217,71,63,.16)}90%{box-shadow:0 0 0 4px rgba(217,71,63,.14),0 3px 12px rgba(217,71,63,.22)}}
-@media(max-width:640px){.admin-gate-card{padding:24px}.admin-session{flex-wrap:wrap}}
+.admin-session .btn.disconnect{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 18px;border:1px solid rgba(217,71,63,.18);border-radius:999px;background:linear-gradient(180deg,#f36b64 0%,#df514b 100%);color:#fff;font:600 .82rem var(--sans);letter-spacing:.01em;box-shadow:0 3px 10px rgba(217,71,63,.13),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .2s ease,box-shadow .25s ease,filter .2s ease;animation:disconnectPulse 5s ease-in-out infinite}
+.admin-session .btn.disconnect::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(255,255,255,.16)}
+.admin-session .btn.disconnect:hover{filter:brightness(.97);transform:translateY(-1px);box-shadow:0 6px 16px rgba(217,71,63,.2),inset 0 1px 0 rgba(255,255,255,.2)}
+.admin-session .btn.disconnect:active{transform:translateY(0) scale(.98)}
+@keyframes disconnectPulse{0%,84%,100%{box-shadow:0 3px 10px rgba(217,71,63,.13),inset 0 1px 0 rgba(255,255,255,.2)}91%{box-shadow:0 0 0 4px rgba(217,71,63,.08),0 5px 14px rgba(217,71,63,.18),inset 0 1px 0 rgba(255,255,255,.2)}}
+@media(max-width:640px){.admin-gate-card{padding:24px}.admin-session{flex-wrap:wrap;justify-content:flex-end;margin-top:16px}.admin-session>span{max-width:100%;overflow-wrap:anywhere;text-align:right}.admin-session .btn.disconnect{min-height:38px;padding:8px 15px}}
 </style>
 </head><body>
 
