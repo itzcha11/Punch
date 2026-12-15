@@ -1,5 +1,80 @@
 {
   "note": "Record of airdrop draws. Append each draw record (from the 'Download draw record' button) to the draws array and commit. Wallets listed here are skipped by new draws.",
   "excluded": [],
-  "draws": []
+  "draws": [
+    {
+      "id": "draw-20261215131810-punch-5eb0cedcddb30165",
+      "label": "",
+      "date": "2026-12-15T13:18:10.036Z",
+      "seed": "punch-5eb0cedcddb30165",
+      "snapshot": "2026-12-15T12:49:26Z",
+      "criteria": {
+        "minBal": 100000,
+        "maxSold": 1,
+        "maxTx": 40,
+        "sniper": 300,
+        "topN": 50,
+        "topH": 24,
+        "lowerH": "",
+        "tz": 9,
+        "pickTop": 5,
+        "pickLow": 5,
+        "seed": "punch-5eb0cedcddb30165",
+        "walletsOnly": true,
+        "verifiedOnly": true
+      },
+      "winners": [
+        {
+          "wallet": "6YNhZ4mZm1cwuzwGzA4qHi88qJzgT18Z1vJtqtcRyppC",
+          "pool": "top",
+          "balRank": 20
+        },
+        {
+          "wallet": "oetDdZLoXR5V64Z4EcNqawVFuf5q9fPb5DfZniwMVMT",
+          "pool": "top",
+          "balRank": 12
+        },
+        {
+          "wallet": "4pZ5Qw2gq2Vf62E47XZDE3wNLYbFKSpVQZk5ZmYW5CgQ",
+          "pool": "top",
+          "balRank": 37
+        },
+        {
+          "wallet": "G35rcSqcLVKeKQ7iMasSZFaXAAf3Lw7YiXYgZfjTzaw2",
+          "pool": "top",
+          "balRank": 24
+        },
+        {
+          "wallet": "HJzZX76qNU6udHFvwFy6Ai7kfcHKANVGYVHb9N1o7FX",
+          "pool": "top",
+          "balRank": 35
+        },
+        {
+          "wallet": "6kxysvL9cAXLtfHBKZPqSq1C85RsQHsmSdWxaoSQQhzG",
+          "pool": "lower",
+          "balRank": 72
+        },
+        {
+          "wallet": "5Fe2bTX1QufykmqtrC8Q3ApriDux5Qr6qZ9cgA7cGwm8",
+          "pool": "lower",
+          "balRank": 407
+        },
+        {
+          "wallet": "33zdNtc9NcA2GZtuRTvGSc8XxaABedRDrny31fGkDpWF",
+          "pool": "lower",
+          "balRank": 189
+        },
+        {
+          "wallet": "Ed2VMaKeJU5B1X3TsnMwiascvbZkMqYd6C8r9Jowb4dk",
+          "pool": "lower",
+          "balRank": 124
+        },
+        {
+          "wallet": "D31ooGQ4snUfpvULo23w8ywDDQnSQuCWpJpcj5T3hNZg",
+          "pool": "lower",
+          "balRank": 114
+        }
+      ]
+    }
+  ]
 }
