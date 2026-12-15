@@ -420,6 +420,9 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Airdrop management is hosted on its own authenticated page. */
+#airdrop{display:none!important}
 </style>
 </head><body>
 
@@ -429,7 +432,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
     <nav class="main" aria-label="Sections">
       <a href="#tiers" data-i18n="navTiers"></a>
       <a href="#board" data-i18n="navBoard"></a>
-      <a href="#airdrop" data-i18n="navAirdrop"></a>
+      <a href="admin.html" data-i18n="navAirdrop"></a>
       <a href="#flow" data-i18n="navMarket"></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
