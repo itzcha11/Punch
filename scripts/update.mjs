@@ -177,6 +177,8 @@ state.wallets ||= {};
 state.hourly ||= {};
 state.holdingHistory ||= {};
 state.firstObserved ||= {};
+state.tradeHistorySeen ||= {};
+state.tradeHistoryScan ||= { before: null, done: false };
 
 const save = () => {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state));
@@ -285,6 +287,31 @@ try {
 
 // ---- 4. Existing swap tracking (unchanged) ----
 
+function recordTradeEvent(wallet, net, ms, signature) {
+  if (!wallet || !signature || state.tradeHistorySeen[signature]) return;
+  state.tradeHistorySeen[signature] = true;
+  const trading = state.wallets[wallet] ||= { first: null, bought: 0, sold: 0, buys: 0, sells: 0 };
+  const candle = candles.get(Math.floor(ms / HOUR) * HOUR);
+  const unitPriceUsd = Number.isFinite(candle?.c) && supply > 0 ? candle.c / supply : null;
+  const tokens = Math.abs(net);
+  if (net > 0) {
+    trading.buyTokens = (trading.buyTokens || 0) + tokens;
+    if (unitPriceUsd !== null) {
+      trading.pricedBuyTokens = (trading.pricedBuyTokens || 0) + tokens;
+      trading.buyCostUsd = (trading.buyCostUsd || 0) + tokens * unitPriceUsd;
+    }
+  } else {
+    trading.sellEvents ||= [];
+    trading.sellEvents.push({
+      at: new Date(ms).toISOString(), tokens, unitPriceUsd,
+      valueUsd: unitPriceUsd === null ? null : tokens * unitPriceUsd,
+      signature
+    });
+    trading.sellEvents.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    trading.sellEvents = trading.sellEvents.slice(0, 20);
+  }
+}
+
 function applyTx(tx) {
   const trader = tx.feePayer;
 
@@ -316,6 +343,8 @@ function applyTx(tx) {
     buys: 0,
     sells: 0
   };
+
+  recordTradeEvent(trader, net, ms, tx.signature);
 
   const hour = state.hourly[Math.floor(ms / HOUR) * HOUR] ||= {
     buys: 0,
@@ -400,6 +429,44 @@ async function walk(before, stopSig, label) {
 
   return { newest, last, done };
 }
+
+// One-time replay of swap history to build approximate buy cost and timestamped
+// sell records. Hourly candle closes provide estimates, not exact execution prices.
+async function backfillTradeHistory() {
+  const scan = state.tradeHistoryScan ||= { before: null, done: false };
+  if (scan.done) return;
+  let pages = 0;
+  while (!scan.done) {
+    const url = API + "/addresses/" + MINT + "/transactions?api-key=" + KEY + "&type=SWAP&limit=100" +
+      (scan.before ? "&before=" + scan.before : "");
+    const page = await getJson(url);
+    if (!page.length) {
+      scan.done = true;
+      save();
+      break;
+    }
+    let hitLaunch = false;
+    for (const tx of page) {
+      if (tx.timestamp * 1000 < launchMs - HOUR) { hitLaunch = true; break; }
+      const trader = tx.feePayer;
+      if (!trader || EXCLUDE.has(trader)) continue;
+      let net = 0;
+      for (const transfer of tx.tokenTransfers || []) {
+        if (transfer.mint !== MINT) continue;
+        if (transfer.toUserAccount === trader) net += transfer.tokenAmount;
+        if (transfer.fromUserAccount === trader) net -= transfer.tokenAmount;
+      }
+      if (net) recordTradeEvent(trader, net, tx.timestamp * 1000, tx.signature);
+    }
+    scan.before = page[page.length - 1].signature;
+    pages++;
+    if (hitLaunch || page.length < 100) scan.done = true;
+    save();
+    if (pages % 10 === 0) console.log("Trade history backfill pages:", pages, "| complete:", scan.done);
+  }
+  console.log("Trade history backfill complete:", scan.done);
+}
+await backfillTradeHistory();
 
 if (state.newestSig) {
   const result = await walk(null, state.newestSig, "forward");
@@ -1488,9 +1555,19 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
     historyScanned: scanCaughtUpThisRun,
     tier: getTier(firstHeld),
     tierProvisional: status === "provisional",
+    profitMultiple: (
+      Number(trading.pricedBuyTokens) > 0 &&
+      Number(trading.buyCostUsd) > 0 &&
+      Number.isFinite(priceUsd) &&
+      priceUsd > trading.buyCostUsd / trading.pricedBuyTokens
+    ) ? Number((priceUsd / (trading.buyCostUsd / trading.pricedBuyTokens)).toFixed(2)) : null,
 
     bought: Math.round(trading.bought || 0),
     sold: Math.round(trading.sold || 0),
+    buyTokens: Number(trading.buyTokens) || 0,
+    buyCostUsd: Number(trading.buyCostUsd) || 0,
+    pricedBuyTokens: Number(trading.pricedBuyTokens) || 0,
+    sellEvents: Array.isArray(trading.sellEvents) ? trading.sellEvents : [],
 
     balance: Number((rawBalance / (10 ** decimals)).toFixed(decimals)),
 
