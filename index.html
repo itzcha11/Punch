@@ -364,8 +364,29 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .ad-th-label,.ad-th-i{font-size:.76rem;color:var(--muted)}
 .ad-th-label{white-space:nowrap}
 .sortb .ad-th-i{margin-left:3px}
-.ad-header-tooltip{position:fixed;z-index:1000;max-width:calc(100vw - 24px);padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:500 .78rem/1.5 var(--sans);box-shadow:0 12px 32px rgba(29,23,18,.18);pointer-events:none}
-.ad-header-tooltip[hidden]{display:none}
+.ad-header-tooltip{display:none}
+.cands th{vertical-align:top;min-width:118px;white-space:normal;letter-spacing:0;text-transform:none;padding:13px 12px;background:#f8f3ec}
+.cands th:first-child{min-width:105px}.cands th:nth-child(2){min-width:170px}.cands th:nth-child(4){min-width:185px}
+.ad-th-copy{display:grid;gap:7px;min-width:0}
+.ad-th-title{display:flex;align-items:center;gap:5px;font:700 .76rem/1.25 var(--sans);letter-spacing:.035em;text-transform:uppercase;color:var(--ink);border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.ad-th-title .arr{font-size:.85rem;color:var(--orange-deep)}
+.ad-th-help{display:block;font:400 .72rem/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);max-width:220px}
+.ad-candidate-tools strong{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;background:var(--orange-soft);font:700 .88rem var(--sans);color:var(--orange-deep)}
+.ad-candidate-tools strong::after{content:"eligible";font:500 .75rem var(--sans);color:var(--muted)}
+.ad-confirm .sh-head{padding:24px 64px 24px 24px;align-items:center;background:linear-gradient(135deg,#fff0e4 0%,#fffaf5 62%,#fff 100%);border-bottom:1px solid var(--line)}
+.ad-confirm-mark{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:16px;background:var(--orange);color:#fff;font:800 1.5rem var(--display);box-shadow:0 7px 18px rgba(242,106,33,.22)}
+.ad-confirm .sh-id{display:grid;gap:4px}.ad-confirm-kicker{font:700 .68rem var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--orange-deep)}
+.ad-confirm .sh-addr{font:800 1.35rem/1.15 var(--display);letter-spacing:-.02em}.ad-confirm .sh-sub{font-size:.85rem}
+.ad-confirm .sh-body{padding:22px 24px 24px;gap:20px}
+.ad-confirm-panel{display:grid;gap:10px;padding:18px 20px;border:1px solid #f1d7c4;border-radius:18px;background:#fffaf6}
+.ad-confirm-panel strong{font:700 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--orange-deep)}
+.ad-confirm-message{margin:0;color:var(--ink);font-size:.95rem;line-height:1.75;max-width:560px}
+.ad-confirm.is-danger .sh-head{background:linear-gradient(135deg,#fdeceb 0%,#fff8f7 65%,#fff 100%)}
+.ad-confirm.is-danger .ad-confirm-mark{background:var(--rose);box-shadow:0 7px 18px rgba(217,71,63,.18)}
+.ad-confirm.is-danger .ad-confirm-kicker,.ad-confirm.is-danger .ad-confirm-panel strong{color:var(--rose)}
+.ad-confirm.is-danger .ad-confirm-panel{border-color:#f0d0cd;background:#fff8f7}
+.ad-confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.ad-confirm-actions .btn{min-width:120px;padding:12px 18px}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -500,7 +521,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
     </div>
     <div class="card cands">
       <h3 data-i18n="adCands"></h3><p class="hint" data-i18n="adCandsHint"></p>
-      <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0 Candidates</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
+      <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
       <div class="board" style="box-shadow:none"><div class="scroll"><table>
         <thead><tr id="adHead"></tr></thead><tbody id="adRows"></tbody>
       </table></div></div>
@@ -545,14 +566,16 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 <dialog class="sheet ad-confirm" id="adConfirm" aria-labelledby="adConfirmTitle">
   <div class="sheet-scroll">
     <div class="sh-head">
+      <div class="ad-confirm-mark" aria-hidden="true">!</div>
       <div class="sh-id">
+        <div class="ad-confirm-kicker">Punch · Airdrop manager</div>
         <div class="sh-addr" id="adConfirmTitle">Confirm action</div>
         <div class="sh-sub" id="adConfirmSub"></div>
       </div>
       <button class="x" type="button" id="adConfirmX" aria-label="Close">×</button>
     </div>
     <div class="sh-body">
-      <p class="ad-confirm-message" id="adConfirmMessage"></p>
+      <div class="ad-confirm-panel"><strong>Before you continue</strong><p class="ad-confirm-message" id="adConfirmMessage"></p></div>
       <div class="ad-confirm-actions">
         <button class="btn ghost" type="button" id="adConfirmCancel">Cancel</button>
         <button class="btn orange" type="button" id="adConfirmOK">Confirm</button>
@@ -614,9 +637,9 @@ adStep:["All holders","Balance at least the minimum","Not on the exclude list","
 adTopPool:"Top pool",adLowPool:"Lower pool",adPicked:"Picked",
 adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",adPublish:"Save results",adClear:"Clear results",
 adRecheck:"Not checked: one person with several wallets. Re-check balances right before sending. Any outgoing transfer counts as sending out, so moving tokens to a cold wallet disqualifies a holder.",
-adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>`${fmt(n)} Candidates`,adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"The eligibility group: Top pool or Lower pool. Each pool has its own winner count.",adTipRank:"The wallet’s position among all holders by the dollar value of its PUNCH balance. #1 is the highest-value holder.",adTipValue:"Estimated USD value of this wallet’s current PUNCH balance, using the snapshot price.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
+adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Search by wallet or rank, untick wallets to exclude them from the draw, and hover over a header for an explanation.",adCandidateCount:n=>fmt(n),adSearchPh:"Search wallet, rank or pool…",adInclude:"Include",adTipInclude:"Ticked wallets remain eligible for the draw. Untick a wallet to manually exclude it. Search only filters the table.",adTipPool:"Top pool: wallets ranked inside your top-rank cutoff and meeting the top-pool holding-time rule. Lower pool: other eligible wallets outside that rank cutoff that meet the lower-pool holding-time rule.",adTipRank:"The wallet’s position among all holders by the dollar value of its PUNCH balance. #1 is the highest-value holder.",adTipValue:"Estimated USD value of this wallet’s current PUNCH balance, using the snapshot price.",adTipWallet:"The wallet’s public Solana address. Click its row to open wallet details.",adTipBal:"The current PUNCH balance in this snapshot.",adTipFirst:"When this wallet first received PUNCH, shown in GMT.",adTipTx:"Number of transactions recorded for this wallet.",adTipIn:"Total PUNCH received by this wallet.",adTipOut:"Percentage of received PUNCH that has been sent out. Lower is better for this criterion.",
 adPast:"Past airdrops",adPastHint:"Recorded draws from airdrops.json. These wallets are skipped in new draws.",adNoPast:"No recorded draws yet.",
-adWinTop:"Top",adWinLow:"Lower",adNoWinners:"Not enough candidates in a pool.",
+adWinTop:"Top pool",adWinLow:"Lower pool",adNoWinners:"Not enough candidates in a pool.",
 adBackfill:p=>`Airdrop data is still loading (${p}% complete). Pools may be incomplete until it finishes.`,
 adNoData:"Airdrop data is not available in this snapshot yet.",
 adVerified:(n,m)=>`${n} of ${m} wallets verified for airdrops`,
@@ -1139,6 +1162,9 @@ function adRecord(){
 let adConfirmResolve=null;
 function askAdConfirm({title,sub,message,confirmText="Confirm",danger=false}){
   const dlg=$("adConfirm");
+  const dlg=$("adConfirm");
+  dlg.classList.toggle("is-danger",!!danger);
+  dlg.querySelector(".ad-confirm-mark").textContent=danger?"!":"✓";
   $("adConfirmTitle").textContent=title;
   $("adConfirmSub").textContent=sub;
   $("adConfirmMessage").textContent=message;
@@ -1212,8 +1238,8 @@ function renderAirdropBody(){
     if((ADDRAW.top.length<n0(AD.pickTop)||ADDRAW.lower.length<n0(AD.pickLow))&&(ADDRAW.top.length||ADDRAW.lower.length))wl.insertAdjacentHTML("beforeend",`<div class="note">${t("adNoWinners")}</div>`);
   }
   // candidates table
-  $("adHead").innerHTML=`<th><span class="ad-th-label" data-tip="${esc(t("adTipInclude"))}">${t("adInclude")} <span aria-hidden="true">ⓘ</span></span></th>`+ADCOLS.map(([k,l,tip])=>{const on=adSort.key===k;
-    return `<th class="${["bal","tx","in","outPct","balRank"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="th"><button class="sortb" type="button" data-adsort="${k}" data-tip="${esc(t(tip))}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span> <span class="ad-th-i" aria-hidden="true">ⓘ</span></button></div></th>`}).join("");
+  $("adHead").innerHTML=`<th><div class="ad-th-copy"><span class="ad-th-title">${t("adInclude")}</span><small class="ad-th-help">${esc(t("adTipInclude"))}</small></div></th>`+ADCOLS.map(([k,l,tip])=>{const on=adSort.key===k;
+    return `<th class="${["bal","tx","in","outPct","balRank","valueUsd"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="ad-th-copy"><button class="ad-th-title" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button><small class="ad-th-help">${esc(t(tip))}</small></div></th>`}).join("");
   const f=ADV[adSort.key],d=adSort.dir==="asc"?1:-1;
   const sorted=r.cands.slice().sort((a,b)=>{const x=f(a),y=f(b),c=typeof x==="string"?x.localeCompare(y):(x-y);return c?c*d:a.h.balRank-b.h.balRank});
   const q=adCandidateSearch.trim().toLowerCase();
@@ -1239,12 +1265,7 @@ $("adCandidateSearch").addEventListener("input",e=>{adCandidateSearch=e.target.v
 $("adRows").addEventListener("change",e=>{const cb=e.target.closest("[data-adinclude]");if(!cb)return;const w=cb.dataset.adinclude;if(cb.checked)adManualExcluded.delete(w);else adManualExcluded.add(w);if(DATA)renderAirdropBody()});
 $("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
   adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
-const adHeaderTip=$("adHeaderTooltip");
-function showAdHeaderTip(el){if(!el||!el.dataset.tip)return;adHeaderTip.textContent=el.dataset.tip;adHeaderTip.hidden=false;const r=el.getBoundingClientRect(),w=Math.min(300,window.innerWidth-24);let left=Math.max(12,Math.min(r.left,window.innerWidth-w-12));let top=r.bottom+8;if(top+adHeaderTip.offsetHeight>window.innerHeight-12)top=Math.max(12,r.top-adHeaderTip.offsetHeight-8);adHeaderTip.style.width=w+"px";adHeaderTip.style.left=left+"px";adHeaderTip.style.top=top+"px"}
-$("adHead").addEventListener("mouseover",e=>showAdHeaderTip(e.target.closest("[data-tip]")));
-$("adHead").addEventListener("mouseout",e=>{if(e.target.closest("[data-tip]")&&!e.relatedTarget?.closest?.("[data-tip]"))adHeaderTip.hidden=true});
-$("adHead").addEventListener("focusin",e=>showAdHeaderTip(e.target.closest("[data-tip]")));
-$("adHead").addEventListener("focusout",()=>{adHeaderTip.hidden=true});
+// Explanations are displayed inline beneath each candidate column heading.
 const adOpen=e=>{if(e.target.closest("[data-adinclude]"))return;const r=e.target.closest("[data-wallet]");if(r&&DATA)openSheet(r.dataset.wallet)};
 $("adWinners").addEventListener("click",adOpen);
 $("adRows").addEventListener("click",adOpen);
