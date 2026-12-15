@@ -319,6 +319,9 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .pools .stat{padding:14px 16px}
 .pools .stat .v{font-size:1.6rem}
 .adact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ad-help{align-self:center;color:var(--muted);font-size:.78rem;line-height:1.4;max-width:290px}
+#adClear.ad-clear-pulse{animation:adClearPulse 3.8s ease-in-out infinite}
+@keyframes adClearPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(242,106,33,0);transform:scale(1)}84%{box-shadow:0 0 0 6px rgba(242,106,33,.16);transform:scale(1.025)}}
 .winners{display:grid;gap:8px;margin-top:16px}
 .win{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;min-width:0}
 .win:hover{background:var(--orange-soft)}
@@ -456,8 +459,10 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
           <button class="btn orange" type="button" id="adDraw" data-i18n="adDraw"></button>
           <button class="btn ghost" type="button" id="adCsv" data-i18n="adCsv"></button>
           <button class="btn ghost" type="button" id="adRecord" data-i18n="adRecord" hidden></button>
-          <button class="btn orange" type="button" id="adPublish" data-i18n="adPublish" title="When you save results, the airdrops.json file is updated in the backend, and these winners are excluded from future draws." hidden></button>
-          <button class="btn ghost" type="button" id="adClear" data-i18n="adClear" title="Clear results if you want to run another draw." hidden></button>
+          <button class="btn orange" type="button" id="adPublish" data-i18n="adPublish" hidden></button>
+          <span class="ad-help" id="adSaveHelp" hidden>Save results updates airdrops.json. These wallets will be excluded from future airdrops.</span>
+          <button class="btn ghost" type="button" id="adClear" data-i18n="adClear" hidden> </button>
+          <span class="ad-help" id="adClearHelp" hidden>Clear results to select different wallets for another airdrop, or simply hide the current results.</span>
         </div>
         <div class="winners" id="adWinners" aria-live="polite"></div>
         <p class="note" data-i18n="adRecheck"></p>
@@ -1076,6 +1081,7 @@ function adRecord(){
 }
 async function adPublish(){
   const rec=adMakeRecord();if(!rec)return;
+  if(!confirm("Are you sure you want to approve and save these results? This will update airdrops.json and exclude these wallets from future airdrops."))return;
   if(!AIRDROP_PUBLISH_URL){alert("Airdrop publishing is not configured yet. Deploy the worker and set AIRDROP_PUBLISH_URL in index.html.");return;}
   const btn=$("adPublish"),old=btn.textContent;btn.disabled=true;btn.textContent="Publishing…";
   try{
@@ -1104,7 +1110,10 @@ function renderAirdropBody(){
   $("adPools").innerHTML=`<div class="stat"><div class="k">${t("adTopPool")}</div><div class="v num">${fmt(r.top.length)}</div></div><div class="stat"><div class="k">${t("adLowPool")}</div><div class="v num">${fmt(r.lower.length)}</div></div>`;
   $("adRecord").hidden=!ADDRAW;
   $("adPublish").hidden=!ADDRAW||!!ADDRAW.saved;
+  $("adSaveHelp").hidden=!ADDRAW||!!ADDRAW.saved;
   $("adClear").hidden=!ADDRAW||!ADDRAW.saved;
+  $("adClearHelp").hidden=!ADDRAW||!ADDRAW.saved;
+  $("adClear").classList.toggle("ad-clear-pulse",!!ADDRAW&&!!ADDRAW.saved);
   const wl=$("adWinners");
   if(!ADDRAW)wl.innerHTML="";
   else{
@@ -1130,7 +1139,7 @@ $("adDraw").addEventListener("click",()=>{if(DATA)adDraw()});
 $("adCsv").addEventListener("click",()=>{if(DATA)adCsv()});
 $("adRecord").addEventListener("click",adRecord);
 $("adPublish").addEventListener("click",adPublish);
-$("adClear").addEventListener("click",()=>{if(!ADDRAW||!ADDRAW.saved)return;ADDRAW=null;adShown=25;if(DATA)renderAirdropBody();});
+$("adClear").addEventListener("click",()=>{if(!ADDRAW||!ADDRAW.saved)return;if(!confirm("Are you sure you want to clear these results? Only do this if you want to select other wallets for an airdrop or hide the current results. The saved wallets will still remain excluded from future airdrops."))return;ADDRAW=null;adShown=25;if(DATA)renderAirdropBody();});
 $("adMore").addEventListener("click",()=>{adShown+=25;renderAirdropBody()});
 $("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
   adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
