@@ -120,7 +120,8 @@ export default {
           ok: true,
           drawId: draw.id,
           commit: result.commit?.sha || null,
-          draws: current.draws.length
+          draws: current.draws,
+          excluded: current.excluded
         }, 200, origin);
       }
       if (put.status !== 409 && put.status !== 422) {
