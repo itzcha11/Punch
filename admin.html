@@ -1566,9 +1566,15 @@ setInterval(tickSnap,1000);tickSnap();
    }catch(e){status.textContent=e.message||"Could not authenticate."; }
    finally{connect.disabled=false}
  });
- $("adminLogout").addEventListener("click",()=>{
-   sessionStorage.removeItem("punch-admin-session");document.body.classList.remove("admin-authenticated");
-   $("adminSession").hidden=true;gate.hidden=false;status.textContent="You have signed out.";
+ $("adminLogout").addEventListener("click",async()=>{
+   sessionStorage.removeItem("punch-admin-session");
+   document.body.classList.remove("admin-authenticated");
+   $("adminSession").hidden=true;
+   try{
+     const provider=window.solana;
+     if(provider&&provider.isPhantom&&typeof provider.disconnect==="function")await provider.disconnect();
+   }catch(e){}
+   window.location.replace("index.html");
  });
  restore();
 })();
