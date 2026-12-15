@@ -243,6 +243,7 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
 .cell .k{font:600 .68rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .cell .v{font:800 1.3rem/1.2 var(--display);letter-spacing:-.01em;margin-top:4px;overflow-wrap:anywhere}
 .cell .s{font-size:.76rem;color:var(--muted)}
+.token-unit{display:inline-flex;align-items:center;vertical-align:middle;margin-left:5px;padding:4px 7px;border:1px solid #f0d7c0;border-radius:7px;background:#fff0e3;color:#96511f;font:700 .58rem/1 var(--sans);letter-spacing:.08em}
 .panel{background:var(--paper);border-radius:18px;padding:16px 18px}
 .panel .ph{display:flex;justify-content:space-between;gap:10px;font:600 .78rem var(--sans);margin-bottom:10px}
 .panel .ph span:first-child{letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-size:.7rem}
@@ -641,7 +642,7 @@ all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"PUNCH Balanc
 neverSold:"Never sold",soldPct:p=>`Sold ${p}%`,
 close:"Close",rankOf:(r,n)=>`Rank #${r} of ${n}`,longer:p=>`Held longer than ${p}% of holders`,
 holdingSince:"Holding since",timeHeld:"Time held",toNext:(d,n)=>`${d} until ${n}`,topTier:"Top tier reached",tierPath:"Tier path",
-balance:"Balance",value:"Position value",supply:"Share of supply",bought:"Bought",sold:"Sold",tradeCount:"Buys / sells",
+balance:"Balance",value:"Position value",supply:"Share of supply",bought:"Bought",currentPriceEstimate:"Estimated at current price",sold:"Sold",tradeCount:"Buys / sells",
 timeline:"Holding timeline",launchWord:"Launch",nowWord:"Now",joined:d=>`Joined ${d} after launch`,joinedFirst:"Joined at launch",
 flow:"Buy and sell flow",stillHeld:"Still held",soldWord:"Sold",viaTransfer:"Received by transfer, no swap buys",
 openSolscan:"View on Solscan",
@@ -705,7 +706,7 @@ all:"すべて",thWallet:"ウォレット",thTier:"段位",thHeld:"保有時間"
 neverSold:"売却なし",soldPct:p=>`${p}%売却`,
 close:"閉じる",rankOf:(r,n)=>`${n}人中 ${r}位`,longer:p=>`ホルダーの${p}%より長く保有`,
 holdingSince:"保有開始",timeHeld:"保有時間",toNext:(d,n)=>`「${n}」まであと${d}`,topTier:"最高段位に到達",tierPath:"段位の道のり",
-balance:"残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",sold:"売却量",tradeCount:"購入 / 売却回数",
+balance:"残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",currentPriceEstimate:"現在価格での推定額",sold:"売却量",tradeCount:"購入 / 売却回数",
 timeline:"保有タイムライン",launchWord:"ローンチ",nowWord:"現在",joined:d=>`ローンチから${d}後に参加`,joinedFirst:"ローンチ時に参加",
 flow:"購入と売却の流れ",stillHeld:"保有中",soldWord:"売却",viaTransfer:"送金で受け取り、スワップ購入なし",
 openSolscan:"Solscanで見る",
@@ -987,6 +988,8 @@ function sheetHTML(h){
   const startAfter=h.holdingSince?Math.max(0,(Date.parse(h.holdingSince)-Date.parse(DATA.meta.launch))/3600000):0;
   const posPct=Math.min(100,startAfter/span*100);
   const sup=DATA.meta.supply?h.balance/DATA.meta.supply*100:null;
+  const boughtTokens=h.viaFlow?(Number(h.swapBought)||0):(Number(h.bought)||0);
+  const boughtValue=positionValue(boughtTokens);
   const soldShare=h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
   const keptShare=100-soldShare;
   const status=h.holdingStatus,ok=status==="tracked";
@@ -1013,10 +1016,10 @@ function sheetHTML(h){
     </div>
     <div class="steps t${ti+1}" aria-label="${t("tierPath")}">${steps}</div>
     <div class="grid">
-      <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${compact(h.balance)}</div><div class="s">${fmt(h.balance)}</div></div>
+      <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${compact(h.balance)} <span class="token-unit">PUNCH</span></div><div class="s">${fmt(h.balance)}</div></div>
       <div class="cell"><div class="k">${t("value")}</div><div class="v num">${usd(positionValue(h.balance))}</div></div>
       <div class="cell"><div class="k">${t("supply")}</div><div class="v num">${sup===null?"—":(sup<0.01?"<0.01":sup.toFixed(2))+"%"}</div></div>
-      <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${compact(h.bought)}</div></div>
+      <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${boughtValue===null?"—":"≈"+usd(boughtValue)}</div><div class="s">${compact(boughtTokens)} PUNCH · ${t("currentPriceEstimate")}</div></div>
       <div class="cell"><div class="k">${t("sold")}</div><div class="v num ${h.sold?"sell":""}">${compact(h.sold)}</div></div>
       <div class="cell"><div class="k">${h.viaFlow?t("txCountL"):t("tradeCount")}</div><div class="v num">${h.viaFlow?fmt(h.txCount||0):h.buys+" / "+h.sells}</div>${(h.viaFlow?h.swapBought:h.bought)===0&&h.balance>0?`<div class="s">${t("viaTransfer")}</div>`:""}</div>
     </div>
