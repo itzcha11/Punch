@@ -1092,6 +1092,12 @@ function adCompute(){
   return {steps,top,lower,cands:top.concat(lower)};
 }
 function adDraw(){
+  const seedBytes=new Uint32Array(2);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(seedBytes);
+  else{seedBytes[0]=Date.now()>>>0;seedBytes[1]=Math.floor(Math.random()*4294967296)}
+  AD.seed="punch-"+seedBytes[0].toString(16)+seedBytes[1].toString(16);
+  $("ad_seed").value=AD.seed;
+  try{localStorage.setItem("punch-airdrop",JSON.stringify(AD))}catch(e){}
   const r=adCompute(),rng=mulberry32(xmur3(String(AD.seed))());
   const wt=pickN(r.top,n0(AD.pickTop),rng),wl=pickN(r.lower,n0(AD.pickLow),rng);
   ADDRAW={at:new Date().toISOString(),snapshot:DATA.meta.updated,top:wt,lower:wl,saved:false,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
