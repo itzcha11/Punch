@@ -82,7 +82,7 @@ nav.main a:hover{background:var(--paper);color:var(--ink)}
 .rv.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,106,33,.55)}100%{box-shadow:0 0 0 10px rgba(242,106,33,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,106,33,.55)}100%{box-shadow:0 0 0 10px rgba(190,92,82,0)}}
 @keyframes morph{0%,100%{border-radius:46% 54% 52% 48%/52% 46% 54% 48%}50%{border-radius:54% 46% 44% 56%/44% 56% 46% 54%}}
 
 .banner{border:1.5px dashed var(--orange);background:var(--orange-soft);color:var(--orange-deep);padding:12px 16px;font-size:.88rem;border-radius:14px;margin-bottom:16px}
@@ -330,12 +330,16 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .ad-info:hover::after,.ad-info:focus-visible::after{transform:translate(0,-50%) scale(1)}
 @media(max-width:520px){.ad-info::after{left:auto;right:-8px;top:calc(100% + 10px);transform:translateY(-5px) scale(.97);transform-origin:top right}.ad-info:hover::after,.ad-info:focus-visible::after{transform:translateY(0) scale(1)}.ad-info::before{left:auto;right:0;top:calc(100% + 5px);transform:rotate(135deg)}}
 #adClear.ad-clear-pulse{animation:adClearPulse 3.8s ease-in-out infinite}
-@keyframes adClearPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(242,106,33,0);transform:scale(1)}84%{box-shadow:0 0 0 6px rgba(242,106,33,.16);transform:scale(1.025)}}
+@keyframes adClearPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(242,106,33,0);transform:scale(1)}84%{box-shadow:0 0 0 6px rgba(190,92,82,.12);transform:scale(1.025)}}
 .ad-confirm .sh-head{padding-right:64px}
 .ad-confirm .sh-body{padding-top:8px;gap:22px}
 .ad-confirm-message{margin:0;color:var(--ink);font-size:.96rem;line-height:1.7;max-width:560px}
 .ad-confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px}
 .ad-confirm-actions .btn{min-width:112px}
+#adPublish{background:#e3f2e7;border:1px solid #c8e3d0;color:#315f40;box-shadow:none}
+#adPublish:hover{background:#d7eadc;border-color:#b8d7c1}
+#adClear{background:#f8e4e2;border:1px solid #edcfcb;color:#99534d;box-shadow:none}
+#adClear:hover{background:#f2d8d5;border-color:#e5beb9}
 
 #adClear.ad-clear-pulse{animation:adClearPulse 3.8s ease-in-out infinite}
 @keyframes adClearPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(242,106,33,0);transform:scale(1)}84%{box-shadow:0 0 0 6px rgba(242,106,33,.16);transform:scale(1.025)}}
@@ -368,10 +372,8 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .ad-header-tooltip{display:none}
 .cands th{vertical-align:top;min-width:118px;white-space:normal;letter-spacing:0;text-transform:none;padding:13px 12px;background:#f8f3ec}
 .cands th:first-child{min-width:105px}.cands th:nth-child(2){min-width:170px}.cands th:nth-child(5){min-width:185px}
-.ad-th-copy{display:grid;gap:7px;min-width:0}
 .ad-th-title{display:flex;align-items:center;gap:5px;font:700 .76rem/1.25 var(--sans);letter-spacing:.035em;text-transform:uppercase;color:var(--ink);border:0;background:none;padding:0;cursor:pointer;text-align:left}
 .ad-th-title .arr{font-size:.85rem;color:var(--orange-deep)}
-.ad-th-help{display:block;font:400 .72rem/1.45 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted);max-width:220px}
 .ad-candidate-tools strong{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:12px;background:var(--orange-soft);font:700 .88rem var(--sans);color:var(--orange-deep)}
 
 .ad-confirm .sh-head{padding:24px 64px 24px 24px;align-items:center;background:linear-gradient(135deg,#fff0e4 0%,#fffaf5 62%,#fff 100%);border-bottom:1px solid var(--line)}
@@ -505,8 +507,6 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
         <div class="pools" id="adPools"></div>
         <div class="adact">
           <button class="btn orange" type="button" id="adDraw" data-i18n="adDraw"></button>
-          <button class="btn ghost" type="button" id="adCsv" data-i18n="adCsv"></button>
-          <button class="btn ghost" type="button" id="adRecord" data-i18n="adRecord" hidden></button>
           <div class="ad-action" id="adSaveAction" hidden>
             <button class="btn orange" type="button" id="adPublish" data-i18n="adPublish"></button>
             <span class="ad-info" tabindex="0" role="note" aria-label="About saving results" data-tip="Saving updates airdrops.json. These wallets will then be excluded from all future airdrop draws."><span>i</span></span>
@@ -521,7 +521,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
       </div>
     </div>
     <div class="card cands">
-      <h3 data-i18n="adCands"></h3><p class="hint" data-i18n="adCandsHint"></p>
+      <h3 data-i18n="adCands"></h3>
       <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
       <div class="board" style="box-shadow:none"><div class="scroll"><table>
         <thead><tr id="adHead"></tr></thead><tbody id="adRows"></tbody>
@@ -1226,7 +1226,6 @@ function renderAirdropBody(){
   const r=adCompute(),max=Math.max(1,r.steps[0][1]);
   $("adFunnel").innerHTML=r.steps.map(([l,n])=>`<li><i style="width:${n/max*100}%"></i><span>${esc(l)}</span><b class="num">${fmt(n)}</b></li>`).join("");
   $("adPools").innerHTML=`<div class="stat"><div class="k">${t("adTopPool")}</div><div class="v num">${fmt(r.top.length)}</div></div><div class="stat"><div class="k">${t("adLowPool")}</div><div class="v num">${fmt(r.lower.length)}</div></div>`;
-  $("adRecord").hidden=!ADDRAW;
   $("adSaveAction").hidden=!ADDRAW||!!ADDRAW.saved;
   $("adClearAction").hidden=!ADDRAW||!ADDRAW.saved;
   $("adClear").classList.toggle("ad-clear-pulse",!!ADDRAW&&!!ADDRAW.saved);
@@ -1238,8 +1237,8 @@ function renderAirdropBody(){
     if((ADDRAW.top.length<n0(AD.pickTop)||ADDRAW.lower.length<n0(AD.pickLow))&&(ADDRAW.top.length||ADDRAW.lower.length))wl.insertAdjacentHTML("beforeend",`<div class="note">${t("adNoWinners")}</div>`);
   }
   // candidates table
-  $("adHead").innerHTML=`<th><div class="ad-th-copy"><span class="ad-th-title">${t("adInclude")}</span><small class="ad-th-help">${esc(t("adTipInclude"))}</small></div></th>`+ADCOLS.map(([k,l,tip])=>{const on=adSort.key===k;
-    return `<th class="${["bal","tx","in","outPct","valueUsd"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="ad-th-copy"><button class="ad-th-title" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button><small class="ad-th-help">${esc(t(tip))}</small></div></th>`}).join("");
+  $("adHead").innerHTML=`<th><span class="ad-th-title">${t("adInclude")}</span></th>`+ADCOLS.map(([k,l,tip])=>{const on=adSort.key===k;
+    return `<th class="${["bal","tx","in","outPct","valueUsd"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><button class="ad-th-title" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button></th>`}).join("");
   const f=ADV[adSort.key],d=adSort.dir==="asc"?1:-1;
   const sorted=r.cands.slice().sort((a,b)=>{const x=f(a),y=f(b),c=typeof x==="string"?x.localeCompare(y):(x-y);return c?c*d:a.h.balRank-b.h.balRank});
   const q=adCandidateSearch.trim().toLowerCase();
@@ -1256,8 +1255,6 @@ function renderAirdrop(){fillForm();renderAirdropBody()}
 $("adForm").addEventListener("input",()=>{readForm();ADDRAW=null;adShown=25;if(DATA)renderAirdropBody()});
 $("adReset").addEventListener("click",()=>{AD=Object.assign({},AD0);adManualExcluded.clear();adCandidateSearch="";$("adCandidateSearch").value="";try{localStorage.removeItem("punch-airdrop")}catch(e){}ADDRAW=null;fillForm();if(DATA)renderAirdropBody()});
 $("adDraw").addEventListener("click",()=>{if(DATA)adDraw()});
-$("adCsv").addEventListener("click",()=>{if(DATA)adCsv()});
-$("adRecord").addEventListener("click",adRecord);
 $("adPublish").addEventListener("click",adPublish);
 $("adClear").addEventListener("click",async()=>{if(!ADDRAW||!ADDRAW.saved)return;const approved=await askAdConfirm({title:"Clear these results?",sub:"This only changes what is displayed on this page.",message:"Only clear results if you want to select different wallets for another airdrop, or simply hide the current results. The saved wallets will still remain excluded from future airdrops.",confirmText:"Clear results",danger:true});if(!approved)return;ADDRAW=null;adShown=25;if(DATA)renderAirdropBody();});
 $("adMore").addEventListener("click",()=>{adShown+=25;renderAirdropBody()});
@@ -1265,7 +1262,6 @@ $("adCandidateSearch").addEventListener("input",e=>{adCandidateSearch=e.target.v
 $("adRows").addEventListener("change",e=>{const cb=e.target.closest("[data-adinclude]");if(!cb)return;const w=cb.dataset.adinclude;if(cb.checked)adManualExcluded.delete(w);else adManualExcluded.add(w);if(DATA)renderAirdropBody()});
 $("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
   adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
-// Explanations are displayed inline beneath each candidate column heading.
 const adOpen=e=>{if(e.target.closest("[data-adinclude]"))return;const r=e.target.closest("[data-wallet]");if(r&&DATA)openSheet(r.dataset.wallet)};
 $("adWinners").addEventListener("click",adOpen);
 $("adRows").addEventListener("click",adOpen);
