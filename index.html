@@ -211,6 +211,9 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
 .sh-av{width:56px;height:56px;border-radius:50%;flex:none;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(29,23,18,.15)}
 .sh-id{flex:1;min-width:0}
 .sh-addr{font:700 1.2rem var(--mono);letter-spacing:-.01em}
+.sh-addr-copy,.sh-sub-copy{cursor:pointer;display:block;width:fit-content;max-width:100%;text-align:left;border-radius:7px;transition:color .18s,background .18s}
+.sh-addr-copy:hover,.sh-sub-copy:hover{color:var(--orange-deep);background:rgba(242,106,33,.07)}
+.sh-addr-copy:focus-visible,.sh-sub-copy:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .sh-sub{font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
 .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.8);font-size:1.4rem;line-height:1;cursor:pointer;transition:transform .2s,background .2s}
 .x:hover{transform:rotate(90deg);background:#fff}
@@ -1016,7 +1019,7 @@ function sheetHTML(h){
   ].join("");
   return `<div class="sh-head t${ti+1}">
     <span class="sh-av" style="${avatar(h.wallet)}"></span>
-    <div class="sh-id"><div class="sh-addr" id="shAddr">${esc(short(h.wallet))}</div><div class="sh-sub">${esc(h.wallet)}</div><div class="sh-wallet-tags">${walletLabelsHTML(h)}${pumpFomoProfilesHTML(h)}</div></div>
+    <div class="sh-id"><div class="sh-addr sh-addr-copy" id="shAddr" role="button" tabindex="0" data-copy="${esc(h.wallet)}" title="${t("copyAddr")}">${esc(short(h.wallet))}</div><div class="sh-sub sh-sub-copy" role="button" tabindex="0" data-copy="${esc(h.wallet)}" title="${t("copyAddr")}">${esc(h.wallet)}</div><div class="sh-wallet-tags">${walletLabelsHTML(h)}${pumpFomoProfilesHTML(h)}</div></div>
     <button class="x" type="button" id="shClose" aria-label="${t("close")}">×</button>
   </div>
   <div class="sh-body">
@@ -1487,7 +1490,8 @@ $("sheetBody").addEventListener("click",e=>{
   if(e.target.closest("#shClose"))closeSheet();
   const c=e.target.closest("[data-copy]");if(c)copyText(c.dataset.copy,t("walletCopied"));
 });
-$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
+$("sheet").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c){copyText(c.dataset.copy,t("walletCopied"));return}if(e.target===$("sheet"))closeSheet()});
+$("sheet").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-copy][role='button']")){e.preventDefault();copyText(e.target.dataset.copy,t("walletCopied"))}});
 $("sheet").addEventListener("close",()=>{selected="";if(DATA)renderRows()});
 
 /* reveal sections as they scroll in (content is visible at rest) */
