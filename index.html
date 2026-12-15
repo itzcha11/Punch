@@ -1513,15 +1513,21 @@ function loadAirdrops(){return fetch("airdrops.json?t="+Date.now(),{cache:"no-st
 const loadAll=first=>loadAirdrops().then(()=>load(first));
 loadAll(true);
 
-/* countdown to the next snapshot. When it reaches zero the page polls every 20s
-   until a newer holders.json appears, then the countdown restarts by itself. */
+/* Countdown follows GitHub's UTC cron schedule, not the timestamp of the
+   latest snapshot. Manual runs therefore never move the scheduled countdown. */
 let lastPoll=0;
+function scheduledSnapshotTimes(now){
+  const d=new Date(now),y=d.getUTCFullYear(),mo=d.getUTCMonth(),day=d.getUTCDate(),h=d.getUTCHours();
+  const slots=[Date.UTC(y,mo,day,h,7),Date.UTC(y,mo,day,h,37)];
+  let next=slots.find(x=>x>now);
+  if(next===undefined)next=Date.UTC(y,mo,day,h+1,7);
+  const previous=next===slots[0]?Date.UTC(y,mo,day,h-1,37):next===slots[1]?slots[0]:Date.UTC(y,mo,day,h,37);
+  return {previous,next};
+}
 function tickSnap(){
   const box=$("snap");if(!box)return;
-  const lb=$("snapLb"),vl=$("snapVl"),bar=$("snapBar");
-  if(!DATA||!DATA.meta||!validDate(DATA.meta.updated)){lb.textContent=t("snapNext");vl.textContent="--:--";return}
-  const iv=(Number(DATA.meta.intervalMinutes)||15)*60000;
-  const left=Date.parse(DATA.meta.updated)+iv-Date.now();
+  const lb=$("snapLb"),vl=$("snapVl"),bar=$("snapBar"),now=Date.now();
+  const schedule=scheduledSnapshotTimes(now),left=schedule.next-now,iv=schedule.next-schedule.previous;
   if(left>0){
     const s=Math.ceil(left/1000),m=Math.floor(s/60),r=s%60;
     box.classList.remove("due");lb.textContent=t("snapNext");
