@@ -1,0 +1,5 @@
+{
+  "note": "Record of airdrop draws. Append each draw record (from the 'Download draw record' button) to the draws array and commit. Wallets listed here are skipped by new draws.",
+  "excluded": [],
+  "draws": []
+}
