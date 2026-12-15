@@ -1140,7 +1140,8 @@ function renderFlow(){
     const i=Math.min(n-1,Math.max(0,Math.floor((fx-pl)/bw))),d=s[i];
     ["cx","cx2"].forEach(id=>{const l=$(id);l.setAttribute("x1",x(i));l.setAttribute("x2",x(i));l.setAttribute("visibility","visible")});
     const nn=d.buys-d.sells;
-    const hasPrice=[d.o,d.h,d.l,d.c].every(Number.isFinite);\n    tip.innerHTML=`<div class="tt">${whenFull(d.t)} GMT</div><div><i style="background:var(--green)"></i>${t("buys")} <b class="num">${fmt(d.buys)}</b></div><div><i style="background:var(--rose)"></i>${t("sells")} <b class="num">${fmt(d.sells)}</b></div><div>${t("net")} <b class="num">${nn>=0?"+":"−"}${fmt(Math.abs(nn))}</b></div>${hasPrice?`<div class="sep">${t("mo")} <b class="num">${mc(d.o)}</b></div><div>${t("mh")} <b class="num">${mc(d.h)}</b></div><div>${t("ml")} <b class="num">${mc(d.l)}</b></div><div>${t("mc")} <b class="num">${mc(d.c)}</b></div>`:`<div class="sep">Market-cap price data unavailable for this partial launch hour</div>`}`;
+    const hasPrice=[d.o,d.h,d.l,d.c].every(Number.isFinite);
+    tip.innerHTML=`<div class="tt">${whenFull(d.t)} GMT</div><div><i style="background:var(--green)"></i>${t("buys")} <b class="num">${fmt(d.buys)}</b></div><div><i style="background:var(--rose)"></i>${t("sells")} <b class="num">${fmt(d.sells)}</b></div><div>${t("net")} <b class="num">${nn>=0?"+":"−"}${fmt(Math.abs(nn))}</b></div>${hasPrice?`<div class="sep">${t("mo")} <b class="num">${mc(d.o)}</b></div><div>${t("mh")} <b class="num">${mc(d.h)}</b></div><div>${t("ml")} <b class="num">${mc(d.l)}</b></div><div>${t("mc")} <b class="num">${mc(d.c)}</b></div>`:`<div class="sep">Market-cap price data unavailable for this partial launch hour</div>`}`;
     tip.hidden=false;
     const wr=wrap.getBoundingClientRect();let left=e.clientX-wr.left+14;
     if(left+tip.offsetWidth>wr.width-4)left=e.clientX-wr.left-tip.offsetWidth-14;
