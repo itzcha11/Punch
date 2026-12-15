@@ -822,9 +822,9 @@ function tierOf(h){
   return {hours,tier:i,holdingSince:since};
 }
 function enrich(){
-  // Prefer the balance-change ledger (every swap AND transfer, reconciled to the real balance)
-  // over swap-only tracking, which can miss sells made through routers or bots.
-  DATA.holders.forEach(h=>{if(h.flowOk===true&&Number.isFinite(h.totalIn)&&Number.isFinite(h.totalOut)){h.swapBought=h.bought;h.bought=h.totalIn;h.sold=h.totalOut;h.viaFlow=true}});
+  // Keep swap-only bought/sold figures for sale labels and percentages.
+  // totalIn/totalOut include ordinary transfers, so they are reserved for airdrop flow checks.
+  DATA.holders.forEach(h=>{if(h.flowOk===true&&Number.isFinite(h.totalIn)&&Number.isFinite(h.totalOut)){h.swapBought=h.bought;h.viaFlow=true}});
   DATA.holders.forEach(h=>Object.assign(h,tierOf(h)));
   DATA.holders.sort((a,b)=>(b.tier??-1)-(a.tier??-1)||(Number(b.hours)||0)-(Number(a.hours)||0)||(Number(b.balance)||0)-(Number(a.balance)||0));
   DATA.holders.forEach((h,i)=>h.rank=i+1);
