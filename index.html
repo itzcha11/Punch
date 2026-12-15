@@ -259,7 +259,8 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
 .panel .ph span:first-child{letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-size:.7rem}
 .track{position:relative;height:10px;border-radius:5px;background:var(--paper2);margin:26px 0 8px}
 .track .fill{position:absolute;inset:0 auto 0 0;border-radius:5px;background:linear-gradient(90deg,var(--tc),var(--orange));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-.track .mk{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);display:grid;place-items:center;font-size:.9rem;transition:left 1.1s cubic-bezier(.2,.8,.2,1)}
+.track .mk{position:absolute;top:50%;width:26px;height:26px;margin:0;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);display:grid;place-items:center;font-size:.9rem;transform:translate(-50%,-50%);transition:left 1.1s cubic-bezier(.2,.8,.2,1)}
+.timeline-hint{margin-top:-3px;margin-bottom:2px;color:var(--muted);font-size:.76rem;line-height:1.45}
 .tl{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
 .flow{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--paper2)}
 .flow i{display:block;height:100%;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
@@ -653,7 +654,7 @@ neverSold:"Never sold",soldPct:p=>`Sold ${p}%`,
 close:"Close",rankOf:(r,n)=>`Rank #${r} of ${n}`,longer:p=>`Held longer than ${p}% of holders`,
 holdingSince:"Holding since",timeHeld:"Time held",toNext:(d,n)=>`${d} until ${n}`,topTier:"Top tier reached",tierPath:"Tier path",
 balance:"Balance",value:"Position value",supply:"Share of supply",bought:"Bought",currentPriceEstimate:"Estimated at current price",sold:"Sold",tradeCount:"Buys / sells",sinceBuy:"vs avg buy",sellHistory:"Recent PUNCH sales",hourlyEstimate:"Approximate value using hourly market price",historyLoading:"Building transaction history…",salePriceUnavailable:"Price unavailable",
-timeline:"Holding timeline",launchWord:"Launch",nowWord:"Now",joined:d=>`Joined ${d} after launch`,joinedFirst:"Joined at launch",
+timeline:"Holding timeline",timelineHint:"The marker shows when this wallet first held PUNCH.",launchWord:"Launch",nowWord:"Now",joined:d=>`Joined ${d} after launch`,joinedFirst:"Joined at launch",
 flow:"Buy and sell flow",stillHeld:"Still held",soldWord:"Sold",viaTransfer:"Received by transfer, no swap buys",
 openSolscan:"View on Solscan",
 note_tracked:"Verified: the holding start was seen on chain and the history adds up to this wallet's current balance.",
@@ -717,7 +718,7 @@ neverSold:"売却なし",soldPct:p=>`${p}%売却`,
 close:"閉じる",rankOf:(r,n)=>`${n}人中 ${r}位`,longer:p=>`ホルダーの${p}%より長く保有`,
 holdingSince:"保有開始",timeHeld:"保有時間",toNext:(d,n)=>`「${n}」まであと${d}`,topTier:"最高段位に到達",tierPath:"段位の道のり",
 balance:"残高",value:"評価額",supply:"総供給量に占める割合",bought:"購入量",currentPriceEstimate:"現在価格での推定額",sold:"売却量",tradeCount:"購入 / 売却回数",sinceBuy:"平均購入価格比",sellHistory:"最近のPUNCH売却",hourlyEstimate:"時間足の市場価格に基づく概算",historyLoading:"取引履歴を取得中…",salePriceUnavailable:"価格データなし",
-timeline:"保有タイムライン",launchWord:"ローンチ",nowWord:"現在",joined:d=>`ローンチから${d}後に参加`,joinedFirst:"ローンチ時に参加",
+timeline:"保有タイムライン",timelineHint:"マーカーはこのウォレットが初めてPUNCHを保有した時点を示します。",launchWord:"ローンチ",nowWord:"現在",joined:d=>`ローンチから${d}後に参加`,joinedFirst:"ローンチ時に参加",
 flow:"購入と売却の流れ",stillHeld:"保有中",soldWord:"売却",viaTransfer:"送金で受け取り、スワップ購入なし",
 openSolscan:"Solscanで見る",
 note_tracked:"確認済み：保有の開始がオンチェーンで確認され、履歴は現在の残高と一致しています。",
@@ -994,9 +995,13 @@ function sheetHTML(h){
   const next=ti<3?THRESH[ti+1]:null,base=THRESH[ti];
   const pct=next?Math.min(100,(hours-base)/(next-base)*100):100;
   const C=2*Math.PI*62;
-  const span=Math.max(1,(snap()-Date.parse(DATA.meta.launch))/3600000);
-  const startAfter=h.holdingSince?Math.max(0,(Date.parse(h.holdingSince)-Date.parse(DATA.meta.launch))/3600000):0;
-  const posPct=Math.min(100,startAfter/span*100);
+  const launchMs=Date.parse(DATA.meta.launch);
+  const nowMs=Date.now();
+  const span=Math.max(1,nowMs-launchMs);
+  const heldSinceMs=h.holdingSince?Date.parse(h.holdingSince):launchMs;
+  const startAfter=Math.max(0,(heldSinceMs-launchMs)/3600000);
+  // Keep the marker fully visible at both ends of the timeline.
+  const posPct=Math.max(2,Math.min(98,(heldSinceMs-launchMs)/span*100));
   const sup=DATA.meta.supply?h.balance/DATA.meta.supply*100:null;
   const boughtTokens=h.viaFlow?(Number(h.swapBought)||0):(Number(h.bought)||0);
   const soldShare=h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
@@ -1033,7 +1038,8 @@ function sheetHTML(h){
       <div class="cell"><div class="k">${h.viaFlow?t("txCountL"):t("tradeCount")}</div><div class="v num">${h.viaFlow?fmt(h.txCount||0):h.buys+" / "+h.sells}</div>${(h.viaFlow?h.swapBought:h.bought)===0&&h.balance>0?`<div class="s">${t("viaTransfer")}</div>`:""}</div>
     </div>
     <div class="panel t${ti+1}"><div class="ph"><span>${t("timeline")}</span><span>${startAfter<1?t("joinedFirst"):t("joined")(dur(startAfter))}</span></div>
-      <div class="track"><div class="fill" data-w="${posPct}" style="width:0"></div><div class="mk" data-l="${posPct}" style="left:0">${EMOJI[ti]}</div></div>
+      <div class="timeline-hint">${t("timelineHint")}</div>
+      <div class="track"><div class="fill" data-w="${posPct}" style="width:0"></div><div class="mk" data-l="${posPct}" style="left:0" role="img" aria-label="${esc(t("joined")(dur(startAfter)))}">${EMOJI[ti]}</div></div>
       <div class="tl"><span>${t("launchWord")}</span><span>${t("nowWord")}</span></div></div>
     <div class="panel"><div class="ph"><span>${t("flow")}</span><span>${h.sold===0?t("neverSold"):t("soldPct")(Math.max(1,Math.round(soldShare)))}</span></div>
       <div class="flow"><i data-w="${keptShare}" style="width:0;background:var(--green)"></i><i data-w="${soldShare}" style="width:0;background:var(--rose)"></i></div>
