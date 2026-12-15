@@ -165,6 +165,7 @@ tbody tr.sel{background:var(--orange-soft)}
 .go{color:var(--muted);font-size:1.3rem;width:36px;text-align:right;transition:transform .2s,color .2s}
 tr:hover .go{transform:translateX(4px);color:var(--orange)}
 .more{margin:18px auto 0;display:block}
+.more[hidden]{display:none}
 
 /* chart */
 .stats.sm{margin-bottom:16px}
@@ -254,6 +255,69 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
 .sh-actions{display:flex;gap:10px;flex-wrap:wrap}
 .sh-actions a.btn{text-decoration:none;display:inline-block}
 
+/* sortable + filterable headers */
+th.sorted{color:var(--ink)}
+.th{display:flex;align-items:center;gap:2px}
+th.r .th{justify-content:flex-end}
+.sortb,.fb{appearance:none;border:0;background:none;cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;border-radius:8px}
+.sortb{display:inline-flex;align-items:center;gap:5px;padding:4px 6px}
+.sortb:hover{background:var(--paper2);color:var(--ink)}
+.sortb .arr{font-size:.8rem;opacity:.35;letter-spacing:0}
+th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
+.fb{display:inline-grid;place-items:center;width:26px;height:26px;color:var(--muted)}
+.fb svg{width:14px;height:14px;fill:currentColor}
+.fb:hover{background:var(--paper2);color:var(--ink)}
+.fb.on{background:var(--orange);color:#fff}
+.fpop{position:fixed;z-index:50;width:min(280px,calc(100vw - 20px));background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(29,23,18,.22);display:grid;gap:12px}
+.fpop[hidden]{display:none}
+.fpop h4{margin:0;font:700 .72rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.fpop input[type=text],.fpop input[type=number],.fpop select,.cfg input[type=text],.cfg input[type=number],.cfg textarea{width:100%;font:500 .88rem var(--mono);background:var(--paper);border:2px solid transparent;border-radius:10px;padding:8px 10px;color:var(--ink);outline:none;min-width:0}
+.fpop input:focus,.fpop select:focus,.cfg input:focus,.cfg textarea:focus{border-color:var(--orange);background:#fff}
+.fpop .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fpop label.chk,.cfg label.chk{display:flex;align-items:center;gap:8px;font:500 .88rem var(--sans);cursor:pointer}
+.fpop .lbl,.cfg .lbl{display:block;font:600 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fpop .row{display:flex;justify-content:space-between;gap:8px}
+.fsum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-size:.84rem;color:var(--muted);min-height:32px}
+.fsum .btn{padding:6px 12px;font-size:.8rem}
+
+/* airdrop */
+.adgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media(max-width:860px){.adgrid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin:0 0 4px;font:800 1.2rem var(--display);letter-spacing:-.02em}
+.card .hint{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cfg .full{grid-column:1/-1}
+.cfg textarea{min-height:70px;resize:vertical}
+.cfg .small{font-size:.74rem;color:var(--muted);margin-top:4px}
+.funnel{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.funnel li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:.85rem;background:var(--paper);border-radius:10px;padding:8px 12px;position:relative;overflow:hidden}
+.funnel li i{position:absolute;inset:0 auto 0 0;background:var(--orange-soft);z-index:0}
+.funnel li span,.funnel li b{position:relative;z-index:1}
+.funnel li b{font:700 .9rem var(--sans)}
+.pools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pools .stat{padding:14px 16px}
+.pools .stat .v{font-size:1.6rem}
+.adact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.winners{display:grid;gap:8px;margin-top:16px}
+.win{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:14px;padding:10px 14px;cursor:pointer;min-width:0}
+.win:hover{background:var(--orange-soft)}
+.win .pp{font:700 .72rem var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--orange-soft);color:var(--orange-deep);flex:none}
+.win .pp.low{background:var(--green-soft);color:var(--green)}
+.win .addr{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.win .m{font-size:.78rem;color:var(--muted);text-align:right;white-space:nowrap}
+.past{display:grid;gap:10px;margin-top:14px}
+.past details{background:var(--paper);border-radius:16px;padding:12px 16px}
+.past summary{cursor:pointer;font:600 .9rem var(--sans)}
+.past ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.past li{font:500 .82rem var(--mono);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.past li a{color:var(--ink)}
+.cands{margin-top:18px}
+.cands table{min-width:640px}
+.cands td,.cands th{padding:10px 14px}
+.cands tr.pick td{background:var(--orange-soft)}
+.cands tbody tr{cursor:default}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
@@ -266,6 +330,7 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
     <nav class="main" aria-label="Sections">
       <a href="#tiers" data-i18n="navTiers"></a>
       <a href="#board" data-i18n="navBoard"></a>
+      <a href="#airdrop" data-i18n="navAirdrop"></a>
       <a href="#flow" data-i18n="navMarket"></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -321,15 +386,65 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
     </div>
     <div class="msg" id="msg" role="status"></div>
     <div class="filters" id="filters"></div>
+    <div class="fsum" id="fsum" role="status"></div>
     <div class="board"><div class="scroll"><table>
-      <thead><tr>
-        <th>#</th><th data-i18n="thWallet"></th><th data-i18n="thTier"></th><th data-i18n="thHeld"></th>
-        <th class="r" data-i18n="thBal"></th><th class="r" data-i18n="thSelling"></th><th></th>
-      </tr></thead>
+      <thead><tr id="thead"></tr></thead>
       <tbody id="rows"></tbody>
     </table></div></div>
     <button class="btn ghost more" id="more" type="button" hidden data-i18n="showMore"></button>
   </section>
+
+  <section id="airdrop" class="block rv">
+    <div class="sec-head"><div><h2 data-i18n="adH"></h2><p class="sub" data-i18n="adSub"></p></div><span class="pill" id="adPill" hidden></span></div>
+    <div class="banner" id="adBanner" hidden></div>
+    <div class="adgrid">
+      <div class="card">
+        <h3 data-i18n="adCrit"></h3><p class="hint" data-i18n="adCritHint"></p>
+        <form class="cfg" id="adForm" autocomplete="off" onsubmit="return false">
+          <div><label class="lbl" for="ad_minBal" data-i18n="adMinBal"></label><input id="ad_minBal" type="number" min="0" step="any"></div>
+          <div><label class="lbl" for="ad_maxSold" data-i18n="adMaxSold"></label><input id="ad_maxSold" type="number" min="0" max="100" step="any"></div>
+          <div><label class="lbl" for="ad_maxTx" data-i18n="adMaxTx"></label><input id="ad_maxTx" type="number" min="0" step="1"></div>
+          <div><label class="lbl" for="ad_sniper" data-i18n="adSniper"></label><input id="ad_sniper" type="number" min="0" step="1"></div>
+          <div><label class="lbl" for="ad_topN" data-i18n="adTopN"></label><input id="ad_topN" type="number" min="1" step="1"></div>
+          <div><label class="lbl" for="ad_topH" data-i18n="adTopH"></label><input id="ad_topH" type="number" min="0" step="any"></div>
+          <div><label class="lbl" for="ad_lowerH" data-i18n="adLowerH"></label><input id="ad_lowerH" type="number" min="0" step="any" data-i18n-ph="adLowerPh"></div>
+          <div><label class="lbl" for="ad_tz" data-i18n="adTz"></label><input id="ad_tz" type="number" min="-12" max="14" step="any"></div>
+          <div><label class="lbl" for="ad_pickTop" data-i18n="adPickTop"></label><input id="ad_pickTop" type="number" min="0" step="1"></div>
+          <div><label class="lbl" for="ad_pickLow" data-i18n="adPickLow"></label><input id="ad_pickLow" type="number" min="0" step="1"></div>
+          <div class="full"><label class="lbl" for="ad_seed" data-i18n="adSeed"></label><input id="ad_seed" type="text" spellcheck="false"><div class="small" data-i18n="adSeedHint"></div></div>
+          <div class="full"><label class="lbl" for="ad_exclude" data-i18n="adExclude"></label><textarea id="ad_exclude" spellcheck="false" data-i18n-ph="adExcludePh"></textarea><div class="small" id="adPastNote"></div></div>
+          <label class="chk full"><input type="checkbox" id="ad_walletsOnly"> <span data-i18n="adWalletsOnly"></span></label>
+          <label class="chk full"><input type="checkbox" id="ad_verifiedOnly"> <span data-i18n="adVerifiedOnly"></span></label>
+          <div class="full adact" style="margin-top:0"><button class="btn ghost" type="button" id="adReset" data-i18n="adReset"></button></div>
+        </form>
+      </div>
+      <div class="card">
+        <h3 data-i18n="adPreview"></h3><p class="hint" id="adSnap"></p>
+        <ul class="funnel" id="adFunnel"></ul>
+        <div class="pools" id="adPools"></div>
+        <div class="adact">
+          <button class="btn orange" type="button" id="adDraw" data-i18n="adDraw"></button>
+          <button class="btn ghost" type="button" id="adCsv" data-i18n="adCsv"></button>
+          <button class="btn ghost" type="button" id="adRecord" data-i18n="adRecord" hidden></button>
+        </div>
+        <div class="winners" id="adWinners" aria-live="polite"></div>
+        <p class="note" data-i18n="adRecheck"></p>
+      </div>
+    </div>
+    <div class="card cands">
+      <h3 data-i18n="adCands"></h3><p class="hint" data-i18n="adCandsHint"></p>
+      <div class="board" style="box-shadow:none"><div class="scroll"><table>
+        <thead><tr id="adHead"></tr></thead><tbody id="adRows"></tbody>
+      </table></div></div>
+      <button class="btn ghost more" id="adMore" type="button" hidden data-i18n="showMore"></button>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3 data-i18n="adPast"></h3><p class="hint" data-i18n="adPastHint"></p>
+      <div class="past" id="adPastList"></div>
+    </div>
+  </section>
+
+  <div class="fpop" id="fpop" hidden role="dialog" aria-label="Filter"></div>
 
   <section id="flow" class="block rv">
     <div class="sec-head"><div><h2 data-i18n="flowH"></h2><p class="sub" data-i18n="flowSub"></p></div></div>
@@ -387,6 +502,34 @@ note_unreconciled:"The holding start was seen on chain, but the history does not
 note_inferred:"The start of this holding period was not seen. The time shown is the earliest evidence, so the real time held is at least this long.",
 note_observed:"No on-chain history was found. The time shown is when this site first saw the wallet holding, so the real time held is at least this long.",
 note_provisional:"Holding history is still loading, so this tier may change.",
+navAirdrop:"Airdrop",
+thRank:"#",filter:"Filter",sortBy:"Sort",clear:"Clear",clearAll:"Clear all filters",
+fTierH:"Tier",fHeldH:"Time held (hours)",fBalH:"Balance (PUNCH)",fSellH:"Selling",fWalletH:"Wallet contains",
+fMin:"Min",fMax:"Max",fSoldAny:"Any",fSoldNever:"Never sold",fSoldSome:"Sold some (up to 50%)",fSoldMost:"Sold most (over 50%)",fSoldMax:"Max % sold",
+showing:(a,b)=>`Showing ${a} of ${b} holders`,noRows:"No wallets match these filters.",
+adH:"Airdrop picker",adSub:"Find early diamond-hand holders and draw winners at random. Every step is shown, so anyone can check the result.",
+adCrit:"Criteria",adCritHint:"Defaults follow the creator's diamond-hand rules. Change anything and the preview updates straight away.",
+adMinBal:"Min balance (PUNCH)",adMaxSold:"Max % sent out",adMaxTx:"Max transactions",adSniper:"Sniper window (seconds)",
+adTopN:"Top pool: top N by balance",adTopH:"Top pool: bought within (hours)",adLowerH:"Lower pool: bought within (hours)",adLowerPh:"blank = launch day",adTz:"Launch day timezone (UTC+)",
+adPickTop:"Winners from top pool",adPickLow:"Winners from lower pool",
+adSeed:"Random seed",adSeedHint:"Same seed + same criteria + same snapshot = same winners.",
+adExclude:"Exclude wallets (comma or line separated)",adExcludePh:"Wallets already rewarded, team wallets…",
+adPastNote:n=>n?`${n} wallet(s) from earlier draws are excluded automatically.`:"",
+adWalletsOnly:"Normal wallets only (drop pools, bonding curves and lockers)",
+adVerifiedOnly:"Only wallets whose history adds up to their balance",
+adReset:"Reset to defaults",
+adPreview:"Preview",adSnapAt:d=>`Snapshot ${d} GMT. Balances change, so re-check winners before sending.`,
+adStep:["All holders","Balance at least the minimum","Not on the exclude list","Normal wallets","History verified on chain","Within the transaction limit","Sent out no more than the limit","Bought after the sniper window"],
+adTopPool:"Top pool",adLowPool:"Lower pool",adPicked:"Picked",
+adDraw:"Draw winners",adCsv:"Download CSV",adRecord:"Download draw record",
+adRecheck:"Not checked: one person with several wallets. Re-check balances right before sending. Any outgoing transfer counts as sending out, so moving tokens to a cold wallet disqualifies a holder.",
+adCands:"Candidates",adCandsHint:"Everyone who passes the criteria. Click a header to sort.",
+adPast:"Past airdrops",adPastHint:"Recorded draws from airdrops.json. These wallets are skipped in new draws.",adNoPast:"No recorded draws yet.",
+adWinTop:"Top",adWinLow:"Lower",adNoWinners:"Not enough candidates in a pool.",
+adBackfill:p=>`Airdrop data is still loading (${p}% complete). Pools may be incomplete until it finishes.`,
+adNoData:"Airdrop data is not available in this snapshot yet.",
+adVerified:(n,m)=>`${n} of ${m} wallets verified for airdrops`,
+cRank:"Balance rank",cIn:"Received",cOut:"Sent out",cOutPct:"Sent out %",cTx:"Txs",cFirst:"First received",cPool:"Pool",
 flowH:"Market activity",liveLink:"Example data · see the live chart ↗",flowSub:"Hourly buying and selling since launch, with market cap alongside. Times are in GMT.",
 r_all:"Since launch",r_24:"Last 24 hours",r_6:"Last 6 hours",
 buys:"Buys",sells:"Sells",net:"Net",price:"Market cap (USD)",line:"Line",candles:"Candles",mo:"Open",mh:"High",ml:"Low",mc:"Close",volume:"Hourly volume",
@@ -420,6 +563,34 @@ note_unreconciled:"保有の開始は確認できましたが、履歴が残高�
 note_inferred:"この保有期間の開始は確認できませんでした。表示の時間は見つかった最も古い記録に基づくため、実際の保有時間はこれ以上です。",
 note_observed:"オンチェーン履歴は見つかりませんでした。表示の時間はこのサイトが初めて保有を確認した時点からのため、実際の保有時間はこれ以上です。",
 note_provisional:"保有履歴を読み込み中のため、段位が変わる場合があります。",
+navAirdrop:"エアドロップ",
+thRank:"#",filter:"フィルター",sortBy:"並べ替え",clear:"クリア",clearAll:"すべてのフィルターを解除",
+fTierH:"段位",fHeldH:"保有時間（時間）",fBalH:"残高（PUNCH）",fSellH:"売却",fWalletH:"ウォレットに含む",
+fMin:"最小",fMax:"最大",fSoldAny:"すべて",fSoldNever:"売却なし",fSoldSome:"一部売却（50%まで）",fSoldMost:"大半を売却（50%超）",fSoldMax:"売却の上限 %",
+showing:(a,b)=>`${b}人中 ${a}人を表示`,noRows:"条件に一致するウォレットはありません。",
+adH:"エアドロップ抽選",adSub:"早期から売らずに持ち続けているダイヤモンドハンドを探し、ランダムに当選者を選びます。すべての手順が見えるので、誰でも結果を確認できます。",
+adCrit:"条件",adCritHint:"初期値は作者のダイヤモンドハンド条件です。変更するとプレビューがすぐに更新されます。",
+adMinBal:"最小残高（PUNCH）",adMaxSold:"送出の上限 %",adMaxTx:"取引回数の上限",adSniper:"スナイパー除外時間（秒）",
+adTopN:"上位プール：残高上位N人",adTopH:"上位プール：購入までの時間（時間）",adLowerH:"下位プール：購入までの時間（時間）",adLowerPh:"空欄 = ローンチ当日",adTz:"ローンチ当日のタイムゾーン（UTC+）",
+adPickTop:"上位プールの当選数",adPickLow:"下位プールの当選数",
+adSeed:"乱数シード",adSeedHint:"同じシード・同じ条件・同じスナップショットなら、同じ当選者になります。",
+adExclude:"除外ウォレット（カンマまたは改行区切り）",adExcludePh:"配布済みのウォレット、チームのウォレットなど",
+adPastNote:n=>n?`過去の抽選の${n}ウォレットは自動的に除外されます。`:"",
+adWalletsOnly:"通常のウォレットのみ（プール、ボンディングカーブ、ロックを除外）",
+adVerifiedOnly:"履歴が残高と一致するウォレットのみ",
+adReset:"初期値に戻す",
+adPreview:"プレビュー",adSnapAt:d=>`スナップショット ${d} GMT。残高は変動するため、送付前に再確認してください。`,
+adStep:["全ホルダー","最小残高以上","除外リストにない","通常のウォレット","履歴をオンチェーンで確認済み","取引回数の上限内","送出が上限以内","スナイパー時間より後に購入"],
+adTopPool:"上位プール",adLowPool:"下位プール",adPicked:"当選",
+adDraw:"抽選する",adCsv:"CSVをダウンロード",adRecord:"抽選記録をダウンロード",
+adRecheck:"未確認：1人が複数のウォレットを持つケース。送付直前に残高を再確認してください。送出はすべて対象になるため、コールドウォレットへ移すと失格になります。",
+adCands:"候補者",adCandsHint:"条件を満たした全員です。見出しをクリックすると並べ替えできます。",
+adPast:"過去のエアドロップ",adPastHint:"airdrops.json に記録された抽選です。これらのウォレットは新しい抽選から除外されます。",adNoPast:"記録された抽選はまだありません。",
+adWinTop:"上位",adWinLow:"下位",adNoWinners:"プールの候補者が足りません。",
+adBackfill:p=>`エアドロップのデータを読み込み中です（${p}%完了）。完了するまでプールが不完全な場合があります。`,
+adNoData:"このスナップショットにはエアドロップのデータがまだありません。",
+adVerified:(n,m)=>`${m}ウォレット中${n}件がエアドロップ用に確認済み`,
+cRank:"残高順位",cIn:"受取量",cOut:"送出量",cOutPct:"送出 %",cTx:"取引数",cFirst:"最初の受取",cPool:"プール",
 flowH:"マーケット動向",liveLink:"サンプルデータ · ライブチャートを見る ↗",flowSub:"ローンチ以降の1時間ごとの購入量と売却量、および時価総額です。時刻はGMTです。",
 r_all:"ローンチから",r_24:"過去24時間",r_6:"過去6時間",
 buys:"購入",sells:"売却",net:"純流入",price:"時価総額 (USD)",line:"ライン",candles:"ローソク足",mo:"始値",mh:"高値",ml:"安値",mc:"終値",volume:"1時間あたりの取引量",
@@ -430,7 +601,9 @@ upd:d=>`スナップショット ${d} GMT`,priceUpdated:d=>`価格更新 ${d} GM
 const THRESH=[0,24,48,72];                       // hours of continuous holding
 const TIER_KEYS=["Leaf","Plush","Banana","Apple"];
 const EMOJI=["🍃","🧸","🍌","🍎"];
-let lang="en",DATA=null,filter=-1,shown=20,range="all",mode="candles",selected="",firstPaint=true;
+let lang="en",DATA=null,shown=20,range="all",mode="candles",selected="",firstPaint=true;
+const F0=()=>({q:"",tiers:new Set(),hMin:"",hMax:"",bMin:"",bMax:"",sold:"any",soldMax:""});
+let F=F0(),sort={key:"rank",dir:"asc"},popKey=null,AIRDROPS=null;
 
 const $=id=>document.getElementById(id);
 const t=k=>T[lang][k];
@@ -466,7 +639,11 @@ function enrich(){
   DATA.holders.forEach(h=>Object.assign(h,tierOf(h)));
   DATA.holders.sort((a,b)=>(b.tier??-1)-(a.tier??-1)||(Number(b.hours)||0)-(Number(a.hours)||0)||(Number(b.balance)||0)-(Number(a.balance)||0));
   DATA.holders.forEach((h,i)=>h.rank=i+1);
+  // balance rank among ALL non-zero holders (used by the airdrop pools)
+  [...DATA.holders].sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0)).forEach((h,i)=>h.balRank=i+1);
 }
+const soldPctOf=h=>h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
+const num=v=>v===""||v==null?null:(Number.isFinite(Number(v))?Number(v):null);
 function applyStatic(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(e=>{const v=t(e.dataset.i18n);if(typeof v==="string")e.textContent=v});
@@ -506,7 +683,7 @@ function renderTiers(){
   const total=DATA.holders.length||1;
   $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>{
     const pct=counts[i]/total*100;
-    return `<button class="tier t${i+1}" type="button" data-tier="${i}" aria-pressed="${filter===i}" aria-label="${n}: ${counts[i]} ${t("wallets")}">
+    return `<button class="tier t${i+1}" type="button" data-tier="${i}" aria-pressed="${F.tiers.has(i)}" aria-label="${n}: ${counts[i]} ${t("wallets")}">
       <div class="top"><span class="tno">${i+1}</span><span class="em" aria-hidden="true">${EMOJI[i]}</span></div>
       <div class="name">${n}</div><div class="rule">${t("tierRules")[i]}</div>
       <div class="cnt num">${fmt(counts[i])}<small>${t("wallets")} · ${t("pctHolders")(pct<1&&pct>0?"<1":Math.round(pct))}</small></div>
@@ -518,8 +695,8 @@ function renderTiers(){
 }
 function renderFilters(){
   const counts=[0,0,0,0];DATA.holders.forEach(h=>{if(Number.isInteger(h.tier))counts[h.tier]++});
-  const chips=[`<button class="fchip" type="button" data-f="-1" aria-pressed="${filter===-1}">${t("all")} <b>${fmt(DATA.holders.length)}</b></button>`]
-   .concat(T[lang].tiers.map((n,i)=>`<button class="fchip t${i+1}" type="button" data-f="${i}" aria-pressed="${filter===i}">${EMOJI[i]} ${n} <b>${fmt(counts[i])}</b></button>`));
+  const chips=[`<button class="fchip" type="button" data-f="-1" aria-pressed="${F.tiers.size===0}">${t("all")} <b>${fmt(DATA.holders.length)}</b></button>`]
+   .concat(T[lang].tiers.map((n,i)=>`<button class="fchip t${i+1}" type="button" data-f="${i}" aria-pressed="${F.tiers.has(i)}">${EMOJI[i]} ${n} <b>${fmt(counts[i])}</b></button>`));
   $("filters").innerHTML=chips.join("");
 }
 function soldPill(h){
@@ -528,8 +705,68 @@ function soldPill(h){
   const r=Math.max(1,Math.round(p));
   return `<span class="sp ${p>50?"most":"some"}">${t("soldPct")(r)}</span>`;
 }
+/* leaderboard: filters, sorting, headers */
+const COLS=[
+  {k:"rank",l:"thRank",f:false},
+  {k:"wallet",l:"thWallet",f:true},
+  {k:"tier",l:"thTier",f:true},
+  {k:"held",l:"thHeld",f:true},
+  {k:"bal",l:"thBal",f:true,r:true},
+  {k:"sell",l:"thSelling",f:true,r:true}
+];
+const SORTV={
+  rank:h=>h.rank,wallet:h=>h.wallet,tier:h=>h.tier??-1,held:h=>Number.isFinite(h.hours)?h.hours:-1,
+  bal:h=>Number(h.balance)||0,sell:h=>soldPctOf(h)
+};
+const FUNNEL='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2h13l-5 6.2V14l-3-1.7V8.2z"/></svg>';
+function filterActive(k){
+  if(k==="wallet")return F.q!=="";
+  if(k==="tier")return F.tiers.size>0;
+  if(k==="held")return F.hMin!==""||F.hMax!=="";
+  if(k==="bal")return F.bMin!==""||F.bMax!=="";
+  if(k==="sell")return F.sold!=="any"||F.soldMax!=="";
+  return false;
+}
+const anyFilter=()=>COLS.some(c=>filterActive(c.k));
+function passes(h){
+  if(F.q&&!h.wallet.toLowerCase().includes(F.q.toLowerCase()))return false;
+  if(F.tiers.size&&!F.tiers.has(h.tier))return false;
+  const hMin=num(F.hMin),hMax=num(F.hMax),bMin=num(F.bMin),bMax=num(F.bMax),sMax=num(F.soldMax);
+  const hrs=Number.isFinite(h.hours)?h.hours:null;
+  if(hMin!==null&&(hrs===null||hrs<hMin))return false;
+  if(hMax!==null&&(hrs===null||hrs>hMax))return false;
+  const b=Number(h.balance)||0;
+  if(bMin!==null&&b<bMin)return false;
+  if(bMax!==null&&b>bMax)return false;
+  const p=soldPctOf(h);
+  if(F.sold==="never"&&h.sold!==0)return false;
+  if(F.sold==="some"&&!(h.sold>0&&p<=50))return false;
+  if(F.sold==="most"&&!(p>50))return false;
+  if(sMax!==null&&p>sMax)return false;
+  return true;
+}
+function sortedList(){
+  const f=SORTV[sort.key],d=sort.dir==="asc"?1:-1;
+  return DATA.holders.filter(passes).sort((a,b)=>{
+    const x=f(a),y=f(b);
+    const c=typeof x==="string"?x.localeCompare(y):x-y;
+    return c?c*d:a.rank-b.rank;
+  });
+}
+function renderHead(){
+  $("thead").innerHTML=COLS.map(c=>{
+    const on=sort.key===c.k,arrow=on?(sort.dir==="asc"?"↑":"↓"):"↕";
+    return `<th class="${c.r?"r":""} ${on?"sorted":""}" aria-sort="${on?(sort.dir==="asc"?"ascending":"descending"):"none"}"><div class="th">
+      <button class="sortb" type="button" data-sort="${c.k}" title="${t("sortBy")}">${t(c.l)}<span class="arr" aria-hidden="true">${arrow}</span></button>${c.f?`<button class="fb ${filterActive(c.k)?"on":""}" type="button" data-fil="${c.k}" aria-label="${t("filter")}: ${t(c.l)}" aria-haspopup="dialog" aria-expanded="${popKey===c.k}">${FUNNEL}</button>`:""}</div></th>`}).join("")+"<th></th>";
+}
+function renderSummary(total,n){
+  const el=$("fsum");
+  el.innerHTML=`<span>${t("showing")(fmt(n),fmt(total))}</span>`+(anyFilter()?`<button class="btn ghost" type="button" id="clearAll">${t("clearAll")}</button>`:"");
+}
+function refreshBoard(){shown=20;renderHead();renderTiers();renderFilters();renderRows()}
 function renderRows(){
-  const list=DATA.holders.filter(h=>filter<0||h.tier===filter);
+  const list=sortedList();
+  renderSummary(DATA.holders.length,list.length);
   const span=Math.max(1,(snap()-Date.parse(DATA.meta.launch))/3600000);
   $("rows").innerHTML=list.slice(0,shown).map((h,i)=>{
     const ti=h.tier,has=Number.isInteger(ti);
@@ -540,8 +777,44 @@ function renderRows(){
       <td>${has?`<span class="tpill t${ti+1}"><b>${ti+1}</b>${EMOJI[ti]} ${t("tiers")[ti]}</span>`:"—"}</td>
       <td class="held"><div class="hnum">${atLeast(h)?"≥ ":""}${dur(h.hours)}</div><div class="hbar"><i style="width:${Math.min(100,(h.hours||0)/span*100)}%"></i></div></td>
       <td class="r"><div class="b1 num">${compact(h.balance)}</div><div class="b2 num">${usd(positionValue(h.balance))}</div></td>
-      <td class="r">${soldPill(h)}</td><td class="go" aria-hidden="true">›</td></tr>`}).join("");
+      <td class="r">${soldPill(h)}</td><td class="go" aria-hidden="true">›</td></tr>`}).join("")||`<tr><td colspan="7" style="text-align:center;color:var(--muted);cursor:default">${t("noRows")}</td></tr>`;
   $("more").hidden=list.length<=shown;
+}
+
+/* filter popover (one shared element, positioned under the clicked button) */
+function popHTML(k){
+  const v=(id,val,ph="")=>`<input type="number" step="any" min="0" id="${id}" value="${esc(val)}" placeholder="${ph}">`;
+  if(k==="wallet")return `<h4>${t("fWalletH")}</h4><input type="text" id="p_q" value="${esc(F.q)}" spellcheck="false" autocomplete="off">`;
+  if(k==="tier")return `<h4>${t("fTierH")}</h4>`+T[lang].tiers.map((n,i)=>`<label class="chk"><input type="checkbox" data-pt="${i}" ${F.tiers.has(i)?"checked":""}> ${EMOJI[i]} ${n}</label>`).join("");
+  if(k==="held")return `<h4>${t("fHeldH")}</h4><div class="two"><div><span class="lbl">${t("fMin")}</span>${v("p_hMin",F.hMin)}</div><div><span class="lbl">${t("fMax")}</span>${v("p_hMax",F.hMax)}</div></div>`;
+  if(k==="bal")return `<h4>${t("fBalH")}</h4><div class="two"><div><span class="lbl">${t("fMin")}</span>${v("p_bMin",F.bMin)}</div><div><span class="lbl">${t("fMax")}</span>${v("p_bMax",F.bMax)}</div></div>`;
+  if(k==="sell")return `<h4>${t("fSellH")}</h4><select id="p_sold">${[["any","fSoldAny"],["never","fSoldNever"],["some","fSoldSome"],["most","fSoldMost"]].map(([x,l])=>`<option value="${x}" ${F.sold===x?"selected":""}>${t(l)}</option>`).join("")}</select><div><span class="lbl">${t("fSoldMax")}</span>${v("p_soldMax",F.soldMax)}</div>`;
+  return "";
+}
+function openPop(k,btn){
+  popKey=k;const p=$("fpop");
+  p.innerHTML=popHTML(k)+`<div class="row"><button class="btn ghost" type="button" id="pClear">${t("clear")}</button><button class="btn" type="button" id="pClose">OK</button></div>`;
+  p.hidden=false;
+  const r=btn.getBoundingClientRect(),w=p.offsetWidth;
+  p.style.left=Math.max(10,Math.min(innerWidth-w-10,r.right-w))+"px";
+  p.style.top=Math.min(innerHeight-p.offsetHeight-10,r.bottom+8)+"px";
+  renderHead();
+  const first=p.querySelector("input,select");if(first)first.focus();
+}
+function closePop(){if(popKey===null)return;popKey=null;$("fpop").hidden=true;if(DATA)renderHead()}
+function readPop(){
+  const g=id=>{const e=$(id);return e?e.value:null};
+  if(popKey==="wallet")F.q=g("p_q").trim();
+  if(popKey==="tier")F.tiers=new Set([...$("fpop").querySelectorAll("[data-pt]")].filter(e=>e.checked).map(e=>+e.dataset.pt));
+  if(popKey==="held"){F.hMin=g("p_hMin");F.hMax=g("p_hMax")}
+  if(popKey==="bal"){F.bMin=g("p_bMin");F.bMax=g("p_bMax")}
+  if(popKey==="sell"){F.sold=g("p_sold");F.soldMax=g("p_soldMax")}
+}
+function clearPopKey(){
+  const d=F0();
+  if(popKey==="wallet")F.q=d.q;if(popKey==="tier")F.tiers=d.tiers;
+  if(popKey==="held"){F.hMin="";F.hMax=""}if(popKey==="bal"){F.bMin="";F.bMax=""}
+  if(popKey==="sell"){F.sold="any";F.soldMax=""}
 }
 
 /* wallet sheet */
@@ -679,6 +952,128 @@ function renderFlow(){
   wrap.onpointerleave=()=>{tip.hidden=true;["cx","cx2"].forEach(id=>{const l=$(id);if(l)l.setAttribute("visibility","hidden")})};
 }
 
+/* airdrop picker */
+const AD0={minBal:100000,maxSold:1,maxTx:40,sniper:300,topN:50,topH:24,lowerH:"",tz:9,pickTop:5,pickLow:5,seed:"punch-airdrop-1",exclude:"",walletsOnly:true,verifiedOnly:true};
+let AD=Object.assign({},AD0),ADDRAW=null,adShown=25,adSort={key:"balRank",dir:"asc"};
+try{const s=JSON.parse(localStorage.getItem("punch-airdrop")||"null");if(s&&typeof s==="object")AD=Object.assign({},AD0,s)}catch(e){}
+const AD_NUM=["minBal","maxSold","maxTx","sniper","topN","topH","lowerH","tz","pickTop","pickLow"];
+const AD_TXT=["seed","exclude"],AD_CHK=["walletsOnly","verifiedOnly"];
+const n0=v=>num(v)??0;
+const parseList=s=>String(s||"").split(/[\s,;]+/).filter(Boolean);
+function fillForm(){
+  AD_NUM.concat(AD_TXT).forEach(k=>{$("ad_"+k).value=AD[k]??""});
+  AD_CHK.forEach(k=>{$("ad_"+k).checked=!!AD[k]});
+}
+function readForm(){
+  AD_NUM.concat(AD_TXT).forEach(k=>{AD[k]=$("ad_"+k).value});
+  AD_CHK.forEach(k=>{AD[k]=$("ad_"+k).checked});
+  try{localStorage.setItem("punch-airdrop",JSON.stringify(AD))}catch(e){}
+}
+function pastWallets(){
+  const s=new Set(AIRDROPS?.excluded||[]);
+  (AIRDROPS?.draws||[]).forEach(d=>(d.winners||[]).forEach(w=>w&&w.wallet&&s.add(w.wallet)));
+  return s;
+}
+function xmur3(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
+function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pickN(pool,n,rng){
+  const a=pool.map(c=>c).sort((x,y)=>x.h.wallet<y.h.wallet?-1:1);
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a.slice(0,Math.max(0,Math.min(n,a.length)));
+}
+function launchDayEnd(launch,tz){const off=tz*3600000,local=launch+off;return Math.floor(local/86400000)*86400000+86400000-off}
+function adCompute(){
+  const c=AD,H=DATA.holders,launch=Date.parse(DATA.meta.launch);
+  const ex=new Set([...parseList(c.exclude),...pastWallets()]);
+  const L=t("adStep"),steps=[];
+  let list=H;steps.push([L[0],list.length]);
+  list=list.filter(h=>(Number(h.balance)||0)>=n0(c.minBal));steps.push([L[1],list.length]);
+  list=list.filter(h=>!ex.has(h.wallet));steps.push([L[2],list.length]);
+  if(c.walletsOnly)list=list.filter(h=>h.isWallet===true);steps.push([L[3],list.length]);
+  if(c.verifiedOnly)list=list.filter(h=>h.flowOk===true);steps.push([L[4],list.length]);
+  list=list.filter(h=>h.txCount!=null&&h.txCount<=n0(c.maxTx));steps.push([L[5],list.length]);
+  list=list.filter(h=>h.totalIn>0&&h.totalOut/h.totalIn*100<=n0(c.maxSold));steps.push([L[6],list.length]);
+  list=list.filter(h=>validDate(h.firstIn)&&Date.parse(h.firstIn)-launch>=n0(c.sniper)*1000);steps.push([L[7],list.length]);
+  const topCut=launch+n0(c.topH)*3600000;
+  const lowerCut=num(c.lowerH)!==null?launch+num(c.lowerH)*3600000:launchDayEnd(launch,n0(c.tz));
+  const top=[],lower=[];
+  list.forEach(h=>{
+    const first=Date.parse(h.firstIn),outPct=h.totalIn>0?h.totalOut/h.totalIn*100:0;
+    if(h.balRank<=n0(c.topN)){if(first-launch<n0(c.topH)*3600000)top.push({h,pool:"top",first,outPct})}
+    else if(first<lowerCut)lower.push({h,pool:"lower",first,outPct});
+  });
+  return {steps,top,lower,cands:top.concat(lower)};
+}
+function adDraw(){
+  const r=adCompute(),rng=mulberry32(xmur3(String(AD.seed))());
+  const wt=pickN(r.top,n0(AD.pickTop),rng),wl=pickN(r.lower,n0(AD.pickLow),rng);
+  ADDRAW={at:new Date().toISOString(),top:wt,lower:wl,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
+  renderAirdropBody();
+}
+const ADCOLS=[["pool","cPool"],["balRank","cRank"],["wallet","thWallet"],["bal","thBal"],["first","cFirst"],["tx","cTx"],["in","cIn"],["outPct","cOutPct"]];
+const ADV={pool:c=>c.pool==="top"?0:1,balRank:c=>c.h.balRank,wallet:c=>c.h.wallet,bal:c=>Number(c.h.balance)||0,first:c=>c.first,tx:c=>c.h.txCount,in:c=>c.h.totalIn,outPct:c=>c.outPct};
+function dl(name,text,type){
+  const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type}));
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+function adCsv(){
+  const r=adCompute(),rows=[["pool","balance_rank","wallet","balance","first_received_utc","tx_count","total_received","total_sent_out","sent_out_ratio","picked"]];
+  r.cands.sort((a,b)=>a.pool===b.pool?a.h.balRank-b.h.balRank:(a.pool==="top"?-1:1)).forEach(c=>rows.push([c.pool,c.h.balRank,c.h.wallet,Math.round(c.h.balance),c.h.firstIn,c.h.txCount,Math.round(c.h.totalIn),Math.round(c.h.totalOut),(c.outPct/100).toFixed(4),ADDRAW?ADDRAW.set.has(c.h.wallet):false]));
+  dl("punch-airdrop-candidates.csv",rows.map(x=>x.join(",")).join("\n"),"text/csv");
+}
+function adRecord(){
+  if(!ADDRAW)return;
+  const c=Object.assign({},AD);delete c.exclude;
+  const rec={id:"draw-"+ADDRAW.at.slice(0,10)+"-"+String(AD.seed).replace(/[^\w-]+/g,"-"),label:"",date:ADDRAW.at,seed:String(AD.seed),snapshot:DATA.meta.updated,criteria:c,
+    winners:ADDRAW.top.map(x=>({wallet:x.h.wallet,pool:"top",balRank:x.h.balRank})).concat(ADDRAW.lower.map(x=>({wallet:x.h.wallet,pool:"lower",balRank:x.h.balRank})))};
+  dl("airdrop-draw-record.json",JSON.stringify(rec,null,2),"application/json");
+}
+function renderAirdropBody(){
+  const fl=DATA.meta.flow,has=!!fl&&!DATA.meta.sample;
+  const ban=$("adBanner");
+  ban.hidden=has&&fl.complete;
+  ban.textContent=!has?t("adNoData"):fl.complete?"":t("adBackfill")(Math.round((fl.progress||0)*100));
+  const pill=$("adPill");
+  if(has){pill.hidden=false;pill.textContent=t("adVerified")(fmt(fl.verifiedHolders||0),fmt(DATA.holders.length))}else pill.hidden=true;
+  $("adSnap").textContent=t("adSnapAt")(when(DATA.meta.updated,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}));
+  $("adPastNote").textContent=t("adPastNote")(pastWallets().size);
+  const r=adCompute(),max=Math.max(1,r.steps[0][1]);
+  $("adFunnel").innerHTML=r.steps.map(([l,n])=>`<li><i style="width:${n/max*100}%"></i><span>${esc(l)}</span><b class="num">${fmt(n)}</b></li>`).join("");
+  $("adPools").innerHTML=`<div class="stat"><div class="k">${t("adTopPool")}</div><div class="v num">${fmt(r.top.length)}</div></div><div class="stat"><div class="k">${t("adLowPool")}</div><div class="v num">${fmt(r.lower.length)}</div></div>`;
+  $("adRecord").hidden=!ADDRAW;
+  const wl=$("adWinners");
+  if(!ADDRAW)wl.innerHTML="";
+  else{
+    const row=(c,tag,cls)=>`<div class="win" data-wallet="${esc(c.h.wallet)}" tabindex="0"><span class="pp ${cls}">${tag}</span><span class="addr">${esc(c.h.wallet)}</span><span class="m num">#${c.h.balRank} · ${compact(c.h.balance)}</span></div>`;
+    wl.innerHTML=ADDRAW.top.map(c=>row(c,t("adWinTop"),"")).join("")+ADDRAW.lower.map(c=>row(c,t("adWinLow"),"low")).join("")||`<div class="note">${t("adNoWinners")}</div>`;
+    if((ADDRAW.top.length<n0(AD.pickTop)||ADDRAW.lower.length<n0(AD.pickLow))&&(ADDRAW.top.length||ADDRAW.lower.length))wl.insertAdjacentHTML("beforeend",`<div class="note">${t("adNoWinners")}</div>`);
+  }
+  // candidates table
+  $("adHead").innerHTML=ADCOLS.map(([k,l])=>{const on=adSort.key===k;
+    return `<th class="${["bal","tx","in","outPct","balRank"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="th"><button class="sortb" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button></div></th>`}).join("");
+  const f=ADV[adSort.key],d=adSort.dir==="asc"?1:-1;
+  const sorted=r.cands.slice().sort((a,b)=>{const x=f(a),y=f(b),c=typeof x==="string"?x.localeCompare(y):(x-y);return c?c*d:a.h.balRank-b.h.balRank});
+  $("adRows").innerHTML=sorted.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""}" data-wallet="${esc(c.h.wallet)}"><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">${c.h.balRank}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="8" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
+  $("adMore").hidden=sorted.length<=adShown;
+  // past draws
+  const draws=(AIRDROPS?.draws||[]).slice().reverse();
+  $("adPastList").innerHTML=draws.length?draws.map(d=>`<details><summary>${esc(d.label||d.id||"")} · ${esc(String(d.date||"").slice(0,10))} · ${(d.winners||[]).length}</summary><ul>${(d.winners||[]).map(w=>`<li><span class="pp">${esc(w.pool||"")}</span><a href="https://solscan.io/account/${esc(w.wallet)}" target="_blank" rel="noopener">${esc(w.wallet)}</a></li>`).join("")}</ul></details>`).join(""):`<div class="note" style="margin:0">${t("adNoPast")}</div>`;
+}
+function renderAirdrop(){fillForm();renderAirdropBody()}
+$("adForm").addEventListener("input",()=>{readForm();ADDRAW=null;adShown=25;if(DATA)renderAirdropBody()});
+$("adReset").addEventListener("click",()=>{AD=Object.assign({},AD0);try{localStorage.removeItem("punch-airdrop")}catch(e){}ADDRAW=null;fillForm();if(DATA)renderAirdropBody()});
+$("adDraw").addEventListener("click",()=>{if(DATA)adDraw()});
+$("adCsv").addEventListener("click",()=>{if(DATA)adCsv()});
+$("adRecord").addEventListener("click",adRecord);
+$("adMore").addEventListener("click",()=>{adShown+=25;renderAirdropBody()});
+$("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
+  adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
+const adOpen=e=>{const r=e.target.closest("[data-wallet]");if(r&&DATA)openSheet(r.dataset.wallet)};
+$("adWinners").addEventListener("click",adOpen);
+$("adRows").addEventListener("click",adOpen);
+$("adWinners").addEventListener("keydown",e=>{if(e.key==="Enter"){adOpen(e)}});
+
 function renderAll(){
   applyStatic();
   if(!DATA)return;
@@ -688,7 +1083,8 @@ function renderAll(){
   $("sampleTag").hidden=!DATA.meta.sample;
   const f={day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false};
   $("updated").textContent=t("upd")(when(DATA.meta.updated,f))+(DATA.meta.priceUpdated?" · "+t("priceUpdated")(when(DATA.meta.priceUpdated,f)):"");
-  renderStats();renderTiers();renderFilters();renderRows();renderFlow();
+  closePop();
+  renderStats();renderTiers();renderFilters();renderHead();renderRows();renderFlow();renderAirdrop();
   if($("sheet").open&&selected){const h=DATA.holders.find(x=>x.wallet===selected);if(h){$("sheetBody").innerHTML=sheetHTML(h);requestAnimationFrame(()=>{const r=$("sheetBody").querySelector(".ring .fg");if(r)r.style.strokeDashoffset=r.dataset.off;$("sheetBody").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");$("sheetBody").querySelectorAll("[data-l]").forEach(e=>e.style.left=e.dataset.l+"%")})}}
   firstPaint=false;
 }
@@ -703,8 +1099,26 @@ async function copyText(v,m){
 
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("punch-lang",lang)}catch(e){}renderAll()}));
 $("copy").addEventListener("click",()=>copyText($("ca").textContent,t("copied")));
-$("tierGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tier]");if(!b)return;const v=+b.dataset.tier;filter=filter===v?-1:v;shown=20;renderTiers();renderFilters();renderRows();$("board").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
-$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=+b.dataset.f;shown=20;renderTiers();renderFilters();renderRows()});
+$("tierGrid").addEventListener("click",e=>{const b=e.target.closest("[data-tier]");if(!b)return;const v=+b.dataset.tier;
+  F.tiers=(F.tiers.size===1&&F.tiers.has(v))?new Set():new Set([v]);refreshBoard();$("board").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;const v=+b.dataset.f;
+  if(v<0)F.tiers=new Set();else{const s=new Set(F.tiers);s.has(v)?s.delete(v):s.add(v);F.tiers=s}refreshBoard()});
+$("thead").addEventListener("click",e=>{
+  const s=e.target.closest("[data-sort]");
+  if(s){const k=s.dataset.sort;sort=sort.key===k?{key:k,dir:sort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="rank")?"asc":"desc"};closePop();shown=20;renderHead();renderRows();return}
+  const f=e.target.closest("[data-fil]");
+  if(f){const k=f.dataset.fil;if(popKey===k){closePop();return}openPop(k,f)}
+});
+$("fpop").addEventListener("input",()=>{readPop();refreshBoard()});
+$("fpop").addEventListener("change",()=>{readPop();refreshBoard()});
+$("fpop").addEventListener("click",e=>{
+  if(e.target.id==="pClear"){clearPopKey();const k=popKey,b=document.querySelector(`[data-fil="${k}"]`);refreshBoard();if(b)openPop(k,b)}
+  if(e.target.id==="pClose")closePop();
+});
+$("fsum").addEventListener("click",e=>{if(e.target.id==="clearAll"){F=F0();closePop();refreshBoard()}});
+document.addEventListener("pointerdown",e=>{if(popKey!==null&&!e.target.closest("#fpop,[data-fil]"))closePop()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop()});
+addEventListener("resize",closePop);
 $("rangeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;range=b.dataset.r;renderFlow()});
 $("modeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;renderFlow()});
 $("more").addEventListener("click",()=>{shown+=20;renderRows()});
@@ -730,7 +1144,9 @@ try{const s=localStorage.getItem("punch-lang");if(s==="ja"||s==="en")lang=s}catc
 applyStatic();
 function load(first){return fetch("holders.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{DATA=d;enrich();renderAll()}).catch(()=>{if(!first)return;
   $("stats").innerHTML='<div class="stat"><div class="k">Data</div><div class="s">holders.json could not be loaded.</div></div>'})}
-load(true);setInterval(()=>load(false),15*60*1000);
+function loadAirdrops(){return fetch("airdrops.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{AIRDROPS=d&&typeof d==="object"?d:null}).catch(()=>{AIRDROPS=null})}
+const loadAll=first=>loadAirdrops().then(()=>load(first));
+loadAll(true);setInterval(()=>loadAll(false),15*60*1000);
 </script>
 
 </body></html>
