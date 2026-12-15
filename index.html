@@ -356,6 +356,23 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .past ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .past li{font:500 .82rem var(--mono);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .past li a{color:var(--ink)}
+.ad-section-tools{display:flex;align-items:center;gap:12px}.ad-card-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.ad-card-title h3{margin:0}
+.help-icon{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #f0dfcf;border-radius:50%;background:#fff8f1;color:var(--orange-deep);font:800 .95rem var(--sans);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.help-icon:hover{transform:translateY(-2px);background:var(--orange-soft);box-shadow:0 5px 14px rgba(212,82,12,.12)}
+.help-dialog{width:min(720px,calc(100vw - 24px))}
+.help-head{position:relative;padding:28px 68px 22px 26px;background:linear-gradient(135deg,#fff1e6,#fffaf6 65%,#fff);border-bottom:1px solid var(--line)}
+.help-kicker{font:700 .68rem var(--sans);letter-spacing:.14em;color:var(--orange-deep);margin-bottom:8px}
+.help-head h2{font:800 1.65rem/1.15 var(--display);margin:0}
+.help-head p{color:var(--muted);font-size:.9rem;margin:8px 0 0;max-width:58ch}
+.help-content{padding:22px 26px 8px;display:grid;gap:18px}
+.help-group h3{font:800 1rem var(--display);margin:0 0 10px}
+.help-items{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.help-item{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.help-item strong{display:block;font-size:.82rem;margin-bottom:3px}
+.help-item p{font-size:.8rem;line-height:1.55;color:var(--muted);margin:0}
+.help-note{padding:14px 16px;border-radius:15px;background:var(--green-soft);color:#286b4c;font-size:.82rem;line-height:1.6}
+.help-footer{display:flex;justify-content:flex-end;padding:8px 26px 24px}
+@media(max-width:560px){.help-head{padding:24px 58px 18px 20px}.help-content{padding:18px 18px 6px}.help-items{grid-template-columns:1fr}.help-footer{padding:8px 18px 20px}}
 .cands{margin-top:18px}
 .cands table{min-width:760px}
 .cands td,.cands th{padding:10px 12px}
@@ -478,7 +495,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
   </section>
 
   <section id="airdrop" class="block rv">
-    <div class="sec-head"><div><h2 data-i18n="adH"></h2><p class="sub" data-i18n="adSub"></p></div><span class="pill" id="adPill" hidden></span></div>
+    <div class="sec-head"><div><h2 data-i18n="adH"></h2><p class="sub" data-i18n="adSub"></p></div><div class="ad-section-tools"><button class="help-icon" type="button" data-help="airdrop" aria-label="Airdrop guide" title="How the airdrop picker works">i</button><span class="pill" id="adPill" hidden></span></div></div>
     <div class="banner" id="adBanner" hidden></div>
     <div class="adgrid">
       <div class="card">
@@ -521,7 +538,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
       </div>
     </div>
     <div class="card cands">
-      <h3 data-i18n="adCands"></h3>
+      <div class="ad-card-title"><h3 data-i18n="adCands"></h3><button class="help-icon" type="button" data-help="candidates" aria-label="Candidate guide" title="What the candidate list means">i</button></div>
       <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
       <div class="board" style="box-shadow:none"><div class="scroll"><table>
         <thead><tr id="adHead"></tr></thead><tbody id="adRows"></tbody>
@@ -563,6 +580,8 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 <dialog class="sheet" id="sheet" aria-labelledby="shAddr">
   <div class="sheet-scroll" id="sheetBody"></div>
 </dialog>
+
+<dialog class="sheet help-dialog" id="helpDialog" aria-labelledby="helpTitle"><div class="sheet-scroll"><div class="help-head"><div><div class="help-kicker">PUNCH · GUIDE</div><h2 id="helpTitle">How it works</h2><p id="helpIntro"></p></div><button class="x" type="button" id="helpClose" aria-label="Close">×</button></div><div class="help-content" id="helpContent"></div><div class="help-footer"><button class="btn ghost" type="button" id="helpDone">Got it</button></div></div></dialog>
 
 <dialog class="sheet ad-confirm" id="adConfirm" aria-labelledby="adConfirmTitle">
   <div class="sheet-scroll">
@@ -1251,6 +1270,107 @@ function renderAirdropBody(){
   const draws=(AIRDROPS?.draws||[]).slice().reverse();
   $("adPastList").innerHTML=draws.length?draws.map(d=>`<details><summary>${esc(d.label||d.id||"")} · ${esc(String(d.date||"").slice(0,10))} · ${(d.winners||[]).length}</summary><ul>${(d.winners||[]).map(w=>`<li><span class="pp">${esc(w.pool||"")}</span><a href="https://solscan.io/account/${esc(w.wallet)}" target="_blank" rel="noopener">${esc(w.wallet)}</a></li>`).join("")}</ul></details>`).join(""):`<div class="note" style="margin:0">${t("adNoPast")}</div>`;
 }
+const HELP_COPY={
+en:{
+ candidates:{title:"Understanding the candidates",intro:"This is the list of wallets that currently meet your airdrop rules. You can check who is included before drawing any winners.",groups:[
+ ["The list",[
+ ["Eligible","The number of wallets currently available to be picked. Unticked wallets are not included."],
+ ["Include ✓","A tick means the wallet can be picked. Untick it to leave that wallet out. This only changes the current selection."],
+ ["Search","Find a wallet or narrow what you see. Searching does not remove anyone from the draw."],
+ ["Pool","Shows whether a wallet is in the Top pool or Lower pool. The rules for each are set in the Airdrop section."]
+ ]],
+ ["What each column means",[
+ ["Position (USD)","An estimate of how much the wallet's PUNCH is worth in US dollars at the latest snapshot price."],
+ ["Wallet","The wallet's public Solana address. Select its row to view the wallet details."],
+ ["PUNCH Balance","How many PUNCH tokens the wallet holds in the latest snapshot."],
+ ["First received","When the wallet first received PUNCH. This can be a purchase or a transfer."],
+ ["Txs","The number of transactions recorded for that wallet."],
+ ["Received","The total amount of PUNCH the wallet has received."],
+ ["Sent out %","The share of its received PUNCH that has left the wallet. A lower percentage is better under this rule."]
+ ]]],
+ note:"The figures come from the latest available snapshot, not a live balance check. Check the winners' balances again before sending tokens."
+ },
+ airdrop:{title:"How the airdrop picker works",intro:"Set the rules, review how many wallets pass, then draw winners at random. Nothing is sent automatically.",groups:[
+ ["1. Choose who can enter",[
+ ["Minimum PUNCH balance","Wallets below this balance are left out."],
+ ["Maximum sent out %","Leaves out wallets that have sent out more than this share of the PUNCH they received."],
+ ["Maximum transactions","Leaves out wallets with more recorded transactions than the limit."],
+ ["Sniper window","Leaves out wallets whose first PUNCH arrived within the first set number of seconds after launch."],
+ ["Normal wallets only","Leaves out known pools, bonding curves and locker addresses."],
+ ["Verified history only","Includes wallets where the recorded ins and outs add up to the current balance."],
+ ["Exclude wallets","Add wallet addresses here to keep them out. Wallets from saved past draws are excluded automatically."]
+ ]],
+ ["2. Understand the two pools",[
+ ["Top pool","Wallets ranked within your Top N by PUNCH balance, whose first PUNCH arrived within the Top pool time limit."],
+ ["Lower pool","Wallets ranked below that Top N limit, whose first PUNCH arrived before the Lower pool deadline. Leave the deadline blank to use the end of launch day."],
+ ["Winners from each pool","Choose how many winners to draw from the Top pool and Lower pool separately. If a pool has fewer eligible wallets than requested, it can only return the wallets available."]
+ ]],
+ ["3. Preview, draw and save",[
+ ["Preview","The steps and counts show how many wallets remain after each rule. The pool totals show how many can enter each draw."],
+ ["Random seed","The seed controls the random draw. The same seed, rules and holder snapshot produce the same result. A new draw normally gets a new seed."],
+ ["Draw winners","Picks the requested number of wallets at random from each pool. Review the list before saving."],
+ ["Save results","Writes the draw to the site's records. Saved winners are automatically excluded from future draws."],
+ ["Clear results","Hides the current displayed result so you can make another draw. It does not erase a saved draw or make its winners eligible again."]
+ ]]],
+ note:"The picker does not send tokens. It only selects and records wallets. One person may control more than one wallet, and balances can change after the snapshot, so check winners manually before distributing anything."
+ }
+},
+ja:{
+ candidates:{title:"候補者リストの見方",intro:"現在のエアドロップ条件を満たしているウォレットの一覧です。抽選前に対象を確認できます。",groups:[
+ ["リストについて",[
+ ["対象","現在、抽選に参加できるウォレット数です。チェックを外したウォレットは含まれません。"],
+ ["対象 ✓","チェックありは抽選対象です。チェックを外すと今回の抽選から除外されます。"],
+ ["検索","表示する行を絞り込みます。検索しても抽選対象からは除外されません。"],
+ ["プール","上位プールまたは下位プールのどちらに入っているかを示します。条件はエアドロップ欄で設定します。"]
+ ]],
+ ["各項目について",[
+ ["ポジション（USD）","最新スナップショットの価格で計算した、保有PUNCHのおおよその米ドル価値です。"],
+ ["ウォレット","Solanaの公開アドレスです。行を選ぶと詳細を確認できます。"],
+ ["PUNCH残高","最新スナップショット時点で保有しているPUNCHの数です。"],
+ ["最初の受取","最初にPUNCHを受け取った日時です。購入と送金のどちらも含みます。"],
+ ["取引数","そのウォレットで記録された取引の数です。"],
+ ["受取量","そのウォレットが受け取ったPUNCHの合計です。"],
+ ["送出 %","受け取ったPUNCHのうち、ウォレットから外へ出た割合です。この条件では低い方が有利です。"]
+ ]]],
+ note:"数値は最新スナップショットに基づきます。リアルタイム残高ではないため、配布前に当選者の残高を再確認してください。"
+ },
+ airdrop:{title:"エアドロップ抽選の使い方",intro:"条件を設定し、対象人数を確認してからランダムに当選者を選びます。トークンが自動送信されることはありません。",groups:[
+ ["1. 参加条件を設定",[
+ ["最低PUNCH残高","この数を下回るウォレットは対象外です。"],
+ ["送出割合の上限","受け取ったPUNCHのうち、設定した割合より多くを外へ送ったウォレットは対象外です。"],
+ ["取引数の上限","記録された取引数が上限を超えるウォレットは対象外です。"],
+ ["スナイパー除外時間","ローンチ直後、設定した秒数以内に初めてPUNCHを受け取ったウォレットを除外します。"],
+ ["通常ウォレットのみ","既知のプール、ボンディングカーブ、ロッカーのアドレスを除外します。"],
+ ["履歴確認済みのみ","受取と送出の記録が現在の残高と一致するウォレットだけを対象にします。"],
+ ["除外ウォレット","ここにアドレスを入力すると対象外になります。過去に保存した抽選の当選者も自動で除外されます。"]
+ ]],
+ ["2. 2つのプール",[
+ ["上位プール","PUNCH残高の順位が設定した上位N位以内で、上位プールの時間条件内に最初のPUNCHを受け取ったウォレットです。"],
+ ["下位プール","上位N位より下の順位で、下位プールの期限までに最初のPUNCHを受け取ったウォレットです。期限を空欄にするとローンチ当日の終了時刻になります。"],
+ ["各プールの当選数","上位・下位それぞれから何人選ぶかを設定します。対象者が希望人数より少ない場合は、対象者全員までとなります。"]
+ ]],
+ ["3. 確認・抽選・保存",[
+ ["プレビュー","各条件を通過した人数を順番に表示します。プールの数字は各抽選に参加できる人数です。"],
+ ["乱数シード","抽選に使う値です。同じシード、条件、スナップショットなら同じ結果になります。通常、新しい抽選では新しいシードを使います。"],
+ ["当選者を抽選","各プールから設定人数をランダムに選びます。保存前に結果を確認してください。"],
+ ["結果を保存","抽選結果をサイトの記録に保存します。保存済みの当選者は次回以降の抽選から自動的に除外されます。"],
+ ["結果をクリア","画面に表示している結果を隠し、別の抽選を行えるようにします。保存済みの記録は消えず、当選者も再び対象にはなりません。"]
+ ]]],
+ note:"この機能はウォレットを選んで記録するだけで、トークンを送信しません。同じ人が複数のウォレットを持つ可能性があり、残高も変動するため、配布前に当選者を手動で確認してください。"
+ }
+}
+};
+function openHelp(which){
+ const h=HELP_COPY[lang][which];if(!h)return;
+ $("helpTitle").textContent=h.title;$("helpIntro").textContent=h.intro;
+ $("helpContent").innerHTML=h.groups.map(([name,items])=>'<section class="help-group"><h3>'+name+'</h3><div class="help-items">'+items.map(([label,desc])=>'<article class="help-item"><strong>'+label+'</strong><p>'+desc+'</p></article>').join("")+'</div></section>').join("")+'<div class="help-note">'+h.note+'</div>';
+ $("helpDialog").showModal();
+}
+document.querySelectorAll("[data-help]").forEach(b=>b.addEventListener("click",()=>openHelp(b.dataset.help)));
+$("helpClose").addEventListener("click",()=>$("helpDialog").close());
+$("helpDone").addEventListener("click",()=>$("helpDialog").close());
+$("helpDialog").addEventListener("click",e=>{if(e.target===$("helpDialog"))$("helpDialog").close()});
+
 function renderAirdrop(){fillForm();renderAirdropBody()}
 $("adForm").addEventListener("input",()=>{readForm();ADDRAW=null;adShown=25;if(DATA)renderAirdropBody()});
 $("adReset").addEventListener("click",()=>{AD=Object.assign({},AD0);adManualExcluded.clear();adCandidateSearch="";$("adCandidateSearch").value="";try{localStorage.removeItem("punch-airdrop")}catch(e){}ADDRAW=null;fillForm();if(DATA)renderAirdropBody()});
