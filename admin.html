@@ -356,12 +356,24 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .win .pp.low{background:var(--green-soft);color:var(--green)}
 .win .addr{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .win .m{font-size:.78rem;color:var(--muted);text-align:right;white-space:nowrap}
-.past{display:grid;gap:10px;margin-top:14px}
-.past details{background:var(--paper);border-radius:16px;padding:12px 16px}
-.past summary{cursor:pointer;font:600 .9rem var(--sans)}
-.past ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
-.past li{font:500 .82rem var(--mono);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.past li a{color:var(--ink)}
+.past-card{margin:26px 0 30px;padding:22px 24px;background:linear-gradient(145deg,#fff 0%,#fffaf5 100%);border:1px solid #eee1d4;box-shadow:0 10px 28px rgba(58,39,22,.055)}
+.past-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.past-kicker{display:block;margin-bottom:6px;color:var(--orange-deep);font:700 .65rem var(--sans);letter-spacing:.16em}
+.past-card-head h3{margin:0;font:700 1.15rem var(--display);letter-spacing:-.02em}
+.past-card-head .hint{margin:5px 0 0;max-width:62ch}
+.past-mark{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:13px;background:#fff0e3;color:var(--orange-deep);font-size:1.05rem}
+.past{display:grid;gap:8px;margin-top:16px}
+.past details{background:#fff;border:1px solid #eee5dc;border-radius:13px;padding:12px 15px;transition:border-color .2s,box-shadow .2s}
+.past details[open]{border-color:#e8cdb5;box-shadow:0 5px 16px rgba(58,39,22,.045)}
+.past summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:650 .86rem var(--sans);color:var(--ink)}
+.past summary::-webkit-details-marker{display:none}
+.past summary::after{content:"＋";margin-left:auto;color:var(--orange-deep);font-size:1rem}
+.past details[open] summary::after{content:"−"}
+.past ul{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:8px}
+.past li{font:500 .78rem var(--mono);display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:2px 0}
+.past li a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.past li a:hover{color:var(--orange-deep);text-decoration:underline}
+@media(max-width:640px){.past-card{padding:18px;margin:20px 0 24px}.past-card-head{gap:10px}.past summary{align-items:flex-start;line-height:1.45}}
 .ad-heading-title{display:flex;align-items:center;gap:12px;min-width:0}.ad-heading-title h2{margin:0}.ad-heading .sub{margin-top:10px}
 .help-icon{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid #f0dfcf;border-radius:50%;background:#fff8f1;color:var(--orange-deep);font:800 .95rem var(--sans);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
 .help-icon:hover{transform:translateY(-2px);background:var(--orange-soft);box-shadow:0 5px 14px rgba(212,82,12,.12)}
@@ -573,6 +585,13 @@ body:not(.admin-authenticated) .wrap{visibility:hidden}
         <p class="note" data-i18n="adRecheck"></p>
       </div>
     </div>
+    <section class="card past-card" aria-labelledby="adPastHeading">
+      <div class="past-card-head">
+        <div><span class="past-kicker">HISTORY</span><h3 id="adPastHeading" data-i18n="adPast"></h3><p class="hint" data-i18n="adPastHint"></p></div>
+        <span class="past-mark" aria-hidden="true">↗</span>
+      </div>
+      <div class="past" id="adPastList"></div>
+    </section>
     <div class="sec-head"><div class="ad-heading-title"><h2 data-i18n="adCands"></h2><button class="help-icon" type="button" data-help="candidates" aria-label="Candidate guide" title="What the candidate list means">i</button></div></div>
     <div class="card cands">
       <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
@@ -582,10 +601,6 @@ body:not(.admin-authenticated) .wrap{visibility:hidden}
       </table></div></div>
       <div class="ad-header-tooltip" id="adHeaderTooltip" role="tooltip" hidden></div>
       <button class="btn ghost more" id="adMore" type="button" hidden data-i18n="showMore"></button>
-    </div>
-    <div class="card" style="margin-top:18px">
-      <h3 data-i18n="adPast"></h3><p class="hint" data-i18n="adPastHint"></p>
-      <div class="past" id="adPastList"></div>
     </div>
   </section>
 
