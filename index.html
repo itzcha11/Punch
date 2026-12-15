@@ -1155,6 +1155,10 @@ async function adPublish(){
     const data=await res.json().catch(()=>({}));
     if(!res.ok)throw new Error(data.error||"Publishing failed (HTTP "+res.status+")");
     await loadAirdrops();
+    if(!AIRDROPS||typeof AIRDROPS!=="object")AIRDROPS={excluded:[],draws:[]};
+    if(!Array.isArray(AIRDROPS.excluded))AIRDROPS.excluded=[];
+    if(!Array.isArray(AIRDROPS.draws))AIRDROPS.draws=[];
+    if(!AIRDROPS.draws.some(d=>d&&d.id===rec.id))AIRDROPS.draws.push(rec);
     ADDRAW.saved=true;
     if(DATA)renderAirdropBody();
     btn.textContent="Saved ✓";
