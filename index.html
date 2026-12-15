@@ -1113,21 +1113,23 @@ function renderFlow(){
   $("volChart").innerHTML=`<svg viewBox="0 0 ${W} ${H1}" width="100%" role="img" aria-label="${t("volume")}">${g}</svg>`;
 
   const H2=200,p2t=12,p2b=26;
-  const lo=Math.min(...s.map(d=>d.l)),hi=Math.max(...s.map(d=>d.h)),pad=(hi-lo)*.1||hi*.1;
+  const priced=s.map((d,i)=>({d,i})).filter(({d})=>[d.o,d.h,d.l,d.c].every(Number.isFinite));
+  const lo=Math.min(...priced.map(({d})=>d.l)),hi=Math.max(...priced.map(({d})=>d.h)),pad=(hi-lo)*.1||hi*.1;
   const ymin=Math.max(0,lo-pad),ymax=hi+pad;
   const py=v=>p2t+(1-(v-ymin)/(ymax-ymin))*(H2-p2t-p2b);
   let g2="";
   [0,.25,.5,.75,1].forEach(f=>{const v=ymin+(ymax-ymin)*f,yy=py(v);g2+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${pl-8}" y="${yy+4}" text-anchor="end">${mc(v)}</text>`});
   if(mode==="candles"){
-    s.forEach((d,i)=>{const up=d.c>=d.o,col=up?"var(--green)":"var(--rose)",w=Math.max(1.5,bw*.62),y1=py(Math.max(d.o,d.c)),y2=py(Math.min(d.o,d.c));
+    priced.forEach(({d,i})=>{const up=d.c>=d.o,col=up?"var(--green)":"var(--rose)",w=Math.max(1.5,bw*.62),y1=py(Math.max(d.o,d.c)),y2=py(Math.min(d.o,d.c));
       g2+=`<line x1="${x(i)}" x2="${x(i)}" y1="${py(d.h)}" y2="${py(d.l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x(i)-w/2}" y="${y1}" width="${w}" height="${Math.max(1,y2-y1)}" rx="1" fill="${col}"/>`});
   }else{
-    const pts=s.map((d,i)=>`${x(i).toFixed(1)},${py(d.c).toFixed(1)}`);
-    g2+=`<defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f26a21" stop-opacity=".28"/><stop offset="1" stop-color="#f26a21" stop-opacity="0"/></linearGradient></defs><polygon points="${x(0)},${H2-p2b} ${pts.join(" ")} ${x(n-1)},${H2-p2b}" fill="url(#lg)"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(n-1)}" cy="${py(s[n-1].c)}" r="4.5" fill="#fff" stroke="var(--orange)" stroke-width="2.5"/>`;
+    const pts=priced.map(({d,i})=>`${x(i).toFixed(1)},${py(d.c).toFixed(1)}`);
+    const firstX=x(priced[0].i),lastX=x(priced[priced.length-1].i);
+    g2+=`<defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f26a21" stop-opacity=".28"/><stop offset="1" stop-color="#f26a21" stop-opacity="0"/></linearGradient></defs><polygon points="${firstX},${H2-p2b} ${pts.join(" ")} ${lastX},${H2-p2b}" fill="url(#lg)"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--orange)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lastX}" cy="${py(priced[priced.length-1].d.c)}" r="4.5" fill="#fff" stroke="var(--orange)" stroke-width="2.5"/>`;
   }
   g2+=`<line id="cx2" x1="0" x2="0" y1="${p2t}" y2="${H2-p2b}" stroke="var(--ink)" stroke-opacity=".35" visibility="hidden"/>`;
   $("priceChart").innerHTML=`<svg viewBox="0 0 ${W} ${H2}" width="100%" role="img" aria-label="${t("price")}">${g2}</svg>`;
-  const last=s[n-1].c,first=s[0].o,chg=(last/first-1)*100;
+  const last=priced[priced.length-1].d.c,first=priced[0].d.o,chg=(last/first-1)*100;
   $("priceNow").innerHTML=`<span class="num">${mc(last)}</span> <span class="chg ${chg>=0?"buy":"sell"}">${chg>=0?"+":"−"}${Math.abs(chg).toFixed(1)}%</span>`;
   $("modeBtns").innerHTML=[["candles","candles"],["line","line"]].map(([v,k])=>`<button class="fchip" type="button" data-m="${v}" aria-pressed="${v===mode}">${t(k)}</button>`).join("");
 
@@ -1138,7 +1140,7 @@ function renderFlow(){
     const i=Math.min(n-1,Math.max(0,Math.floor((fx-pl)/bw))),d=s[i];
     ["cx","cx2"].forEach(id=>{const l=$(id);l.setAttribute("x1",x(i));l.setAttribute("x2",x(i));l.setAttribute("visibility","visible")});
     const nn=d.buys-d.sells;
-    tip.innerHTML=`<div class="tt">${whenFull(d.t)} GMT</div><div><i style="background:var(--green)"></i>${t("buys")} <b class="num">${fmt(d.buys)}</b></div><div><i style="background:var(--rose)"></i>${t("sells")} <b class="num">${fmt(d.sells)}</b></div><div>${t("net")} <b class="num">${nn>=0?"+":"−"}${fmt(Math.abs(nn))}</b></div><div class="sep">${t("mo")} <b class="num">${mc(d.o)}</b></div><div>${t("mh")} <b class="num">${mc(d.h)}</b></div><div>${t("ml")} <b class="num">${mc(d.l)}</b></div><div>${t("mc")} <b class="num">${mc(d.c)}</b></div>`;
+    const hasPrice=[d.o,d.h,d.l,d.c].every(Number.isFinite);\n    tip.innerHTML=`<div class="tt">${whenFull(d.t)} GMT</div><div><i style="background:var(--green)"></i>${t("buys")} <b class="num">${fmt(d.buys)}</b></div><div><i style="background:var(--rose)"></i>${t("sells")} <b class="num">${fmt(d.sells)}</b></div><div>${t("net")} <b class="num">${nn>=0?"+":"−"}${fmt(Math.abs(nn))}</b></div>${hasPrice?`<div class="sep">${t("mo")} <b class="num">${mc(d.o)}</b></div><div>${t("mh")} <b class="num">${mc(d.h)}</b></div><div>${t("ml")} <b class="num">${mc(d.l)}</b></div><div>${t("mc")} <b class="num">${mc(d.c)}</b></div>`:`<div class="sep">Market-cap price data unavailable for this partial launch hour</div>`}`;
     tip.hidden=false;
     const wr=wrap.getBoundingClientRect();let left=e.clientX-wr.left+14;
     if(left+tip.offsetWidth>wr.width-4)left=e.clientX-wr.left-tip.offsetWidth-14;
