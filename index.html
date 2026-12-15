@@ -236,6 +236,9 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
 .step.done .dot{background:var(--tcs);box-shadow:inset 0 0 0 2px var(--tc);filter:none;opacity:1}
 .step.cur .dot{background:var(--tc);box-shadow:0 0 0 5px var(--tcs);filter:none;opacity:1;transform:scale(1.1)}
 .step.cur,.step.done{color:var(--ink)}
+.step.cur.t4 .dot{animation:appleMaxGlow 2.4s ease-in-out infinite;box-shadow:0 0 0 5px var(--t4s),0 0 18px rgba(229,72,59,.28)}
+@keyframes appleMaxGlow{0%,100%{transform:scale(1.08);box-shadow:0 0 0 5px var(--t4s),0 0 10px rgba(229,72,59,.2)}50%{transform:scale(1.18);box-shadow:0 0 0 8px rgba(229,72,59,.10),0 0 24px rgba(229,72,59,.42)}}
+@media(prefers-reduced-motion:reduce){.step.cur.t4 .dot{animation:none}}
 .bridge{flex:1;height:3px;background:var(--line);border-radius:2px;margin-bottom:22px;min-width:12px}
 .bridge.on{background:var(--tc)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
