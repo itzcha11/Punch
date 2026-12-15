@@ -247,6 +247,55 @@
           "balRank": 125
         }
       ]
+    },
+    {
+      "id": "draw-20261215112034-punch-airdrop-1",
+      "label": "",
+      "date": "2026-12-15T11:20:34.173Z",
+      "seed": "punch-airdrop-1",
+      "snapshot": "2026-12-15T10:39:09Z",
+      "criteria": {
+        "minBal": 100000,
+        "maxSold": 1,
+        "maxTx": 40,
+        "sniper": 300,
+        "topN": 50,
+        "topH": 24,
+        "lowerH": "",
+        "tz": 9,
+        "pickTop": 5,
+        "pickLow": 5,
+        "seed": "punch-airdrop-1",
+        "walletsOnly": true,
+        "verifiedOnly": true
+      },
+      "winners": [
+        {
+          "wallet": "32g6u5bQ7URadCdJCVq7PDySxhnYcZs5jhpLMpp5USvd",
+          "pool": "lower",
+          "balRank": 96
+        },
+        {
+          "wallet": "64UCdFasAnz5m87wnn7Nwyc8BnXtm2xNGYhHXBCJvMFr",
+          "pool": "lower",
+          "balRank": 165
+        },
+        {
+          "wallet": "4tSpQ23hXSETgBbMzi9x6cqEmswaV6xxsFwx2xrB2Vs4",
+          "pool": "lower",
+          "balRank": 410
+        },
+        {
+          "wallet": "5kLG3YM6NH2uSBwAaDEejKxUfnM3WcykFPa2gazowSdc",
+          "pool": "lower",
+          "balRank": 418
+        },
+        {
+          "wallet": "2S8sL4kb1Y594P3XNn7e2QpYDZrNKJLqMdGd4oRsiTsR",
+          "pool": "lower",
+          "balRank": 287
+        }
+      ]
     }
   ]
 }
