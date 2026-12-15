@@ -318,8 +318,25 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 .pools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .pools .stat{padding:14px 16px}
 .pools .stat .v{font-size:1.6rem}
-.adact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.ad-help{align-self:center;color:var(--muted);font-size:.78rem;line-height:1.4;max-width:290px}
+.adact{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.ad-action{display:inline-flex;align-items:center;gap:9px;position:relative}
+.ad-action[hidden]{display:none}
+.ad-info{position:relative;display:inline-grid;place-items:center;width:23px;height:23px;flex:none;border-radius:50%;background:var(--orange-soft);color:var(--orange-deep);font:700 .76rem var(--sans);cursor:help;outline:none}
+.ad-info>span{display:grid;place-items:center;width:100%;height:100%}
+.ad-info::after{content:attr(data-tip);position:absolute;z-index:25;left:calc(100% + 12px);top:50%;transform:translate(-5px,-50%) scale(.97);transform-origin:left center;width:min(290px,calc(100vw - 90px));padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:500 .78rem/1.55 var(--sans);box-shadow:0 14px 36px rgba(29,23,18,.16);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.ad-info::before{content:"";position:absolute;z-index:26;left:calc(100% + 5px);top:50%;width:9px;height:9px;background:#fff;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg);opacity:0;visibility:hidden;transition:opacity .2s ease}
+.ad-info:hover::after,.ad-info:focus-visible::after,.ad-info:hover::before,.ad-info:focus-visible::before{opacity:1;visibility:visible}
+.ad-info:hover::after,.ad-info:focus-visible::after{transform:translate(0,-50%) scale(1)}
+@media(max-width:520px){.ad-info::after{left:auto;right:-8px;top:calc(100% + 10px);transform:translateY(-5px) scale(.97);transform-origin:top right}.ad-info:hover::after,.ad-info:focus-visible::after{transform:translateY(0) scale(1)}.ad-info::before{left:auto;right:0;top:calc(100% + 5px);transform:rotate(135deg)}}
+#adClear.ad-clear-pulse{animation:adClearPulse 3.8s ease-in-out infinite}
+@keyframes adClearPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(242,106,33,0);transform:scale(1)}84%{box-shadow:0 0 0 6px rgba(242,106,33,.16);transform:scale(1.025)}}
+.ad-confirm .sh-head{padding-right:64px}
+.ad-confirm .sh-body{padding-top:22px}
+.ad-confirm-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:var(--orange-soft);color:var(--orange-deep);font:800 1.6rem var(--display)}
+.ad-confirm-message{margin:0;color:var(--ink);font-size:.96rem;line-height:1.7}
+.ad-confirm-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px}
+.ad-confirm-actions .btn{min-width:112px}
+
 #adClear.ad-clear-pulse{animation:adClearPulse 3.8s ease-in-out infinite}
 @keyframes adClearPulse{0%,72%,100%{box-shadow:0 0 0 0 rgba(242,106,33,0);transform:scale(1)}84%{box-shadow:0 0 0 6px rgba(242,106,33,.16);transform:scale(1.025)}}
 .winners{display:grid;gap:8px;margin-top:16px}
@@ -459,10 +476,14 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
           <button class="btn orange" type="button" id="adDraw" data-i18n="adDraw"></button>
           <button class="btn ghost" type="button" id="adCsv" data-i18n="adCsv"></button>
           <button class="btn ghost" type="button" id="adRecord" data-i18n="adRecord" hidden></button>
-          <button class="btn orange" type="button" id="adPublish" data-i18n="adPublish" hidden></button>
-          <span class="ad-help" id="adSaveHelp" hidden>Save results updates airdrops.json. These wallets will be excluded from future airdrops.</span>
-          <button class="btn ghost" type="button" id="adClear" data-i18n="adClear" hidden> </button>
-          <span class="ad-help" id="adClearHelp" hidden>Clear results to select different wallets for another airdrop, or simply hide the current results.</span>
+          <div class="ad-action" id="adSaveAction" hidden>
+            <button class="btn orange" type="button" id="adPublish" data-i18n="adPublish"></button>
+            <span class="ad-info" tabindex="0" role="note" aria-label="About saving results" data-tip="Saving updates airdrops.json. These wallets will then be excluded from all future airdrop draws."><span>i</span></span>
+          </div>
+          <div class="ad-action" id="adClearAction" hidden>
+            <button class="btn ghost" type="button" id="adClear" data-i18n="adClear">Clear results</button>
+            <span class="ad-info" tabindex="0" role="note" aria-label="About clearing results" data-tip="Clear the displayed results when you want to choose different wallets for another draw, or simply hide this result. Saved wallets remain excluded."><span>i</span></span>
+          </div>
         </div>
         <div class="winners" id="adWinners" aria-live="polite"></div>
         <p class="note" data-i18n="adRecheck"></p>
@@ -508,6 +529,26 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 
 <dialog class="sheet" id="sheet" aria-labelledby="shAddr">
   <div class="sheet-scroll" id="sheetBody"></div>
+</dialog>
+
+<dialog class="sheet ad-confirm" id="adConfirm" aria-labelledby="adConfirmTitle">
+  <div class="sheet-scroll">
+    <div class="sh-head">
+      <div class="sh-id">
+        <div class="sh-addr" id="adConfirmTitle">Confirm action</div>
+        <div class="sh-sub" id="adConfirmSub"></div>
+      </div>
+      <button class="x" type="button" id="adConfirmX" aria-label="Close">×</button>
+    </div>
+    <div class="sh-body">
+      <div class="ad-confirm-icon" id="adConfirmIcon">?</div>
+      <p class="ad-confirm-message" id="adConfirmMessage"></p>
+      <div class="ad-confirm-actions">
+        <button class="btn ghost" type="button" id="adConfirmCancel">Cancel</button>
+        <button class="btn orange" type="button" id="adConfirmOK">Confirm</button>
+      </div>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -1079,11 +1120,39 @@ function adRecord(){
   const rec=adMakeRecord();if(!rec)return;
   dl("airdrop-draw-record.json",JSON.stringify(rec,null,2),"application/json");
 }
+let adConfirmResolve=null;
+function askAdConfirm({title,sub,message,confirmText="Confirm",danger=false,icon="?"}){
+  const dlg=$("adConfirm");
+  $("adConfirmTitle").textContent=title;
+  $("adConfirmSub").textContent=sub;
+  $("adConfirmMessage").textContent=message;
+  $("adConfirmOK").textContent=confirmText;
+  $("adConfirmIcon").textContent=icon;
+  $("adConfirmOK").classList.toggle("orange",!danger);
+  $("adConfirmOK").classList.toggle("ghost",danger);
+  $("adConfirmOK").style.background=danger?"var(--rose)":"";
+  if(adConfirmResolve)return Promise.resolve(false);
+  return new Promise(resolve=>{
+    adConfirmResolve=resolve;
+    dlg.showModal();
+  });
+}
+function closeAdConfirm(answer){
+  if(!adConfirmResolve)return;
+  const resolve=adConfirmResolve;adConfirmResolve=null;
+  $("adConfirm").close();resolve(answer);
+}
+$("adConfirmCancel").addEventListener("click",()=>closeAdConfirm(false));
+$("adConfirmX").addEventListener("click",()=>closeAdConfirm(false));
+$("adConfirmOK").addEventListener("click",()=>closeAdConfirm(true));
+$("adConfirm").addEventListener("click",e=>{if(e.target===$("adConfirm"))closeAdConfirm(false)});
+$("adConfirm").addEventListener("cancel",e=>{e.preventDefault();closeAdConfirm(false)});
 async function adPublish(){
   const rec=adMakeRecord();if(!rec)return;
-  if(!confirm("Are you sure you want to approve and save these results? This will update airdrops.json and exclude these wallets from future airdrops."))return;
-  if(!AIRDROP_PUBLISH_URL){alert("Airdrop publishing is not configured yet. Deploy the worker and set AIRDROP_PUBLISH_URL in index.html.");return;}
-  const btn=$("adPublish"),old=btn.textContent;btn.disabled=true;btn.textContent="Publishing…";
+  const approved=await askAdConfirm({title:"Approve airdrop results?",sub:"This action will be saved to the website.",message:"Are you sure you want to approve these results? Saving will update airdrops.json and permanently exclude these wallets from future airdrop draws.",confirmText:"Approve & save",icon:"✓"});
+  if(!approved)return;
+  if(!AIRDROP_PUBLISH_URL){toast("Airdrop publishing is not configured.");return;}
+  const btn=$("adPublish"),old=btn.textContent;btn.disabled=true;btn.textContent="Saving…";
   try{
     const res=await fetch(AIRDROP_PUBLISH_URL,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({draw:rec})});
     const data=await res.json().catch(()=>({}));
@@ -1093,7 +1162,7 @@ async function adPublish(){
     if(DATA)renderAirdropBody();
     btn.textContent="Saved ✓";
     setTimeout(()=>{btn.textContent=old;},2500);
-  }catch(err){alert("Could not publish the draw: "+err.message);btn.textContent=old;}
+  }catch(err){toast("Could not save results: "+err.message);btn.textContent=old;}
   finally{btn.disabled=false;}
 }
 function renderAirdropBody(){
@@ -1109,10 +1178,8 @@ function renderAirdropBody(){
   $("adFunnel").innerHTML=r.steps.map(([l,n])=>`<li><i style="width:${n/max*100}%"></i><span>${esc(l)}</span><b class="num">${fmt(n)}</b></li>`).join("");
   $("adPools").innerHTML=`<div class="stat"><div class="k">${t("adTopPool")}</div><div class="v num">${fmt(r.top.length)}</div></div><div class="stat"><div class="k">${t("adLowPool")}</div><div class="v num">${fmt(r.lower.length)}</div></div>`;
   $("adRecord").hidden=!ADDRAW;
-  $("adPublish").hidden=!ADDRAW||!!ADDRAW.saved;
-  $("adSaveHelp").hidden=!ADDRAW||!!ADDRAW.saved;
-  $("adClear").hidden=!ADDRAW||!ADDRAW.saved;
-  $("adClearHelp").hidden=!ADDRAW||!ADDRAW.saved;
+  $("adSaveAction").hidden=!ADDRAW||!!ADDRAW.saved;
+  $("adClearAction").hidden=!ADDRAW||!ADDRAW.saved;
   $("adClear").classList.toggle("ad-clear-pulse",!!ADDRAW&&!!ADDRAW.saved);
   const wl=$("adWinners");
   if(!ADDRAW)wl.innerHTML="";
@@ -1139,7 +1206,7 @@ $("adDraw").addEventListener("click",()=>{if(DATA)adDraw()});
 $("adCsv").addEventListener("click",()=>{if(DATA)adCsv()});
 $("adRecord").addEventListener("click",adRecord);
 $("adPublish").addEventListener("click",adPublish);
-$("adClear").addEventListener("click",()=>{if(!ADDRAW||!ADDRAW.saved)return;if(!confirm("Are you sure you want to clear these results? Only do this if you want to select other wallets for an airdrop or hide the current results. The saved wallets will still remain excluded from future airdrops."))return;ADDRAW=null;adShown=25;if(DATA)renderAirdropBody();});
+$("adClear").addEventListener("click",async()=>{if(!ADDRAW||!ADDRAW.saved)return;const approved=await askAdConfirm({title:"Clear these results?",sub:"This only changes what is displayed on this page.",message:"Only clear results if you want to select different wallets for another airdrop, or simply hide the current results. The saved wallets will still remain excluded from future airdrops.",confirmText:"Clear results",danger:true,icon:"↺"});if(!approved)return;ADDRAW=null;adShown=25;if(DATA)renderAirdropBody();});
 $("adMore").addEventListener("click",()=>{adShown+=25;renderAirdropBody()});
 $("adHead").addEventListener("click",e=>{const b=e.target.closest("[data-adsort]");if(!b)return;const k=b.dataset.adsort;
   adSort=adSort.key===k?{key:k,dir:adSort.dir==="asc"?"desc":"asc"}:{key:k,dir:(k==="wallet"||k==="balRank"||k==="pool"||k==="first")?"asc":"desc"};renderAirdropBody()});
