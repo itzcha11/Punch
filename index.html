@@ -11,8 +11,8 @@
   --orange:#f26a21; --orange-deep:#d4520c; --orange-soft:#fff0e4;
   --green:#2e9163; --green-soft:#e6f4ec; --rose:#d9473f; --rose-soft:#fdeceb; --amber:#c98a0b; --amber-soft:#fdf3da;
   --t1:#4fae6c; --t1s:#e8f5ec;
-  --t2:#b5804f; --t2s:#f6ece2;
-  --t3:#e5a914; --t3s:#fdf4d8;
+  --t2:#e5a914; --t2s:#fdf4d8;
+  --t3:#b5804f; --t3s:#f6ece2;
   --t4:#e5483b; --t4s:#fdebe9;
   --display:"Bricolage Grotesque","Noto Sans JP",system-ui,sans-serif;
   --sans:"Inter","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -652,7 +652,7 @@ stHolders:"Holders",stCap:"Market cap",stMedian:"Median time held",stNever:"Neve
 tiersH:"Holder tiers",tiersSub:"Tiers follow how long a wallet has held without its balance reaching zero. Buying more or selling some does not reset the clock.",
 tierRule:"The clock starts when a wallet's PUNCH balance goes from zero to above zero, whether it bought or received tokens by transfer. It restarts only if the balance reaches zero. Every wallet that holds PUNCH has a tier.",
 verified:(n,m)=>`${n} of ${m} wallets verified on chain`,
-tiers:["Leaf","Plush","Banana","Apple"],tierRules:["Under 1 day","1 to 2 days","2 to 3 days","3 days or more"],wallets:"wallets",pctHolders:p=>`${p}% of holders`,
+tiers:["Leaf","Banana","Plush","Apple"],tierRules:["Under 1 day","1 to 2 days","2 to 3 days","3 days or more"],wallets:"wallets",pctHolders:p=>`${p}% of holders`,
 boardH:"Leaderboard",boardSub:"Every wallet that holds PUNCH, ranked by tier and then by time held. Tap a row for the full wallet profile.",
 lookLabel:"Wallet address",lookPh:"Paste a wallet address to find it",check:"Find",notFound:"That wallet is not in the current snapshot. It may not hold PUNCH.",
 all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"PUNCH Balance",thSelling:"Selling",showMore:"Show more",
@@ -771,8 +771,8 @@ disc:"これはコミュニティによるファンページであり、投資�
 upd:d=>`スナップショット ${d} GMT`,priceUpdated:d=>`価格更新 ${d} GMT`,d:"日",h:"時間",loc:"ja-JP",nloc:"ja-JP"}
 };
 const THRESH=[0,24,48,72];                       // hours of continuous holding
-const TIER_KEYS=["Leaf","Plush","Banana","Apple"];
-const EMOJI=["🍃","🧸","🍌","🍎"];
+const TIER_KEYS=["Leaf","Banana","Plush","Apple"];
+const EMOJI=["🍃","🍌","🧸","🍎"];
 let lang="en",DATA=null,shown=20,range="all",mode="candles",selected="",firstPaint=true;
 const F0=()=>({q:"",tiers:new Set(),hMin:"",hMax:"",bMin:"",bMax:"",sold:"any",soldMax:""});
 let F=F0(),sort={key:"rank",dir:"asc"},popKey=null,AIRDROPS=null;
