@@ -993,7 +993,7 @@ function renderFlow(){
 }
 
 /* airdrop picker */
-const AIRDROP_PUBLISH_URL=""; // Set this to the deployed Cloudflare Worker URL after deployment.
+const AIRDROP_PUBLISH_URL="https://punch-airdrop-publisher.brandimoore112.workers.dev";
 const AD0={minBal:100000,maxSold:1,maxTx:40,sniper:300,topN:50,topH:24,lowerH:"",tz:9,pickTop:5,pickLow:5,seed:"punch-airdrop-1",exclude:"",walletsOnly:true,verifiedOnly:true};
 let AD=Object.assign({},AD0),ADDRAW=null,adShown=25,adSort={key:"balRank",dir:"asc"};
 try{const s=JSON.parse(localStorage.getItem("punch-airdrop")||"null");if(s&&typeof s==="object")AD=Object.assign({},AD0,s)}catch(e){}
