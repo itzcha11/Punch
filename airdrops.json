@@ -492,6 +492,29 @@
           "balRank": 121
         }
       ]
+    },
+    {
+      "id": "draw-20261215112649-punch-airdrop-1",
+      "label": "",
+      "date": "2026-12-15T11:26:49.322Z",
+      "seed": "punch-airdrop-1",
+      "snapshot": "2026-12-15T10:39:09Z",
+      "criteria": {
+        "minBal": 100000,
+        "maxSold": 1,
+        "maxTx": 40,
+        "sniper": 300,
+        "topN": 50,
+        "topH": 24,
+        "lowerH": "",
+        "tz": 9,
+        "pickTop": 5,
+        "pickLow": 5,
+        "seed": "punch-airdrop-1",
+        "walletsOnly": true,
+        "verifiedOnly": true
+      },
+      "winners": []
     }
   ]
 }
