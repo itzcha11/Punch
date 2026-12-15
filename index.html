@@ -26,7 +26,8 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);margin
   padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background-image:radial-gradient(900px 420px at 85% -80px,var(--orange-soft),transparent 70%)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.wrap{max-width:1040px;margin:0 auto}
+.wrap{width:min(1440px,calc(100% - 48px));max-width:none;margin:0 auto}
+@media(max-width:640px){.wrap{width:calc(100% - 28px)}}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
@@ -600,7 +601,7 @@ verified:(n,m)=>`${n} of ${m} wallets verified on chain`,
 tiers:["Leaf","Plush","Banana","Apple"],tierRules:["Under 1 day","1 to 2 days","2 to 3 days","3 days or more"],wallets:"wallets",pctHolders:p=>`${p}% of holders`,
 boardH:"Leaderboard",boardSub:"Every wallet that holds PUNCH, ranked by tier and then by time held. Tap a row for the full wallet profile.",
 lookLabel:"Wallet address",lookPh:"Paste a wallet address to find it",check:"Find",notFound:"That wallet is not in the current snapshot. It may not hold PUNCH.",
-all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"Balance",thSelling:"Selling",showMore:"Show more",
+all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"PUNCH Balance",thSelling:"Selling",showMore:"Show more",
 neverSold:"Never sold",soldPct:p=>`Sold ${p}%`,
 close:"Close",rankOf:(r,n)=>`Rank #${r} of ${n}`,longer:p=>`Held longer than ${p}% of holders`,
 holdingSince:"Holding since",timeHeld:"Time held",toNext:(d,n)=>`${d} until ${n}`,topTier:"Top tier reached",tierPath:"Tier path",
@@ -643,7 +644,7 @@ adWinTop:"Top pool",adWinLow:"Lower pool",adNoWinners:"Not enough candidates in 
 adBackfill:p=>`Airdrop data is still loading (${p}% complete). Pools may be incomplete until it finishes.`,
 adNoData:"Airdrop data is not available in this snapshot yet.",
 adVerified:(n,m)=>`${n} of ${m} wallets verified for airdrops`,
-cRank:"Value position",cValue:"Value (USD)",cIn:"Received",cOut:"Sent out",cOutPct:"Sent out %",cTx:"Txs",cFirst:"First received",cPool:"Pool",
+cRank:"Value position",cValue:"Position (USD)",cIn:"Received",cOut:"Sent out",cOutPct:"Sent out %",cTx:"Txs",cFirst:"First received",cPool:"Pool",
 flowH:"Market activity",liveLink:"Example data · see the live chart ↗",flowSub:"Hourly buying and selling since launch, with market cap alongside. Times are in GMT.",
 r_all:"Since launch",r_24:"Last 24 hours",r_6:"Last 6 hours",
 buys:"Buys",sells:"Sells",net:"Net",price:"Market cap (USD)",line:"Line",candles:"Candles",mo:"Open",mh:"High",ml:"Low",mc:"Close",volume:"Hourly volume",
@@ -664,7 +665,7 @@ verified:(n,m)=>`${m}ウォレット中${n}件をオンチェーンで確認済�
 tiers:["葉っぱ","ぬいぐるみ","バナナ","りんご"],tierRules:["1日未満","1〜2日","2〜3日","3日以上"],wallets:"ウォレット",pctHolders:p=>`ホルダーの${p}%`,
 boardH:"ランキング",boardSub:"PUNCHを保有するすべてのウォレットを、段位、保有時間の順に表示します。行をタップすると詳細が開きます。",
 lookLabel:"ウォレットアドレス",lookPh:"ウォレットアドレスを貼り付けて検索",check:"検索",notFound:"このウォレットは現在のスナップショットにありません。PUNCHを保有していない可能性があります。",
-all:"すべて",thWallet:"ウォレット",thTier:"段位",thHeld:"保有時間",thBal:"残高",thSelling:"売却",showMore:"もっと見る",
+all:"すべて",thWallet:"ウォレット",thTier:"段位",thHeld:"保有時間",thBal:"PUNCH残高",thSelling:"売却",showMore:"もっと見る",
 neverSold:"売却なし",soldPct:p=>`${p}%売却`,
 close:"閉じる",rankOf:(r,n)=>`${n}人中 ${r}位`,longer:p=>`ホルダーの${p}%より長く保有`,
 holdingSince:"保有開始",timeHeld:"保有時間",toNext:(d,n)=>`「${n}」まであと${d}`,topTier:"最高段位に到達",tierPath:"段位の道のり",
@@ -707,7 +708,7 @@ adWinTop:"上位プール",adWinLow:"下位プール",adNoWinners:"プールの�
 adBackfill:p=>`エアドロップのデータを読み込み中です（${p}%完了）。完了するまでプールが不完全な場合があります。`,
 adNoData:"このスナップショットにはエアドロップのデータがまだありません。",
 adVerified:(n,m)=>`${m}ウォレット中${n}件がエアドロップ用に確認済み`,
-cRank:"価値順位",cValue:"価値（USD）",cIn:"受取量",cOut:"送出量",cOutPct:"送出 %",cTx:"取引数",cFirst:"最初の受取",cPool:"プール",
+cRank:"価値順位",cValue:"ポジション（USD）",cIn:"受取量",cOut:"送出量",cOutPct:"送出 %",cTx:"取引数",cFirst:"最初の受取",cPool:"プール",
 flowH:"マーケット動向",liveLink:"サンプルデータ · ライブチャートを見る ↗",flowSub:"ローンチ以降の1時間ごとの購入量と売却量、および時価総額です。時刻はGMTです。",
 r_all:"ローンチから",r_24:"過去24時間",r_6:"過去6時間",
 buys:"購入",sells:"売却",net:"純流入",price:"時価総額 (USD)",line:"ライン",candles:"ローソク足",mo:"始値",mh:"高値",ml:"安値",mc:"終値",volume:"1時間あたりの取引量",
@@ -1138,15 +1139,15 @@ function adDraw(){
   ADDRAW={at:new Date().toISOString(),snapshot:DATA.meta.updated,top:wt,lower:wl,saved:false,set:new Set(wt.concat(wl).map(c=>c.h.wallet))};
   renderAirdropBody();
 }
-const ADCOLS=[["pool","cPool","adTipPool"],["balRank","cRank","adTipRank"],["valueUsd","cValue","adTipValue"],["wallet","thWallet","adTipWallet"],["bal","thBal","adTipBal"],["first","cFirst","adTipFirst"],["tx","cTx","adTipTx"],["in","cIn","adTipIn"],["outPct","cOutPct","adTipOut"]];
+const ADCOLS=[["pool","cPool","adTipPool"],["valueUsd","cValue","adTipValue"],["wallet","thWallet","adTipWallet"],["bal","thBal","adTipBal"],["first","cFirst","adTipFirst"],["tx","cTx","adTipTx"],["in","cIn","adTipIn"],["outPct","cOutPct","adTipOut"]];
 const ADV={pool:c=>c.pool==="top"?0:1,balRank:c=>c.h.balRank,valueUsd:c=>positionValue(Number(c.h.balance)||0)||0,wallet:c=>c.h.wallet,bal:c=>Number(c.h.balance)||0,first:c=>c.first,tx:c=>c.h.txCount,in:c=>c.h.totalIn,outPct:c=>c.outPct};
 function dl(name,text,type){
   const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type}));
   a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
 function adCsv(){
-  const r=adCompute(),rows=[["pool","balance_rank","value_usd","wallet","balance","first_received_utc","tx_count","total_received","total_sent_out","sent_out_ratio","picked"]];
-  r.cands.sort((a,b)=>a.pool===b.pool?a.h.balRank-b.h.balRank:(a.pool==="top"?-1:1)).forEach(c=>rows.push([c.pool,c.h.balRank,positionValue(Number(c.h.balance)||0),c.h.wallet,Math.round(c.h.balance),c.h.firstIn,c.h.txCount,Math.round(c.h.totalIn),Math.round(c.h.totalOut),(c.outPct/100).toFixed(4),ADDRAW?ADDRAW.set.has(c.h.wallet):false]));
+  const r=adCompute(),rows=[["pool","position_usd","wallet","punch_balance","first_received_utc","tx_count","total_received","total_sent_out","sent_out_ratio","picked"]];
+  r.cands.sort((a,b)=>a.pool===b.pool?a.h.balRank-b.h.balRank:(a.pool==="top"?-1:1)).forEach(c=>rows.push([c.pool,positionValue(Number(c.h.balance)||0),c.h.wallet,Math.round(c.h.balance),c.h.firstIn,c.h.txCount,Math.round(c.h.totalIn),Math.round(c.h.totalOut),(c.outPct/100).toFixed(4),ADDRAW?ADDRAW.set.has(c.h.wallet):false]));
   dl("punch-airdrop-candidates.csv",rows.map(x=>x.join(",")).join("\n"),"text/csv");
 }
 function adMakeRecord(){
@@ -1238,14 +1239,14 @@ function renderAirdropBody(){
   }
   // candidates table
   $("adHead").innerHTML=`<th><div class="ad-th-copy"><span class="ad-th-title">${t("adInclude")}</span><small class="ad-th-help">${esc(t("adTipInclude"))}</small></div></th>`+ADCOLS.map(([k,l,tip])=>{const on=adSort.key===k;
-    return `<th class="${["bal","tx","in","outPct","balRank","valueUsd"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="ad-th-copy"><button class="ad-th-title" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button><small class="ad-th-help">${esc(t(tip))}</small></div></th>`}).join("");
+    return `<th class="${["bal","tx","in","outPct","valueUsd"].includes(k)?"r":""} ${on?"sorted":""}" aria-sort="${on?(adSort.dir==="asc"?"ascending":"descending"):"none"}"><div class="ad-th-copy"><button class="ad-th-title" type="button" data-adsort="${k}">${t(l)}<span class="arr" aria-hidden="true">${on?(adSort.dir==="asc"?"↑":"↓"):"↕"}</span></button><small class="ad-th-help">${esc(t(tip))}</small></div></th>`}).join("");
   const f=ADV[adSort.key],d=adSort.dir==="asc"?1:-1;
   const sorted=r.cands.slice().sort((a,b)=>{const x=f(a),y=f(b),c=typeof x==="string"?x.localeCompare(y):(x-y);return c?c*d:a.h.balRank-b.h.balRank});
   const q=adCandidateSearch.trim().toLowerCase();
   const available=sorted.filter(c=>!adManualExcluded.has(c.h.wallet));
   const visible=sorted.filter(c=>{if(!q)return true;return [c.h.wallet,String(c.h.balRank),String(c.pool),c.pool==="top"?t("adWinTop"):t("adWinLow")].join(" ").toLowerCase().includes(q)});
   $("adCandidateCount").textContent=t("adCandidateCount")(available.length);
-  $("adRows").innerHTML=visible.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""} ${adManualExcluded.has(c.h.wallet)?"ad-manually-excluded":""}" data-wallet="${esc(c.h.wallet)}"><td><input class="ad-include-check" type="checkbox" data-adinclude="${esc(c.h.wallet)}" ${adManualExcluded.has(c.h.wallet)?"":"checked"} aria-label="${esc(t("adInclude")+" "+c.h.wallet)}"></td><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">#${c.h.balRank}</td><td class="r num">${usd(positionValue(Number(c.h.balance)||0))}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="10" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
+  $("adRows").innerHTML=visible.slice(0,adShown).map(c=>`<tr class="${ADDRAW&&ADDRAW.set.has(c.h.wallet)?"pick":""} ${adManualExcluded.has(c.h.wallet)?"ad-manually-excluded":""}" data-wallet="${esc(c.h.wallet)}"><td><input class="ad-include-check" type="checkbox" data-adinclude="${esc(c.h.wallet)}" ${adManualExcluded.has(c.h.wallet)?"":"checked"} aria-label="${esc(t("adInclude")+" "+c.h.wallet)}"></td><td>${c.pool==="top"?t("adWinTop"):t("adWinLow")}${ADDRAW&&ADDRAW.set.has(c.h.wallet)?" ★":""}</td><td class="r num">${usd(positionValue(Number(c.h.balance)||0))}</td><td><span class="addr">${esc(short(c.h.wallet))}</span></td><td class="r num">${compact(c.h.balance)}</td><td>${whenFull(c.h.firstIn)}</td><td class="r num">${c.h.txCount}</td><td class="r num">${compact(c.h.totalIn)}</td><td class="r num">${c.outPct.toFixed(2)}%</td></tr>`).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--muted)">${t("noRows")}</td></tr>`;
   $("adMore").hidden=visible.length<=adShown;
   // past draws
   const draws=(AIRDROPS?.draws||[]).slice().reverse();
