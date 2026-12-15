@@ -999,7 +999,6 @@ function sheetHTML(h){
   const posPct=Math.min(100,startAfter/span*100);
   const sup=DATA.meta.supply?h.balance/DATA.meta.supply*100:null;
   const boughtTokens=h.viaFlow?(Number(h.swapBought)||0):(Number(h.bought)||0);
-  const boughtValue=positionValue(boughtTokens);
   const soldShare=h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
   const keptShare=100-soldShare;
   const status=h.holdingStatus,ok=status==="tracked";
@@ -1029,7 +1028,7 @@ function sheetHTML(h){
       <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${compact(h.balance)} <span class="token-unit">PUNCH</span></div><div class="s">${fmt(h.balance)}</div></div>
       <div class="cell"><div class="k">${t("value")}</div><div class="v num">${usd(positionValue(h.balance))}</div>${Number(h.profitMultiple)>1?'<div class="s position-multiple">'+'≈'+Number(h.profitMultiple).toFixed(2)+'x+ '+t("sinceBuy")+'</div>':''}</div>
       <div class="cell"><div class="k">${t("supply")}</div><div class="v num">${sup===null?"—":(sup<0.01?"<0.01":sup.toFixed(2))+"%"}</div></div>
-      <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${boughtValue===null?"—":"≈"+usd(boughtValue)}</div><div class="s">${compact(boughtTokens)} PUNCH · ${t("currentPriceEstimate")}</div></div>
+      <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${compact(boughtTokens)} <span class="token-unit">PUNCH</span></div></div>
       <div class="cell"><div class="k">${t("sold")}</div><div class="v num ${h.sold?"sell":""}">${compact(h.sold)}</div></div>
       <div class="cell"><div class="k">${h.viaFlow?t("txCountL"):t("tradeCount")}</div><div class="v num">${h.viaFlow?fmt(h.txCount||0):h.buys+" / "+h.sells}</div>${(h.viaFlow?h.swapBought:h.bought)===0&&h.balance>0?`<div class="s">${t("viaTransfer")}</div>`:""}</div>
     </div>
