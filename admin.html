@@ -434,7 +434,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
 }
 
 /* Dedicated, wallet-gated administration view */
-.hero,#overview,#gallery,#tiers,#board,#flow,footer{display:none!important} #airdrop{padding-top:72px!important}
+.hero,#overview,#gallery,#tiers,#board,#flow,footer{display:none!important} #airdrop{padding:72px 0 84px!important}
 body:not(.admin-authenticated) .wrap{visibility:hidden}
 #adminGate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(29,23,18,.48);backdrop-filter:blur(8px)}
 #adminGate[hidden]{display:none}#adminGate{visibility:visible}
@@ -585,13 +585,6 @@ body:not(.admin-authenticated) .wrap{visibility:hidden}
         <p class="note" data-i18n="adRecheck"></p>
       </div>
     </div>
-    <section class="card past-card" aria-labelledby="adPastHeading">
-      <div class="past-card-head">
-        <div><span class="past-kicker">HISTORY</span><h3 id="adPastHeading" data-i18n="adPast"></h3><p class="hint" data-i18n="adPastHint"></p></div>
-        <span class="past-mark" aria-hidden="true">↗</span>
-      </div>
-      <div class="past" id="adPastList"></div>
-    </section>
     <div class="sec-head"><div class="ad-heading-title"><h2 data-i18n="adCands"></h2><button class="help-icon" type="button" data-help="candidates" aria-label="Candidate guide" title="What the candidate list means">i</button></div></div>
     <div class="card cands">
       <div class="ad-candidate-tools"><strong class="num" id="adCandidateCount">0</strong><input id="adCandidateSearch" type="search" data-i18n-ph="adSearchPh" placeholder="Search wallet, rank or pool…" autocomplete="off"></div>
@@ -602,6 +595,13 @@ body:not(.admin-authenticated) .wrap{visibility:hidden}
       <div class="ad-header-tooltip" id="adHeaderTooltip" role="tooltip" hidden></div>
       <button class="btn ghost more" id="adMore" type="button" hidden data-i18n="showMore"></button>
     </div>
+    <section class="card past-card" aria-labelledby="adPastHeading">
+      <div class="past-card-head">
+        <div><span class="past-kicker">HISTORY</span><h3 id="adPastHeading" data-i18n="adPast"></h3><p class="hint" data-i18n="adPastHint"></p></div>
+        <span class="past-mark" aria-hidden="true">↗</span>
+      </div>
+      <div class="past" id="adPastList"></div>
+    </section>
   </section>
 
   <div class="fpop" id="fpop" hidden role="dialog" aria-label="Filter"></div>
