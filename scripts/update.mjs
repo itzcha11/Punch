@@ -1472,8 +1472,8 @@ function getTier(firstHeld) {
   const hours = (Date.now() - heldAt) / HOUR;
 
   if (hours < 24) return "Leaf";
-  if (hours < 48) return "Plush";
-  if (hours < 72) return "Banana";
+  if (hours < 48) return "Banana";
+  if (hours < 72) return "Plush";
 
   return "Apple";
 }
