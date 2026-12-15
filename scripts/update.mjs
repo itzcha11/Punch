@@ -997,8 +997,7 @@ function getTier(firstHeld) {
 
   const hours = (Date.now() - heldAt) / HOUR;
 
-  if (hours < 6) return "Leaf";
-  if (hours < 24) return "Branch";
+  if (hours < 24) return "Leaf";
   if (hours < 48) return "Plush";
   if (hours < 72) return "Banana";
 
@@ -1060,7 +1059,6 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
 
 const tierCounts = {
   Leaf: 0,
-  Branch: 0,
   Plush: 0,
   Banana: 0,
   Apple: 0
