@@ -26,6 +26,7 @@ style.textContent=[
 ".pcc-copy small{display:none}",
 ".pcc-arrow{font-size:.85rem;color:#bd8058;transition:transform .18s}",
 ".punch-card-cta:hover .pcc-arrow{transform:translate(2px,-1px)}",
+".sh-id{transform:translateY(4px)}",
 ".sh-addr{overflow-wrap:anywhere}",
 ".punch-card-cta:focus-visible{outline:2px solid var(--orange);outline-offset:3px}",,
 
