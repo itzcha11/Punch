@@ -42,7 +42,8 @@ function add(item, category) {
 const families = new Map();
 for (const item of unresolved) {
   const names = [...new Set((item.instructions || []).map(line =>
-    line.match(/Instruction:\s*([A-Za-z0-9_]+)/i)?.[1]).filter(Boolean))];
+    line.match(/Instruction:\s*([A-Za-z0-9_]+)/i)?.[1])
+    .filter(name => name && /swap|buy|sell|route|order/i.test(name)))];
   for (const name of names) {
     if (!families.has(name)) families.set(name, []);
     families.get(name).push(item);
@@ -53,7 +54,7 @@ for (const [name, items] of families) {
 }
 const stride = Math.max(1, Math.floor(unresolved.length / 100));
 for (let i = 0; i < unresolved.length; i += stride) add(unresolved[i], "stratified");
-const cap = 260;
+const cap = 300;
 const candidates = [...selected.values()].slice(0, cap);
 
 function compactIx(ix, keys) {
@@ -114,7 +115,10 @@ for (let i = 0; i < candidates.length; i++) {
         index: group.index,
         instructions: (group.instructions || []).map(ix => compactIx(ix, keys))
       })),
-      logMessages: (tx.meta?.logMessages || []).filter(line => /Instruction:|Program .* invoke|Program .* success|Program .* failed/i.test(line))
+      swapInstructionLabels: [...new Set((tx.meta?.logMessages || []).map(line =>
+      line.match(/Program log: Instruction:\s*([A-Za-z0-9_]+)/i)?.[1])
+      .filter(name => name && /swap|buy|sell|route|order/i.test(name)))],
+    logMessages: (tx.meta?.logMessages || []).filter(line => /Instruction:|Program .* invoke|Program .* success|Program .* failed/i.test(line))
     });
   }
   if ((i + 1) % 10 === 0) console.log(`Parsed inspected ${i + 1}/${candidates.length}`);
