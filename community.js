@@ -16,11 +16,12 @@ let currentCard=null,activityRequest=false,activityData=null,autoOpened=false;
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
-".community-card-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}",
-".community-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);min-width:0}",
-".community-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}",
-".community-form input{flex:1 1 260px;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:13px 14px;font:500 .88rem var(--mono);color:var(--ink)}",
-".community-result{margin-top:18px}",
+".punch-card-cta{width:100%;margin-top:18px;padding:15px 20px;border:1px solid rgba(255,164,91,.7);border-radius:16px;background:linear-gradient(110deg,#351b0d,#8d3b12 55%,#f26a21);color:#fff;font:800 .95rem var(--display);letter-spacing:.01em;box-shadow:0 0 0 1px rgba(242,106,33,.18),0 0 22px rgba(242,106,33,.32),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;transition:transform .2s,box-shadow .2s}",
+".punch-card-cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,190,130,.45),0 0 34px rgba(242,106,33,.58),0 10px 24px rgba(100,42,10,.2)}",
+".punch-card-dialog{width:min(720px,calc(100vw - 28px));max-height:90vh}",
+".punch-card-dialog .sheet-scroll{padding:24px}",
+".punch-card-dialog .community-result{margin-top:0}",
+".punch-card-dialog .community-meta{margin:0 0 14px}",
 ".community-empty{padding:22px;border-radius:16px;background:var(--paper);color:var(--muted);font-size:.9rem}",
 ".punch-share-card{position:relative;overflow:hidden;padding:26px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#21170f 0%,#613014 58%,#f26a21 130%);box-shadow:0 18px 38px rgba(80,39,14,.2)}",
 ".punch-share-card:after{content:'';position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 24px rgba(255,255,255,.04),0 0 0 50px rgba(255,255,255,.03)}",
@@ -49,13 +50,18 @@ document.head.appendChild(style);
 const board=document.getElementById("board");
 if(board){
  board.insertAdjacentHTML("afterend",
- '<section id="myPunchCard" class="block rv community-feature"><div class="sec-head"><div><h2>'+tr("cardTitle")+'</h2><p class="sub">'+tr("cardSub")+'</p></div></div><div class="community-card-layout"><div class="community-panel"><label class="lbl" for="communityWallet">'+tr("walletLabel")+'</label><form class="community-form" id="communityCardForm"><input id="communityWallet" type="text" autocomplete="off" spellcheck="false" placeholder="'+tr("walletPlaceholder")+'"><button class="btn orange" type="submit">'+tr("find")+'</button></form><div class="community-meta" id="communityCardMessage" role="status">'+tr("enter")+'</div></div><div class="community-result" id="communityCardResult"></div></div></section>'+
  '<section id="communityActivity" class="block rv community-feature"><div class="sec-head"><div><h2>'+tr("feedTitle")+'</h2><p class="sub">'+tr("feedSub")+'</p></div></div><div id="communityFeed" class="activity-feed"><div class="community-empty">'+tr("starting")+'</div></div></section>'
  );
 }
 const nav=document.querySelector("nav.main");
-if(nav)nav.insertAdjacentHTML("beforeend",'<a href="#myPunchCard">'+tr("cardTitle")+'</a><a href="#communityActivity">'+tr("feedTitle")+'</a>');
-function profileUrl(wallet){const u=new URL(window.location.href);u.searchParams.set("wallet",wallet);u.hash="myPunchCard";return u.toString();}
+if(nav)nav.insertAdjacentHTML("beforeend",'<a href="#communityActivity">'+tr("feedTitle")+'</a>');
+const cardDialog=document.createElement("dialog");
+cardDialog.className="sheet punch-card-dialog";
+cardDialog.id="punchCardDialog";
+cardDialog.innerHTML='<div class="sheet-scroll"><div class="sh-head"><div class="sh-id"><div class="ad-confirm-kicker">PUNCH · HOLDER CARD</div><div class="sh-addr">'+tr("cardTitle")+'</div></div><button class="x" type="button" aria-label="Close">×</button></div><div class="sh-body"><div class="community-meta" id="communityCardMessage"></div><div class="community-result" id="communityCardResult"></div></div></div>';
+document.body.appendChild(cardDialog);
+cardDialog.querySelector(".x").addEventListener("click",()=>cardDialog.close());
+function profileUrl(wallet){const u=new URL(window.location.href);u.searchParams.set("wallet",wallet);u.hash="";return u.toString();}
 function makeCardImage(holder){
  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
  const ctx=canvas.getContext("2d"),grad=ctx.createLinearGradient(0,0,1200,630);
@@ -101,12 +107,12 @@ function renderCard(holder){
  document.getElementById("communityTelegram").addEventListener("click",()=>{const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier));window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt),"_blank","noopener");});
 }
 function lookupCard(wallet){
- const input=document.getElementById("communityWallet"),message=document.getElementById("communityCardMessage");
- if(!wallet||!wallet.trim()){message.textContent=tr("enter");return;}
- const address=wallet.trim();input.value=address;
+ const address=String(wallet||"").trim();
  const holder=typeof DATA!=="undefined"&&DATA?DATA.holders.find(item=>item.wallet===address):null;
- if(!holder){currentCard=null;document.getElementById("communityCardResult").innerHTML="";message.textContent=tr("invalid");return;}
+ const message=document.getElementById("communityCardMessage");
+ if(!holder){currentCard=null;document.getElementById("communityCardResult").innerHTML='<div class="community-empty">'+tr("invalid")+'</div>';message.textContent="";if(!cardDialog.open)cardDialog.showModal();return;}
  renderCard(holder);
+ if(!cardDialog.open)cardDialog.showModal();
 }
 function renderFeed(){
  const el=document.getElementById("communityFeed");if(!el)return;
@@ -125,9 +131,9 @@ function renderCommunity(){
  if(currentCard){const fresh=DATA.holders.find(holder=>holder.wallet===currentCard.wallet);if(fresh)renderCard(fresh);}
  renderFeed();
  if(!activityRequest){activityRequest=true;fetch("activity.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{activityData=d;}).catch(()=>{activityData=null;}).finally(()=>{activityRequest=false;renderFeed();});}
- if(!autoOpened){const wallet=new URLSearchParams(window.location.search).get("wallet");if(wallet){autoOpened=true;lookupCard(wallet);requestAnimationFrame(()=>document.getElementById("myPunchCard")?.scrollIntoView({behavior:"smooth",block:"start"}));}}
+ if(!autoOpened){const wallet=new URLSearchParams(window.location.search).get("wallet");if(wallet){autoOpened=true;lookupCard(wallet);}}
 }
-document.getElementById("communityCardForm")?.addEventListener("submit",e=>{e.preventDefault();lookupCard(document.getElementById("communityWallet").value);});
+document.getElementById("sheetBody")?.addEventListener("click",e=>{const b=e.target.closest("[data-create-punch-card]");if(b&&typeof DATA!=="undefined"&&DATA)lookupCard(b.dataset.createPunchCard);});
 if(typeof DATA!=="undefined"&&DATA)renderCommunity();
 window.addEventListener("popstate",()=>{const wallet=new URLSearchParams(window.location.search).get("wallet");if(wallet)lookupCard(wallet);});
 window.renderCommunity=renderCommunity;
