@@ -42,7 +42,7 @@ function add(item, category) {
 const families = new Map();
 for (const item of unresolved) {
   const names = [...new Set((item.instructions || []).map(line =>
-    line.match(/Instruction:\\s*([A-Za-z0-9_]+)/i)?.[1]).filter(Boolean))];
+    line.match(/Instruction:\s*([A-Za-z0-9_]+)/i)?.[1]).filter(Boolean))];
   for (const name of names) {
     if (!families.has(name)) families.set(name, []);
     families.get(name).push(item);
