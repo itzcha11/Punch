@@ -839,7 +839,7 @@ function enrich(){
   // balance rank among ALL non-zero holders (used by the airdrop pools)
   [...DATA.holders].sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0)).forEach((h,i)=>h.balRank=i+1);
 }
-const soldPctOf=h=>h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
+const soldPctOf=h=>h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?null:0);
 const num=v=>v===""||v==null?null:(Number.isFinite(Number(v))?Number(v):null);
 function applyStatic(){
   document.documentElement.lang=lang;
@@ -897,8 +897,9 @@ function renderFilters(){
   $("filters").innerHTML=chips.join("");
 }
 function soldPill(h){
-  const p=h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
+  const p=soldPctOf(h);
   if(h.sold===0)return `<span class="sp never">${t("neverSold")}</span>`;
+  if(p===null)return `<span class="sp">Unknown</span>`;
   const r=Math.max(1,Math.round(p));
   return `<span class="sp ${p>50?"most":"some"}">${t("soldPct")(r)}</span>`;
 }
