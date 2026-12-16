@@ -4,8 +4,9 @@ const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const PROFILE = JSON.parse(fs.readFileSync("trade-attribution-transfer-authority-profile.json", "utf8"));
 const ACCOUNT_INFO = JSON.parse(fs.readFileSync("trade-attribution-authority-account-info.json", "utf8"));
 const OUTPUT = "trade-attribution-wallet-candidate-evaluation.json";
-if (PROFILE.mint !== MINT || ACCOUNT_INFO.mint !== MINT ||
-    !Array.isArray(PROFILE.transactionFindings) || !Array.isArray(ACCOUNT_INFO.authorities)) {
+if (PROFILE.mint !== MINT || ACCOUNT_INFO.mint !== MINT || ACCOUNT_INFO.version !== 2 ||
+    !Array.isArray(PROFILE.transactionFindings) || !Array.isArray(ACCOUNT_INFO.authorities) ||
+    !Array.isArray(ACCOUNT_INFO.counterparties) || (ACCOUNT_INFO.source?.addressesQueried || 0) < 2000) {
   throw new Error("Wallet candidate evaluation inputs do not match PUNCH");
 }
 
@@ -196,7 +197,9 @@ const output = {
     parsedUnresolvedSignatures: PROFILE.source?.parsedUnresolvedSignatures,
     missingUnresolvedSignatures: PROFILE.source?.missingUnresolvedSignatures,
     transferAuthorities: PROFILE.summary?.uniqueTransferAuthorities,
-    accountAddressesClassified: addressInfo.size
+    accountAddressesClassified: addressInfo.size,
+    accountInfoVersion: ACCOUNT_INFO.version,
+    addressesQueried: ACCOUNT_INFO.source?.addressesQueried
   },
   summary: {
     ...counts,
