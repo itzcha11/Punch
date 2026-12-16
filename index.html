@@ -1028,15 +1028,16 @@ function sheetHTML(h){
   const heldSinceLabel=heldSinceValid?when(h.holdingSince,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" UTC":"—";
   const sup=DATA.meta.supply?h.balance/DATA.meta.supply*100:null;
   const boughtTokens=h.viaFlow?(Number(h.swapBought)||0):(Number(h.bought)||0);
-  const soldShare=h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?100:0);
-  const keptShare=100-soldShare;
+  const swapStatsIncomplete=h.bought===0&&h.sold>0;
+  const soldShare=h.bought>0?Math.min(100,h.sold/h.bought*100):null;
+  const keptShare=soldShare===null?null:100-soldShare;
   const status=h.holdingStatus,ok=status==="tracked";
   const steps=THRESH.map((_,i)=>{
     const cls=i<ti?"done":i===ti?"cur":"";
     return `${i?`<div class="bridge ${i<=ti?"on":""}"></div>`:""}<div class="step ${cls} t${i+1}"><div class="dot">${EMOJI[i]}</div>${t("tiers")[i]}</div>`}).join("");
   const badges=[
     `<span class="badge">${t("rankOf")(h.rank,DATA.holders.length)}</span>`,
-    h.sold===0?`<span class="badge" style="color:var(--green)">${t("neverSold")}</span>`:`<span class="badge" style="color:var(--amber)">${t("soldPct")(Math.max(1,Math.round(soldShare)))}</span>`
+    swapStatsIncomplete?`<span class="badge" style="color:var(--muted)">Swap data incomplete</span>`:h.sold===0?`<span class="badge" style="color:var(--green)">${t("neverSold")}</span>`:`<span class="badge" style="color:var(--amber)">${t("soldPct")(Math.max(1,Math.round(soldShare)))}</span>`
   ].join("");
   return `<div class="sh-head t${ti+1}">
     <span class="sh-av" style="${avatar(h.wallet)}"></span>
@@ -1058,18 +1059,17 @@ function sheetHTML(h){
       <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${exactTokens(h.balance)} <span class="token-unit">PUNCH</span></div><div class="s">${t("exactBalance")}</div></div>
       <div class="cell"><div class="k">${t("value")}</div><div class="v num">${positionLabel(positionValue(h.balance))}</div>${Number(h.profitMultiple)>1?'<div class="s position-multiple">'+'≈'+Number(h.profitMultiple).toFixed(2)+'x+ '+t("sinceBuy")+'</div>':''}</div>
       <div class="cell"><div class="k">${t("supply")}</div><div class="v num">${sup===null?"—":(sup<0.01?"<0.01":sup.toFixed(2))+"%"}</div></div>
-      <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${compact(boughtTokens)} <span class="token-unit">PUNCH</span></div></div>
-      <div class="cell"><div class="k">${t("sold")}</div><div class="v num ${h.sold?"sell":""}">${compact(h.sold)}</div></div>
-      <div class="cell"><div class="k">${h.viaFlow?t("txCountL"):t("tradeCount")}</div><div class="v num">${h.viaFlow?fmt(h.txCount||0):h.buys+" / "+h.sells}</div>${(h.viaFlow?h.swapBought:h.bought)===0&&h.balance>0?`<div class="s">${t("viaTransfer")}</div>`:""}</div>
+      <div class="cell"><div class="k">${t("bought")}</div><div class="v num buy">${swapStatsIncomplete?"—":compact(boughtTokens)+" " + (swapStatsIncomplete?"":'<span class="token-unit">PUNCH</span>')}</div>${swapStatsIncomplete?'<div class="s">Swap history incomplete</div>':""}</div>
+      <div class="cell"><div class="k">${t("sold")}</div><div class="v num ${h.sold&&!swapStatsIncomplete?"sell":""}">${swapStatsIncomplete?"—":compact(h.sold)}</div></div>
+      <div class="cell"><div class="k">${h.viaFlow?t("txCountL"):t("tradeCount")}</div><div class="v num">${swapStatsIncomplete?"—":h.viaFlow?fmt(h.txCount||0):h.buys+" / "+h.sells}</div>${!swapStatsIncomplete&&(h.viaFlow?h.swapBought:h.bought)===0&&h.balance>0?`<div class="s">${t("viaTransfer")}</div>`:""}</div>
     </div>
     <div class="holding-card">
       <div class="holding-card-icon">${EMOJI[ti]}</div>
       <div class="holding-card-date"><span>${t("timeline")}</span><strong>${heldSinceLabel}</strong></div>
       <div class="holding-card-joined"><span>${t("joinedLabel")}</span><strong>${startAfter<1?t("joinedFirst"):t("joined")(dur(startAfter))}</strong></div>
     </div>
-    <div class="panel"><div class="ph"><span>${t("flow")}</span><span>${h.sold===0?t("neverSold"):t("soldPct")(Math.max(1,Math.round(soldShare)))}</span></div>
-      <div class="flow"><i data-w="${keptShare}" style="width:0;background:var(--green)"></i><i data-w="${soldShare}" style="width:0;background:var(--rose)"></i></div>
-      <div class="fl"><span><i style="background:var(--green)"></i>${t("stillHeld")} ${Math.round(keptShare)}%</span><span><i style="background:var(--rose)"></i>${t("soldWord")} ${Math.round(soldShare)}%</span></div></div>
+    <div class="panel"><div class="ph"><span>${t("flow")}</span><span>${swapStatsIncomplete?"Swap data incomplete":h.sold===0?t("neverSold"):t("soldPct")(Math.max(1,Math.round(soldShare)))}</span></div>
+      ${swapStatsIncomplete?'<div class="s">We could not reliably match this wallet to all of its swaps, so a sold percentage is not available.</div>':`<div class="flow"><i data-w="${keptShare}" style="width:0;background:var(--green)"></i><i data-w="${soldShare}" style="width:0;background:var(--rose)"></i></div><div class="fl"><span><i style="background:var(--green)"></i>${t("stillHeld")} ${Math.round(keptShare)}%</span><span><i style="background:var(--rose)"></i>${t("soldWord")} ${Math.round(soldShare)}%</span></div>`}</div>
     ${Array.isArray(h.sellEvents)&&h.sellEvents.length?'<div class="panel"><div class="ph"><span>'+t("sellHistory")+'</span><span>'+(h.tradeHistoryComplete===true?t("hourlyEstimate"):t("historyLoading"))+'</span></div><div class="sell-history">'+h.sellEvents.slice(0,20).map(e=>'<div class="sell-event"><time>'+esc(whenFull(e.at))+' GMT</time><strong>'+compact(e.tokens)+' PUNCH</strong><span class="sale-value">'+(Number.isFinite(e.valueUsd)?'≈'+usd(e.valueUsd):t("salePriceUnavailable"))+'</span></div>').join("")+'</div></div>':''}
     <div class="vnote ${ok?"ok":"warn"}"><span class="ic">${ok?"✓":"i"}</span><span>${statusNote(h)}</span></div>
     <div class="sh-actions"><button class="btn orange" type="button" data-copy="${esc(h.wallet)}">${t("copyAddr")}</button>
