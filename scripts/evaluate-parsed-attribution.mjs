@@ -27,7 +27,7 @@ function addFile(file, expectedBatch = false) {
   }
 }
 addFile(BASE_FILE);
-const batchFiles = fs.readdirSync(".").filter(name => /^trade-attribution-parsed-batch-\\d{5}\\.json$/.test(name)).sort();
+const batchFiles = fs.readdirSync(".").filter(name => name.startsWith("trade-attribution-parsed-batch-") && name.endsWith(".json")).sort();
 if (!batchFiles.length) throw new Error("No parsed batch evidence files found");
 for (const file of batchFiles) addFile(file, true);
 
