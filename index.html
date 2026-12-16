@@ -1046,6 +1046,7 @@ function sheetHTML(h){
         <div class="badges">${badges}</div></div>
     </div>
     <div class="steps t${ti+1}" aria-label="${t("tierPath")}">${steps}</div>
+    <button class="punch-card-cta" type="button" data-create-punch-card="${esc(h.wallet)}">✦ Create your Punch Card ✦</button>
     <div class="grid">
       <div class="cell"><div class="k">${t("balance")}</div><div class="v num">${exactTokens(h.balance)} <span class="token-unit">PUNCH</span></div><div class="s">${t("exactBalance")}</div></div>
       <div class="cell"><div class="k">${t("value")}</div><div class="v num">${positionLabel(positionValue(h.balance))}</div>${Number(h.profitMultiple)>1?'<div class="s position-multiple">'+'≈'+Number(h.profitMultiple).toFixed(2)+'x+ '+t("sinceBuy")+'</div>':''}</div>
@@ -1066,7 +1067,6 @@ function sheetHTML(h){
     <div class="vnote ${ok?"ok":"warn"}"><span class="ic">${ok?"✓":"i"}</span><span>${statusNote(h)}</span></div>
     <div class="sh-actions"><button class="btn orange" type="button" data-copy="${esc(h.wallet)}">${t("copyAddr")}</button>
       <a class="btn ghost" href="https://solscan.io/account/${esc(h.wallet)}" target="_blank" rel="noopener">${t("openSolscan")} ↗</a></div>
-    <button class="punch-card-cta" type="button" data-create-punch-card="${esc(h.wallet)}">✦ Create your Punch Card ✦</button>
   </div>`;
 }
 function openSheet(wallet){
