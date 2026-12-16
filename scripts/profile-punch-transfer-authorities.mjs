@@ -86,7 +86,7 @@ for (const tx of diagnostics.transactions) {
     const info = ix.parsed?.info || {};
     if (ix.program === "spl-associated-token-account" &&
         ["create", "createIdempotent"].includes(ix.parsed?.type) &&
-        info.wallet) {
+        info.mint === MINT && info.wallet) {
       ataWallets.add(info.wallet);
       if (info.source && info.source !== info.wallet) {
         const pair = get(sponsorPairs, `${info.source}|${info.wallet}`, () => ({
@@ -204,7 +204,7 @@ const report = {
   version: 1,
   mint: MINT,
   createdAt: new Date().toISOString(),
-  scope: "all available parsed batches plus stratified sample; coverage is measured against unresolved capture",
+  scope: "all available parsed batches plus stratified sample; ATA wallet evidence is restricted to associated token accounts created for the PUNCH mint; coverage is measured against unresolved capture",
   source: {
     diagnosticTransactions: diagnostics.source?.transactions,
     unresolvedSwaps: diagnostics.source?.unresolved,
