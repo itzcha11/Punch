@@ -1066,6 +1066,7 @@ function sheetHTML(h){
     <div class="vnote ${ok?"ok":"warn"}"><span class="ic">${ok?"✓":"i"}</span><span>${statusNote(h)}</span></div>
     <div class="sh-actions"><button class="btn orange" type="button" data-copy="${esc(h.wallet)}">${t("copyAddr")}</button>
       <a class="btn ghost" href="https://solscan.io/account/${esc(h.wallet)}" target="_blank" rel="noopener">${t("openSolscan")} ↗</a></div>
+    <button class="punch-card-cta" type="button" data-create-punch-card="${esc(h.wallet)}">✦ Create your Punch Card ✦</button>
   </div>`;
 }
 function openSheet(wallet){
