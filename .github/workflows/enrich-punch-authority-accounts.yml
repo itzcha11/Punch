@@ -1,0 +1,41 @@
+name: Enrich PUNCH transfer authority account roles
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/enrich-punch-authority-accounts.mjs
+      - .github/workflows/enrich-punch-authority-accounts.yml
+      - trade-attribution-transfer-authority-profile.json
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Query authority account metadata
+        run: node scripts/enrich-punch-authority-accounts.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Commit account role evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-authority-account-info.json
+          git diff --cached --quiet || git commit -m "Enrich PUNCH transfer authority account roles"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
