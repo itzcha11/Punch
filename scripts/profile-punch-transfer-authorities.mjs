@@ -65,7 +65,8 @@ let transferInferredFromPunchAccounts = 0;
 let txWithTransferAuthority = 0;
 let txWithSignerAuthority = 0;
 let txWithOwnerAuthority = 0;
-let txWithAuthorityOutsideSignerSet = 0;
+let txWithAnyNonSignerAuthority = 0;
+let txWithAllAuthoritiesOutsideSignerSet = 0;
 let txWithAtaPayerWalletSplit = 0;
 
 for (const tx of diagnostics.transactions) {
@@ -100,6 +101,7 @@ for (const tx of diagnostics.transactions) {
 
   const txAuthorities = new Set();
   const txTransferOwners = new Set();
+  const txTransferEdges = [];
   for (const ix of instructions) {
     const type = ix.parsed?.type;
     if (type !== "transferChecked" && type !== "transfer") continue;
@@ -119,6 +121,11 @@ for (const tx of diagnostics.transactions) {
     const authority = info.authority || info.owner || info.multisigAuthority || null;
     if (!authority) continue;
     txAuthorities.add(authority);
+    txTransferEdges.push({
+      authority, sourceOwner, destinationOwner,
+      source: info.source || null, destination: info.destination || null,
+      type, amountRaw: info.tokenAmount?.amount || (info.amount != null ? String(info.amount) : null)
+    });
     if (sourceOwner) txTransferOwners.add(sourceOwner);
     if (destinationOwner) txTransferOwners.add(destinationOwner);
 
@@ -162,7 +169,8 @@ for (const tx of diagnostics.transactions) {
   if (txAuthorities.size) txWithTransferAuthority++;
   if ([...txAuthorities].some(x => signers.has(x))) txWithSignerAuthority++;
   if ([...txAuthorities].some(x => deltaOwners.has(x))) txWithOwnerAuthority++;
-  if ([...txAuthorities].some(x => !signers.has(x))) txWithAuthorityOutsideSignerSet++;
+  if ([...txAuthorities].some(x => !signers.has(x))) txWithAnyNonSignerAuthority++;
+  if (txAuthorities.size && [...txAuthorities].every(x => !signers.has(x))) txWithAllAuthoritiesOutsideSignerSet++;
   if ([...ataWallets].some(wallet => !signers.has(wallet) && signers.size > 0)) txWithAtaPayerWalletSplit++;
 
   if (txAuthorities.size || txTransferOwners.size) {
@@ -175,6 +183,7 @@ for (const tx of diagnostics.transactions) {
       changedOwners: [...deltaOwners],
       ataWallets: [...ataWallets],
       transferOwners: [...txTransferOwners],
+      punchTransfers: txTransferEdges,
       authorityMatchesSigner: [...txAuthorities].some(x => signers.has(x)),
       authorityMatchesChangedOwner: [...txAuthorities].some(x => deltaOwners.has(x))
     });
@@ -220,13 +229,16 @@ const report = {
     transactionsWithTransferAuthority: txWithTransferAuthority,
     transactionsWithSignerAuthority: txWithSignerAuthority,
     transactionsWithChangedOwnerAuthority: txWithOwnerAuthority,
-    transactionsWithAuthorityOutsideSignerSet: txWithAuthorityOutsideSignerSet,
+    transactionsWithAnyNonSignerAuthority: txWithAnyNonSignerAuthority,
+    transactionsWithAllAuthoritiesOutsideSignerSet: txWithAllAuthoritiesOutsideSignerSet,
     transactionsWithAtaWalletNotInSignerSet: txWithAtaPayerWalletSplit,
     transferPrograms: Object.fromEntries([...programCounts].sort((a, b) => b[1] - a[1])),
     instructionTypes: Object.fromEntries([...instructionTypes].sort((a, b) => b[1] - a[1]))
   },
   topAuthorities: rankedAuthorities.slice(0, 250),
+  allAuthorities: rankedAuthorities,
   topAuthorityOwnerEdges: rankedEdges.slice(0, 500),
+  allAuthorityOwnerEdges: rankedEdges,
   topAtaPayerWalletRelationships: rankedSponsors.slice(0, 250),
   transactionFindings
 };
