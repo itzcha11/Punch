@@ -12,7 +12,7 @@ const dateCard=v=>v&&Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat(type
 const durationCard=h=>{if(!Number.isFinite(h))return tr("notAvailable");const d=Math.floor(h/24),r=Math.floor(h%24);return d?d+"d "+r+"h":r+"h"};
 const tierName=i=>["Leaf","Banana","Plush","Diamond"][i]||"Holder";
 const emoji=["🍃","🍌","🧸","💎"];
-let currentCard=null,activityLoaded=false,activityData=null,autoOpened=false;
+let currentCard=null,activityRequest=false,activityData=null,autoOpened=false;
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
@@ -123,7 +123,8 @@ function renderFeed(){
 function renderCommunity(){
  if(typeof DATA==="undefined"||!DATA)return;
  if(currentCard){const fresh=DATA.holders.find(holder=>holder.wallet===currentCard.wallet);if(fresh)renderCard(fresh);}
- if(!activityLoaded){activityLoaded=true;fetch("activity.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{activityData=d;renderFeed();}).catch(()=>{activityData=null;renderFeed();});}else renderFeed();
+ renderFeed();
+ if(!activityRequest){activityRequest=true;fetch("activity.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{activityData=d;}).catch(()=>{activityData=null;}).finally(()=>{activityRequest=false;renderFeed();});}
  if(!autoOpened){const wallet=new URLSearchParams(window.location.search).get("wallet");if(wallet){autoOpened=true;lookupCard(wallet);requestAnimationFrame(()=>document.getElementById("myPunchCard")?.scrollIntoView({behavior:"smooth",block:"start"}));}}
 }
 document.getElementById("communityCardForm")?.addEventListener("submit",e=>{e.preventDefault();lookupCard(document.getElementById("communityWallet").value);});
