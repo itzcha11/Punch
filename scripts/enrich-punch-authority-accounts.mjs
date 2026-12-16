@@ -140,7 +140,7 @@ const output = {
   version: 2,
   mint: report.mint,
   createdAt: new Date().toISOString(),
-  scope: "account metadata and Ed25519 curve classification for every distinct signer, ATA wallet, changed owner, transfer owner, transfer authority and PUNCH transfer counterparty in the parsed unresolved transactions; on-curve means keypair-compatible, not proof of current control",
+  scope: "account metadata and Ed25519 curve classification for every distinct signer, PUNCH-mint ATA wallet, changed owner, transfer owner, transfer authority and PUNCH transfer counterparty in the parsed unresolved transactions; on-curve means keypair-compatible, not proof of current control",
   source: {
     transferProfileCreatedAt: report.createdAt,
     unresolvedSignatures: report.source?.unresolvedSignatures,
@@ -148,7 +148,8 @@ const output = {
     authoritiesQueried: authorityMap.size,
     participantAddresses: new Set((report.transactionFindings || []).flatMap(tx => [...(tx.signers || []), ...(tx.ataWallets || [])])).size,
     addressesQueried: keys.length,
-    transactionFindings: report.transactionFindings.length
+    transactionFindings: report.transactionFindings.length,
+    punchAtaWallets: new Set(report.transactionFindings.flatMap(tx => tx.ataWallets || [])).size
   },
   summary: {
     accountClassCounts: classCounts,
