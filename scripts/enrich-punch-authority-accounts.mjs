@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { PublicKey } from "@solana/web3.js";
 
 const KEY = process.env.HELIUS_API_KEY;
 if (!KEY) throw new Error("HELIUS_API_KEY is not configured");
@@ -70,6 +71,16 @@ for (let i = 0; i < keys.length; i += 100) {
   await sleep(150);
 }
 
+for (const account of accounts.values()) {
+  try {
+    account.isOnCurve = PublicKey.isOnCurve(new PublicKey(account.address).toBytes());
+    account.addressType = account.isOnCurve ? "on-curve-keypair-compatible" : "off-curve-pda";
+  } catch {
+    account.isOnCurve = null;
+    account.addressType = "invalid-or-unclassified-address";
+  }
+}
+
 const enrichedAuthorities = [...authorityMap.values()].map(authority => {
   const account = accounts.get(authority.authority) || { address: authority.authority, exists: false };
   const ownerProgram = account.ownerProgram || null;
@@ -78,8 +89,14 @@ const enrichedAuthorities = [...authorityMap.values()].map(authority => {
     accountClass = account.executable ? "executable-program" : "program-owned-account";
   } else if (account.exists && ownerProgram === SYSTEM_PROGRAM && (account.dataLength || 0) > 0) {
     accountClass = "system-owned-data-account";
-  } else if (account.exists && ownerProgram === SYSTEM_PROGRAM) {
-    accountClass = "system-owned-empty-account-key-or-pda-unresolved";
+  } else if (account.exists && ownerProgram === SYSTEM_PROGRAM && account.isOnCurve === true) {
+    accountClass = "system-owned-on-curve-wallet";
+  } else if (account.exists && ownerProgram === SYSTEM_PROGRAM && account.isOnCurve === false) {
+    accountClass = "system-owned-off-curve-pda";
+  } else if (!account.exists && account.isOnCurve === false) {
+    accountClass = "off-curve-pda-not-present";
+  } else if (!account.exists && account.isOnCurve === true) {
+    accountClass = "on-curve-keypair-compatible-not-present";
   }
   return {
     ...authority,
@@ -100,7 +117,7 @@ const output = {
   version: 1,
   mint: report.mint,
   createdAt: new Date().toISOString(),
-  scope: "account metadata for the top 250 transfer authorities and counterparties in the transfer profile; system-owned empty accounts are not assumed to be EOAs",
+  scope: "account metadata and Ed25519 curve classification for the top 250 transfer authorities and counterparties; on-curve means keypair-compatible, not proof of current control",
   source: {
     transferProfileCreatedAt: report.createdAt,
     unresolvedSignatures: report.source?.unresolvedSignatures,
@@ -108,7 +125,7 @@ const output = {
     authoritiesQueried: authorityMap.size,
     addressesQueried: keys.length
   },
-  summary: { accountClassCounts: classCounts, ownerProgramCounts: programCounts },
+  summary: { accountClassCounts: classCounts, ownerProgramCounts: programCounts, addressTypeCounts: Object.values(accounts).reduce((m, x) => (m[x.addressType || "unclassified"] = (m[x.addressType || "unclassified"] || 0) + 1, m), {}) },
   authorities: enrichedAuthorities,
   counterparties: [...accounts.values()].filter(x => !authorityMap.has(x.address))
 };
