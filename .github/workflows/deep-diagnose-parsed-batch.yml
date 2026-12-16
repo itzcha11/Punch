@@ -1,4 +1,4 @@
-# Supplemental batch 2775-3274; one workflow owns this capture.
+# Sequential parsed diagnostics for unresolved PUNCH transactions.
 name: Batch parsed diagnostics for unresolved PUNCH swaps
 
 on:
@@ -28,13 +28,13 @@ jobs:
         run: node scripts/deep-diagnose-parsed-batch.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
-          DIAGNOSTIC_START_INDEX: 3775
+          DIAGNOSTIC_START_INDEX: 4275
           DIAGNOSTIC_BATCH_SIZE: 500
       - name: Commit parsed batch evidence
         run: |
           git config user.name "punch-bot"
           git config user.email "punch-bot@users.noreply.github.com"
           git add trade-attribution-parsed-batch-*.json
-          git diff --cached --quiet || git commit -m "Capture PUNCH attribution batch 2775"
+          git diff --cached --quiet || git commit -m "Capture PUNCH attribution batch 4275"
           git pull --rebase origin investigate/full-unresolved-attribution
           git push origin HEAD:investigate/full-unresolved-attribution
