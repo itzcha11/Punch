@@ -35,4 +35,21 @@ jobs:
           git config user.email "punch-bot@users.noreply.github.com"
           git add holders.json state.json activity.json
           git diff --cached --quiet || git commit -m "Update Punch data"
-          git push
+
+          # Sync with commits made while the data scan was running.
+          # Retry if another commit lands between fetch and push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+
+            if git push origin HEAD:main; then
+              echo "Punch data pushed successfully."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt failed; retrying after syncing with main."
+            sleep $((attempt * 2))
+          done
+
+          echo "Unable to push Punch data after 5 attempts."
+          exit 1
