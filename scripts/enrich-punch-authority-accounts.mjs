@@ -36,9 +36,9 @@ async function rpc(method, params) {
   throw lastError || new Error("Helius RPC request failed");
 }
 
-const authorityMap = new Map(report.topAuthorities.map(x => [x.authority, x]));
+const authorityMap = new Map((report.allAuthorities || report.topAuthorities).map(x => [x.authority, x]));
 const addresses = new Set(authorityMap.keys());
-for (const edge of report.topAuthorityOwnerEdges || []) {
+for (const edge of report.allAuthorityOwnerEdges || report.topAuthorityOwnerEdges || []) {
   if (edge.sourceOwner) addresses.add(edge.sourceOwner);
   if (edge.destinationOwner) addresses.add(edge.destinationOwner);
 }
