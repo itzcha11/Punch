@@ -207,7 +207,8 @@ function renderCard(holder){
   const custom=design.kind==="upload",brand=design.kind==="brand";
   preview.classList.toggle("template-brand",brand);
   preview.classList.toggle("template-custom",custom);
-  preview.style.backgroundImage=brand?"linear-gradient(125deg,#21170f 0%,#613014 58%,#f26a21 130%)":custom?"linear-gradient(rgba(20,15,12,.48),rgba(20,15,12,.48)),url('"+design.value+"')":"";
+  preview.style.background=brand?"linear-gradient(125deg,#21170f 0%,#613014 58%,#f26a21 130%)":"#fffdf9";
+  preview.style.backgroundImage=custom?"linear-gradient(rgba(20,15,12,.48),rgba(20,15,12,.48)),url('"+design.value+"')":"none";
   pattern.innerHTML=design.kind==="pattern"?Array.from({length:35},(_,i)=>'<span>'+escCard(design.emoji)+'</span>').join(""):"";
   document.getElementById("punchTemplateCount").textContent=(currentTemplateIndex+1)+" / "+cardTemplates.length;
   document.getElementById("punchTemplateName").textContent=design.label;
