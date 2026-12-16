@@ -246,7 +246,8 @@ const output = {
     transferAuthorities: PROFILE.summary?.uniqueTransferAuthorities,
     accountAddressesClassified: addressInfo.size,
     accountInfoVersion: ACCOUNT_INFO.version,
-    addressesQueried: ACCOUNT_INFO.source?.addressesQueried
+    addressesQueried: ACCOUNT_INFO.source?.addressesQueried,
+    ataEvidenceScope: "PUNCH mint only"
   },
   summary: {
     ...counts,
