@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: punch-owner-role-profile
+  group: punch-investigation-report-commits
   cancel-in-progress: false
 
 jobs:
