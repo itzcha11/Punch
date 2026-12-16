@@ -16,7 +16,7 @@ let currentCard=null,activityRequest=false,activityData=null,autoOpened=false;
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
-".punch-card-cta{justify-self:start;width:max-content;max-width:100%;margin-top:12px;padding:9px 16px;border:1px solid #f0c7a8;border-radius:999px;background:linear-gradient(180deg,#fffaf6,#fff0e4);color:#a94a16;font:700 .82rem var(--sans);letter-spacing:.01em;box-shadow:0 2px 8px rgba(122,65,29,.08),inset 0 1px 0 #fff;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}",
+".punch-card-cta{justify-self:start;width:min(100%,300px);max-width:100%;margin-top:12px;padding:12px 20px;border:1px solid #f0c7a8;border-radius:999px;background:linear-gradient(180deg,#fffaf6,#fff0e4);color:#a94a16;font:700 .9rem var(--sans);letter-spacing:.01em;box-shadow:0 2px 8px rgba(122,65,29,.08),inset 0 1px 0 #fff;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}",
 ".punch-card-cta:hover{transform:translateY(-1px);border-color:#f2a36f;background:linear-gradient(180deg,#fff1e5,#ffe2cc);color:#873708;box-shadow:0 5px 14px rgba(212,82,12,.16),0 0 0 3px rgba(242,106,33,.07)}",
 ".punch-card-cta:active{transform:translateY(0) scale(.98)}",
 ".punch-card-cta:focus-visible{outline:3px solid var(--orange);outline-offset:3px}",
