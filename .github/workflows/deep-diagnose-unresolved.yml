@@ -1,0 +1,37 @@
+name: Deep diagnose unresolved PUNCH swaps
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/deep-diagnose-unresolved.mjs'
+      - '.github/workflows/deep-diagnose-unresolved.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-deep-unresolved-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch raw transactions and inner instructions
+        run: node scripts/deep-diagnose-unresolved.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Commit deep diagnostic evidence
+        run: |
+          git config user.name "punch-bot"
+          git config user.email "punch-bot@users.noreply.github.com"
+          git add trade-attribution-deep-diagnostics.json
+          git diff --cached --quiet || git commit -m "Deep diagnose unresolved PUNCH swaps"
+          git push origin HEAD:investigate/full-unresolved-attribution
