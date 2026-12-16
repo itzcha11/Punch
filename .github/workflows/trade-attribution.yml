@@ -2,6 +2,10 @@ name: Scan PUNCH trade attribution
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/trade-attribution.mjs'
+      - '.github/workflows/trade-attribution.yml'
 
 permissions:
   contents: write
