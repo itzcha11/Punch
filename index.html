@@ -1090,6 +1090,7 @@ function openSheet(wallet){
   }));
   renderRows();return true;
 }
+window.openSheet=openSheet;
 function closeSheet(){const d=$("sheet");if(d.open)d.close()}
 
 /* market activity */
