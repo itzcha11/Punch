@@ -16,11 +16,11 @@ let currentCard=null,activityRequest=false,activityData=null,autoOpened=false,cu
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
-".punch-card-cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;width:auto;max-width:100%;margin-top:10px;padding:7px 10px;border:1px solid #efd8c8;border-radius:9px;background:rgba(255,252,249,.72);color:#995027;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}",
-".punch-card-cta:before{content:\"\";position:absolute;z-index:-1;inset:-1px;border-radius:10px;padding:1px;background:conic-gradient(from 0deg,transparent 0deg,transparent 265deg,#e89a69 310deg,#f7c7a5 332deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:pccBorderOrbit 5s linear infinite;pointer-events:none}",
-".punch-card-cta:hover{background:#fff6ef;border-color:#e7b995;color:#873708;box-shadow:0 3px 12px rgba(177,94,48,.1)}",
+".punch-card-cta{display:inline-flex;align-items:center;gap:7px;width:auto;max-width:100%;margin-top:9px;padding:6px 9px;border:1px solid #ead9cc;border-radius:8px;background:rgba(255,255,255,.58);color:#99552f;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,color .18s}",
+
+".punch-card-cta:hover{background:#fff8f2;border-color:#dfb99f;color:#873708}",
 ".punch-card-cta:active{background:#ffefe3}",
-".pcc-icon{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:7px;background:#fff0e5;color:#bd6a35;font-size:.9rem}",
+".pcc-icon{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:5px;background:#fff0e5;color:#bd6a35;font-size:.75rem}",
 ".pcc-copy{display:flex;align-items:center;min-width:0}",
 ".pcc-copy strong{font:650 .8rem var(--sans);letter-spacing:0}",
 ".pcc-copy small{display:none}",
