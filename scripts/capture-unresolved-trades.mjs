@@ -50,7 +50,7 @@ function getSigners(tx) {
 }
 function getLogs(tx) { return tx.rawTransaction?.meta?.logMessages || tx.logMessages || []; }
 function isSwap(tx) {
-  return getLogs(tx).some(line => /Program log: Instruction:\\s*(?:[A-Za-z0-9_]*Swap[A-Za-z0-9_]*|Buy[A-Za-z0-9_]*|Sell[A-Za-z0-9_]*)\\b/i.test(line));
+  return getLogs(tx).some(line => /Program log: Instruction:\s*(?:[A-Za-z0-9_]*Swap[A-Za-z0-9_]*|Buy[A-Za-z0-9_]*|Sell[A-Za-z0-9_]*)\b/i.test(line));
 }
 
 const output = {
