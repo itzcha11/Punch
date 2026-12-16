@@ -43,6 +43,10 @@ for (const edge of report.allAuthorityOwnerEdges || report.topAuthorityOwnerEdge
   if (edge.sourceOwner) addresses.add(edge.sourceOwner);
   if (edge.destinationOwner) addresses.add(edge.destinationOwner);
 }
+for (const tx of report.transactionFindings || []) {
+  for (const signer of tx.signers || []) addresses.add(signer);
+  for (const wallet of tx.ataWallets || []) addresses.add(wallet);
+}
 // Include every address that can participate in attribution, not just frequent
 // transfer authorities and their counterparties. Missing metadata must not be
 // mistaken for evidence that an owner is not a wallet.
@@ -142,6 +146,7 @@ const output = {
     unresolvedSignatures: report.source?.unresolvedSignatures,
     parsedUnresolvedSignatures: report.source?.parsedUnresolvedSignatures,
     authoritiesQueried: authorityMap.size,
+    participantAddresses: new Set((report.transactionFindings || []).flatMap(tx => [...(tx.signers || []), ...(tx.ataWallets || [])])).size,
     addressesQueried: keys.length,
     transactionFindings: report.transactionFindings.length
   },
