@@ -1461,7 +1461,7 @@ function renderAll(){
   $("updated").textContent=t("upd")(when(DATA.meta.updated,f))+(DATA.meta.priceUpdated?" · "+t("priceUpdated")(when(DATA.meta.priceUpdated,f)):"");
   closePop();
   renderStats();renderTiers();renderFilters();renderHead();renderRows();renderFlow();renderAirdrop();renderPublicPast();
-  if(typeof renderCommunity==="function")renderCommunity();
+  if(window.renderCommunity)window.renderCommunity();
   if($("sheet").open&&selected){const h=DATA.holders.find(x=>x.wallet===selected);if(h){$("sheetBody").innerHTML=sheetHTML(h);requestAnimationFrame(()=>{const r=$("sheetBody").querySelector(".ring .fg");if(r)r.style.strokeDashoffset=r.dataset.off;$("sheetBody").querySelectorAll("[data-w]").forEach(e=>e.style.width=e.dataset.w+"%");$("sheetBody").querySelectorAll("[data-l]").forEach(e=>e.style.left=e.dataset.l+"%")})}}
   firstPaint=false;
 }
