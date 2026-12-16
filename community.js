@@ -12,7 +12,7 @@ const dateCard=v=>v&&Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat(type
 const durationCard=h=>{if(!Number.isFinite(h))return tr("notAvailable");const d=Math.floor(h/24),r=Math.floor(h%24);return d?d+"d "+r+"h":r+"h"};
 const tierName=i=>["Leaf","Banana","Plush","Diamond"][i]||"Holder";
 const emoji=["🍃","🍌","🧸","💎"];
-let currentCard=null,activityRequest=false,activityData=null,autoOpened=false;
+let currentCard=null,activityRequest=false,activityData=null,autoOpened=false,currentDesign={kind:"theme",value:"punch"};
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
@@ -24,6 +24,22 @@ style.textContent=[
 ".punch-card-dialog .sheet-scroll{padding:24px}",
 ".punch-card-dialog .community-result{margin-top:0}",
 ".punch-card-dialog .community-meta{margin:0 0 14px}",
+".punch-design-tools{display:grid;gap:10px;margin:0 0 16px}",
+".punch-design-label{font:700 .7rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}",
+".punch-design-options{display:flex;gap:8px;flex-wrap:wrap}",
+".punch-design-option{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 .78rem var(--sans);cursor:pointer;transition:.18s}",
+".punch-design-option:hover{border-color:#efb58d;background:var(--orange-soft)}",
+".punch-design-option[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-deep);box-shadow:0 0 0 2px rgba(242,106,33,.09)}",
+".punch-upload{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px dashed #d9b89f;border-radius:12px;background:var(--paper);color:var(--ink);font:600 .8rem var(--sans);cursor:pointer}",
+".punch-upload input{display:none}",
+".punch-share-card{background-size:cover;background-position:center}",
+".punch-share-card.theme-banana{background:linear-gradient(135deg,#59420a,#e5a914 60%,#ffe58a)}",
+".punch-share-card.theme-apple{background:linear-gradient(135deg,#521d1b,#c83f37 60%,#f59b83)}",
+".punch-share-card.theme-plush{background:linear-gradient(135deg,#332342,#8662a8 58%,#e9b9d7)}",
+".punch-share-card.theme-punch{background:linear-gradient(135deg,#21170f 0%,#613014 58%,#f26a21 130%)}",
+".psc-pattern{position:absolute;z-index:0;right:34px;top:90px;font-size:150px;line-height:1;opacity:.16;filter:drop-shadow(0 8px 16px rgba(0,0,0,.1));pointer-events:none}",
+"@media(max-width:560px){.punch-design-option{padding:7px 10px}.psc-pattern{right:12px;font-size:112px}}",
+
 ".community-empty{padding:22px;border-radius:16px;background:var(--paper);color:var(--muted);font-size:.9rem}",
 ".punch-share-card{position:relative;overflow:hidden;padding:26px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#21170f 0%,#613014 58%,#f26a21 130%);box-shadow:0 18px 38px rgba(80,39,14,.2)}",
 ".punch-share-card:after{content:'';position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 24px rgba(255,255,255,.04),0 0 0 50px rgba(255,255,255,.03)}",
@@ -64,11 +80,36 @@ cardDialog.innerHTML='<div class="sheet-scroll"><div class="sh-head"><div class=
 document.body.appendChild(cardDialog);
 cardDialog.querySelector(".x").addEventListener("click",()=>cardDialog.close());
 function profileUrl(wallet){const u=new URL(window.location.href);u.searchParams.set("wallet",wallet);u.hash="";return u.toString();}
-function makeCardImage(holder){
+async function makeCardImage(holder){
  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
- const ctx=canvas.getContext("2d"),grad=ctx.createLinearGradient(0,0,1200,630);
- grad.addColorStop(0,"#21170f");grad.addColorStop(.58,"#713815");grad.addColorStop(1,"#f26a21");
- ctx.fillStyle=grad;ctx.fillRect(0,0,1200,630);
+ const ctx=canvas.getContext("2d"),design=currentDesign||{kind:"theme",value:"punch"};
+ const themes={
+  punch:{a:"#21170f",b:"#713815",c:"#f26a21",mark:"🥊"},
+  banana:{a:"#59420a",b:"#e5a914",c:"#ffe58a",mark:"🍌"},
+  apple:{a:"#521d1b",b:"#c83f37",c:"#f59b83",mark:"🍎"},
+  plush:{a:"#332342",b:"#8662a8",c:"#e9b9d7",mark:"🧸"}
+ };
+ let backgroundDrawn=false;
+ let source="";
+ if(design.kind==="upload")source=design.value;
+ else if(design.kind==="photo")source=document.querySelectorAll(".punch-slide")[Number(design.value)]?.src||"";
+ if(source){
+  try{
+   const img=new Image();
+   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=source;});
+   const scale=Math.max(1200/img.width,630/img.height),w=img.width*scale,h=img.height*scale;
+   ctx.drawImage(img,(1200-w)/2,(630-h)/2,w,h);
+   ctx.fillStyle="rgba(24,14,9,.58)";ctx.fillRect(0,0,1200,630);
+   backgroundDrawn=true;
+  }catch(e){backgroundDrawn=false;}
+ }
+ if(!backgroundDrawn){
+  const theme=themes[design.value]||themes.punch;
+  const grad=ctx.createLinearGradient(0,0,1200,630);
+  grad.addColorStop(0,theme.a);grad.addColorStop(.58,theme.b);grad.addColorStop(1,theme.c);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1200,630);
+  ctx.globalAlpha=.18;ctx.font="220px Arial";ctx.fillText(theme.mark,910,245);ctx.globalAlpha=1;
+ }
  ctx.fillStyle="rgba(255,255,255,.06)";ctx.beginPath();ctx.arc(1120,40,250,0,Math.PI*2);ctx.fill();
  ctx.strokeStyle="rgba(255,255,255,.15)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(1120,40,190,0,Math.PI*2);ctx.stroke();
  const rr=(x,y,w,h,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();};
@@ -93,11 +134,48 @@ function renderCard(holder){
  const snapAt=typeof DATA!=="undefined"&&DATA.meta?dateCard(DATA.meta.updated):"";
  document.getElementById("communityCardMessage").textContent=tr("snapshot")+": "+snapAt;
  const stat=(label,value)=>'<div class="psc-stat"><small>'+label+'</small><strong>'+value+'</strong></div>';
+ const photoButtons=[...document.querySelectorAll(".punch-slide")].map((img,i)=>'<button class="punch-design-option" type="button" data-card-photo="'+i+'" aria-pressed="false">Photo '+(i+1)+'</button>').join("");
  document.getElementById("communityCardResult").innerHTML=
- '<div class="punch-share-card"><div class="psc-top"><span>'+tr("cardBrand")+'</span><span>'+emoji[tier]+'</span></div><div class="psc-tier"><span class="psc-emoji">'+emoji[tier]+'</span><span>'+escCard(tierName(tier))+' HOLDER</span></div><div class="psc-wallet">'+escCard(holder.wallet)+'</div><div class="psc-stats">'+
+ '<div class="punch-design-tools"><div class="punch-design-label">Choose a background</div><div class="punch-design-options">'+
+ '<button class="punch-design-option" type="button" data-card-theme="punch" aria-pressed="true">🥊 Punch</button>'+
+ '<button class="punch-design-option" type="button" data-card-theme="banana" aria-pressed="false">🍌 Banana</button>'+
+ '<button class="punch-design-option" type="button" data-card-theme="apple" aria-pressed="false">🍎 Apple</button>'+
+ '<button class="punch-design-option" type="button" data-card-theme="plush" aria-pressed="false">🧸 Plushie</button></div>'+
+ '<div class="punch-design-label">Punch photos</div><div class="punch-design-options">'+photoButtons+'</div>'+
+ '<div class="punch-design-options"><label class="punch-upload">＋ Upload your own background<input id="punchBackgroundUpload" type="file" accept="image/*"></label><span class="community-meta" id="punchUploadName">Choose any image from your device</span></div></div>'+
+ '<div class="punch-share-card theme-punch"><div class="psc-pattern">🥊</div><div class="psc-top"><span>'+tr("cardBrand")+'</span><span>'+emoji[tier]+'</span></div><div class="psc-tier"><span class="psc-emoji">'+emoji[tier]+'</span><span>'+escCard(tierName(tier))+' HOLDER</span></div><div class="psc-wallet">'+escCard(holder.wallet)+'</div><div class="psc-stats">'+
  stat(tr("balance"),fmtCard(holder.balance))+stat(tr("valueUsd"),usdLabel)+stat(tr("rank"),"#"+fmtCard(holder.rank))+stat(tr("held"),durationCard(holder.hours))+stat(tr("first"),dateCard(holder.firstHeld))+stat(tr("tier"),escCard(tierName(tier)))+
  '</div><div class="psc-foot"><span>'+tr("cardFooter")+'</span><span>'+escCard(snapAt)+'</span></div></div>'+
- '<div class="community-actions"><button class="btn orange" type="button" id="communityDownload">'+tr("download")+'</button><button class="btn" type="button" id="communityShare">'+tr("share")+'</button><button class="btn ghost" type="button" id="communityX">'+tr("x")+'</button><button class="btn ghost" type="button" id="communityTelegram">'+tr("telegram")+'</button></div>';
+ '<div class="community-actions"><button class="btn orange" type="button" id="communityDownload">'+tr("download")+'</button><button class="btn" type="button" id="communityShare">'+tr("share")+'</button><button class="btn ghost" type="button" id="communityX">'+tr("x")+'</button><button class="btn ghost" type="button" id="communityTelegram">'+tr("telegram")+'</button></div>'; 
+ const preview=document.querySelector("#communityCardResult .punch-share-card");
+ const applyDesign=()=>{
+  const theme=currentDesign.kind==="theme"?currentDesign.value:"custom";
+  preview.className="punch-share-card"+(theme!=="custom"?" theme-"+theme:"");
+  const pattern=preview.querySelector(".psc-pattern");
+  if(currentDesign.kind==="theme")pattern.textContent=({punch:"🥊",banana:"🍌",apple:"🍎",plush:"🧸"})[currentDesign.value]||"🥊";
+  else pattern.textContent="";
+  if(currentDesign.kind==="upload")preview.style.backgroundImage="linear-gradient(rgba(24,14,9,.48),rgba(24,14,9,.58)),url('"+currentDesign.value+"')";
+  else if(currentDesign.kind==="photo"){
+   const src=document.querySelectorAll(".punch-slide")[Number(currentDesign.value)]?.src;
+   preview.style.backgroundImage=src?"linear-gradient(rgba(24,14,9,.48),rgba(24,14,9,.58)),url('"+src+"')":"";
+  }else preview.style.backgroundImage="";
+  document.querySelectorAll("[data-card-theme],[data-card-photo]").forEach(btn=>{
+   const active=btn.dataset.cardTheme===currentDesign.value&&currentDesign.kind==="theme"||
+    btn.dataset.cardPhoto===String(currentDesign.value)&&currentDesign.kind==="photo";
+   btn.setAttribute("aria-pressed",String(active));
+  });
+ };
+ document.querySelectorAll("[data-card-theme]").forEach(btn=>btn.addEventListener("click",()=>{currentDesign={kind:"theme",value:btn.dataset.cardTheme};applyDesign();}));
+ document.querySelectorAll("[data-card-photo]").forEach(btn=>btn.addEventListener("click",()=>{currentDesign={kind:"photo",value:btn.dataset.cardPhoto};applyDesign();}));
+ document.getElementById("punchBackgroundUpload").addEventListener("change",e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(!file.type.startsWith("image/"))return;
+  if(file.size>8*1024*1024){document.getElementById("punchUploadName").textContent="Please choose an image under 8 MB.";return;}
+  const reader=new FileReader();
+  reader.onload=()=>{currentDesign={kind:"upload",value:String(reader.result)};document.getElementById("punchUploadName").textContent=file.name;applyDesign();};
+  reader.readAsDataURL(file);
+ });
+ applyDesign();
  document.getElementById("communityDownload").addEventListener("click",async()=>{const blob=await makeCardImage(holder);if(!blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="punch-holder-"+holder.wallet.slice(0,6)+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);});
  document.getElementById("communityShare").addEventListener("click",async()=>{
   const url=profileUrl(holder.wallet);
