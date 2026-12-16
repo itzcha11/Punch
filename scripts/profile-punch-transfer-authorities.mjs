@@ -2,11 +2,50 @@ import fs from "node:fs";
 
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const INPUT = "trade-attribution-parsed-diagnostics.json";
+const UNRESOLVED_INPUT = "trade-attribution-unresolved.json";
 const OUTPUT = "trade-attribution-transfer-authority-profile.json";
-const diagnostics = JSON.parse(fs.readFileSync(INPUT, "utf8"));
-if (diagnostics.version !== 1 || diagnostics.mint !== MINT || !Array.isArray(diagnostics.transactions)) {
-  throw new Error("Parsed diagnostics input mismatch");
+const unresolvedCapture = JSON.parse(fs.readFileSync(UNRESOLVED_INPUT, "utf8"));
+if (unresolvedCapture.version !== 1 || unresolvedCapture.mint !== MINT || !Array.isArray(unresolvedCapture.unresolved)) {
+  throw new Error("Unresolved capture input mismatch");
 }
+const parsedBySignature = new Map();
+const batchFiles = fs.readdirSync(".")
+  .filter(name => /^trade-attribution-parsed-batch-\\d+\\.json$/.test(name))
+  .sort();
+for (const file of batchFiles) {
+  const batch = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (batch.version !== 1 || batch.mint !== MINT || !Array.isArray(batch.transactions)) {
+    throw new Error(`Parsed batch input mismatch: ${file}`);
+  }
+  for (const tx of batch.transactions) {
+    if (tx.signature && !tx.error && !parsedBySignature.has(tx.signature)) parsedBySignature.set(tx.signature, tx);
+  }
+}
+const sample = JSON.parse(fs.readFileSync(INPUT, "utf8"));
+if (sample.version !== 1 || sample.mint !== MINT || !Array.isArray(sample.transactions)) {
+  throw new Error("Parsed diagnostic sample input mismatch");
+}
+for (const tx of sample.transactions) {
+  if (tx.signature && !tx.error && !parsedBySignature.has(tx.signature)) parsedBySignature.set(tx.signature, tx);
+}
+const unresolvedSignatures = new Set(unresolvedCapture.unresolved.map(x => x.signature).filter(Boolean));
+const parsedSignatures = new Set([...parsedBySignature.keys()].filter(x => unresolvedSignatures.has(x)));
+const missingSignatures = [...unresolvedSignatures].filter(x => !parsedSignatures.has(x));
+const diagnostics = {
+  version: 1,
+  mint: MINT,
+  source: {
+    transactions: sample.source?.transactions,
+    unresolved: unresolvedSignatures.size,
+    batchFiles: batchFiles.length,
+    batchTransactions: batchFiles.reduce((n, file) => n + JSON.parse(fs.readFileSync(file, "utf8")).transactions.filter(x => x.signature && !x.error).length, 0),
+    sampleTransactions: sample.transactions.length
+  },
+  selected: parsedSignatures.size,
+  found: parsedSignatures.size,
+  missing: missingSignatures.length,
+  transactions: [...parsedBySignature.values()].filter(x => unresolvedSignatures.has(x.signature))
+};
 
 const owners = new Map();
 const edges = new Map();
@@ -155,7 +194,7 @@ const report = {
   version: 1,
   mint: MINT,
   createdAt: new Date().toISOString(),
-  scope: "selected parsed diagnostic sample only; not a full unresolved-swap census",
+  scope: "all available parsed batches plus stratified sample; coverage is measured against unresolved capture",
   source: {
     diagnosticTransactions: diagnostics.source?.transactions,
     unresolvedSwaps: diagnostics.source?.unresolved,
@@ -165,7 +204,14 @@ const report = {
     inspected,
     punchTransfers,
     transferChecked,
-    transferInferredFromPunchAccounts
+    transferInferredFromPunchAccounts,
+    parsedBatchFiles: diagnostics.source?.batchFiles,
+    batchTransactions: diagnostics.source?.batchTransactions,
+    stratifiedSampleTransactions: diagnostics.source?.sampleTransactions,
+    unresolvedSignatures: unresolvedSignatures.size,
+    parsedUnresolvedSignatures: parsedSignatures.size,
+    missingUnresolvedSignatures: missingSignatures.length,
+    missingSignatureExamples: missingSignatures.slice(0, 50)
   },
   summary: {
     uniqueTransferAuthorities: rankedAuthorities.length,
