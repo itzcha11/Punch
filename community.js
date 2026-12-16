@@ -253,19 +253,23 @@ function renderCard(holder){
  document.getElementById("communityX").addEventListener("click",async()=>{
   const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier))+" "+url;
   const compose="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt);
-  const xWindow=window.open(compose,"_blank","noopener,noreferrer");
+  let canShareFile=false;
+  try{const probe=new File([new Blob([""])],"probe.png",{type:"image/png"});canShareFile=!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[probe]});}catch(e){}
+  // If native file sharing is unavailable, open X immediately during the click.
+  let xWindow=null;
+  if(!canShareFile){xWindow=window.open(compose,"_blank");if(xWindow)xWindow.opener=null;}
   try{
    const blob=await makeCardImage(holder);
    if(!blob)throw new Error("Could not create card image");
    const file=new File([blob],"punch-holder-"+holder.wallet.slice(0,6)+".png",{type:"image/png"});
-   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   if(canShareFile){
     await navigator.share({files:[file],title:"Punch Holder Card",text:txt});
     document.getElementById("communityCardMessage").textContent="Choose X in the share sheet to post the card image.";
    }else{
-    const imageUrl=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=imageUrl;a.download="punch-holder-"+holder.wallet.slice(0,6)+".png";document.body.appendChild(a);a.click();a.remove();
+    const imageUrl=URL.createObjectURL(blob),download=document.createElement("a");
+    download.href=imageUrl;download.download="punch-holder-"+holder.wallet.slice(0,6)+".png";document.body.appendChild(download);download.click();download.remove();
     setTimeout(()=>URL.revokeObjectURL(imageUrl),30000);
-    document.getElementById("communityCardMessage").textContent=xWindow?"Card image downloaded. Add it to the X post that opened in the new tab.":"Card image downloaded. Allow pop-ups to open X, then attach the image.";
+    document.getElementById("communityCardMessage").textContent=xWindow?"Card image downloaded. Attach it to the X post in the new tab.":"Card image downloaded. Allow pop-ups to open X, then attach the image.";
    }
   }catch(e){
    if(e.name!=="AbortError")document.getElementById("communityCardMessage").textContent="The card could not be shared automatically. Use Download image and attach it to your X post.";
