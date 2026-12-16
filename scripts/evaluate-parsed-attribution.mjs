@@ -12,7 +12,7 @@ if (base.version !== 1 || base.mint !== MINT || unresolvedSource.version !== 1 |
 }
 
 const parsedBySignature = new Map();
-function addFile(file, expectedBatch = false) {
+function addFile(file, isBatch = false) {
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
   if (data.version !== 1 || data.mint !== MINT || !Array.isArray(data.transactions)) {
     throw new Error(`Invalid parsed evidence file: ${file}`);
@@ -21,9 +21,11 @@ function addFile(file, expectedBatch = false) {
     if (!tx.signature) continue;
     const prior = parsedBySignature.get(tx.signature);
     if (prior && JSON.stringify(prior) !== JSON.stringify(tx)) {
-      throw new Error(`Conflicting parsed evidence for ${tx.signature}`);
+      if (!isBatch) continue;
+      // The complete indexed backfill is authoritative over the earlier
+      // stratified sample when the same signature appears in both.
     }
-    parsedBySignature.set(tx.signature, tx);
+    if (!prior || isBatch) parsedBySignature.set(tx.signature, tx);
   }
 }
 addFile(BASE_FILE);
