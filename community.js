@@ -253,9 +253,12 @@ function renderCard(holder){
  document.getElementById("communityX").addEventListener("click",async()=>{
   const txt=words.en.shareText.replace("{tier}",tierName(tier));
   const compose="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt);
+  // Use the native app share sheet on phones only. On desktop, go straight to X.
+  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   let canShareFile=false;
-  try{const probe=new File([new Blob([""])],"probe.png",{type:"image/png"});canShareFile=!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[probe]});}catch(e){}
-  // If native file sharing is unavailable, open X immediately during the click.
+  if(isMobile){
+   try{const probe=new File([new Blob([""])],"probe.png",{type:"image/png"});canShareFile=!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[probe]});}catch(e){}
+  }
   let xWindow=null;
   if(!canShareFile){xWindow=window.open(compose,"_blank");if(xWindow)xWindow.opener=null;}
   try{
