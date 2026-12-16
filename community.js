@@ -30,6 +30,9 @@ style.textContent=[
 ".punch-design-option{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 .78rem var(--sans);cursor:pointer;transition:.18s}",
 ".punch-design-option:hover{border-color:#efb58d;background:var(--orange-soft)}",
 ".punch-design-option[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-deep);box-shadow:0 0 0 2px rgba(242,106,33,.09)}",
+".punch-photo-option{width:82px;height:54px;padding:0;justify-content:center;border-radius:12px;background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8);border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.12)}",
+".punch-photo-option[aria-pressed=true]{border-color:var(--orange);outline:2px solid var(--orange);outline-offset:2px;color:#fff}",
+
 ".punch-upload{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px dashed #d9b89f;border-radius:12px;background:var(--paper);color:var(--ink);font:600 .8rem var(--sans);cursor:pointer}",
 ".punch-upload input{display:none}",
 ".punch-share-card{background-size:cover;background-position:center}",
@@ -134,7 +137,7 @@ function renderCard(holder){
  const snapAt=typeof DATA!=="undefined"&&DATA.meta?dateCard(DATA.meta.updated):"";
  document.getElementById("communityCardMessage").textContent=tr("snapshot")+": "+snapAt;
  const stat=(label,value)=>'<div class="psc-stat"><small>'+label+'</small><strong>'+value+'</strong></div>';
- const photoButtons=[...document.querySelectorAll(".punch-slide")].map((img,i)=>'<button class="punch-design-option" type="button" data-card-photo="'+i+'" aria-pressed="false">'+tr("photo")+" "+(i+1)+'</button>').join("");
+ const photoButtons=[...document.querySelectorAll(".punch-slide")].map((img,i)=>'<button class="punch-design-option punch-photo-option" type="button" data-card-photo="'+i+'" aria-label="'+tr("photo")+" "+(i+1)+'" style="background-image:url('+img.src+')" aria-pressed="false">'+tr("photo")+" "+(i+1)+'</button>').join("");
  document.getElementById("communityCardResult").innerHTML=
  '<div class="punch-design-tools"><div class="punch-design-label">'+tr("background")+'</div><div class="punch-design-options">'+
  '<button class="punch-design-option" type="button" data-card-theme="punch" aria-pressed="true">🥊 Punch</button>'+
