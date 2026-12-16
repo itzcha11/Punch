@@ -42,7 +42,7 @@ function isProgramOrPda(address) {
 }
 function amount(value) {
   const s = String(value ?? "");
-  return /^\\d+$/.test(s) ? BigInt(s) : 0n;
+  return /^\d+$/.test(s) ? BigInt(s) : 0n;
 }
 function directionFromFlows(incoming, outgoing, delta) {
   if (incoming > outgoing) return "buy";
