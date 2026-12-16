@@ -54,6 +54,8 @@ const counts = {
   noOnCurveWalletEvidence: 0,
   singleWalletWithPoolOrPdaCounterparty: 0,
   singleWalletWithNetPUNCHDelta: 0,
+  ambiguousMultipleNonzeroWallets: 0,
+  ambiguousMultipleZeroDeltaWallets: 0,
   singleWalletWithAtaEvidence: 0,
   singleWalletWithSignerEvidence: 0,
   buys: 0,
@@ -101,22 +103,25 @@ for (const tx of PROFILE.transactionFindings) {
   let confidence = "none";
   let direction = "unknown";
 
-  if (candidateEvidence.length === 1) {
-    const candidate = candidateEvidence[0];
+  const nonzeroCandidates = candidateEvidence.filter(x => BigInt(x.deltaRaw) !== 0n);
+  if (candidateEvidence.length === 1) counts.singleOnCurveWallet++;
+  else if (candidateEvidence.length > 1) counts.multipleOnCurveWallets++;
+
+  if (nonzeroCandidates.length === 1) {
+    const candidate = nonzeroCandidates[0];
     suggestedWallet = candidate.wallet;
     direction = candidate.direction;
-    counts.singleOnCurveWallet++;
+    counts.singleWalletWithNetPUNCHDelta++;
     if (programOrPdaCounterparties.length) {
-      classification = "single-wallet-opposite-program-or-pda";
-      confidence = candidate.direction === "no-net-delta" ? "medium" : "high";
+      classification = "single-wallet-net-punch-delta-opposite-program-or-pda";
+      confidence = "high";
       counts.singleWalletWithPoolOrPdaCounterparty++;
     } else {
-      classification = "single-oncurve-wallet-no-program-counterparty";
-      confidence = candidate.direction === "no-net-delta" ? "low" : "medium";
+      classification = "single-wallet-net-punch-delta";
+      confidence = "medium";
     }
     if (candidate.direction === "buy") counts.buys++;
     else if (candidate.direction === "sell") counts.sells++;
-    else counts.noNetDelta++;
     if (candidate.ataWallet) counts.singleWalletWithAtaEvidence++;
     if (candidate.signer) counts.singleWalletWithSignerEvidence++;
 
@@ -133,15 +138,24 @@ for (const tx of PROFILE.transactionFindings) {
     } else if (candidate.direction === "sell") {
       stats.sells++;
       stats.totalNegativeRaw += BigInt(candidate.deltaRaw);
-    } else stats.noNetDelta++;
+    }
     if (candidate.signer) stats.signerTransactions++;
     if (candidate.ataWallet) stats.ataTransactions++;
     if (programOrPdaCounterparties.length) stats.poolOrPdaCounterpartyTransactions++;
     if (stats.examples.length < 5) stats.examples.push(tx.signature);
-  } else if (candidateEvidence.length > 1) {
-    classification = "ambiguous-multiple-oncurve-wallets";
+  } else if (nonzeroCandidates.length > 1) {
+    classification = "ambiguous-multiple-nonzero-oncurve-wallets";
     confidence = "ambiguous";
-    counts.multipleOnCurveWallets++;
+    counts.ambiguousMultipleNonzeroWallets++;
+  } else if (candidateEvidence.length === 1) {
+    classification = "single-oncurve-wallet-no-net-delta";
+    confidence = "low";
+    direction = "unknown";
+    counts.noNetDelta++;
+  } else if (candidateEvidence.length > 1) {
+    classification = "ambiguous-multiple-oncurve-wallets-no-net-delta";
+    confidence = "ambiguous";
+    counts.ambiguousMultipleZeroDeltaWallets++;
   } else {
     counts.noOnCurveWalletEvidence++;
   }
@@ -188,10 +202,10 @@ for (const item of ACCOUNT_INFO.authorities) {
   entry.transactions += item.transactions || 0;
 }
 const output = {
-  version: 1,
+  version: 2,
   mint: MINT,
   createdAt: new Date().toISOString(),
-  scope: "candidate attribution evaluation across all parsed unresolved PUNCH swaps; no production trades or leaderboard records are modified",
+  scope: "candidate attribution evaluation across all parsed unresolved PUNCH swaps; a unique non-zero on-curve owner delta is preferred over zero-delta signers or intermediaries; multiple non-zero owners remain ambiguous; no production trades or leaderboard records are modified",
   source: {
     unresolvedSignatures: PROFILE.source?.unresolvedSignatures,
     parsedUnresolvedSignatures: PROFILE.source?.parsedUnresolvedSignatures,
