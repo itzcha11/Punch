@@ -63,23 +63,67 @@ for (const wallet of wallets) {
 
   const payload = await response.json();
   const transactions = Array.isArray(payload.data) ? payload.data : [];
-  const selected = transactions.slice(0, 12).map(tx => ({
-    signature: tx.signature,
-    timestamp: tx.timestamp || tx.blockTime || null,
-    feePayer: tx.feePayer || tx.rawTransaction?.transaction?.message?.accountKeys?.[0]?.pubkey || null,
-    summary: tx.summary || null,
-    parsedData: tx.summary?.parsedData || null,
-    preTokenBalances: tokenBalances(tx, "pre"),
-    postTokenBalances: tokenBalances(tx, "post"),
-    tokenTransfers: (tx.tokenTransfers || [])
-      .filter(t => t.mint === MINT)
-      .map(t => ({
-        fromUserAccount: t.fromUserAccount || null,
-        toUserAccount: t.toUserAccount || null,
-        tokenAmount: t.tokenAmount ?? null
+  const selected = transactions.slice(0, 12).map(tx => {
+    const raw = tx.rawTransaction || {};
+    const message = raw.transaction?.message || raw.message || {};
+    const meta = raw.meta || {};
+    const keys = message.accountKeys || [];
+    const accountKeys = keys.map((key, index) => ({
+      index,
+      pubkey: typeof key === "string" ? key : key.pubkey || key.toString?.() || null,
+      signer: typeof key === "object" ? key.signer ?? key.isSigner ?? null : null,
+      writable: typeof key === "object" ? key.writable ?? key.isWritable ?? null : null
+    }));
+    const compiled = (message.instructions || []).map(ix => ({
+      programIdIndex: ix.programIdIndex ?? null,
+      programId: ix.programId || (Number.isInteger(ix.programIdIndex) ? accountKeys[ix.programIdIndex]?.pubkey : null),
+      accounts: (ix.accounts || []).map(index => ({
+        index,
+        pubkey: Number.isInteger(index) ? accountKeys[index]?.pubkey || null : index
       })),
-    instructions: instructionSummary(tx.instructions || [])
-  }));
+      data: ix.data || null,
+      parsed: ix.parsed || null
+    }));
+    const inner = (meta.innerInstructions || []).map(group => ({
+      index: group.index,
+      instructions: (group.instructions || []).map(ix => ({
+        programIdIndex: ix.programIdIndex ?? null,
+        programId: ix.programId || (Number.isInteger(ix.programIdIndex) ? accountKeys[ix.programIdIndex]?.pubkey : null),
+        accounts: (ix.accounts || []).map(index => ({
+          index,
+          pubkey: Number.isInteger(index) ? accountKeys[index]?.pubkey || null : index
+        })),
+        data: ix.data || null,
+        parsed: ix.parsed || null
+      }))
+    }));
+    return {
+      signature: tx.signature || raw.transaction?.signatures?.[0] || null,
+      timestamp: tx.timestamp || tx.blockTime || raw.blockTime || null,
+      feePayer: tx.feePayer || accountKeys[0]?.pubkey || null,
+      topLevelKeys: Object.keys(tx),
+      rawTransactionKeys: Object.keys(raw),
+      transactionKeys: Object.keys(raw.transaction || {}),
+      messageKeys: Object.keys(message),
+      metaKeys: Object.keys(meta),
+      summary: tx.summary || null,
+      parsedData: tx.summary?.parsedData || null,
+      preTokenBalances: tokenBalances(tx, "pre"),
+      postTokenBalances: tokenBalances(tx, "post"),
+      tokenTransfers: (tx.tokenTransfers || [])
+        .filter(t => t.mint === MINT)
+        .map(t => ({
+          fromUserAccount: t.fromUserAccount || null,
+          toUserAccount: t.toUserAccount || null,
+          tokenAmount: t.tokenAmount ?? null
+        })),
+      accountKeys,
+      outerInstructions: compiled,
+      innerInstructions: inner,
+      logMessages: (meta.logMessages || []).slice(0, 80),
+      metaError: meta.err || null
+    };
+  });
 
   console.log(JSON.stringify({
     wallet: wallet.label,
