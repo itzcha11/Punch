@@ -60,9 +60,11 @@ const counts = {
   singleOnCurveOwner: 0,
   multipleOnCurveOwners: 0,
   noOnCurveOwner: 0,
-  selectedFromAtaOnly: 0,
-  selectedFromSignerOnly: 0,
+  ataOnlyEvidenceTransactions: 0,
+  signerOnlyEvidenceTransactions: 0,
   ambiguousFallbackParticipants: 0,
+  ambiguousMultipleNonzeroOwnerDeltas: 0,
+  ambiguousMultipleZeroDeltaOwners: 0,
   singleOwnerWithPoolOrPdaCounterparty: 0,
   singleOwnerWithNetPUNCHDelta: 0,
   buys: 0,
@@ -118,42 +120,58 @@ for (const tx of PROFILE.transactionFindings) {
   let selected = null;
   let classification = "no-oncurve-wallet-evidence";
   let confidence = "none";
-  if (ownerCandidates.length === 1) {
-    selected = participantEvidence.find(x => x.wallet === ownerCandidates[0]);
-    counts.singleOnCurveOwner++;
+  const nonzeroOwnerParticipants = participantEvidence.filter(x =>
+    ownerCandidates.includes(x.wallet) && BigInt(x.deltaRaw) !== 0n
+  );
+
+  if (ownerCandidates.length === 1) counts.singleOnCurveOwner++;
+  else if (ownerCandidates.length > 1) counts.multipleOnCurveOwners++;
+  else counts.noOnCurveOwner++;
+
+  // Only a unique PUNCH owner with a non-zero net balance movement can be
+  // selected as the trader. Signers and ATA creators remain supporting clues,
+  // never substitute attribution when no PUNCH owner is established.
+  if (nonzeroOwnerParticipants.length === 1) {
+    selected = nonzeroOwnerParticipants[0];
     if (programOrPdaCounterparties.length) {
-      classification = selected.direction === "routed-through"
-        ? "single-wallet-routed-through-program-or-pda"
-        : "single-wallet-opposite-program-or-pda";
-      confidence = selected.direction === "no-net-delta" ? "medium" : "high";
+      classification = "single-wallet-opposite-program-or-pda";
+      confidence = "high";
       counts.singleOwnerWithPoolOrPdaCounterparty++;
     } else {
-      classification = "single-oncurve-owner-no-program-counterparty";
-      confidence = selected.direction === "no-net-delta" ? "low" : "medium";
-    }
-    if (BigInt(selected.deltaRaw) !== 0n) counts.singleOwnerWithNetPUNCHDelta++;
-  } else if (ownerCandidates.length > 1) {
-    classification = "ambiguous-multiple-oncurve-owners";
-    confidence = "ambiguous";
-    counts.multipleOnCurveOwners++;
-  } else {
-    counts.noOnCurveOwner++;
-    if (ataCandidates.length === 1) {
-      selected = participantEvidence.find(x => x.wallet === ataCandidates[0]);
-      classification = "single-oncurve-ata-wallet-no-oncurve-owner";
+      classification = "single-oncurve-owner-with-net-punch-delta";
       confidence = "medium";
-      counts.selectedFromAtaOnly++;
+    }
+    counts.singleOwnerWithNetPUNCHDelta++;
+  } else if (nonzeroOwnerParticipants.length > 1) {
+    classification = "ambiguous-multiple-nonzero-oncurve-owners";
+    confidence = "ambiguous";
+    counts.ambiguousMultipleNonzeroOwnerDeltas++;
+  } else if (ownerCandidates.length === 1) {
+    const owner = participantEvidence.find(x => x.wallet === ownerCandidates[0]);
+    classification = owner?.direction === "routed-through"
+      ? "single-owner-routed-through-no-net-delta"
+      : "single-oncurve-owner-no-net-delta";
+    confidence = "low";
+    counts.noNetDelta++;
+  } else if (ownerCandidates.length > 1) {
+    classification = "ambiguous-multiple-oncurve-owners-no-net-delta";
+    confidence = "ambiguous";
+    counts.ambiguousMultipleZeroDeltaOwners++;
+  } else {
+    if (ataCandidates.length === 1) {
+      classification = "no-oncurve-owner-punch-ata-only";
+      confidence = "low";
+      counts.ataOnlyEvidenceTransactions++;
     } else if (ataCandidates.length > 1) {
-      classification = "ambiguous-multiple-ata-wallets";
+      classification = "ambiguous-multiple-punch-ata-wallets-no-owner";
       confidence = "ambiguous";
       counts.ambiguousFallbackParticipants++;
     } else if (signerCandidates.length === 1) {
-      selected = participantEvidence.find(x => x.wallet === signerCandidates[0]);
-      classification = "single-oncurve-signer-only";
+      classification = "no-oncurve-owner-signer-only";
       confidence = "low";
-      counts.selectedFromSignerOnly++;
+      counts.signerOnlyEvidenceTransactions++;
     } else if (signerCandidates.length > 1) {
-      classification = "ambiguous-multiple-signers";
+      classification = "ambiguous-multiple-signers-no-owner";
       confidence = "ambiguous";
       counts.ambiguousFallbackParticipants++;
     }
@@ -238,7 +256,7 @@ for (const item of ACCOUNT_INFO.authorities) {
 
 const output = {
   version: 2, mint: MINT, createdAt: new Date().toISOString(),
-  scope: "evidence-based wallet candidate evaluation across all 12,832 parsed unresolved PUNCH swaps; owner, ATA-wallet and signer evidence are separated; routed-through PUNCH is distinguished from net buys/sells; production records are untouched",
+  scope: "evidence-based wallet candidate evaluation across all 12,832 parsed unresolved PUNCH swaps; automatic attribution requires exactly one on-curve PUNCH owner with non-zero net PUNCH delta; signer-only and ATA-only matches are retained as clues but never selected as traders; production records are untouched",
   source: {
     unresolvedSignatures: PROFILE.source?.unresolvedSignatures,
     parsedUnresolvedSignatures: PROFILE.source?.parsedUnresolvedSignatures,
