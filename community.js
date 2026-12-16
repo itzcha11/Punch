@@ -153,7 +153,7 @@ async function makeCardImage(holder){
  const ctx=canvas.getContext("2d");
  const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
  const isUpload=design.kind==="upload",brand=design.kind==="brand";
- ctx.fillStyle="#eee3d8";ctx.fillRect(0,0,1320,750);
+ // Leave the canvas outside the card transparent in the downloaded PNG.
  ctx.save();ctx.shadowColor="rgba(48,29,17,.28)";ctx.shadowBlur=30;ctx.shadowOffsetY=16;
  ctx.fillStyle="#fff";ctx.beginPath();ctx.roundRect(48,48,1224,654,28);ctx.fill();ctx.restore();
  ctx.save();ctx.translate(60,60);ctx.beginPath();ctx.roundRect(0,0,1200,630,24);ctx.clip();
@@ -251,7 +251,7 @@ function renderCard(holder){
   }catch(e){if(e.name!=="AbortError")document.getElementById("communityCardMessage").textContent=tr("copyFailed");}
  });
  document.getElementById("communityX").addEventListener("click",async()=>{
-  const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier))+" "+url;
+  const txt=words.en.shareText.replace("{tier}",tierName(tier));
   const compose="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt);
   let canShareFile=false;
   try{const probe=new File([new Blob([""])],"probe.png",{type:"image/png"});canShareFile=!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[probe]});}catch(e){}
