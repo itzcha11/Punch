@@ -174,7 +174,7 @@ async function makeCardImage(holder){
  const roundRect=(x,y,w,h,r,fill,stroke)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}};
  ctx.fillStyle=accent;ctx.font='800 22px Arial,sans-serif';ctx.textBaseline="alphabetic";ctx.fillText("PUNCH  ·  HOLDER CARD",62,67);
  ctx.fillStyle=ink;ctx.font='800 50px Arial,sans-serif';ctx.fillText(tierEmoji+"  "+tierTitle,62,132);
- ctx.fillStyle=muted;ctx.font='500 20px monospace';ctx.fillText(shortCard(holder.wallet),64,169);
+ ctx.fillStyle=muted;ctx.font='500 20px monospace';ctx.fillText(holder.wallet,64,169);
  const valueUsd=Number(holder.balance||0)*Number(DATA?.meta?.priceUsd||0);
  const usdLabel=valueUsd<.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
  const snapAt=typeof DATA!=="undefined"&&DATA.meta?dateCard(DATA.meta.updated):"";
