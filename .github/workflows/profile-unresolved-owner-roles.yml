@@ -6,6 +6,7 @@ on:
       - investigate/full-unresolved-attribution
     paths:
       - 'scripts/profile-unresolved-owner-roles.mjs'
+      - 'scripts/profile-punch-transfer-authorities.mjs'
       - '.github/workflows/profile-unresolved-owner-roles.yml'
 
 permissions:
@@ -26,11 +27,13 @@ jobs:
           node-version: 20
       - name: Profile unresolved owner roles
         run: node scripts/profile-unresolved-owner-roles.mjs
-      - name: Commit owner-role report
+      - name: Profile PUNCH transfer authorities
+        run: node scripts/profile-punch-transfer-authorities.mjs
+      - name: Commit owner-role reports
         run: |
           git config user.name "punch-bot"
           git config user.email "punch-bot@users.noreply.github.com"
-          git add trade-attribution-owner-role-profile.json
+          git add trade-attribution-owner-role-profile.json trade-attribution-transfer-authority-profile.json
           git diff --cached --quiet || git commit -m "Profile unresolved PUNCH owner roles"
           git pull --rebase origin investigate/full-unresolved-attribution
           git push origin HEAD:investigate/full-unresolved-attribution
