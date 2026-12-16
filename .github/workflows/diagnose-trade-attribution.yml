@@ -1,0 +1,37 @@
+name: Diagnose PUNCH trade attribution
+
+on:
+  push:
+    paths:
+      - 'scripts/diagnose-trade-attribution.mjs'
+      - '.github/workflows/diagnose-trade-attribution.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-trade-attribution-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Inspect unresolved and known-wallet transactions
+        run: node scripts/diagnose-trade-attribution.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Commit diagnostic evidence
+        run: |
+          git config user.name "punch-bot"
+          git config user.email "punch-bot@users.noreply.github.com"
+          git add trade-attribution-diagnostics.json
+          git diff --cached --quiet || git commit -m "Add PUNCH trade attribution diagnostics"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
