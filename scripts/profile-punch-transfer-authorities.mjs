@@ -104,8 +104,8 @@ for (const tx of diagnostics.transactions) {
     if (sourceOwner === authority) item.sourceOwnerTransactions++;
     if (destinationOwner === authority) item.destinationOwnerTransactions++;
     if (ataWallets.has(authority)) item.ataWalletTransactions++;
-    if (sourceOwner) bump(item.sourceOwners, sourceOwner);
-    if (destinationOwner) bump(item.destinationOwners, destinationOwner);
+    if (sourceOwner) item.sourceOwners[sourceOwner] = (item.sourceOwners[sourceOwner] || 0) + 1;
+    if (destinationOwner) item.destinationOwners[destinationOwner] = (item.destinationOwners[destinationOwner] || 0) + 1;
     if (item.examples.length < 5 && !item.examples.includes(tx.signature)) item.examples.push(tx.signature);
 
     const edgeKey = [authority, sourceOwner || "unknown", destinationOwner || "unknown"].join("|");
