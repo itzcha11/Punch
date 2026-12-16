@@ -278,7 +278,33 @@ function renderCard(holder){
    if(e.name!=="AbortError")document.getElementById("communityCardMessage").textContent="The card could not be shared automatically. Use Download image and attach it to your X post.";
   }
  });
- document.getElementById("communityTelegram").addEventListener("click",()=>{const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier));window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt),"_blank","noopener");});
+ document.getElementById("communityTelegram").addEventListener("click",async()=>{
+  const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier));
+  const shareUrl="https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt);
+  const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  let canShareFile=false;
+  if(isMobile){
+   try{const probe=new File([new Blob([""])],"probe.png",{type:"image/png"});canShareFile=!!navigator.share&&!!navigator.canShare&&navigator.canShare({files:[probe]});}catch(e){}
+  }
+  let telegramWindow=null;
+  if(!canShareFile){telegramWindow=window.open(shareUrl,"_blank");if(telegramWindow)telegramWindow.opener=null;}
+  try{
+   const blob=await makeCardImage(holder);
+   if(!blob)throw new Error("Could not create card image");
+   const file=new File([blob],"punch-holder-"+holder.wallet.slice(0,6)+".png",{type:"image/png"});
+   if(canShareFile){
+    await navigator.share({files:[file],title:"Punch Holder Card",text:txt+" "+url});
+    document.getElementById("communityCardMessage").textContent="Choose Telegram in the share sheet to send the card image.";
+   }else{
+    const imageUrl=URL.createObjectURL(blob),download=document.createElement("a");
+    download.href=imageUrl;download.download="punch-holder-"+holder.wallet.slice(0,6)+".png";document.body.appendChild(download);download.click();download.remove();
+    setTimeout(()=>URL.revokeObjectURL(imageUrl),30000);
+    document.getElementById("communityCardMessage").textContent=telegramWindow?"Card image downloaded. Attach it to your Telegram message in the new tab.":"Card image downloaded. Allow pop-ups to open Telegram, then attach the image.";
+   }
+  }catch(e){
+   if(e.name!=="AbortError")document.getElementById("communityCardMessage").textContent="The card could not be shared automatically. Use Download image and attach it to your Telegram message.";
+  }
+ });
 }
 function lookupCard(wallet){
  const address=String(wallet||"").trim();
