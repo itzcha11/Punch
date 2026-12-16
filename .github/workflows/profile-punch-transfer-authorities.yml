@@ -7,6 +7,7 @@ on:
     paths:
       - scripts/profile-punch-transfer-authorities.mjs
       - .github/workflows/profile-punch-transfer-authorities.yml
+      - trade-attribution-parsed-batch-*.json
 
 concurrency:
   group: punch-investigation-report-commits
