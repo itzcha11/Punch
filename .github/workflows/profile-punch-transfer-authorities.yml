@@ -1,0 +1,33 @@
+name: Profile PUNCH transfer authority evidence
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/profile-punch-transfer-authorities.mjs
+      - .github/workflows/profile-punch-transfer-authorities.yml
+
+permissions:
+  contents: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Profile transfer authority evidence
+        run: node scripts/profile-punch-transfer-authorities.mjs
+      - name: Commit transfer authority report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-transfer-authority-profile.json
+          git diff --cached --quiet || git commit -m "Profile PUNCH transfer authority evidence"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
