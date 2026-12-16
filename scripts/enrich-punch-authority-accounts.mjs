@@ -125,7 +125,7 @@ const output = {
     authoritiesQueried: authorityMap.size,
     addressesQueried: keys.length
   },
-  summary: { accountClassCounts: classCounts, ownerProgramCounts: programCounts, addressTypeCounts: Object.values(accounts).reduce((m, x) => (m[x.addressType || "unclassified"] = (m[x.addressType || "unclassified"] || 0) + 1, m), {}) },
+  summary: { accountClassCounts: classCounts, ownerProgramCounts: programCounts, addressTypeCounts: [...accounts.values()].reduce((m, x) => (m[x.addressType || "unclassified"] = (m[x.addressType || "unclassified"] || 0) + 1, m), {}) },
   authorities: enrichedAuthorities,
   counterparties: [...accounts.values()].filter(x => !authorityMap.has(x.address))
 };
