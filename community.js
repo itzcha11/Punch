@@ -16,10 +16,22 @@ let currentCard=null,activityRequest=false,activityData=null,autoOpened=false,cu
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
-".punch-card-cta{justify-self:start;width:min(100%,300px);max-width:100%;margin-top:12px;padding:12px 20px;border:1px solid #f0c7a8;border-radius:999px;background:linear-gradient(180deg,#fffaf6,#fff0e4);color:#a94a16;font:700 .9rem var(--sans);letter-spacing:.01em;box-shadow:0 2px 8px rgba(122,65,29,.08),inset 0 1px 0 #fff;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,color .18s,box-shadow .18s}",
-".punch-card-cta:hover{transform:translateY(-1px);border-color:#f2a36f;background:linear-gradient(180deg,#fff1e5,#ffe2cc);color:#873708;box-shadow:0 5px 14px rgba(212,82,12,.16),0 0 0 3px rgba(242,106,33,.07)}",
-".punch-card-cta:active{transform:translateY(0) scale(.98)}",
+".punch-card-cta{display:flex;align-items:center;gap:12px;width:min(100%,390px);max-width:100%;margin-top:13px;padding:11px 15px;border:1px solid #f0c7a8;border-radius:15px;background:linear-gradient(110deg,#fffaf6 0%,#fff0e4 100%);color:#873708;text-align:left;box-shadow:0 3px 10px rgba(122,65,29,.07),inset 0 1px 0 #fff;cursor:pointer;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}",
+".punch-card-cta:hover{transform:translateY(-2px);border-color:#f2a36f;background:linear-gradient(110deg,#fff4e9,#ffe4cf);box-shadow:0 7px 18px rgba(212,82,12,.13)}",
+".punch-card-cta:active{transform:translateY(0) scale(.99)}",
 ".punch-card-cta:focus-visible{outline:3px solid var(--orange);outline-offset:3px}",
+".pcc-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#f9a45e,#e96a28);color:#fff;font-size:1.25rem;box-shadow:0 3px 8px rgba(212,82,12,.2)}",
+".pcc-copy{display:grid;gap:3px;min-width:0;flex:1}",
+".pcc-copy strong{font:750 .9rem var(--sans);letter-spacing:-.01em}",
+".pcc-copy small{font:500 .72rem var(--sans);color:#9a6849}",
+".pcc-arrow{font-size:1.05rem;color:#bd6a35;transition:transform .18s}",
+".punch-card-cta:hover .pcc-arrow{transform:translate(2px,-2px)}",
+".sh-addr{overflow-wrap:anywhere}",
+".sh-id .punch-card-cta{margin-top:14px}",,
+
+
+
+
 ".punch-card-dialog{width:min(720px,calc(100vw - 28px));max-height:90vh}",
 ".punch-card-dialog .sheet-scroll{padding:24px}",
 ".punch-card-dialog .community-result{margin-top:0}",
