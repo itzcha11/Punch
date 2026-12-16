@@ -181,6 +181,7 @@ for (const tx of diagnostics.transactions) {
       signers: [...signers],
       transferAuthorities: [...txAuthorities],
       changedOwners: [...deltaOwners],
+      ownerDeltas: tx.ownerDeltas || [],
       ataWallets: [...ataWallets],
       transferOwners: [...txTransferOwners],
       punchTransfers: txTransferEdges,
