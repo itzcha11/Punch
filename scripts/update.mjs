@@ -1655,11 +1655,13 @@ if (scanCaughtUpThisRun) {
         addActivityEvent("seven_day", holder, rank);
         previous.sevenDay = true;
       }
-      if (!previous.top100 && rank <= 100) {
+      if (rank > 100) previous.top100 = false;
+      else if (!previous.top100) {
         addActivityEvent("top_100", holder, rank);
         previous.top100 = true;
       }
-      if (!previous.top20 && rank <= 20) {
+      if (rank > 20) previous.top20 = false;
+      else if (!previous.top20) {
         addActivityEvent("top_20", holder, rank);
         previous.top20 = true;
       }
