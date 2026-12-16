@@ -839,7 +839,8 @@ function enrich(){
   // balance rank among ALL non-zero holders (used by the airdrop pools)
   [...DATA.holders].sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0)).forEach((h,i)=>h.balRank=i+1);
 }
-const soldPctOf=h=>h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?null:0);
+const swapDataIncomplete=h=>h.sold>0&&(h.bought===0||(Number.isFinite(h.totalIn)&&h.sold>h.bought+h.totalIn));
+const soldPctOf=h=>swapDataIncomplete(h)?null:h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?null:0);
 const num=v=>v===""||v==null?null:(Number.isFinite(Number(v))?Number(v):null);
 function applyStatic(){
   document.documentElement.lang=lang;
@@ -1029,7 +1030,7 @@ function sheetHTML(h){
   const heldSinceLabel=heldSinceValid?when(h.holdingSince,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" UTC":"—";
   const sup=DATA.meta.supply?h.balance/DATA.meta.supply*100:null;
   const boughtTokens=h.viaFlow?(Number(h.swapBought)||0):(Number(h.bought)||0);
-  const swapStatsIncomplete=h.bought===0&&h.sold>0;
+  const swapStatsIncomplete=swapDataIncomplete(h);
   const soldShare=h.bought>0?Math.min(100,h.sold/h.bought*100):null;
   const keptShare=soldShare===null?null:100-soldShare;
   const status=h.holdingStatus,ok=status==="tracked";
