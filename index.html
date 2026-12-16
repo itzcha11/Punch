@@ -295,6 +295,7 @@ dialog.sheet::backdrop{background:rgba(29,23,18,.5);backdrop-filter:blur(5px);an
 .snap .tx{flex:1;min-width:0}
 .snap .lb{font:600 .7rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .snap .vl{font:800 1.5rem/1.1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.snap .at{font:500 .72rem var(--sans);color:var(--muted);margin-top:2px}
 .snap .bar{height:5px;border-radius:3px;background:var(--paper2);margin-top:6px;overflow:hidden}
 .snap .bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:3px;transition:width 1s linear}
 .snap.due .bar i{width:35%;animation:slide 1.4s ease-in-out infinite}
@@ -475,7 +476,7 @@ th.sorted .sortb .arr{opacity:1;color:var(--orange-deep)}
       <h1 class="rise d2"><span data-i18n="title"></span></h1>
       <p class="lead rise d3" data-i18n="lead"></p>
       <p class="launch rise d3" data-i18n="launched"></p>
-      <div class="snap rise d3" id="snap" role="timer" aria-live="off"><span class="ico" aria-hidden="true">⏱</span><div class="tx"><div class="lb" id="snapLb"></div><div class="vl" id="snapVl">--:--</div><div class="bar"><i id="snapBar"></i></div></div></div>
+      <div class="snap rise d3" id="snap" role="timer" aria-live="off"><span class="ico" aria-hidden="true">⏱</span><div class="tx"><div class="lb" id="snapLb"></div><div class="vl" id="snapVl">--:--</div><div class="at" id="snapAt"></div><div class="bar"><i id="snapBar"></i></div></div></div>
       <div class="ca rise d4">
         <code id="ca">DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump</code>
         <button class="btn orange" id="copy" type="button" data-i18n="copy"></button>
@@ -679,7 +680,7 @@ note_inferred:"The start of this holding period was not seen. The time shown is 
 note_observed:"No on-chain history was found. The time shown is when this site first saw the wallet holding, so the real time held is at least this long.",
 note_provisional:"Holding history is still loading, so this tier may change.",
 navAirdrop:"Airdrop",
-snapNext:"Next snapshot in",snapDue:"Updating…",snapWait:"Waiting for the new snapshot",txCountL:"Transactions",
+snapNext:"Next snapshot in",snapAt:"Next run at",snapDue:"Updating…",snapWait:"Waiting for the new snapshot",txCountL:"Transactions",
 galH:"Punch and his plush",galSub:"The monkey who started it all, and the orangutan he refuses to leave behind.",
 galC1:"Never without his plush",galC2:"Nap time",galC3:"Sitting this one out together",
 thRank:"#",filter:"Filter",sortBy:"Sort",clear:"Clear",clearAll:"Clear all filters",
@@ -743,7 +744,7 @@ note_inferred:"この保有期間の開始は確認できませんでした。�
 note_observed:"オンチェーン履歴は見つかりませんでした。表示の時間はこのサイトが初めて保有を確認した時点からのため、実際の保有時間はこれ以上です。",
 note_provisional:"保有履歴を読み込み中のため、段位が変わる場合があります。",
 navAirdrop:"エアドロップ",
-snapNext:"次のスナップショットまで",snapDue:"更新中…",snapWait:"新しいスナップショットを待っています",txCountL:"取引数",
+snapNext:"次のスナップショットまで",snapAt:"次回実行",snapDue:"更新中…",snapWait:"新しいスナップショットを待っています",txCountL:"取引数",
 galH:"パンチとぬいぐるみ",galSub:"すべての始まりとなったおサルさんと、片時も離さないオランウータンのぬいぐるみ。",
 galC1:"ぬいぐるみといつも一緒",galC2:"おひるね",galC3:"並んでひと休み",
 thRank:"#",filter:"フィルター",sortBy:"並べ替え",clear:"クリア",clearAll:"すべてのフィルターを解除",
@@ -1539,21 +1540,20 @@ function loadAirdrops(){return fetch("airdrops.json?t="+Date.now(),{cache:"no-st
 const loadAll=first=>loadAirdrops().then(()=>load(first));
 loadAll(true);
 
-/* Countdown follows GitHub's UTC cron schedule, not the timestamp of the
-   latest snapshot. Manual runs therefore never move the scheduled countdown. */
+/* Countdown follows the Cloudflare UTC Cron Trigger: every hour at :00 and :30.
+   Manual runs therefore never move the scheduled countdown. */
 let lastPoll=0;
 function scheduledSnapshotTimes(now){
   const d=new Date(now),y=d.getUTCFullYear(),mo=d.getUTCMonth(),day=d.getUTCDate(),h=d.getUTCHours();
-  const slots=[Date.UTC(y,mo,day,h,7),Date.UTC(y,mo,day,h,37)];
-  let next=slots.find(x=>x>now);
-  if(next===undefined)next=Date.UTC(y,mo,day,h+1,7);
-  const previous=next===slots[0]?Date.UTC(y,mo,day,h-1,37):next===slots[1]?slots[0]:Date.UTC(y,mo,day,h,37);
-  return {previous,next};
+  const next=Date.UTC(y,mo,day,h,d.getUTCMinutes()<30?30:60);
+  return {previous:next-30*60*1000,next};
 }
 function tickSnap(){
   const box=$("snap");if(!box)return;
-  const lb=$("snapLb"),vl=$("snapVl"),bar=$("snapBar"),now=Date.now();
+  const lb=$("snapLb"),vl=$("snapVl"),at=$("snapAt"),bar=$("snapBar"),now=Date.now();
   const schedule=scheduledSnapshotTimes(now),left=schedule.next-now,iv=schedule.next-schedule.previous;
+  const nextClock=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",hour:"2-digit",minute:"2-digit",hour12:false}).format(schedule.next);
+  at.textContent=t("snapAt")+" "+nextClock+" GMT";
   if(left>0){
     const s=Math.ceil(left/1000),m=Math.floor(s/60),r=s%60;
     box.classList.remove("due");lb.textContent=t("snapNext");
