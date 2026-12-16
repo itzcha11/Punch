@@ -839,7 +839,7 @@ function enrich(){
   // balance rank among ALL non-zero holders (used by the airdrop pools)
   [...DATA.holders].sort((a,b)=>(Number(b.balance)||0)-(Number(a.balance)||0)).forEach((h,i)=>h.balRank=i+1);
 }
-const swapDataIncomplete=h=>h.sold>0&&(h.bought===0||(Number.isFinite(h.totalIn)&&h.sold>h.bought+h.totalIn));
+const swapDataIncomplete=h=>(h.sold>0&&(h.bought===0||(Number.isFinite(h.totalIn)&&h.sold>h.bought+h.totalIn)))||(h.bought===0&&h.sold===0&&h.flowOk===true&&Number(h.totalIn)>0&&Number(h.totalOut)>0);
 const soldPctOf=h=>swapDataIncomplete(h)?null:h.bought>0?Math.min(100,h.sold/h.bought*100):(h.sold>0?null:0);
 const num=v=>v===""||v==null?null:(Number.isFinite(Number(v))?Number(v):null);
 function applyStatic(){
@@ -899,7 +899,7 @@ function renderFilters(){
 }
 function soldPill(h){
   const p=soldPctOf(h);
-  if(h.sold===0)return `<span class="sp never">${t("neverSold")}</span>`;
+  if(h.sold===0)return swapDataIncomplete(h)?`<span class="sp">Unknown</span>`:`<span class="sp never">${t("neverSold")}</span>`;
   if(p===null)return `<span class="sp">Unknown</span>`;
   const r=Math.max(1,Math.round(p));
   return `<span class="sp ${p>50?"most":"some"}">${t("soldPct")(r)}</span>`;
