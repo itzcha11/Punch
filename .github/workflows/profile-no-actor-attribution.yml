@@ -1,0 +1,36 @@
+name: Profile unresolved PUNCH attribution patterns
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/profile-no-actor-attribution.mjs'
+      - '.github/workflows/profile-no-actor-attribution.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-no-actor-profile
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Profile unresolved actor evidence
+        run: node scripts/profile-no-actor-attribution.mjs
+      - name: Commit profile report
+        run: |
+          git config user.name "punch-bot"
+          git config user.email "punch-bot@users.noreply.github.com"
+          git add trade-attribution-no-actor-profile.json
+          git diff --cached --quiet || git commit -m "Profile unresolved PUNCH actor patterns"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
