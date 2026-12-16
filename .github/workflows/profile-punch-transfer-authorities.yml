@@ -8,6 +8,10 @@ on:
       - scripts/profile-punch-transfer-authorities.mjs
       - .github/workflows/profile-punch-transfer-authorities.yml
 
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
