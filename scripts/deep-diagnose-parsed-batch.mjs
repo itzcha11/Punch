@@ -6,7 +6,7 @@ const RPC = `https://mainnet.helius-rpc.com/?api-key=${KEY}`;
 const INPUT = "trade-attribution-unresolved.json";
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const START = Math.max(0, Number(process.env.DIAGNOSTIC_START_INDEX || 275));
-const SIZE = Math.min(1000, Math.max(1, Number(process.env.DIAGNOSTIC_BATCH_SIZE || 500)));
+const SIZE = Math.min(1500, Math.max(1, Number(process.env.DIAGNOSTIC_BATCH_SIZE || 500)));
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function rpc(method, params) {
