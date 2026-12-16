@@ -32,29 +32,44 @@ style.textContent=[
 
 
 
-".punch-card-dialog{width:min(720px,calc(100vw - 28px));max-height:90vh}",
-".punch-card-dialog .sheet-scroll{padding:24px}",
-".punch-card-dialog .community-result{margin-top:0}",
-".punch-card-dialog .community-meta{margin:0 0 14px}",
-".punch-design-tools{display:grid;gap:10px;margin:0 0 16px}",
-".punch-design-label{font:700 .7rem var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}",
-".punch-design-options{display:flex;gap:8px;flex-wrap:wrap}",
-".punch-design-option{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 .78rem var(--sans);cursor:pointer;transition:.18s}",
-".punch-design-option:hover{border-color:#efb58d;background:var(--orange-soft)}",
-".punch-design-option[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft);color:var(--orange-deep);box-shadow:0 0 0 2px rgba(242,106,33,.09)}",
-".punch-photo-option{width:82px;height:54px;padding:0;justify-content:center;border-radius:12px;background-size:cover;background-position:center;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8);border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.12)}",
-".punch-photo-option[aria-pressed=true]{border-color:var(--orange);outline:2px solid var(--orange);outline-offset:2px;color:#fff}",
-
-".punch-upload{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px dashed #d9b89f;border-radius:12px;background:var(--paper);color:var(--ink);font:600 .8rem var(--sans);cursor:pointer}",
-".punch-upload input{display:none}",
-".punch-share-card{background-size:cover;background-position:center}",
-".punch-share-card.theme-banana{background:linear-gradient(135deg,#59420a,#e5a914 60%,#ffe58a)}",
-".punch-share-card.theme-apple{background:linear-gradient(135deg,#521d1b,#c83f37 60%,#f59b83)}",
-".punch-share-card.theme-plush{background:linear-gradient(135deg,#332342,#8662a8 58%,#e9b9d7)}",
-".punch-share-card.theme-punch{background:linear-gradient(135deg,#21170f 0%,#613014 58%,#f26a21 130%)}",
-".psc-pattern{position:absolute;z-index:0;right:34px;top:90px;font-size:150px;line-height:1;opacity:.16;filter:drop-shadow(0 8px 16px rgba(0,0,0,.1));pointer-events:none}",
-"@media(max-width:560px){.punch-design-option{padding:7px 10px}.psc-pattern{right:12px;font-size:112px}}",
-
+".punch-card-dialog{width:min(760px,calc(100vw - 24px));max-height:94vh;background:#fffdf9}",
+".punch-card-dialog .sheet-scroll{padding:0;max-height:94vh}",
+".punch-card-dialog .sh-head{padding:15px 22px 12px;background:#fffdf9}",
+".punch-card-dialog .sh-body{padding:4px 20px 20px;gap:12px}",
+".punch-card-dialog .community-meta{margin:0 0 4px;font-size:.72rem}",
+".punch-template-picker{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}",
+".punch-template-center{display:grid;justify-items:center;gap:2px;min-width:104px}",
+".punch-template-count{font:700 .68rem var(--sans);color:var(--muted);letter-spacing:.08em}",
+".punch-template-name{font:800 1rem var(--display);color:var(--ink)}",
+".punch-template-arrow{width:38px;height:38px;border:1px solid #ead9cc;border-radius:50%;background:#fff;color:#9b542d;font-size:1.55rem;line-height:1;cursor:pointer;transition:.18s}",
+".punch-template-arrow:hover{background:#fff0e4;border-color:#e9a879;transform:scale(1.06)}",
+".punch-random,.punch-upload-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border:1px solid #ead9cc;border-radius:999px;background:#fff;color:#87502f;font:700 .75rem var(--sans);cursor:pointer;transition:.18s}",
+".punch-random:hover,.punch-upload-button:hover{background:#fff0e4;border-color:#e9a879}",
+".punch-upload-button input{display:none}",
+".punch-share-card{position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:1200/630;min-height:0;padding:clamp(12px,2.5vw,26px);border-radius:18px;background:#fffdf9;background-size:cover;background-position:center;box-shadow:0 10px 28px rgba(70,45,27,.12);color:#30261f}",
+".psc-pattern{position:absolute;z-index:0;inset:0;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);align-items:center;justify-items:center;overflow:hidden;pointer-events:none}",
+".psc-pattern span{font-size:clamp(13px,2.2vw,27px);opacity:.22;transform:rotate(var(--tilt, -12deg));filter:drop-shadow(0 1px 1px rgba(80,50,20,.08))}",
+".psc-pattern span:nth-child(3n){--tilt:12deg;opacity:.17}",
+".psc-pattern span:nth-child(4n){--tilt:-5deg;opacity:.25}",
+".psc-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center}",
+".psc-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font:800 clamp(7px,1.15vw,13px) var(--sans);letter-spacing:.13em;color:#b56a3d}",
+".psc-tier{display:flex;align-items:center;gap:9px;margin:clamp(7px,1.6vw,18px) 0 5px;font:800 clamp(15px,3vw,30px)/1.1 var(--display);color:#30261f}",
+".psc-tier .psc-emoji{font-size:clamp(22px,4vw,42px)}",
+".psc-wallet{font:500 clamp(7px,1.2vw,12px) var(--mono);overflow-wrap:anywhere;color:#806e60}",
+".psc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,10px);margin-top:clamp(8px,1.5vw,16px)}",
+".psc-stat{padding:clamp(5px,1.1vw,11px);border:1px solid rgba(170,120,80,.16);background:rgba(255,255,255,.83);border-radius:10px;min-width:0}",
+".psc-stat small{display:block;color:#a56c4a;font:700 clamp(5px,.8vw,9px) var(--sans);letter-spacing:.06em;text-transform:uppercase}",
+".psc-stat strong{display:block;margin-top:3px;font:800 clamp(9px,1.5vw,16px) var(--display);color:#34271e;overflow-wrap:anywhere}",
+".psc-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:clamp(7px,1.2vw,12px);padding-top:7px;border-top:1px solid rgba(170,120,80,.2);font-size:clamp(5px,.8vw,9px);color:#927b69}",
+".punch-share-card.template-photo{color:#fff}",
+".punch-share-card.template-photo .psc-content{padding:clamp(9px,1.5vw,16px);border-radius:12px;background:rgba(24,17,13,.48);backdrop-filter:blur(2px)}",
+".punch-share-card.template-photo .psc-top,.punch-share-card.template-photo .psc-tier,.punch-share-card.template-photo .psc-wallet,.punch-share-card.template-photo .psc-foot{color:#fff}",
+".punch-share-card.template-photo .psc-stat{background:rgba(20,15,12,.4);border-color:rgba(255,255,255,.2)}",
+".punch-share-card.template-photo .psc-stat small{color:#ffe0c8}",
+".punch-share-card.template-photo .psc-stat strong{color:#fff}",
+".community-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}",
+".community-actions .btn{font-size:.8rem;padding:9px 13px}",
+"@media(max-width:560px){.punch-card-dialog .sh-body{padding:4px 12px 16px}.punch-template-picker{gap:7px}.punch-template-arrow{width:34px;height:34px}.punch-random,.punch-upload-button{font-size:.7rem;padding:7px 10px}.punch-share-card{border-radius:12px}.psc-stats{gap:4px}.psc-stat{border-radius:7px}}",
 ".community-empty{padding:22px;border-radius:16px;background:var(--paper);color:var(--muted);font-size:.9rem}",
 ".punch-share-card{position:relative;overflow:hidden;padding:26px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#21170f 0%,#613014 58%,#f26a21 130%);box-shadow:0 18px 38px rgba(80,39,14,.2)}",
 ".punch-share-card:after{content:'';position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 24px rgba(255,255,255,.04),0 0 0 50px rgba(255,255,255,.03)}",
@@ -95,102 +110,116 @@ cardDialog.innerHTML='<div class="sheet-scroll"><div class="sh-head"><div class=
 document.body.appendChild(cardDialog);
 cardDialog.querySelector(".x").addEventListener("click",()=>cardDialog.close());
 function profileUrl(wallet){const u=new URL(window.location.href);u.searchParams.set("wallet",wallet);u.hash="";return u.toString();}
+const tierIndex=holder=>{
+ const raw=holder?.tier;
+ if(Number.isInteger(raw))return Math.max(0,Math.min(3,raw));
+ return ({Leaf:0,Banana:1,Plush:2,Apple:3,Diamond:3}[String(raw)]??0);
+};
+let cardTemplates=[],currentTemplateIndex=0;
+const patternTemplates=[
+ {kind:"pattern",value:"banana",label:"Banana",emoji:"🍌"},
+ {kind:"pattern",value:"plush",label:"Plushie",emoji:"🧸"},
+ {kind:"pattern",value:"apple",label:"Apple",emoji:"🍎"},
+ {kind:"pattern",value:"money",label:"Money",emoji:"💰"}
+];
+function buildTemplates(){
+ const photos=[...document.querySelectorAll(".punch-slide")].map((img,i)=>({kind:"photo",value:img.currentSrc||img.src,label:"Punch photo "+(i+1)}));
+ return [...patternTemplates,...photos];
+}
+const patternPositions=Array.from({length:35},(_,i)=>({x:((i%7)+.5)/7,y:(Math.floor(i/7)+.5)/5}));
 async function makeCardImage(holder){
  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
- const ctx=canvas.getContext("2d"),design=currentDesign||{kind:"theme",value:"punch"};
- const themes={
-  punch:{a:"#21170f",b:"#713815",c:"#f26a21",mark:"🥊"},
-  banana:{a:"#59420a",b:"#e5a914",c:"#ffe58a",mark:"🍌"},
-  apple:{a:"#521d1b",b:"#c83f37",c:"#f59b83",mark:"🍎"},
-  plush:{a:"#332342",b:"#8662a8",c:"#e9b9d7",mark:"🧸"}
- };
- let backgroundDrawn=false;
- let source="";
- if(design.kind==="upload")source=design.value;
- else if(design.kind==="photo")source=document.querySelectorAll(".punch-slide")[Number(design.value)]?.src||"";
- if(source){
+ const ctx=canvas.getContext("2d");
+ const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
+ const isPhoto=design.kind==="photo"||design.kind==="upload";
+ let photo=null;
+ if(isPhoto){
   try{
-   const img=new Image();
-   await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=source;});
-   const scale=Math.max(1200/img.width,630/img.height),w=img.width*scale,h=img.height*scale;
-   ctx.drawImage(img,(1200-w)/2,(630-h)/2,w,h);
-   ctx.fillStyle="rgba(24,14,9,.58)";ctx.fillRect(0,0,1200,630);
-   backgroundDrawn=true;
-  }catch(e){backgroundDrawn=false;}
+   photo=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=design.value;});
+  }catch(e){photo=null;}
  }
- if(!backgroundDrawn){
-  const theme=themes[design.value]||themes.punch;
-  const grad=ctx.createLinearGradient(0,0,1200,630);
-  grad.addColorStop(0,theme.a);grad.addColorStop(.58,theme.b);grad.addColorStop(1,theme.c);
-  ctx.fillStyle=grad;ctx.fillRect(0,0,1200,630);
-  ctx.globalAlpha=.18;ctx.font="220px Arial";ctx.fillText(theme.mark,910,245);ctx.globalAlpha=1;
+ if(photo){
+  const scale=Math.max(1200/photo.width,630/photo.height),w=photo.width*scale,h=photo.height*scale;
+  ctx.drawImage(photo,(1200-w)/2,(630-h)/2,w,h);
+  ctx.fillStyle="rgba(20,15,12,.48)";ctx.fillRect(0,0,1200,630);
+ }else{
+  ctx.fillStyle="#fffdf9";ctx.fillRect(0,0,1200,630);
+  const mark=design.emoji||"✨";
+  ctx.save();ctx.globalAlpha=.17;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="34px Arial";
+  patternPositions.forEach((p,i)=>{ctx.save();ctx.translate(p.x*1200,p.y*630);ctx.rotate((i%2?1:-1)*.18);ctx.fillText(mark,0,0);ctx.restore();});
+  ctx.restore();
  }
- ctx.fillStyle="rgba(255,255,255,.06)";ctx.beginPath();ctx.arc(1120,40,250,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle="rgba(255,255,255,.15)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(1120,40,190,0,Math.PI*2);ctx.stroke();
+ const tier=tierIndex(holder),tierEmoji=["🍃","🍌","🧸","💎"][tier];
+ const dark=!photo;
+ const ink=dark?"#30261f":"#fff";
+ const muted=dark?"#806e60":"rgba(255,255,255,.78)";
+ const panel=photo?"rgba(20,15,12,.46)":"rgba(255,255,255,.9)";
  const rr=(x,y,w,h,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();};
- rr(54,52,1092,526,30,"rgba(255,255,255,.07)");
- ctx.fillStyle="#ffd9bd";ctx.font="700 24px Arial";ctx.fillText("PUNCH  ·  HOLDER CARD",88,112);
- ctx.fillStyle="#fff";ctx.font="800 68px Arial";ctx.fillText(emoji[holder.tier]||"🥊",88,218);
- ctx.font="800 58px Arial";ctx.fillText(tierName(holder.tier).toUpperCase()+" HOLDER",188,212);
- ctx.fillStyle="rgba(255,255,255,.76)";ctx.font="500 24px monospace";ctx.fillText(shortCard(holder.wallet),90,270);
+ rr(42,38,1116,554,30,panel);
+ ctx.fillStyle=photo?"#ffe0c8":"#d86b32";ctx.font="700 23px Arial";ctx.fillText("PUNCH  ·  HOLDER CARD",78,92);
+ ctx.fillStyle=ink;ctx.font="800 58px Arial";ctx.fillText(tierEmoji,78,178);
+ ctx.font="800 48px Arial";ctx.fillText(["LEAF","BANANA","PLUSH","DIAMOND"][tier]+" HOLDER",158,174);
+ ctx.fillStyle=muted;ctx.font="500 23px monospace";ctx.fillText(shortCard(holder.wallet),80,222);
  const valueUsd=Number(holder.balance||0)*Number(DATA?.meta?.priceUsd||0);
- const usdLabel=valueUsd<0.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
- const stats=[["PUNCH BALANCE",fmtCard(holder.balance) ],["VALUE (USD)",usdLabel],["HOLDER RANK","#"+holder.rank],["TIME HELD",durationCard(holder.hours)],["FIRST HELD",dateCard(holder.firstHeld)]];
- const pos=[[90,340],[455,340],[820,340],[90,455],[455,455]];
- stats.forEach((item,i)=>{const x=pos[i][0],y=pos[i][1];rr(x,y,320,88,15,"rgba(255,255,255,.11)");ctx.fillStyle="#ffd9bd";ctx.font="700 16px Arial";ctx.fillText(item[0],x+18,y+29);ctx.fillStyle="#fff";ctx.font="800 27px Arial";ctx.fillText(String(item[1]).slice(0,22),x+18,y+65);});
- ctx.fillStyle="rgba(255,255,255,.62)";ctx.font="500 17px Arial";ctx.fillText("COMMUNITY SNAPSHOT  ·  PUNCH",820,535);
+ const usdLabel=valueUsd<.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
+ const stats=[["PUNCH BALANCE",fmtCard(holder.balance)],["VALUE (USD)",usdLabel],["HOLDER RANK","#"+holder.rank],["TIME HELD",durationCard(holder.hours)],["FIRST HELD",dateCard(holder.firstHeld)]];
+ const pos=[[80,278],[455,278],[830,278],[80,414],[455,414]];
+ stats.forEach((item,i)=>{const x=pos[i][0],y=pos[i][1];rr(x,y,330,104,16,photo?"rgba(255,255,255,.14)":"rgba(248,239,230,.88)");ctx.fillStyle=photo?"#ffd9bd":"#a75b31";ctx.font="700 16px Arial";ctx.fillText(item[0],x+18,y+34);ctx.fillStyle=ink;ctx.font="800 29px Arial";ctx.fillText(String(item[1]).slice(0,22),x+18,y+75);});
+ ctx.fillStyle=muted;ctx.font="500 16px Arial";ctx.fillText("COMMUNITY SNAPSHOT  ·  PUNCH",830,548);
  return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
 }
 function renderCard(holder){
  currentCard=holder;
- const tier=Number.isInteger(holder.tier)?holder.tier:0;
+ cardTemplates=buildTemplates();
+ currentTemplateIndex=0;
+ const tier=tierIndex(holder);
  const valueUsd=Number(holder.balance||0)*Number(DATA?.meta?.priceUsd||0);
- const usdLabel=valueUsd<0.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
+ const usdLabel=valueUsd<.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
  const snapAt=typeof DATA!=="undefined"&&DATA.meta?dateCard(DATA.meta.updated):"";
  document.getElementById("communityCardMessage").textContent=tr("snapshot")+": "+snapAt;
  const stat=(label,value)=>'<div class="psc-stat"><small>'+label+'</small><strong>'+value+'</strong></div>';
- const photoButtons=[...document.querySelectorAll(".punch-slide")].map((img,i)=>'<button class="punch-design-option punch-photo-option" type="button" data-card-photo="'+i+'" aria-label="'+tr("photo")+" "+(i+1)+'" style="background-image:url('+img.src+')" aria-pressed="false">'+tr("photo")+" "+(i+1)+'</button>').join("");
  document.getElementById("communityCardResult").innerHTML=
- '<div class="punch-design-tools"><div class="punch-design-label">'+tr("background")+'</div><div class="punch-design-options">'+
- '<button class="punch-design-option" type="button" data-card-theme="punch" aria-pressed="true">🥊 Punch</button>'+
- '<button class="punch-design-option" type="button" data-card-theme="banana" aria-pressed="false">🍌 Banana</button>'+
- '<button class="punch-design-option" type="button" data-card-theme="apple" aria-pressed="false">🍎 Apple</button>'+
- '<button class="punch-design-option" type="button" data-card-theme="plush" aria-pressed="false">🧸 Plushie</button></div>'+
- '<div class="punch-design-label">'+tr("punchPhotos")+'</div><div class="punch-design-options">'+photoButtons+'</div>'+
- '<div class="punch-design-options"><label class="punch-upload">'+tr("uploadBackground")+'<input id="punchBackgroundUpload" type="file" accept="image/*"></label><span class="community-meta" id="punchUploadName">'+tr("chooseImage")+'</span></div></div>'+
- '<div class="punch-share-card theme-punch"><div class="psc-pattern">🥊</div><div class="psc-top"><span>'+tr("cardBrand")+'</span><span>'+emoji[tier]+'</span></div><div class="psc-tier"><span class="psc-emoji">'+emoji[tier]+'</span><span>'+escCard(tierName(tier))+' HOLDER</span></div><div class="psc-wallet">'+escCard(holder.wallet)+'</div><div class="psc-stats">'+
+ '<div class="punch-template-picker">'+
+ '<button class="punch-template-arrow" type="button" id="punchTemplatePrev" aria-label="Previous template">‹</button>'+
+ '<div class="punch-template-center"><div class="punch-template-count" id="punchTemplateCount">1 / '+cardTemplates.length+'</div><div class="punch-template-name" id="punchTemplateName">Banana</div></div>'+
+ '<button class="punch-template-arrow" type="button" id="punchTemplateNext" aria-label="Next template">›</button>'+
+ '<button class="punch-random" type="button" id="punchTemplateRandom">✦ Randomise</button>'+
+ '<label class="punch-upload-button">＋ Upload background<input id="punchBackgroundUpload" type="file" accept="image/*"></label>'+
+ '</div>'+
+ '<div class="punch-share-card"><div class="psc-pattern" aria-hidden="true"></div><div class="psc-content"><div class="psc-top"><span>'+tr("cardBrand")+'</span><span>'+emoji[tier]+'</span></div><div class="psc-tier"><span class="psc-emoji">'+emoji[tier]+'</span><span>'+escCard(tierName(tier))+' HOLDER</span></div><div class="psc-wallet">'+escCard(holder.wallet)+'</div><div class="psc-stats">'+
  stat(tr("balance"),fmtCard(holder.balance))+stat(tr("valueUsd"),usdLabel)+stat(tr("rank"),"#"+fmtCard(holder.rank))+stat(tr("held"),durationCard(holder.hours))+stat(tr("first"),dateCard(holder.firstHeld))+stat(tr("tier"),escCard(tierName(tier)))+
- '</div><div class="psc-foot"><span>'+tr("cardFooter")+'</span><span>'+escCard(snapAt)+'</span></div></div>'+
- '<div class="community-actions"><button class="btn orange" type="button" id="communityDownload">'+tr("download")+'</button><button class="btn" type="button" id="communityShare">'+tr("share")+'</button><button class="btn ghost" type="button" id="communityX">'+tr("x")+'</button><button class="btn ghost" type="button" id="communityTelegram">'+tr("telegram")+'</button></div>'; 
- const preview=document.querySelector("#communityCardResult .punch-share-card");
- const applyDesign=()=>{
-  const theme=currentDesign.kind==="theme"?currentDesign.value:"custom";
-  preview.className="punch-share-card"+(theme!=="custom"?" theme-"+theme:"");
-  const pattern=preview.querySelector(".psc-pattern");
-  if(currentDesign.kind==="theme")pattern.textContent=({punch:"🥊",banana:"🍌",apple:"🍎",plush:"🧸"})[currentDesign.value]||"🥊";
-  else pattern.textContent="";
-  if(currentDesign.kind==="upload")preview.style.backgroundImage="linear-gradient(rgba(24,14,9,.48),rgba(24,14,9,.58)),url('"+currentDesign.value+"')";
-  else if(currentDesign.kind==="photo"){
-   const src=document.querySelectorAll(".punch-slide")[Number(currentDesign.value)]?.src;
-   preview.style.backgroundImage=src?"linear-gradient(rgba(24,14,9,.48),rgba(24,14,9,.58)),url('"+src+"')":"";
-  }else preview.style.backgroundImage="";
-  document.querySelectorAll("[data-card-theme],[data-card-photo]").forEach(btn=>{
-   const active=btn.dataset.cardTheme===currentDesign.value&&currentDesign.kind==="theme"||
-    btn.dataset.cardPhoto===String(currentDesign.value)&&currentDesign.kind==="photo";
-   btn.setAttribute("aria-pressed",String(active));
-  });
+ '</div><div class="psc-foot"><span>'+tr("cardFooter")+'</span><span>'+escCard(snapAt)+'</span></div></div></div>'+
+ '<div class="community-actions"><button class="btn orange" type="button" id="communityDownload">'+tr("download")+'</button><button class="btn" type="button" id="communityShare">'+tr("share")+'</button><button class="btn ghost" type="button" id="communityX">'+tr("x")+'</button><button class="btn ghost" type="button" id="communityTelegram">'+tr("telegram")+'</button></div>';
+ const result=document.getElementById("communityCardResult");
+ const preview=result.querySelector(".punch-share-card");
+ const pattern=preview.querySelector(".psc-pattern");
+ const applyTemplate=()=>{
+  const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
+  const photo=design.kind==="photo"||design.kind==="upload";
+  preview.classList.toggle("template-photo",photo);
+  preview.style.backgroundImage=photo?"linear-gradient(rgba(20,15,12,.24),rgba(20,15,12,.24)),url('"+design.value+"')":"";
+  pattern.innerHTML=photo?"":Array.from({length:35},(_,i)=>'<span>'+escCard(design.emoji||"✨")+'</span>').join("");
+  document.getElementById("punchTemplateCount").textContent=(currentTemplateIndex+1)+" / "+cardTemplates.length;
+  document.getElementById("punchTemplateName").textContent=design.label;
  };
- document.querySelectorAll("[data-card-theme]").forEach(btn=>btn.addEventListener("click",()=>{currentDesign={kind:"theme",value:btn.dataset.cardTheme};applyDesign();}));
- document.querySelectorAll("[data-card-photo]").forEach(btn=>btn.addEventListener("click",()=>{currentDesign={kind:"photo",value:btn.dataset.cardPhoto};applyDesign();}));
+ const moveTemplate=delta=>{currentTemplateIndex=(currentTemplateIndex+delta+cardTemplates.length)%cardTemplates.length;applyTemplate();};
+ document.getElementById("punchTemplatePrev").addEventListener("click",()=>moveTemplate(-1));
+ document.getElementById("punchTemplateNext").addEventListener("click",()=>moveTemplate(1));
+ document.getElementById("punchTemplateRandom").addEventListener("click",()=>{
+  if(cardTemplates.length<2)return;
+  let next=currentTemplateIndex;
+  while(next===currentTemplateIndex)next=Math.floor(Math.random()*cardTemplates.length);
+  currentTemplateIndex=next;applyTemplate();
+ });
  document.getElementById("punchBackgroundUpload").addEventListener("change",e=>{
   const file=e.target.files?.[0];if(!file)return;
   if(!file.type.startsWith("image/"))return;
-  if(file.size>8*1024*1024){document.getElementById("punchUploadName").textContent=tr("uploadTooLarge");return;}
+  if(file.size>8*1024*1024){document.getElementById("communityCardMessage").textContent=tr("uploadTooLarge");return;}
   const reader=new FileReader();
-  reader.onload=()=>{currentDesign={kind:"upload",value:String(reader.result)};document.getElementById("punchUploadName").textContent=file.name;applyDesign();};
+  reader.onload=()=>{cardTemplates.push({kind:"upload",value:String(reader.result),label:file.name||"Your background"});currentTemplateIndex=cardTemplates.length-1;applyTemplate();};
   reader.readAsDataURL(file);
  });
- applyDesign();
+ applyTemplate();
  document.getElementById("communityDownload").addEventListener("click",async()=>{const blob=await makeCardImage(holder);if(!blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="punch-holder-"+holder.wallet.slice(0,6)+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);});
  document.getElementById("communityShare").addEventListener("click",async()=>{
   const url=profileUrl(holder.wallet);
