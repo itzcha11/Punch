@@ -12,7 +12,7 @@ const dateCard=v=>v&&Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat(type
 const durationCard=h=>{if(!Number.isFinite(h))return tr("notAvailable");const d=Math.floor(h/24),r=Math.floor(h%24);return d?d+"d "+r+"h":r+"h"};
 const tierName=i=>["Leaf","Banana","Plush","Diamond"][i]||"Holder";
 const emoji=["🍃","🍌","🧸","💎"];
-let currentCard=null,activityRequest=false,activityData=null,autoOpened=false,currentDesign={kind:"theme",value:"punch"};
+let currentCard=null,activityRequest=false,activityData=null,activityShown=10,autoOpened=false,currentDesign={kind:"theme",value:"punch"};
 const style=document.createElement("style");
 style.textContent=[
 ".community-feature{padding-top:72px}",
@@ -116,13 +116,14 @@ style.textContent=[
 ".activity-copy{min-width:0;font-size:.9rem;line-height:1.45}",
 ".activity-copy a{font:600 .8rem var(--mono);color:var(--orange-deep);text-decoration:none}",
 ".activity-time{font-size:.72rem;color:var(--muted);white-space:nowrap}",
+".community-feed-more{display:block;margin:14px auto 0}",
 "@media(max-width:760px){.community-card-layout{grid-template-columns:1fr}.psc-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.activity-item{grid-template-columns:38px minmax(0,1fr)}.activity-time{grid-column:2}}"
 ].join("\n");
 document.head.appendChild(style);
 const board=document.getElementById("board");
 if(board){
  board.insertAdjacentHTML("afterend",
- '<section id="communityActivity" class="block rv community-feature"><div class="sec-head"><div><h2>'+tr("feedTitle")+'</h2><p class="sub">'+tr("feedSub")+'</p></div></div><div id="communityFeed" class="activity-feed"><div class="community-empty">'+tr("starting")+'</div></div></section>'
+ '<section id="communityActivity" class="block rv community-feature"><div class="sec-head"><div><h2>'+tr("feedTitle")+'</h2><p class="sub">'+tr("feedSub")+'</p></div></div><div id="communityFeed" class="activity-feed"><div class="community-empty">'+tr("starting")+'</div></div><button id="communityFeedMore" class="btn ghost more" type="button" hidden>Show more</button></section>'
  );
 }
 const nav=document.querySelector("nav.main");
@@ -316,16 +317,20 @@ function lookupCard(wallet){
  if(!cardDialog.open)cardDialog.showModal();
 }
 function renderFeed(){
- const el=document.getElementById("communityFeed");if(!el)return;
- if(!activityData||activityData.meta?.initialized===false){el.innerHTML='<div class="community-empty">'+tr("starting")+'</div>';return;}
+ const el=document.getElementById("communityFeed"),more=document.getElementById("communityFeedMore");if(!el)return;
+ if(!activityData||activityData.meta?.initialized===false){el.innerHTML='<div class="community-empty">'+tr("starting")+'</div>';if(more)more.hidden=true;return;}
  const events=Array.isArray(activityData.events)?activityData.events:[];
- if(!events.length){const since=activityData.meta?.baselineAt&&Number.isFinite(Date.parse(activityData.meta.baselineAt))?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(activityData.meta.baselineAt))+" GMT":"";el.innerHTML='<div class="community-empty">Tracking is live'+(since?" · started "+escCard(since):"")+'. No new milestones have been detected yet. New holders, returns, tier milestones and ranking entries will appear here after a qualifying change.</div>';return;}
+ if(!events.length){const since=activityData.meta?.baselineAt&&Number.isFinite(Date.parse(activityData.meta.baselineAt))?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(activityData.meta.baselineAt))+" GMT":"";el.innerHTML='<div class="community-empty">Tracking is live'+(since?" · started "+escCard(since):"")+'. No new milestones have been detected yet. New holders, returns, tier milestones and ranking entries will appear here after a qualifying change.</div>';if(more)more.hidden=true;return;}
  const icons={new_holder:"🌱",returned:"↩️",diamond:"💎",seven_day:"🗓️",top_100:"🏆",top_20:"🔥"};
- const timeLabel=iso=>iso&&Number.isFinite(Date.parse(iso))?new Intl.DateTimeFormat(typeof lang!=="undefined"&&lang==="ja"?"ja-JP":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))+" GMT":"";
- el.innerHTML=events.slice(0,60).map(event=>{
+ const timeLabel=iso=>iso&&Number.isFinite(Date.parse(iso))?new Intl.DateTimeFormat(typeof lang!=="undefined"&&lang==="ja"?"ja-JP":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))+" GMT":"";
+ el.innerHTML=events.slice(0,activityShown).map(event=>{
   const wallet=String(event.wallet||""),suffix=event.type==="top_100"||event.type==="top_20"?" · #"+event.rank:"";
-  return '<div class="activity-item"><div class="activity-icon">'+(icons[event.type]||"✨")+'</div><div class="activity-copy"><a href="https://solscan.io/account/'+encodeURIComponent(wallet)+'" target="_blank" rel="noopener">'+escCard(shortCard(wallet))+'</a> '+tr(event.type)+suffix+'</div><div class="activity-time">'+escCard(timeLabel(event.at))+'</div></div>';
+  let milestoneAt=event.at;
+  if(event.type==="new_holder"&&event.firstHeld)milestoneAt=event.firstHeld;
+  if(event.type==="diamond"&&event.firstHeld){const heldAt=Date.parse(event.firstHeld);if(Number.isFinite(heldAt))milestoneAt=new Date(heldAt+72*60*60*1000).toISOString();}
+  return '<div class="activity-item"><div class="activity-icon">'+(icons[event.type]||"✨")+'</div><div class="activity-copy"><a href="#" data-wallet-profile="'+escCard(wallet)+'">'+escCard(shortCard(wallet))+'</a> '+tr(event.type)+suffix+'</div><div class="activity-time">'+escCard(timeLabel(milestoneAt))+'</div></div>';
  }).join("");
+ if(more){more.hidden=events.length<=activityShown;more.textContent="Show more";}
 }
 function renderCommunity(){
  if(typeof DATA==="undefined"||!DATA)return;
@@ -334,6 +339,8 @@ function renderCommunity(){
  if(!activityRequest){activityRequest=true;fetch("activity.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{activityData=d;}).catch(()=>{activityData=null;}).finally(()=>{activityRequest=false;renderFeed();});}
  if(!autoOpened){const wallet=new URLSearchParams(window.location.search).get("wallet");if(wallet){autoOpened=true;lookupCard(wallet);}}
 }
+document.getElementById("communityFeedMore")?.addEventListener("click",()=>{activityShown+=10;renderFeed();});
+document.getElementById("communityFeed")?.addEventListener("click",e=>{const a=e.target.closest("[data-wallet-profile]");if(!a)return;e.preventDefault();const wallet=a.dataset.walletProfile;if(typeof window.openSheet==="function")window.openSheet(wallet);});
 document.getElementById("sheetBody")?.addEventListener("click",e=>{const b=e.target.closest("[data-create-punch-card]");if(b&&typeof DATA!=="undefined"&&DATA)lookupCard(b.dataset.createPunchCard);});
 if(typeof DATA!=="undefined"&&DATA)renderCommunity();
 window.addEventListener("popstate",()=>{const wallet=new URLSearchParams(window.location.search).get("wallet");if(wallet)lookupCard(wallet);});
