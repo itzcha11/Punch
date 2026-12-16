@@ -125,10 +125,10 @@ const tierIndex=holder=>{
 let cardTemplates=[],currentTemplateIndex=0;
 const patternTemplates=[
  {kind:"brand",value:"punch",label:"Punch"},
- {kind:"pattern",value:"banana",label:"Banana",emoji:"🍌"},
- {kind:"pattern",value:"plush",label:"Plushie",emoji:"🧸"},
+ {kind:"pattern",value:"money",label:"Money",emoji:"💰"},
  {kind:"pattern",value:"apple",label:"Apple",emoji:"🍎"},
- {kind:"pattern",value:"money",label:"Money",emoji:"💰"}
+ {kind:"pattern",value:"monkey",label:"Monkey",emoji:"🐒"},
+ {kind:"pattern",value:"branch",label:"Branch",emoji:"🌿"}
 ];
 function buildTemplates(){return [...patternTemplates];}
 const patternPositions=Array.from({length:35},(_,i)=>({x:((i%7)+.5)/7,y:(Math.floor(i/7)+.5)/5}));
