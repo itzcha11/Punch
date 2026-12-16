@@ -1,0 +1,44 @@
+name: Scan PUNCH trade attribution
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-trade-attribution
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scan and attribute PUNCH swaps
+        run: node scripts/trade-attribution.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          TRADE_SCAN_BUDGET_MINUTES: 50
+      - name: Commit attribution results
+        run: |
+          git config user.name "punch-bot"
+          git config user.email "punch-bot@users.noreply.github.com"
+          git add trade-attribution.json
+          git diff --cached --quiet || git commit -m "Build accurate PUNCH trade attribution"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Trade attribution results pushed."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying."
+            sleep $((attempt * 2))
+          done
+          echo "Unable to push trade attribution results."
+          exit 1
