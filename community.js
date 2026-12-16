@@ -62,6 +62,7 @@ style.textContent=[
 ".psc-stat strong{display:block;margin-top:3px;font:800 clamp(9px,1.5vw,16px) var(--display);color:#34271e;overflow-wrap:anywhere}",
 ".psc-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:clamp(7px,1.2vw,12px);padding-top:7px;border-top:1px solid rgba(170,120,80,.2);font-size:clamp(5px,.8vw,9px);color:#927b69}",
 ".punch-share-card.template-brand{color:#fff;background:linear-gradient(125deg,#21170f 0%,#613014 58%,#f26a21 130%)}",
+".punch-share-card{border:5px solid rgba(255,255,255,.92);outline:1px solid rgba(105,66,39,.2);box-shadow:0 16px 34px rgba(64,38,20,.22),inset 0 0 0 1px rgba(105,66,39,.12)}",
 ".punch-share-card.template-pattern{color:#30261f;background:#fff4e8;border:1px solid #efd8c4}",
 ".punch-share-card.template-pattern .psc-top{color:#9b542d}",
 ".punch-share-card.template-pattern .psc-tier{color:#30261f}",
@@ -148,10 +149,14 @@ const patternTemplates=[
 function buildTemplates(){return [...patternTemplates];}
 const patternPositions=Array.from({length:35},(_,i)=>({x:((i%7)+.5)/7,y:(Math.floor(i/7)+.5)/5}));
 async function makeCardImage(holder){
- const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
+ const canvas=document.createElement("canvas");canvas.width=1320;canvas.height=750;
  const ctx=canvas.getContext("2d");
  const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
- const isUpload=design.kind==="upload",brand=design.kind==="brand",patternDesign=design.kind==="pattern";
+ const isUpload=design.kind==="upload",brand=design.kind==="brand";
+ ctx.fillStyle="#eee3d8";ctx.fillRect(0,0,1320,750);
+ ctx.save();ctx.shadowColor="rgba(48,29,17,.28)";ctx.shadowBlur=30;ctx.shadowOffsetY=16;
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.roundRect(48,48,1224,654,28);ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(60,60);ctx.beginPath();ctx.roundRect(0,0,1200,630,24);ctx.clip();
  if(isUpload){
   try{const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=design.value;});const scale=Math.max(1200/img.width,630/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(1200-w)/2,(630-h)/2,w,h);ctx.fillStyle="rgba(20,15,12,.58)";ctx.fillRect(0,0,1200,630);}catch(e){ctx.fillStyle="#21170f";ctx.fillRect(0,0,1200,630);}
  }else if(brand){
@@ -173,9 +178,12 @@ async function makeCardImage(holder){
  const snapAt=typeof DATA!=="undefined"&&DATA.meta?dateCard(DATA.meta.updated):"";
  const stats=[["PUNCH BALANCE",fmtCard(holder.balance)],["VALUE (USD)",usdLabel],["HOLDER RANK","#"+fmtCard(holder.rank)],["TIME HELD",durationCard(holder.hours)],["FIRST HELD",dateCard(holder.firstHeld)],["TIER",tierName(tier)]];
  const xs=[62,448,834],ys=[204,365],w=354,h=132;
- stats.forEach((item,i)=>{const x=xs[i%3],y=ys[Math.floor(i/3)];roundRect(x,y,w,h,17,brand||isUpload?"rgba(20,15,12,.43)":"rgba(255,255,255,.91)",brand||isUpload?"rgba(255,255,255,.28)":"rgba(139,82,43,.24)");ctx.fillStyle=accent;ctx.font='800 17px Arial,sans-serif';ctx.fillText(item[0],x+20,y+39);ctx.fillStyle=ink;let size=32;ctx.font='800 '+size+'px Arial,sans-serif';while(ctx.measureText(String(item[1])).width>w-40&&size>21){size-=1;ctx.font='800 '+size+'px Arial,sans-serif';}ctx.fillText(String(item[1]),x+20,y+87);});
+ stats.forEach((item,i)=>{const x=xs[i%3],y=ys[Math.floor(i/3)];roundRect(x,y,w,h,17,brand||isUpload?"rgba(20,15,12,.43)":"rgba(255,255,255,.94)",brand||isUpload?"rgba(255,255,255,.34)":"rgba(139,82,43,.32)");ctx.fillStyle=accent;ctx.font='800 17px Arial,sans-serif';ctx.fillText(item[0],x+20,y+39);ctx.fillStyle=ink;let size=32;ctx.font='800 '+size+'px Arial,sans-serif';while(ctx.measureText(String(item[1])).width>w-40&&size>21){size-=1;ctx.font='800 '+size+'px Arial,sans-serif';}ctx.fillText(String(item[1]),x+20,y+87);});
  ctx.fillStyle=muted;ctx.font='600 15px Arial,sans-serif';ctx.fillText("COMMUNITY SNAPSHOT  ·  PUNCH",62,550);
  ctx.textAlign="right";ctx.fillText(snapAt,1138,550);ctx.textAlign="left";
+ ctx.restore();
+ ctx.beginPath();ctx.roundRect(60,60,1200,630,24);ctx.strokeStyle=brand||isUpload?"rgba(255,255,255,.82)":"#d6b99f";ctx.lineWidth=5;ctx.stroke();
+ ctx.beginPath();ctx.roundRect(52,52,1216,646,30);ctx.strokeStyle="rgba(105,66,39,.22)";ctx.lineWidth=2;ctx.stroke();
  return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
 }
 function renderCard(holder){
@@ -245,20 +253,23 @@ function renderCard(holder){
  document.getElementById("communityX").addEventListener("click",async()=>{
   const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier))+" "+url;
   const compose="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt);
-  const win=window.open("about:blank","_blank");
+  const xWindow=window.open(compose,"_blank","noopener,noreferrer");
   try{
    const blob=await makeCardImage(holder);
    if(!blob)throw new Error("Could not create card image");
-   const file=new File([blob],"punch-holder-card.png",{type:"image/png"});
+   const file=new File([blob],"punch-holder-"+holder.wallet.slice(0,6)+".png",{type:"image/png"});
    if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-    if(win)win.close();
     await navigator.share({files:[file],title:"Punch Holder Card",text:txt});
+    document.getElementById("communityCardMessage").textContent="Choose X in the share sheet to post the card image.";
    }else{
-    const a=document.createElement("a");const imageUrl=URL.createObjectURL(blob);a.href=imageUrl;a.download="punch-holder-"+holder.wallet.slice(0,6)+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(imageUrl),10000);
-    if(win)win.location.href=compose;else window.location.href=compose;
-    document.getElementById("communityCardMessage").textContent="Card image downloaded. Attach it to your X post.";
+    const imageUrl=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=imageUrl;a.download="punch-holder-"+holder.wallet.slice(0,6)+".png";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(imageUrl),30000);
+    document.getElementById("communityCardMessage").textContent=xWindow?"Card image downloaded. Add it to the X post that opened in the new tab.":"Card image downloaded. Allow pop-ups to open X, then attach the image.";
    }
-  }catch(e){if(win)win.close();document.getElementById("communityCardMessage").textContent="Could not prepare the card image. Please try Download."; }
+  }catch(e){
+   if(e.name!=="AbortError")document.getElementById("communityCardMessage").textContent="The card could not be shared automatically. Use Download image and attach it to your X post.";
+  }
  });
  document.getElementById("communityTelegram").addEventListener("click",()=>{const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier));window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt),"_blank","noopener");});
 }
@@ -274,7 +285,7 @@ function renderFeed(){
  const el=document.getElementById("communityFeed");if(!el)return;
  if(!activityData||activityData.meta?.initialized===false){el.innerHTML='<div class="community-empty">'+tr("starting")+'</div>';return;}
  const events=Array.isArray(activityData.events)?activityData.events:[];
- if(!events.length){el.innerHTML='<div class="community-empty">'+tr("empty")+'</div>';return;}
+ if(!events.length){const since=activityData.meta?.baselineAt&&Number.isFinite(Date.parse(activityData.meta.baselineAt))?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(activityData.meta.baselineAt))+" GMT":"";el.innerHTML='<div class="community-empty">Tracking is live'+(since?" · started "+escCard(since):"")+'. No new milestones have been detected yet. New holders, returns, tier milestones and ranking entries will appear here after a qualifying change.</div>';return;}
  const icons={new_holder:"🌱",returned:"↩️",diamond:"💎",seven_day:"🗓️",top_100:"🏆",top_20:"🔥"};
  const timeLabel=iso=>iso&&Number.isFinite(Date.parse(iso))?new Intl.DateTimeFormat(typeof lang!=="undefined"&&lang==="ja"?"ja-JP":"en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(iso))+" GMT":"";
  el.innerHTML=events.slice(0,60).map(event=>{
