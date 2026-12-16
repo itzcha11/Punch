@@ -68,6 +68,13 @@ style.textContent=[
 ".punch-share-card.template-pattern .psc-wallet{color:#725d4d}",
 ".punch-share-card.template-pattern .psc-foot{color:#806e60;border-color:rgba(155,84,45,.2)}",
 ".punch-share-card.template-pattern .psc-stat{background:rgba(255,255,255,.72);border-color:rgba(155,84,45,.2)}",
+".punch-share-card.template-pattern .psc-stat{background:rgba(255,255,255,.94);border-color:rgba(132,70,31,.28)}",
+".punch-share-card.template-pattern .psc-stat small{color:#713a1c;font-weight:800}",
+".punch-share-card.template-pattern .psc-stat strong{color:#24180f;font-weight:900}",
+".punch-share-card.template-pattern .psc-wallet{color:#503522;font-weight:700}",
+".punch-share-card.template-pattern .psc-tier{color:#24180f}",
+".punch-share-card.template-pattern .psc-top{color:#713a1c;font-weight:900}",
+".punch-share-card.template-pattern .psc-foot{color:#503522;font-weight:700}",
 ".punch-share-card.template-pattern .psc-stat small{color:#9b542d}",
 ".punch-share-card.template-pattern .psc-stat strong{color:#30261f}",
 ".punch-share-card.template-brand .psc-top{color:#ffd9bd}",
@@ -144,45 +151,31 @@ async function makeCardImage(holder){
  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
  const ctx=canvas.getContext("2d");
  const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
- const isUpload=design.kind==="upload";
- let photo=null;
+ const isUpload=design.kind==="upload",brand=design.kind==="brand",patternDesign=design.kind==="pattern";
  if(isUpload){
-  try{photo=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=design.value;});}catch(e){photo=null;}
- }
- if(photo){
-  const scale=Math.max(1200/photo.width,630/photo.height),w=photo.width*scale,h=photo.height*scale;
-  ctx.drawImage(photo,(1200-w)/2,(630-h)/2,w,h);
-  ctx.fillStyle="rgba(20,15,12,.48)";ctx.fillRect(0,0,1200,630);
- }else if(design.kind==="brand"){
-  const grad=ctx.createLinearGradient(0,0,1200,630);
-  grad.addColorStop(0,"#21170f");grad.addColorStop(.58,"#613014");grad.addColorStop(1,"#f26a21");
-  ctx.fillStyle=grad;ctx.fillRect(0,0,1200,630);
-  ctx.strokeStyle="rgba(255,255,255,.13)";ctx.lineWidth=2;
-  [190,250,310].forEach(radius=>{ctx.beginPath();ctx.arc(1120,48,radius,0,Math.PI*2);ctx.stroke();});
+  try{const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=design.value;});const scale=Math.max(1200/img.width,630/img.height),w=img.width*scale,h=img.height*scale;ctx.drawImage(img,(1200-w)/2,(630-h)/2,w,h);ctx.fillStyle="rgba(20,15,12,.58)";ctx.fillRect(0,0,1200,630);}catch(e){ctx.fillStyle="#21170f";ctx.fillRect(0,0,1200,630);}
+ }else if(brand){
+  const grad=ctx.createLinearGradient(0,0,1200,630);grad.addColorStop(0,"#21170f");grad.addColorStop(.58,"#613014");grad.addColorStop(1,"#f26a21");ctx.fillStyle=grad;ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle="rgba(255,255,255,.13)";ctx.lineWidth=2;[190,250,310].forEach(radius=>{ctx.beginPath();ctx.arc(1120,48,radius,0,Math.PI*2);ctx.stroke();});
  }else{
-  ctx.fillStyle="#fff4e8";ctx.fillRect(0,0,1200,630);
-  const mark=design.emoji||"✨";
-  ctx.save();ctx.globalAlpha=.42;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="38px Arial";
-  patternPositions.forEach((p,i)=>{ctx.save();ctx.translate(p.x*1200,p.y*630);ctx.rotate((i%2?1:-1)*.18);ctx.fillText(mark,0,0);ctx.restore();});
-  ctx.restore();
+  ctx.fillStyle="#fff0df";ctx.fillRect(0,0,1200,630);
+  const mark=design.emoji||"✨";ctx.save();ctx.globalAlpha=.52;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font='46px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  patternPositions.forEach((p,i)=>{ctx.save();ctx.translate(p.x*1200,p.y*630);ctx.rotate((i%2?1:-1)*.18);ctx.fillText(mark,0,0);ctx.restore();});ctx.restore();
  }
- const tier=tierIndex(holder),tierEmoji=["🍃","🍌","🧸","💎"][tier];
- const dark=design.kind==="brand"||isUpload;
- const ink=dark?"#fff":"#30261f";
- const muted=dark?"rgba(255,255,255,.78)":"#806e60";
- const panel=dark?"rgba(20,15,12,.42)":"rgba(255,255,255,.9)";
- const rr=(x,y,w,h,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();};
- rr(42,38,1116,554,30,panel);
- ctx.fillStyle=dark?"#ffd9bd":"#b56a3d";ctx.font="700 23px Arial";ctx.fillText("PUNCH  ·  HOLDER CARD",78,92);
- ctx.fillStyle=ink;ctx.font="800 58px Arial";ctx.fillText(tierEmoji,78,178);
- ctx.font="800 48px Arial";ctx.fillText(["LEAF","BANANA","PLUSH","DIAMOND"][tier]+" HOLDER",158,174);
- ctx.fillStyle=muted;ctx.font="500 23px monospace";ctx.fillText(shortCard(holder.wallet),80,222);
+ const tier=tierIndex(holder),tierEmoji=emoji[tier],tierTitle=tierName(tier).toUpperCase()+" HOLDER";
+ const ink=brand||isUpload?"#fff":"#302219",muted=brand||isUpload?"rgba(255,255,255,.88)":"#60452f",accent=brand||isUpload?"#ffe0c8":"#85451f";
+ const roundRect=(x,y,w,h,r,fill,stroke)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke();}};
+ ctx.fillStyle=accent;ctx.font='800 22px Arial,sans-serif';ctx.textBaseline="alphabetic";ctx.fillText("PUNCH  ·  HOLDER CARD",62,67);
+ ctx.fillStyle=ink;ctx.font='800 50px Arial,sans-serif';ctx.fillText(tierEmoji+"  "+tierTitle,62,132);
+ ctx.fillStyle=muted;ctx.font='500 20px monospace';ctx.fillText(shortCard(holder.wallet),64,169);
  const valueUsd=Number(holder.balance||0)*Number(DATA?.meta?.priceUsd||0);
  const usdLabel=valueUsd<.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
- const stats=[["PUNCH BALANCE",fmtCard(holder.balance)],["VALUE (USD)",usdLabel],["HOLDER RANK","#"+holder.rank],["TIME HELD",durationCard(holder.hours)],["FIRST HELD",dateCard(holder.firstHeld)]];
- const pos=[[80,278],[455,278],[830,278],[80,414],[455,414]];
- stats.forEach((item,i)=>{const x=pos[i][0],y=pos[i][1];rr(x,y,330,104,16,dark?"rgba(255,255,255,.13)":"rgba(248,239,230,.88)");ctx.fillStyle=dark?"#ffd9bd":"#a56c4a";ctx.font="700 16px Arial";ctx.fillText(item[0],x+18,y+34);ctx.fillStyle=ink;ctx.font="800 29px Arial";ctx.fillText(String(item[1]).slice(0,22),x+18,y+75);});
- ctx.fillStyle=muted;ctx.font="500 16px Arial";ctx.fillText("COMMUNITY SNAPSHOT  ·  PUNCH",830,548);
+ const snapAt=typeof DATA!=="undefined"&&DATA.meta?dateCard(DATA.meta.updated):"";
+ const stats=[["PUNCH BALANCE",fmtCard(holder.balance)],["VALUE (USD)",usdLabel],["HOLDER RANK","#"+fmtCard(holder.rank)],["TIME HELD",durationCard(holder.hours)],["FIRST HELD",dateCard(holder.firstHeld)],["TIER",tierName(tier)]];
+ const xs=[62,448,834],ys=[204,365],w=354,h=132;
+ stats.forEach((item,i)=>{const x=xs[i%3],y=ys[Math.floor(i/3)];roundRect(x,y,w,h,17,brand||isUpload?"rgba(20,15,12,.43)":"rgba(255,255,255,.91)",brand||isUpload?"rgba(255,255,255,.28)":"rgba(139,82,43,.24)");ctx.fillStyle=accent;ctx.font='800 17px Arial,sans-serif';ctx.fillText(item[0],x+20,y+39);ctx.fillStyle=ink;let size=32;ctx.font='800 '+size+'px Arial,sans-serif';while(ctx.measureText(String(item[1])).width>w-40&&size>21){size-=1;ctx.font='800 '+size+'px Arial,sans-serif';}ctx.fillText(String(item[1]),x+20,y+87);});
+ ctx.fillStyle=muted;ctx.font='600 15px Arial,sans-serif';ctx.fillText("COMMUNITY SNAPSHOT  ·  PUNCH",62,550);
+ ctx.textAlign="right";ctx.fillText(snapAt,1138,550);ctx.textAlign="left";
  return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
 }
 function renderCard(holder){
@@ -249,7 +242,24 @@ function renderCard(holder){
    else{await navigator.clipboard.writeText(url);document.getElementById("communityCardMessage").textContent=tr("linkCopied");}
   }catch(e){if(e.name!=="AbortError")document.getElementById("communityCardMessage").textContent=tr("copyFailed");}
  });
- document.getElementById("communityX").addEventListener("click",()=>{const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier));window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url),"_blank","noopener");});
+ document.getElementById("communityX").addEventListener("click",async()=>{
+  const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier))+" "+url;
+  const compose="https://twitter.com/intent/tweet?text="+encodeURIComponent(txt);
+  const win=window.open("about:blank","_blank");
+  try{
+   const blob=await makeCardImage(holder);
+   if(!blob)throw new Error("Could not create card image");
+   const file=new File([blob],"punch-holder-card.png",{type:"image/png"});
+   if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+    if(win)win.close();
+    await navigator.share({files:[file],title:"Punch Holder Card",text:txt});
+   }else{
+    const a=document.createElement("a");const imageUrl=URL.createObjectURL(blob);a.href=imageUrl;a.download="punch-holder-"+holder.wallet.slice(0,6)+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(imageUrl),10000);
+    if(win)win.location.href=compose;else window.location.href=compose;
+    document.getElementById("communityCardMessage").textContent="Card image downloaded. Attach it to your X post.";
+   }
+  }catch(e){if(win)win.close();document.getElementById("communityCardMessage").textContent="Could not prepare the card image. Please try Download."; }
+ });
  document.getElementById("communityTelegram").addEventListener("click",()=>{const url=profileUrl(holder.wallet),txt=words.en.shareText.replace("{tier}",tierName(tier));window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(txt),"_blank","noopener");});
 }
 function lookupCard(wallet){
