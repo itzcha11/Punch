@@ -179,6 +179,9 @@ state.holdingHistory ||= {};
 state.firstObserved ||= {};
 state.tradeHistorySeen ||= {};
 state.tradeHistoryScan ||= { before: null, done: false };
+state.communityActivity ||= { initialized: false, wallets: {}, events: [] };
+state.communityActivity.wallets ||= {};
+state.communityActivity.events ||= [];
 
 const save = () => {
   fs.writeFileSync(STATE_FILE, JSON.stringify(state));
@@ -1580,6 +1583,108 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
   };
 });
 
+// ---- Community activity history ----
+// Only compare complete on-chain snapshots. The first run seeds a baseline so
+// existing holders are not incorrectly announced as newly joined.
+const activityNow = new Date().toISOString();
+const activityState = state.communityActivity;
+const activityTierOrder = { Leaf: 0, Banana: 1, Plush: 2, Apple: 3 };
+const activityRanked = [...holders].sort((a, b) =>
+  (activityTierOrder[b.tier] ?? -1) - (activityTierOrder[a.tier] ?? -1) ||
+  (Date.parse(a.firstHeld || 0) || 0) - (Date.parse(b.firstHeld || 0) || 0) ||
+  (Number(b.balance) || 0) - (Number(a.balance) || 0)
+);
+const activityRanks = new Map(activityRanked.map((holder, index) => [holder.wallet, index + 1]));
+const activityHours = holder => holder.firstHeld && Number.isFinite(Date.parse(holder.firstHeld))
+  ? Math.max(0, (Date.parse(activityNow) - Date.parse(holder.firstHeld)) / HOUR)
+  : 0;
+const addActivityEvent = (type, holder, rank) => {
+  activityState.events.unshift({
+    type,
+    wallet: holder.wallet,
+    at: activityNow,
+    rank,
+    tier: holder.tier || null,
+    balance: Number(holder.balance) || 0,
+    heldHours: Number(activityHours(holder).toFixed(2)),
+    firstHeld: holder.firstHeld || null
+  });
+};
+if (scanCaughtUpThisRun) {
+  if (!activityState.initialized) {
+    for (const holder of holders) {
+      const rank = activityRanks.get(holder.wallet);
+      const hours = activityHours(holder);
+      activityState.wallets[holder.wallet] = {
+        active: true,
+        firstHeld: holder.firstHeld || null,
+        diamond: holder.tier === "Apple" && !holder.tierProvisional,
+        sevenDay: hours >= 168,
+        top100: rank <= 100,
+        top20: rank <= 20
+      };
+    }
+    activityState.initialized = true;
+    activityState.baselineAt = activityNow;
+    console.log("Community activity baseline created:", holders.length, "holders");
+  } else {
+    const currentWallets = new Set(holders.map(holder => holder.wallet));
+    for (const holder of holders) {
+      const rank = activityRanks.get(holder.wallet);
+      const hours = activityHours(holder);
+      let previous = activityState.wallets[holder.wallet];
+      if (!previous) {
+        previous = { active: false, firstHeld: null, diamond: false, sevenDay: false, top100: false, top20: false };
+        activityState.wallets[holder.wallet] = previous;
+        addActivityEvent("new_holder", holder, rank);
+      } else if (previous.active === false) {
+        addActivityEvent("returned", holder, rank);
+      }
+
+      if (previous.firstHeld !== (holder.firstHeld || null)) {
+        previous.firstHeld = holder.firstHeld || null;
+        previous.diamond = false;
+        previous.sevenDay = false;
+      }
+
+      if (!previous.diamond && holder.tier === "Apple" && !holder.tierProvisional) {
+        addActivityEvent("diamond", holder, rank);
+        previous.diamond = true;
+      }
+      if (!previous.sevenDay && hours >= 168 && !holder.tierProvisional) {
+        addActivityEvent("seven_day", holder, rank);
+        previous.sevenDay = true;
+      }
+      if (!previous.top100 && rank <= 100) {
+        addActivityEvent("top_100", holder, rank);
+        previous.top100 = true;
+      }
+      if (!previous.top20 && rank <= 20) {
+        addActivityEvent("top_20", holder, rank);
+        previous.top20 = true;
+      }
+
+      previous.active = true;
+      previous.balance = Number(holder.balance) || 0;
+      previous.rank = rank;
+      previous.lastSeen = activityNow;
+    }
+    for (const [wallet, previous] of Object.entries(activityState.wallets)) {
+      if (!currentWallets.has(wallet)) previous.active = false;
+    }
+  }
+  activityState.events = activityState.events.slice(0, 200);
+}
+const activityOutput = {
+  meta: {
+    updated: activityNow,
+    initialized: Boolean(activityState.initialized),
+    baselineAt: activityState.baselineAt || null,
+    totalEvents: activityState.events.length
+  },
+  events: activityState.events
+};
+
 const tierCounts = {
   Leaf: 0,
   Plush: 0,
@@ -1686,6 +1791,8 @@ fs.writeFileSync(
     series
   })
 );
+
+fs.writeFileSync("activity.json", JSON.stringify(activityOutput));
 
 save();
 
