@@ -10,7 +10,7 @@ if (unresolvedCapture.version !== 1 || unresolvedCapture.mint !== MINT || !Array
 }
 const parsedBySignature = new Map();
 const batchFiles = fs.readdirSync(".")
-  .filter(name => /^trade-attribution-parsed-batch-\\d+\\.json$/.test(name))
+  .filter(name => /^trade-attribution-parsed-batch-\d+\.json$/.test(name))
   .sort();
 for (const file of batchFiles) {
   const batch = JSON.parse(fs.readFileSync(file, "utf8"));
