@@ -61,12 +61,19 @@ style.textContent=[
 ".psc-stat small{display:block;color:#a56c4a;font:700 clamp(5px,.8vw,9px) var(--sans);letter-spacing:.06em;text-transform:uppercase}",
 ".psc-stat strong{display:block;margin-top:3px;font:800 clamp(9px,1.5vw,16px) var(--display);color:#34271e;overflow-wrap:anywhere}",
 ".psc-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:clamp(7px,1.2vw,12px);padding-top:7px;border-top:1px solid rgba(170,120,80,.2);font-size:clamp(5px,.8vw,9px);color:#927b69}",
-".punch-share-card.template-photo{color:#fff}",
-".punch-share-card.template-photo .psc-content{padding:clamp(9px,1.5vw,16px);border-radius:12px;background:rgba(24,17,13,.48);backdrop-filter:blur(2px)}",
-".punch-share-card.template-photo .psc-top,.punch-share-card.template-photo .psc-tier,.punch-share-card.template-photo .psc-wallet,.punch-share-card.template-photo .psc-foot{color:#fff}",
-".punch-share-card.template-photo .psc-stat{background:rgba(20,15,12,.4);border-color:rgba(255,255,255,.2)}",
-".punch-share-card.template-photo .psc-stat small{color:#ffe0c8}",
-".punch-share-card.template-photo .psc-stat strong{color:#fff}",
+".punch-share-card.template-brand{color:#fff;background:linear-gradient(125deg,#21170f 0%,#613014 58%,#f26a21 130%)}",
+".punch-share-card.template-brand .psc-top{color:#ffd9bd}",
+".punch-share-card.template-brand .psc-tier{color:#fff}",
+".punch-share-card.template-brand .psc-wallet{color:rgba(255,255,255,.78)}",
+".punch-share-card.template-brand .psc-foot{color:rgba(255,255,255,.7)}",
+".punch-share-card.template-brand .psc-stat{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.17)}",
+".punch-share-card.template-brand .psc-stat small{color:#ffd9bd}",
+".punch-share-card.template-brand .psc-stat strong{color:#fff}",
+".punch-share-card.template-custom{color:#fff}",
+".punch-share-card.template-custom .psc-top,.punch-share-card.template-custom .psc-tier,.punch-share-card.template-custom .psc-wallet,.punch-share-card.template-custom .psc-foot{color:#fff}",
+".punch-share-card.template-custom .psc-stat{background:rgba(20,15,12,.4);border-color:rgba(255,255,255,.2)}",
+".punch-share-card.template-custom .psc-stat small{color:#ffe0c8}",
+".punch-share-card.template-custom .psc-stat strong{color:#fff}",
 ".community-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}",
 ".community-actions .btn{font-size:.8rem;padding:9px 13px}",
 "@media(max-width:560px){.punch-card-dialog .sh-body{padding:4px 12px 16px}.punch-template-picker{gap:7px}.punch-template-arrow{width:34px;height:34px}.punch-random,.punch-upload-button{font-size:.7rem;padding:7px 10px}.punch-share-card{border-radius:12px}.psc-stats{gap:4px}.psc-stat{border-radius:7px}}",
@@ -117,46 +124,48 @@ const tierIndex=holder=>{
 };
 let cardTemplates=[],currentTemplateIndex=0;
 const patternTemplates=[
+ {kind:"brand",value:"punch",label:"Punch"},
  {kind:"pattern",value:"banana",label:"Banana",emoji:"🍌"},
  {kind:"pattern",value:"plush",label:"Plushie",emoji:"🧸"},
  {kind:"pattern",value:"apple",label:"Apple",emoji:"🍎"},
  {kind:"pattern",value:"money",label:"Money",emoji:"💰"}
 ];
-function buildTemplates(){
- const photos=[...document.querySelectorAll(".punch-slide")].map((img,i)=>({kind:"photo",value:img.currentSrc||img.src,label:"Punch photo "+(i+1)}));
- return [...patternTemplates,...photos];
-}
+function buildTemplates(){return [...patternTemplates];}
 const patternPositions=Array.from({length:35},(_,i)=>({x:((i%7)+.5)/7,y:(Math.floor(i/7)+.5)/5}));
 async function makeCardImage(holder){
  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=630;
  const ctx=canvas.getContext("2d");
  const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
- const isPhoto=design.kind==="photo"||design.kind==="upload";
+ const isUpload=design.kind==="upload";
  let photo=null;
- if(isPhoto){
-  try{
-   photo=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=design.value;});
-  }catch(e){photo=null;}
+ if(isUpload){
+  try{photo=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=design.value;});}catch(e){photo=null;}
  }
  if(photo){
   const scale=Math.max(1200/photo.width,630/photo.height),w=photo.width*scale,h=photo.height*scale;
   ctx.drawImage(photo,(1200-w)/2,(630-h)/2,w,h);
   ctx.fillStyle="rgba(20,15,12,.48)";ctx.fillRect(0,0,1200,630);
+ }else if(design.kind==="brand"){
+  const grad=ctx.createLinearGradient(0,0,1200,630);
+  grad.addColorStop(0,"#21170f");grad.addColorStop(.58,"#613014");grad.addColorStop(1,"#f26a21");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1200,630);
+  ctx.strokeStyle="rgba(255,255,255,.13)";ctx.lineWidth=2;
+  [190,250,310].forEach(radius=>{ctx.beginPath();ctx.arc(1120,48,radius,0,Math.PI*2);ctx.stroke();});
  }else{
   ctx.fillStyle="#fffdf9";ctx.fillRect(0,0,1200,630);
   const mark=design.emoji||"✨";
-  ctx.save();ctx.globalAlpha=.17;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="34px Arial";
+  ctx.save();ctx.globalAlpha=.2;ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="34px Arial";
   patternPositions.forEach((p,i)=>{ctx.save();ctx.translate(p.x*1200,p.y*630);ctx.rotate((i%2?1:-1)*.18);ctx.fillText(mark,0,0);ctx.restore();});
   ctx.restore();
  }
  const tier=tierIndex(holder),tierEmoji=["🍃","🍌","🧸","💎"][tier];
- const dark=!photo;
- const ink=dark?"#30261f":"#fff";
- const muted=dark?"#806e60":"rgba(255,255,255,.78)";
- const panel=photo?"rgba(20,15,12,.46)":"rgba(255,255,255,.9)";
+ const dark=design.kind==="brand"||isUpload;
+ const ink=dark?"#fff":"#30261f";
+ const muted=dark?"rgba(255,255,255,.78)":"#806e60";
+ const panel=dark?"rgba(20,15,12,.42)":"rgba(255,255,255,.9)";
  const rr=(x,y,w,h,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();};
  rr(42,38,1116,554,30,panel);
- ctx.fillStyle=photo?"#ffe0c8":"#d86b32";ctx.font="700 23px Arial";ctx.fillText("PUNCH  ·  HOLDER CARD",78,92);
+ ctx.fillStyle=dark?"#ffd9bd":"#b56a3d";ctx.font="700 23px Arial";ctx.fillText("PUNCH  ·  HOLDER CARD",78,92);
  ctx.fillStyle=ink;ctx.font="800 58px Arial";ctx.fillText(tierEmoji,78,178);
  ctx.font="800 48px Arial";ctx.fillText(["LEAF","BANANA","PLUSH","DIAMOND"][tier]+" HOLDER",158,174);
  ctx.fillStyle=muted;ctx.font="500 23px monospace";ctx.fillText(shortCard(holder.wallet),80,222);
@@ -164,7 +173,7 @@ async function makeCardImage(holder){
  const usdLabel=valueUsd<.01&&valueUsd>0?"$"+valueUsd.toFixed(4):new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(valueUsd);
  const stats=[["PUNCH BALANCE",fmtCard(holder.balance)],["VALUE (USD)",usdLabel],["HOLDER RANK","#"+holder.rank],["TIME HELD",durationCard(holder.hours)],["FIRST HELD",dateCard(holder.firstHeld)]];
  const pos=[[80,278],[455,278],[830,278],[80,414],[455,414]];
- stats.forEach((item,i)=>{const x=pos[i][0],y=pos[i][1];rr(x,y,330,104,16,photo?"rgba(255,255,255,.14)":"rgba(248,239,230,.88)");ctx.fillStyle=photo?"#ffd9bd":"#a75b31";ctx.font="700 16px Arial";ctx.fillText(item[0],x+18,y+34);ctx.fillStyle=ink;ctx.font="800 29px Arial";ctx.fillText(String(item[1]).slice(0,22),x+18,y+75);});
+ stats.forEach((item,i)=>{const x=pos[i][0],y=pos[i][1];rr(x,y,330,104,16,dark?"rgba(255,255,255,.13)":"rgba(248,239,230,.88)");ctx.fillStyle=dark?"#ffd9bd":"#a56c4a";ctx.font="700 16px Arial";ctx.fillText(item[0],x+18,y+34);ctx.fillStyle=ink;ctx.font="800 29px Arial";ctx.fillText(String(item[1]).slice(0,22),x+18,y+75);});
  ctx.fillStyle=muted;ctx.font="500 16px Arial";ctx.fillText("COMMUNITY SNAPSHOT  ·  PUNCH",830,548);
  return new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
 }
@@ -195,10 +204,11 @@ function renderCard(holder){
  const pattern=preview.querySelector(".psc-pattern");
  const applyTemplate=()=>{
   const design=cardTemplates[currentTemplateIndex]||patternTemplates[0];
-  const photo=design.kind==="photo"||design.kind==="upload";
-  preview.classList.toggle("template-photo",photo);
-  preview.style.backgroundImage=photo?"linear-gradient(rgba(20,15,12,.24),rgba(20,15,12,.24)),url('"+design.value+"')":"";
-  pattern.innerHTML=photo?"":Array.from({length:35},(_,i)=>'<span>'+escCard(design.emoji||"✨")+'</span>').join("");
+  const custom=design.kind==="upload",brand=design.kind==="brand";
+  preview.classList.toggle("template-brand",brand);
+  preview.classList.toggle("template-custom",custom);
+  preview.style.backgroundImage=brand?"linear-gradient(125deg,#21170f 0%,#613014 58%,#f26a21 130%)":custom?"linear-gradient(rgba(20,15,12,.48),rgba(20,15,12,.48)),url('"+design.value+"')":"";
+  pattern.innerHTML=design.kind==="pattern"?Array.from({length:35},(_,i)=>'<span>'+escCard(design.emoji)+'</span>').join(""):"";
   document.getElementById("punchTemplateCount").textContent=(currentTemplateIndex+1)+" / "+cardTemplates.length;
   document.getElementById("punchTemplateName").textContent=design.label;
  };
