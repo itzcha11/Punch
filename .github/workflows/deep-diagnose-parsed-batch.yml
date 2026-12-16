@@ -1,4 +1,4 @@
-# First supplemental batch starts after the 275 stratified transactions already captured.
+# Retired: the one-off batch has been captured; this workflow is intentionally inert.
 name: Batch parsed diagnostics for unresolved PUNCH swaps
 
 on:
@@ -6,8 +6,7 @@ on:
     branches:
       - investigate/full-unresolved-attribution
     paths:
-      - 'scripts/deep-diagnose-parsed-batch.mjs'
-      - '.github/workflows/deep-diagnose-parsed-batch.yml'
+      - 'scripts/retired-batch-workflow-trigger.mjs'
 
 permissions:
   contents: write
@@ -17,25 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  diagnose:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Fetch next unresolved transaction batch
-        run: node scripts/deep-diagnose-parsed-batch.mjs
-        env:
-          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
-          DIAGNOSTIC_START_INDEX: 275
-          DIAGNOSTIC_BATCH_SIZE: 500
-      - name: Commit parsed batch evidence
-        run: |
-          git config user.name "punch-bot"
-          git config user.email "punch-bot@users.noreply.github.com"
-          git add trade-attribution-parsed-batch-*.json
-          git diff --cached --quiet || git commit -m "Capture next parsed PUNCH attribution batch"
-          git pull --rebase origin investigate/full-unresolved-attribution
-          git push origin HEAD:investigate/full-unresolved-attribution
+      - run: echo "This one-off batch workflow is retired."
