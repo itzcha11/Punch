@@ -1,3 +1,4 @@
+# First supplemental batch starts after the 275 stratified transactions already captured.
 name: Batch parsed diagnostics for unresolved PUNCH swaps
 
 on:
