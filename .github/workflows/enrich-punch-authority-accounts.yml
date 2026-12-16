@@ -27,6 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install Solana address utilities
+        run: npm install --no-save @solana/web3.js@1.98.4
       - name: Query authority account metadata
         run: node scripts/enrich-punch-authority-accounts.mjs
         env:
