@@ -1,0 +1,40 @@
+name: Evaluate PUNCH wallet attribution candidates
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/evaluate-punch-wallet-candidates.mjs
+      - .github/workflows/evaluate-punch-wallet-candidates.yml
+      - trade-attribution-transfer-authority-profile.json
+      - trade-attribution-authority-account-info.json
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Evaluate wallet attribution candidates
+        run: node scripts/evaluate-punch-wallet-candidates.mjs
+      - name: Commit candidate evaluation
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-wallet-candidate-evaluation.json
+          git diff --cached --quiet || git commit -m "Evaluate PUNCH wallet attribution candidates"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
