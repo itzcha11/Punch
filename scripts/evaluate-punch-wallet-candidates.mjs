@@ -20,15 +20,11 @@ const PROGRAM_NAMES = {
 };
 
 const addressInfo = new Map();
-for (const item of ACCOUNT_INFO.authorities) {
-  addressInfo.set(item.authority, item.accountInfo || {});
-}
+for (const item of ACCOUNT_INFO.authorities) addressInfo.set(item.authority, item.accountInfo || {});
 for (const item of ACCOUNT_INFO.counterparties || []) {
   if (!addressInfo.has(item.address)) addressInfo.set(item.address, item);
 }
-function info(address) {
-  return addressInfo.get(address) || {};
-}
+function info(address) { return addressInfo.get(address) || {}; }
 function isOnCurveWallet(address) {
   const x = info(address);
   return x.isOnCurve === true && (
@@ -44,23 +40,37 @@ function isProgramOrPda(address) {
     x.accountClass === "off-curve-pda-not-present" ||
     x.addressType === "off-curve-pda";
 }
+function amount(value) {
+  const s = String(value ?? "");
+  return /^\\d+$/.test(s) ? BigInt(s) : 0n;
+}
+function directionFromFlows(incoming, outgoing, delta) {
+  if (incoming > outgoing) return "buy";
+  if (outgoing > incoming) return "sell";
+  if (incoming > 0n && outgoing > 0n) return "routed-through";
+  if (delta > 0n) return "buy";
+  if (delta < 0n) return "sell";
+  return "no-net-delta";
+}
 
 const walletStats = new Map();
 const results = [];
 const counts = {
   inspected: 0,
-  singleOnCurveWallet: 0,
-  multipleOnCurveWallets: 0,
-  noOnCurveWalletEvidence: 0,
-  singleWalletWithPoolOrPdaCounterparty: 0,
-  singleWalletWithNetPUNCHDelta: 0,
-  ambiguousMultipleNonzeroWallets: 0,
-  ambiguousMultipleZeroDeltaWallets: 0,
-  singleWalletWithAtaEvidence: 0,
-  singleWalletWithSignerEvidence: 0,
+  singleOnCurveOwner: 0,
+  multipleOnCurveOwners: 0,
+  noOnCurveOwner: 0,
+  selectedFromAtaOnly: 0,
+  selectedFromSignerOnly: 0,
+  ambiguousFallbackParticipants: 0,
+  singleOwnerWithPoolOrPdaCounterparty: 0,
+  singleOwnerWithNetPUNCHDelta: 0,
   buys: 0,
   sells: 0,
-  noNetDelta: 0
+  routedThrough: 0,
+  noNetDelta: 0,
+  ataWalletEvidence: 0,
+  signerEvidence: 0
 };
 const get = (map, key, make) => {
   if (!map.has(key)) map.set(key, make());
@@ -75,120 +85,144 @@ for (const tx of PROFILE.transactionFindings) {
   const transferOwners = new Set(tx.transferOwners || []);
   const edges = tx.punchTransfers || [];
   const owners = new Set([
-    ...changedOwners,
-    ...transferOwners,
+    ...changedOwners, ...transferOwners,
     ...edges.flatMap(x => [x.sourceOwner, x.destinationOwner].filter(Boolean))
   ]);
-  const candidates = [...owners].filter(isOnCurveWallet);
+  const ownerCandidates = [...owners].filter(isOnCurveWallet);
+  const ataCandidates = [...ataWallets].filter(isOnCurveWallet);
+  const signerCandidates = [...signers].filter(isOnCurveWallet);
   const programOrPdaCounterparties = [...owners].filter(isProgramOrPda);
   const deltaMap = new Map((tx.ownerDeltas || []).map(x => [x.owner, x.deltaRaw]));
-  const candidateEvidence = candidates.map(wallet => {
+  const allParticipants = new Set([...ownerCandidates, ...ataCandidates, ...signerCandidates]);
+
+  const participantEvidence = [...allParticipants].map(wallet => {
     const deltaRaw = deltaMap.get(wallet) || "0";
     const delta = BigInt(deltaRaw);
+    let incoming = 0n, outgoing = 0n;
+    for (const edge of edges) {
+      const raw = amount(edge.amountRaw);
+      if (edge.destinationOwner === wallet) incoming += raw;
+      if (edge.sourceOwner === wallet) outgoing += raw;
+    }
+    const direction = directionFromFlows(incoming, outgoing, delta);
     return {
-      wallet,
-      deltaRaw,
-      direction: delta > 0n ? "buy" : delta < 0n ? "sell" : "no-net-delta",
-      signer: signers.has(wallet),
-      ataWallet: ataWallets.has(wallet),
+      wallet, deltaRaw, direction,
+      incomingRaw: incoming.toString(), outgoingRaw: outgoing.toString(),
+      signer: signers.has(wallet), ataWallet: ataWallets.has(wallet),
       transferAuthority: (tx.transferAuthorities || []).includes(wallet),
       sourceOwner: edges.some(x => x.sourceOwner === wallet),
       destinationOwner: edges.some(x => x.destinationOwner === wallet)
     };
   });
-  const ataCandidates = candidateEvidence.filter(x => x.ataWallet);
-  const signerCandidates = candidateEvidence.filter(x => x.signer);
+
+  let selected = null;
   let classification = "no-oncurve-wallet-evidence";
-  let suggestedWallet = null;
   let confidence = "none";
-  let direction = "unknown";
-
-  const nonzeroCandidates = candidateEvidence.filter(x => BigInt(x.deltaRaw) !== 0n);
-  if (candidateEvidence.length === 1) counts.singleOnCurveWallet++;
-  else if (candidateEvidence.length > 1) counts.multipleOnCurveWallets++;
-
-  if (nonzeroCandidates.length === 1) {
-    const candidate = nonzeroCandidates[0];
-    suggestedWallet = candidate.wallet;
-    direction = candidate.direction;
-    counts.singleWalletWithNetPUNCHDelta++;
+  if (ownerCandidates.length === 1) {
+    selected = participantEvidence.find(x => x.wallet === ownerCandidates[0]);
+    counts.singleOnCurveOwner++;
     if (programOrPdaCounterparties.length) {
-      classification = "single-wallet-net-punch-delta-opposite-program-or-pda";
-      confidence = "high";
-      counts.singleWalletWithPoolOrPdaCounterparty++;
+      classification = selected.direction === "routed-through"
+        ? "single-wallet-routed-through-program-or-pda"
+        : "single-wallet-opposite-program-or-pda";
+      confidence = selected.direction === "no-net-delta" ? "medium" : "high";
+      counts.singleOwnerWithPoolOrPdaCounterparty++;
     } else {
-      classification = "single-wallet-net-punch-delta";
-      confidence = "medium";
+      classification = "single-oncurve-owner-no-program-counterparty";
+      confidence = selected.direction === "no-net-delta" ? "low" : "medium";
     }
-    if (candidate.direction === "buy") counts.buys++;
-    else if (candidate.direction === "sell") counts.sells++;
-    if (candidate.ataWallet) counts.singleWalletWithAtaEvidence++;
-    if (candidate.signer) counts.singleWalletWithSignerEvidence++;
+    if (BigInt(selected.deltaRaw) !== 0n) counts.singleOwnerWithNetPUNCHDelta++;
+  } else if (ownerCandidates.length > 1) {
+    classification = "ambiguous-multiple-oncurve-owners";
+    confidence = "ambiguous";
+    counts.multipleOnCurveOwners++;
+  } else {
+    counts.noOnCurveOwner++;
+    if (ataCandidates.length === 1) {
+      selected = participantEvidence.find(x => x.wallet === ataCandidates[0]);
+      classification = "single-oncurve-ata-wallet-no-oncurve-owner";
+      confidence = "medium";
+      counts.selectedFromAtaOnly++;
+    } else if (ataCandidates.length > 1) {
+      classification = "ambiguous-multiple-ata-wallets";
+      confidence = "ambiguous";
+      counts.ambiguousFallbackParticipants++;
+    } else if (signerCandidates.length === 1) {
+      selected = participantEvidence.find(x => x.wallet === signerCandidates[0]);
+      classification = "single-oncurve-signer-only";
+      confidence = "low";
+      counts.selectedFromSignerOnly++;
+    } else if (signerCandidates.length > 1) {
+      classification = "ambiguous-multiple-signers";
+      confidence = "ambiguous";
+      counts.ambiguousFallbackParticipants++;
+    }
+  }
 
-    const stats = get(walletStats, candidate.wallet, () => ({
-      wallet: candidate.wallet, transactions: 0, buys: 0, sells: 0,
-      noNetDelta: 0, signerTransactions: 0, ataTransactions: 0,
-      poolOrPdaCounterpartyTransactions: 0, totalPositiveRaw: 0n, totalNegativeRaw: 0n,
-      examples: []
+  if (selected) {
+    if (selected.direction === "buy") counts.buys++;
+    else if (selected.direction === "sell") counts.sells++;
+    else if (selected.direction === "routed-through") counts.routedThrough++;
+    else counts.noNetDelta++;
+    if (selected.ataWallet) counts.ataWalletEvidence++;
+    if (selected.signer) counts.signerEvidence++;
+
+    const stats = get(walletStats, selected.wallet, () => ({
+      wallet: selected.wallet, transactions: 0, buys: 0, sells: 0,
+      routedThrough: 0, noNetDelta: 0, signerTransactions: 0, ataTransactions: 0,
+      ownerEvidenceTransactions: 0, signerOnlyTransactions: 0, ataOnlyTransactions: 0,
+      poolOrPdaCounterpartyTransactions: 0, totalIncomingRaw: 0n, totalOutgoingRaw: 0n,
+      totalNetDeltaRaw: 0n, examples: []
     }));
     stats.transactions++;
-    if (candidate.direction === "buy") {
-      stats.buys++;
-      stats.totalPositiveRaw += BigInt(candidate.deltaRaw);
-    } else if (candidate.direction === "sell") {
-      stats.sells++;
-      stats.totalNegativeRaw += BigInt(candidate.deltaRaw);
-    }
-    if (candidate.signer) stats.signerTransactions++;
-    if (candidate.ataWallet) stats.ataTransactions++;
+    if (selected.direction === "buy") stats.buys++;
+    else if (selected.direction === "sell") stats.sells++;
+    else if (selected.direction === "routed-through") stats.routedThrough++;
+    else stats.noNetDelta++;
+    if (selected.signer) stats.signerTransactions++;
+    if (selected.ataWallet) stats.ataTransactions++;
+    if (ownerCandidates.includes(selected.wallet)) stats.ownerEvidenceTransactions++;
+    else if (ataCandidates.includes(selected.wallet)) stats.ataOnlyTransactions++;
+    else stats.signerOnlyTransactions++;
     if (programOrPdaCounterparties.length) stats.poolOrPdaCounterpartyTransactions++;
+    stats.totalIncomingRaw += BigInt(selected.incomingRaw);
+    stats.totalOutgoingRaw += BigInt(selected.outgoingRaw);
+    stats.totalNetDeltaRaw += BigInt(selected.deltaRaw);
     if (stats.examples.length < 5) stats.examples.push(tx.signature);
-  } else if (nonzeroCandidates.length > 1) {
-    classification = "ambiguous-multiple-nonzero-oncurve-wallets";
-    confidence = "ambiguous";
-    counts.ambiguousMultipleNonzeroWallets++;
-  } else if (candidateEvidence.length === 1) {
-    classification = "single-oncurve-wallet-no-net-delta";
-    confidence = "low";
-    direction = "unknown";
-    counts.noNetDelta++;
-  } else if (candidateEvidence.length > 1) {
-    classification = "ambiguous-multiple-oncurve-wallets-no-net-delta";
-    confidence = "ambiguous";
-    counts.ambiguousMultipleZeroDeltaWallets++;
-  } else {
-    counts.noOnCurveWalletEvidence++;
   }
 
   results.push({
-    signature: tx.signature,
-    category: tx.category,
-    signers: [...signers],
-    ataWallets: [...ataWallets],
+    signature: tx.signature, category: tx.category,
+    signers: [...signers], ataWallets: [...ataWallets],
     changedOwners: [...changedOwners],
-    candidateWallets: candidateEvidence,
+    ownerCandidates: ownerCandidates,
+    ataCandidates, signerCandidates,
+    participantEvidence,
     programOrPdaCounterparties: programOrPdaCounterparties.map(address => ({
-      address,
-      ownerProgram: info(address).ownerProgram || null,
+      address, ownerProgram: info(address).ownerProgram || null,
       programName: PROGRAM_NAMES[info(address).ownerProgram] || null,
       accountClass: info(address).accountClass || null
     })),
     transferAuthorities: tx.transferAuthorities || [],
     punchTransfers: edges,
-    classification,
-    confidence,
-    suggestedWallet,
-    direction
+    classification, confidence,
+    suggestedWallet: selected?.wallet || null,
+    candidateSource: selected
+      ? ownerCandidates.includes(selected.wallet) ? "punch-token-account-owner"
+      : ataCandidates.includes(selected.wallet) ? "associated-token-account-wallet"
+      : "transaction-signer-only"
+      : null,
+    direction: selected?.direction || "unknown"
   });
 }
 
-const rankedWallets = [...walletStats.values()]
-  .map(x => ({
-    ...x,
-    totalPositiveRaw: x.totalPositiveRaw.toString(),
-    totalNegativeRaw: x.totalNegativeRaw.toString()
-  }))
-  .sort((a,b) => b.transactions - a.transactions);
+const rankedWallets = [...walletStats.values()].map(x => ({
+  ...x,
+  totalIncomingRaw: x.totalIncomingRaw.toString(),
+  totalOutgoingRaw: x.totalOutgoingRaw.toString(),
+  totalNetDeltaRaw: x.totalNetDeltaRaw.toString()
+})).sort((a,b) => b.transactions - a.transactions);
+
 const programPoolTransfers = {};
 for (const item of ACCOUNT_INFO.authorities) {
   const program = item.accountInfo?.ownerProgram;
@@ -201,11 +235,10 @@ for (const item of ACCOUNT_INFO.authorities) {
   entry.transfers += item.transfers || 0;
   entry.transactions += item.transactions || 0;
 }
+
 const output = {
-  version: 2,
-  mint: MINT,
-  createdAt: new Date().toISOString(),
-  scope: "candidate attribution evaluation across all parsed unresolved PUNCH swaps; a unique non-zero on-curve owner delta is preferred over zero-delta signers or intermediaries; multiple non-zero owners remain ambiguous; no production trades or leaderboard records are modified",
+  version: 2, mint: MINT, createdAt: new Date().toISOString(),
+  scope: "evidence-based wallet candidate evaluation across all 12,832 parsed unresolved PUNCH swaps; owner, ATA-wallet and signer evidence are separated; routed-through PUNCH is distinguished from net buys/sells; production records are untouched",
   source: {
     unresolvedSignatures: PROFILE.source?.unresolvedSignatures,
     parsedUnresolvedSignatures: PROFILE.source?.parsedUnresolvedSignatures,
@@ -227,11 +260,14 @@ const output = {
 };
 fs.writeFileSync(OUTPUT, JSON.stringify(output));
 console.log(JSON.stringify({
-  source: output.source,
-  summary: output.summary,
-  topWalletCandidates: rankedWallets.slice(0, 30).map(x => ({
-    wallet: x.wallet, transactions: x.transactions, buys: x.buys, sells: x.sells,
-    noNetDelta: x.noNetDelta, signerTransactions: x.signerTransactions,
-    ataTransactions: x.ataTransactions, poolOrPdaCounterpartyTransactions: x.poolOrPdaCounterpartyTransactions
+  source: output.source, summary: output.summary,
+  topWalletCandidates: rankedWallets.slice(0, 40).map(x => ({
+    wallet:x.wallet, transactions:x.transactions, buys:x.buys, sells:x.sells,
+    routedThrough:x.routedThrough, noNetDelta:x.noNetDelta,
+    signerTransactions:x.signerTransactions, ataTransactions:x.ataTransactions,
+    ownerEvidenceTransactions:x.ownerEvidenceTransactions,
+    signerOnlyTransactions:x.signerOnlyTransactions,
+    ataOnlyTransactions:x.ataOnlyTransactions,
+    poolOrPdaCounterpartyTransactions:x.poolOrPdaCounterpartyTransactions
   }))
 }, null, 2));
