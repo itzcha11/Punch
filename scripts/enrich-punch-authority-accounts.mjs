@@ -8,7 +8,8 @@ const INPUT = "trade-attribution-transfer-authority-profile.json";
 const OUTPUT = "trade-attribution-authority-account-info.json";
 const SYSTEM_PROGRAM = "11111111111111111111111111111111";
 const report = JSON.parse(fs.readFileSync(INPUT, "utf8"));
-if (report.version !== 1 || !Array.isArray(report.topAuthorities)) {
+if (report.version !== 1 || !Array.isArray(report.topAuthorities) ||
+    !Array.isArray(report.transactionFindings)) {
   throw new Error("Transfer-authority profile input mismatch");
 }
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -42,6 +43,24 @@ for (const edge of report.allAuthorityOwnerEdges || report.topAuthorityOwnerEdge
   if (edge.sourceOwner) addresses.add(edge.sourceOwner);
   if (edge.destinationOwner) addresses.add(edge.destinationOwner);
 }
+// Include every address that can participate in attribution, not just frequent
+// transfer authorities and their counterparties. Missing metadata must not be
+// mistaken for evidence that an owner is not a wallet.
+for (const tx of report.transactionFindings) {
+  for (const address of [
+    ...(tx.signers || []),
+    ...(tx.ataWallets || []),
+    ...(tx.changedOwners || []),
+    ...(tx.transferOwners || []),
+    ...(tx.ownerDeltas || []).map(x => x.owner),
+    ...(tx.transferAuthorities || []),
+    ...(tx.punchTransfers || []).flatMap(x => [
+      x.authority, x.sourceOwner, x.destinationOwner
+    ])
+  ]) {
+    if (address) addresses.add(address);
+  }
+}
 const keys = [...addresses];
 const accounts = new Map();
 for (let i = 0; i < keys.length; i += 100) {
@@ -71,7 +90,7 @@ for (let i = 0; i < keys.length; i += 100) {
   await sleep(150);
 }
 
-for (const account of accounts.values()) {
+function classify(account) {
   try {
     account.isOnCurve = PublicKey.isOnCurve(new PublicKey(account.address).toBytes());
     account.addressType = account.isOnCurve ? "on-curve-keypair-compatible" : "off-curve-pda";
@@ -79,10 +98,6 @@ for (const account of accounts.values()) {
     account.isOnCurve = null;
     account.addressType = "invalid-or-unclassified-address";
   }
-}
-
-const enrichedAuthorities = [...authorityMap.values()].map(authority => {
-  const account = accounts.get(authority.authority) || { address: authority.authority, exists: false };
   const ownerProgram = account.ownerProgram || null;
   let accountClass = "missing-or-unavailable";
   if (account.exists && ownerProgram && ownerProgram !== SYSTEM_PROGRAM) {
@@ -98,39 +113,50 @@ const enrichedAuthorities = [...authorityMap.values()].map(authority => {
   } else if (!account.exists && account.isOnCurve === true) {
     accountClass = "on-curve-keypair-compatible-not-present";
   }
-  return {
-    ...authority,
-    accountInfo: { ...account, accountClass }
-  };
-});
+  account.accountClass = accountClass;
+  return account;
+}
+for (const [address, account] of accounts) accounts.set(address, classify(account));
+
+const enrichedAuthorities = [...authorityMap.values()].map(authority => ({
+  ...authority,
+  accountInfo: { ...(accounts.get(authority.authority) || { address: authority.authority, exists: false }) }
+}));
 const programCounts = {};
 for (const item of accounts.values()) {
   const key = !item.exists ? "missing-or-unavailable" : item.ownerProgram || "unknown-owner-program";
   programCounts[key] = (programCounts[key] || 0) + 1;
 }
 const classCounts = {};
-for (const item of enrichedAuthorities) {
-  const key = item.accountInfo.accountClass;
+for (const item of accounts.values()) {
+  const key = item.accountClass || "unclassified";
   classCounts[key] = (classCounts[key] || 0) + 1;
 }
 const output = {
-  version: 1,
+  version: 2,
   mint: report.mint,
   createdAt: new Date().toISOString(),
-  scope: "account metadata and Ed25519 curve classification for the top 250 transfer authorities and counterparties; on-curve means keypair-compatible, not proof of current control",
+  scope: "account metadata and Ed25519 curve classification for every distinct signer, ATA wallet, changed owner, transfer owner, transfer authority and PUNCH transfer counterparty in the parsed unresolved transactions; on-curve means keypair-compatible, not proof of current control",
   source: {
     transferProfileCreatedAt: report.createdAt,
     unresolvedSignatures: report.source?.unresolvedSignatures,
     parsedUnresolvedSignatures: report.source?.parsedUnresolvedSignatures,
     authoritiesQueried: authorityMap.size,
-    addressesQueried: keys.length
+    addressesQueried: keys.length,
+    transactionFindings: report.transactionFindings.length
   },
-  summary: { accountClassCounts: classCounts, ownerProgramCounts: programCounts, addressTypeCounts: [...accounts.values()].reduce((m, x) => (m[x.addressType || "unclassified"] = (m[x.addressType || "unclassified"] || 0) + 1, m), {}) },
+  summary: {
+    accountClassCounts: classCounts,
+    ownerProgramCounts: programCounts,
+    addressTypeCounts: [...accounts.values()].reduce((m, x) => (m[x.addressType || "unclassified"] = (m[x.addressType || "unclassified"] || 0) + 1, m), {})
+  },
   authorities: enrichedAuthorities,
   counterparties: [...accounts.values()].filter(x => !authorityMap.has(x.address))
 };
 fs.writeFileSync(OUTPUT, JSON.stringify(output));
-console.log(JSON.stringify({ source: output.source, summary: output.summary,
+console.log(JSON.stringify({
+  source: output.source,
+  summary: output.summary,
   topAuthorities: enrichedAuthorities.slice(0, 25).map(x => ({
     authority: x.authority, transfers: x.transfers, transactions: x.transactions,
     changedOwnerTransactions: x.changedOwnerTransactions,
@@ -139,4 +165,5 @@ console.log(JSON.stringify({ source: output.source, summary: output.summary,
     accountClass: x.accountInfo.accountClass,
     ownerProgram: x.accountInfo.ownerProgram,
     dataLength: x.accountInfo.dataLength
-  })) }, null, 2));
+  }))
+}, null, 2));
