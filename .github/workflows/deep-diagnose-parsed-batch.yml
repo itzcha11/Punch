@@ -28,7 +28,7 @@ jobs:
         run: node scripts/deep-diagnose-parsed-batch.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
-          DIAGNOSTIC_START_INDEX: 2775
+          DIAGNOSTIC_START_INDEX: 3275
           DIAGNOSTIC_BATCH_SIZE: 500
       - name: Commit parsed batch evidence
         run: |
