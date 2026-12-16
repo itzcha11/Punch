@@ -1040,7 +1040,7 @@ function sheetHTML(h){
   ].join("");
   return `<div class="sh-head t${ti+1}">
     <span class="sh-av" style="${avatar(h.wallet)}"></span>
-    <div class="sh-id"><div class="sh-addr sh-addr-copy" id="shAddr" role="button" tabindex="0" data-copy="${esc(h.wallet)}" title="${t("copyAddr")}">${esc(short(h.wallet))}</div><div class="sh-sub sh-sub-copy" role="button" tabindex="0" data-copy="${esc(h.wallet)}" title="${t("copyAddr")}">${esc(h.wallet)}</div><div class="sh-wallet-tags">${walletLabelsHTML(h)}${pumpFomoProfilesHTML(h)}</div><button class="punch-card-cta" type="button" data-create-punch-card="${esc(h.wallet)}"><span class="pcc-icon">✦</span><span class="pcc-copy"><strong>Create your Punch Card</strong><small>Personalise it, download it and share it</small></span><span class="pcc-arrow">↗</span></button></div>
+    <div class="sh-id"><div class="sh-addr sh-addr-copy" id="shAddr" role="button" tabindex="0" data-copy="${esc(h.wallet)}" title="${t("copyAddr")}">${esc(h.wallet)}</div><div class="sh-wallet-tags">${walletLabelsHTML(h)}${pumpFomoProfilesHTML(h)}</div><button class="punch-card-cta" type="button" data-create-punch-card="${esc(h.wallet)}"><span class="pcc-icon">✦</span><span class="pcc-copy"><strong>Create your Punch Card</strong><small>Personalise it, download it and share it</small></span><span class="pcc-arrow">↗</span></button></div>
     <button class="x" type="button" id="shClose" aria-label="${t("close")}">×</button>
   </div>
   <div class="sh-body">
