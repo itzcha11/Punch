@@ -79,6 +79,39 @@ for (let i = 0; i < candidates.length; i++) {
     const ownerDeltas = [...new Set([...before.keys(), ...after.keys()])]
       .map(owner => ({ owner, deltaRaw: ((after.get(owner) || 0n) - (before.get(owner) || 0n)).toString() }))
       .filter(x => x.deltaRaw !== "0");
+    const ownerByAccount = new Map([...pre, ...post].map(balance => [balance.account, balance.owner]));
+    const allInstructions = [
+      ...(message.instructions || []),
+      ...(tx.meta?.innerInstructions || []).flatMap(group => group.instructions || [])
+    ];
+    const punchTransfers = allInstructions.flatMap(ix => {
+      const info = ix.parsed?.info;
+      if (!info || info.mint !== MINT || !["transfer", "transferChecked"].includes(ix.parsed.type)) return [];
+      return [{
+        type: ix.parsed.type,
+        authority: info.authority || null,
+        source: info.source || null,
+        sourceOwner: ownerByAccount.get(info.source) || null,
+        destination: info.destination || null,
+        destinationOwner: ownerByAccount.get(info.destination) || null,
+        amountRaw: info.tokenAmount?.amount || (info.amount != null ? String(info.amount) : null),
+        decimals: info.tokenAmount?.decimals ?? null
+      }];
+    });
+    const feeLamports = BigInt(tx.meta?.fee || 0);
+    const preLamports = tx.meta?.preBalances || [];
+    const postLamports = tx.meta?.postBalances || [];
+    const lamportDeltas = keys.map(key => {
+      const delta = BigInt(postLamports[key.index] ?? 0) - BigInt(preLamports[key.index] ?? 0);
+      const feeAdjusted = delta + (key.index === 0 ? feeLamports : 0n);
+      return {
+        account: key.pubkey,
+        signer: key.signer,
+        feePayer: key.index === 0,
+        deltaLamports: delta.toString(),
+        feeAdjustedDeltaLamports: feeAdjusted.toString()
+      };
+    }).filter(entry => entry.deltaLamports !== "0");
     transactions.push({
       signature: item.signature,
       reason: item.reason || null,
@@ -89,6 +122,9 @@ for (let i = 0; i < candidates.length; i++) {
       prePunchBalances: pre,
       postPunchBalances: post,
       ownerDeltas,
+      feeLamports: feeLamports.toString(),
+      lamportDeltas,
+      punchTransfers,
       instructions: (message.instructions || []).map(ix => compactIx(ix, keys)),
       innerInstructions: (tx.meta?.innerInstructions || []).map(group => ({
         index: group.index,
