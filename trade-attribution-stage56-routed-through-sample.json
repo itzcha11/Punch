@@ -1,7 +1,7 @@
 {
   "version": 1,
   "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
-  "createdAt": "2026-12-17T14:26:19.271Z",
+  "createdAt": "2026-12-17T14:28:51.422Z",
   "scope": "diagnostic stratified sample of the 6,350 single-owner routed-through/no-net-PUNCH-delta transactions; fresh finalized RPC reads compare token-owner balances, native SOL balance changes, transfer instructions and execution logs; no automatic wallet attribution and no production writes",
   "source": {
     "candidateReport": "trade-attribution-stage54-corrected-wallet-candidate-evaluation.json",
@@ -71,6 +71,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1529935",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+            "owner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -99,7 +111,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "destinationOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "amountRaw": "56834051105"
         },
         {
@@ -108,7 +122,9 @@
           "innerIndex": 6,
           "authority": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "source": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "sourceOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "56834051105"
         }
       ],
@@ -197,6 +213,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1665700",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+            "owner": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -229,7 +257,9 @@
           "innerIndex": 2,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "destinationOwner": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
           "amountRaw": "32349294863"
         },
         {
@@ -238,7 +268,9 @@
           "innerIndex": 3,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "AuuMap7zeVV2zFu6TyFWDe3mQGgHAGsF78zybka6ropT",
+          "destinationOwner": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
           "amountRaw": "8189695"
         },
         {
@@ -247,7 +279,9 @@
           "innerIndex": 6,
           "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
           "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "32349294863"
         }
       ],
@@ -371,6 +405,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "164746656",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "HATYZyKbJtvCx1WmsrbYs2jyiAkdGpDCx7etM1MHBPHV",
+            "owner": "38qT919LtHSqkRd9GNVfmbcnsJ4mQWFLQqj4y1rHDwfc",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "6hvqsa87pHF7DM3Tcz7DWYAecj4rm9xtBCHb9HKPGi2h",
@@ -407,7 +453,9 @@
           "innerIndex": 0,
           "authority": "6hvqsa87pHF7DM3Tcz7DWYAecj4rm9xtBCHb9HKPGi2h",
           "source": "5XvrYCdMH2niYVH1eTJQiZorQSx8m4PyRz1Az6qRRpHE",
+          "sourceOwner": "6hvqsa87pHF7DM3Tcz7DWYAecj4rm9xtBCHb9HKPGi2h",
           "destination": "HATYZyKbJtvCx1WmsrbYs2jyiAkdGpDCx7etM1MHBPHV",
+          "destinationOwner": "38qT919LtHSqkRd9GNVfmbcnsJ4mQWFLQqj4y1rHDwfc",
           "amountRaw": "1413229754"
         },
         {
@@ -416,7 +464,9 @@
           "innerIndex": 0,
           "authority": "6hvqsa87pHF7DM3Tcz7DWYAecj4rm9xtBCHb9HKPGi2h",
           "source": "5XvrYCdMH2niYVH1eTJQiZorQSx8m4PyRz1Az6qRRpHE",
+          "sourceOwner": "6hvqsa87pHF7DM3Tcz7DWYAecj4rm9xtBCHb9HKPGi2h",
           "destination": "HATYZyKbJtvCx1WmsrbYs2jyiAkdGpDCx7etM1MHBPHV",
+          "destinationOwner": "38qT919LtHSqkRd9GNVfmbcnsJ4mQWFLQqj4y1rHDwfc",
           "amountRaw": "14847251874"
         },
         {
@@ -425,7 +475,9 @@
           "innerIndex": 3,
           "authority": "38qT919LtHSqkRd9GNVfmbcnsJ4mQWFLQqj4y1rHDwfc",
           "source": "HATYZyKbJtvCx1WmsrbYs2jyiAkdGpDCx7etM1MHBPHV",
+          "sourceOwner": "38qT919LtHSqkRd9GNVfmbcnsJ4mQWFLQqj4y1rHDwfc",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "16260481628"
         }
       ],
@@ -552,6 +604,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-65307",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "H3TDjRxpLpP9dDYtUSRHxt7mCfFSL7Eo8rwuE4RGwg1G",
+            "owner": "b619EzHShebQRX7oouwUD5fUo72ai8GgcMLAHkcqfG2",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -580,7 +644,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "H3TDjRxpLpP9dDYtUSRHxt7mCfFSL7Eo8rwuE4RGwg1G",
+          "destinationOwner": "b619EzHShebQRX7oouwUD5fUo72ai8GgcMLAHkcqfG2",
           "amountRaw": "607703971"
         },
         {
@@ -589,7 +655,9 @@
           "innerIndex": 6,
           "authority": "b619EzHShebQRX7oouwUD5fUo72ai8GgcMLAHkcqfG2",
           "source": "H3TDjRxpLpP9dDYtUSRHxt7mCfFSL7Eo8rwuE4RGwg1G",
+          "sourceOwner": "b619EzHShebQRX7oouwUD5fUo72ai8GgcMLAHkcqfG2",
           "destination": "HAEA8EKXox3neXUwY8GJoLC8HuycXqmtiK4yZ662p2VU",
+          "destinationOwner": "C9QxKyN27UTx6PZH3S9ZVugafzDDaPJwcM5ZrBqhEHph",
           "amountRaw": "607703971"
         }
       ],
@@ -705,6 +773,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1037301",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+            "owner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -725,7 +805,9 @@
           "innerIndex": 2,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "destinationOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "amountRaw": "66100215031"
         },
         {
@@ -734,7 +816,9 @@
           "innerIndex": 9,
           "authority": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "source": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "sourceOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "66100215031"
         }
       ],
@@ -829,6 +913,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-7000",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+            "owner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -849,7 +945,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+          "destinationOwner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "amountRaw": "14121888642"
         },
         {
@@ -858,7 +956,9 @@
           "innerIndex": 6,
           "authority": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "source": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+          "sourceOwner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "14121888642"
         }
       ],
@@ -929,6 +1029,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-172167",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "758WoySuAk4AQcF5mebNmjVFjV5PDEgx5ZjpLtWMALpT",
+            "owner": "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [],
       "signers": [
         "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP"
@@ -940,7 +1052,9 @@
           "innerIndex": 3,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "758WoySuAk4AQcF5mebNmjVFjV5PDEgx5ZjpLtWMALpT",
+          "destinationOwner": "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP",
           "amountRaw": "2756462935"
         },
         {
@@ -949,7 +1063,9 @@
           "innerIndex": 6,
           "authority": "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP",
           "source": "758WoySuAk4AQcF5mebNmjVFjV5PDEgx5ZjpLtWMALpT",
+          "sourceOwner": "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP",
           "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "2756462935"
         }
       ],
@@ -1019,6 +1135,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "0",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "14305293475839",
+        "postRaw": "14305293475839",
+        "accounts": [
+          {
+            "account": "8SRWHw9G1L3EfA5wEWbzjT6mJpeDi4tx428BjUVrgp3E",
+            "owner": "21nhrF18LVpGWLyoQYQgkqPn8kGqpbis4Pq4GutiSWi9",
+            "preRaw": "14305293475839",
+            "postRaw": "14305293475839"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -1052,7 +1180,9 @@
           "innerIndex": 11,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "8SRWHw9G1L3EfA5wEWbzjT6mJpeDi4tx428BjUVrgp3E",
+          "destinationOwner": "21nhrF18LVpGWLyoQYQgkqPn8kGqpbis4Pq4GutiSWi9",
           "amountRaw": "22032948812"
         },
         {
@@ -1061,7 +1191,9 @@
           "innerIndex": 20,
           "authority": "21nhrF18LVpGWLyoQYQgkqPn8kGqpbis4Pq4GutiSWi9",
           "source": "8SRWHw9G1L3EfA5wEWbzjT6mJpeDi4tx428BjUVrgp3E",
+          "sourceOwner": "21nhrF18LVpGWLyoQYQgkqPn8kGqpbis4Pq4GutiSWi9",
           "destination": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "destinationOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
           "amountRaw": "21929584361"
         },
         {
@@ -1070,7 +1202,9 @@
           "innerIndex": 21,
           "authority": "21nhrF18LVpGWLyoQYQgkqPn8kGqpbis4Pq4GutiSWi9",
           "source": "8SRWHw9G1L3EfA5wEWbzjT6mJpeDi4tx428BjUVrgp3E",
+          "sourceOwner": "21nhrF18LVpGWLyoQYQgkqPn8kGqpbis4Pq4GutiSWi9",
           "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
           "amountRaw": "103364451"
         },
         {
@@ -1203,6 +1337,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1552510",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+            "owner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -1244,7 +1390,9 @@
           "innerIndex": 12,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+          "destinationOwner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "amountRaw": "166420594351"
         },
         {
@@ -1253,7 +1401,9 @@
           "innerIndex": 21,
           "authority": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "source": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+          "sourceOwner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "amountRaw": "166379502846"
         },
         {
@@ -1262,7 +1412,9 @@
           "innerIndex": 22,
           "authority": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "source": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+          "sourceOwner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "destination": "AuuMap7zeVV2zFu6TyFWDe3mQGgHAGsF78zybka6ropT",
+          "destinationOwner": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
           "amountRaw": "41091505"
         }
       ],
@@ -1387,6 +1539,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "237892016",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "5q6ywC6xutpZMpAtsRDhsDziKzU1XrbXS2QHnWQKusv3",
+            "owner": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -1412,7 +1576,9 @@
           "innerIndex": 3,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "5q6ywC6xutpZMpAtsRDhsDziKzU1XrbXS2QHnWQKusv3",
+          "destinationOwner": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
           "amountRaw": "51906659124"
         },
         {
@@ -1421,7 +1587,9 @@
           "innerIndex": 4,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "DRjEmP459yx1CJnbHeHnhcTnPP5AfwD3n3D83CrvuG1c",
+          "destinationOwner": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
           "amountRaw": "251460103"
         },
         {
@@ -1430,7 +1598,9 @@
           "innerIndex": 10,
           "authority": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
           "source": "5q6ywC6xutpZMpAtsRDhsDziKzU1XrbXS2QHnWQKusv3",
+          "sourceOwner": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "51906659124"
         }
       ],
@@ -1543,6 +1713,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-7000",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+            "owner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -1563,7 +1745,9 @@
           "innerIndex": 2,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+          "destinationOwner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "amountRaw": "16159659711"
         },
         {
@@ -1572,7 +1756,9 @@
           "innerIndex": 9,
           "authority": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "source": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+          "sourceOwner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "16159659711"
         }
       ],
@@ -1645,6 +1831,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-20000",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "F5RgNSBb2TWo7YtkaNqPLcBDGLFpWECRnvr6VW1K7myV",
+            "owner": "F3mGKH8hLubDfDHbk3RmvKgcpFH4ujVqsGDddEixFU2f",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -1670,7 +1868,9 @@
           "innerIndex": 3,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "F5RgNSBb2TWo7YtkaNqPLcBDGLFpWECRnvr6VW1K7myV",
+          "destinationOwner": "F3mGKH8hLubDfDHbk3RmvKgcpFH4ujVqsGDddEixFU2f",
           "amountRaw": "36462857288"
         },
         {
@@ -1679,7 +1879,9 @@
           "innerIndex": 4,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "AuuMap7zeVV2zFu6TyFWDe3mQGgHAGsF78zybka6ropT",
+          "destinationOwner": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
           "amountRaw": "9231103"
         },
         {
@@ -1688,7 +1890,9 @@
           "innerIndex": 10,
           "authority": "F3mGKH8hLubDfDHbk3RmvKgcpFH4ujVqsGDddEixFU2f",
           "source": "F5RgNSBb2TWo7YtkaNqPLcBDGLFpWECRnvr6VW1K7myV",
+          "sourceOwner": "F3mGKH8hLubDfDHbk3RmvKgcpFH4ujVqsGDddEixFU2f",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "36462857288"
         }
       ],
@@ -1812,6 +2016,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "1609857142",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "12574644144",
+        "postRaw": "12574644144",
+        "accounts": [
+          {
+            "account": "B1n572A5eiPouZpQ8qjUkBhWFkZbfMdP2x7f6iD11B6J",
+            "owner": "HDit5ykDkngcy194QnCk2yaEKCvpDMVQ15pevzhQ68C6",
+            "preRaw": "12574644144",
+            "postRaw": "12574644144"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -1853,7 +2069,9 @@
           "innerIndex": 24,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "6VVFrnUUCLGK3VzVN1v9YfhRtWAfN2FjUSzUvReGvaQa",
+          "destinationOwner": "DHEqUsZ2epNiS9tdLx84CVF2Qf5U86s9M2xc7PFxuqjV",
           "amountRaw": "3577787001"
         },
         {
@@ -1862,7 +2080,9 @@
           "innerIndex": 25,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "B1n572A5eiPouZpQ8qjUkBhWFkZbfMdP2x7f6iD11B6J",
+          "destinationOwner": "HDit5ykDkngcy194QnCk2yaEKCvpDMVQ15pevzhQ68C6",
           "amountRaw": "350802015429"
         },
         {
@@ -1871,7 +2091,9 @@
           "innerIndex": 26,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "DRjEmP459yx1CJnbHeHnhcTnPP5AfwD3n3D83CrvuG1c",
+          "destinationOwner": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
           "amountRaw": "1699448825"
         },
         {
@@ -1880,7 +2102,9 @@
           "innerIndex": 27,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "HqJYpc9cgiUYrheW8sh2Pes8a9YtKHeqjZYYBhZqhpjq",
+          "destinationOwner": "DrcDxWxLi3i7Yd7cTyCyd44DE7pwS9BvFxSsPx1c7XTv",
           "amountRaw": "1699448826"
         },
         {
@@ -1889,7 +2113,9 @@
           "innerIndex": 33,
           "authority": "HDit5ykDkngcy194QnCk2yaEKCvpDMVQ15pevzhQ68C6",
           "source": "B1n572A5eiPouZpQ8qjUkBhWFkZbfMdP2x7f6iD11B6J",
+          "sourceOwner": "HDit5ykDkngcy194QnCk2yaEKCvpDMVQ15pevzhQ68C6",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "350802015429"
         }
       ],
@@ -2014,6 +2240,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-878542",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "BcFYSyPGW7tdNquvcqbU9vpn335zrTtGXszesybz7dJr",
+            "owner": "ANTHq3ePnxNMLVibWCAtt6X6ZjhNZQm6nctkqgk37DGB",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -2042,7 +2280,9 @@
           "innerIndex": 2,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "BcFYSyPGW7tdNquvcqbU9vpn335zrTtGXszesybz7dJr",
+          "destinationOwner": "ANTHq3ePnxNMLVibWCAtt6X6ZjhNZQm6nctkqgk37DGB",
           "amountRaw": "9888006051"
         },
         {
@@ -2051,7 +2291,9 @@
           "innerIndex": 9,
           "authority": "ANTHq3ePnxNMLVibWCAtt6X6ZjhNZQm6nctkqgk37DGB",
           "source": "BcFYSyPGW7tdNquvcqbU9vpn335zrTtGXszesybz7dJr",
+          "sourceOwner": "ANTHq3ePnxNMLVibWCAtt6X6ZjhNZQm6nctkqgk37DGB",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "9888006051"
         }
       ],
@@ -2152,6 +2394,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-775608",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+            "owner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -2180,7 +2434,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "destinationOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "amountRaw": "1116397"
         },
         {
@@ -2189,7 +2445,9 @@
           "innerIndex": 3,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "destinationOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "amountRaw": "2646737657"
         },
         {
@@ -2198,7 +2456,9 @@
           "innerIndex": 7,
           "authority": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "source": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "sourceOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "2647854054"
         }
       ],
@@ -2306,6 +2566,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-131443",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+            "owner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
@@ -2334,7 +2606,9 @@
           "innerIndex": 3,
           "authority": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
           "source": "7ePCBMy4rWPUDhscAZnnmomvcpUNfRdvsjee5G71JAf",
+          "sourceOwner": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
           "destination": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "destinationOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "amountRaw": "20399158425"
         },
         {
@@ -2343,7 +2617,9 @@
           "innerIndex": 6,
           "authority": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "source": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "sourceOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "destination": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "20399158425"
         }
       ],
@@ -2410,6 +2686,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-379970",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+            "owner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -2430,7 +2718,9 @@
           "innerIndex": 2,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "destinationOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "amountRaw": "6521170335"
         },
         {
@@ -2439,7 +2729,9 @@
           "innerIndex": 9,
           "authority": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "source": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "sourceOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "6521170335"
         }
       ],
@@ -2514,6 +2806,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-101108",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+            "owner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -2542,7 +2846,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+          "destinationOwner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "amountRaw": "4947259920"
         },
         {
@@ -2551,7 +2857,9 @@
           "innerIndex": 6,
           "authority": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "source": "FDp9aH1WbHwZ9rJeSbrCoBPNxiRNqSni3eCNptwX2m2T",
+          "sourceOwner": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "4947259920"
         }
       ],
@@ -2623,6 +2931,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-12001",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "ErjEyiPkeJwNbt2UK1NWUnKu4xL65cporyo8bb3U5tF2",
+            "owner": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -2643,7 +2963,9 @@
           "innerIndex": 4,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "ErjEyiPkeJwNbt2UK1NWUnKu4xL65cporyo8bb3U5tF2",
+          "destinationOwner": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
           "amountRaw": "55412320"
         },
         {
@@ -2652,7 +2974,9 @@
           "innerIndex": 8,
           "authority": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
           "source": "ErjEyiPkeJwNbt2UK1NWUnKu4xL65cporyo8bb3U5tF2",
+          "sourceOwner": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
           "destination": "GvX5CTRSanv1UanegU9BVDp1ez3TJjsWAkhtHdcf17GA",
+          "destinationOwner": "7EHKrjV9nbGPbez1KXqCnbwDJjBh458hDQhYNmNYepYz",
           "amountRaw": "55412320"
         }
       ],
@@ -2726,6 +3050,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1050005000",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "1",
+        "postRaw": "1",
+        "accounts": [
+          {
+            "account": "8nrksxxB5dMtMjiZ8vDiovu93aDP36XXx4B97QTgphe2",
+            "owner": "Hi3MYNBCronuiLMXNmF8ZxEiT95hrYdJaptsVS2FzWPR",
+            "preRaw": "1",
+            "postRaw": "1"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -2758,7 +3094,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "8nrksxxB5dMtMjiZ8vDiovu93aDP36XXx4B97QTgphe2",
+          "destinationOwner": "Hi3MYNBCronuiLMXNmF8ZxEiT95hrYdJaptsVS2FzWPR",
           "amountRaw": "60385569088"
         },
         {
@@ -2767,7 +3105,9 @@
           "innerIndex": 9,
           "authority": "Hi3MYNBCronuiLMXNmF8ZxEiT95hrYdJaptsVS2FzWPR",
           "source": "8nrksxxB5dMtMjiZ8vDiovu93aDP36XXx4B97QTgphe2",
+          "sourceOwner": "Hi3MYNBCronuiLMXNmF8ZxEiT95hrYdJaptsVS2FzWPR",
           "destination": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "destinationOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
           "amountRaw": "60102278764"
         },
         {
@@ -2776,7 +3116,9 @@
           "innerIndex": 10,
           "authority": "Hi3MYNBCronuiLMXNmF8ZxEiT95hrYdJaptsVS2FzWPR",
           "source": "8nrksxxB5dMtMjiZ8vDiovu93aDP36XXx4B97QTgphe2",
+          "sourceOwner": "Hi3MYNBCronuiLMXNmF8ZxEiT95hrYdJaptsVS2FzWPR",
           "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
           "amountRaw": "283290324"
         },
         {
@@ -2902,6 +3244,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "167728253",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "4LBEkefL3XEZCc6ef8GNYcVN8WZZQkuj29KMte2S9fbY",
+            "owner": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -2927,7 +3281,9 @@
           "innerIndex": 3,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "4LBEkefL3XEZCc6ef8GNYcVN8WZZQkuj29KMte2S9fbY",
+          "destinationOwner": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
           "amountRaw": "34598352519"
         },
         {
@@ -2936,7 +3292,9 @@
           "innerIndex": 4,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "DRjEmP459yx1CJnbHeHnhcTnPP5AfwD3n3D83CrvuG1c",
+          "destinationOwner": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
           "amountRaw": "167610581"
         },
         {
@@ -2945,7 +3303,9 @@
           "innerIndex": 10,
           "authority": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
           "source": "4LBEkefL3XEZCc6ef8GNYcVN8WZZQkuj29KMte2S9fbY",
+          "sourceOwner": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "34598352519"
         }
       ],
@@ -3058,6 +3418,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-773727",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "9rFFkik8bQ9ruWqr5HMfRwf23RS5keyviyT5ypu26gFz",
+            "owner": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -3086,7 +3458,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "9rFFkik8bQ9ruWqr5HMfRwf23RS5keyviyT5ypu26gFz",
+          "destinationOwner": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
           "amountRaw": "1556533623"
         },
         {
@@ -3095,7 +3469,9 @@
           "innerIndex": 6,
           "authority": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
           "source": "9rFFkik8bQ9ruWqr5HMfRwf23RS5keyviyT5ypu26gFz",
+          "sourceOwner": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "1556533623"
         }
       ],
@@ -3177,6 +3553,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-14327",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+            "owner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -3202,7 +3590,9 @@
           "innerIndex": 3,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+          "destinationOwner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "amountRaw": "173060696729"
         },
         {
@@ -3211,7 +3601,9 @@
           "innerIndex": 4,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "AuuMap7zeVV2zFu6TyFWDe3mQGgHAGsF78zybka6ropT",
+          "destinationOwner": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
           "amountRaw": "43812835"
         },
         {
@@ -3220,7 +3612,9 @@
           "innerIndex": 10,
           "authority": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "source": "J6Ewn7n2UnWaFQGWTWEkmcYRuWuZ41DG7AJuus2HXYgR",
+          "sourceOwner": "Bw5GEy15DoVRemKNerAC6YuM12WGsXhAbewstGKA2z34",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "173060696729"
         }
       ],
@@ -3344,6 +3738,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-776846",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "7jLTYZYoRooqTZzNtxf4qtgscgUnTYz9so2cTwVDDP4t",
+            "owner": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -3372,7 +3778,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "7jLTYZYoRooqTZzNtxf4qtgscgUnTYz9so2cTwVDDP4t",
+          "destinationOwner": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
           "amountRaw": "116471921"
         },
         {
@@ -3381,7 +3789,9 @@
           "innerIndex": 5,
           "authority": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
           "source": "7jLTYZYoRooqTZzNtxf4qtgscgUnTYz9so2cTwVDDP4t",
+          "sourceOwner": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "116471921"
         }
       ],
@@ -3464,6 +3874,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-976977",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+            "owner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -3492,7 +3914,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "destinationOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "amountRaw": "89356896933"
         },
         {
@@ -3501,7 +3925,9 @@
           "innerIndex": 6,
           "authority": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "source": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "sourceOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "89356896933"
         }
       ],
@@ -3574,6 +4000,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-7773",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+            "owner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -3602,7 +4040,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "destinationOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "amountRaw": "1032532"
         },
         {
@@ -3611,7 +4051,9 @@
           "innerIndex": 3,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "destinationOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "amountRaw": "2506944794"
         },
         {
@@ -3620,7 +4062,9 @@
           "innerIndex": 7,
           "authority": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "source": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "sourceOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "2507977326"
         }
       ],
@@ -3712,6 +4156,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-22409",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+            "owner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "CNF9dL6oNaGA5oKxaJWHKQZReoF2p5XvJBsiXNdttQkt",
@@ -3740,7 +4196,9 @@
           "innerIndex": 2,
           "authority": "CNF9dL6oNaGA5oKxaJWHKQZReoF2p5XvJBsiXNdttQkt",
           "source": "D5mWqgkNCRuU1ro1Sf3H9ajcsvbYLqvMQxLsbcXvJ5YA",
+          "sourceOwner": "CNF9dL6oNaGA5oKxaJWHKQZReoF2p5XvJBsiXNdttQkt",
           "destination": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "destinationOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "amountRaw": "6555220840"
         },
         {
@@ -3749,7 +4207,9 @@
           "innerIndex": 4,
           "authority": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "source": "66YwRwDWk573ByPMw6h5Dwe3tcBvs9G5C4NuKCBgteUZ",
+          "sourceOwner": "GoGoGo6N99mpyB7rfzhw2R4fXmaFctURXHaHMoGCyoLD",
           "destination": "BcddP7HCRFVVLHL5JyGwxgCCqSFX49r9RjXFC98WCGwA",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "6555220840"
         }
       ],
@@ -3830,6 +4290,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-5002",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+            "owner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -3858,7 +4330,9 @@
           "innerIndex": 2,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "destinationOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "amountRaw": "8143058272"
         },
         {
@@ -3867,7 +4341,9 @@
           "innerIndex": 9,
           "authority": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "source": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "sourceOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "8143058272"
         }
       ],
@@ -3944,6 +4420,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1217510",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+            "owner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -3964,7 +4452,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "destinationOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "amountRaw": "17827698991"
         },
         {
@@ -3973,7 +4463,9 @@
           "innerIndex": 6,
           "authority": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "source": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "sourceOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "17827698991"
         }
       ],
@@ -4047,6 +4539,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-269155",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "9YhnroLek4ZkXkMG8hMDAvsv65M34tXTBVdEWJPxDvnQ",
+            "owner": "5a4Vc7EyPQkXnrisAZm3eRarhZk9cih4Wj8gAJFz23Kt",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [],
       "signers": [
         "5a4Vc7EyPQkXnrisAZm3eRarhZk9cih4Wj8gAJFz23Kt"
@@ -4066,7 +4570,9 @@
           "innerIndex": 4,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "9YhnroLek4ZkXkMG8hMDAvsv65M34tXTBVdEWJPxDvnQ",
+          "destinationOwner": "5a4Vc7EyPQkXnrisAZm3eRarhZk9cih4Wj8gAJFz23Kt",
           "amountRaw": "126332907171"
         },
         {
@@ -4075,7 +4581,9 @@
           "innerIndex": 7,
           "authority": "5a4Vc7EyPQkXnrisAZm3eRarhZk9cih4Wj8gAJFz23Kt",
           "source": "9YhnroLek4ZkXkMG8hMDAvsv65M34tXTBVdEWJPxDvnQ",
+          "sourceOwner": "5a4Vc7EyPQkXnrisAZm3eRarhZk9cih4Wj8gAJFz23Kt",
           "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "126332907171"
         }
       ],
@@ -4146,6 +4654,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-4496817350",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "1686426044139",
+        "postRaw": "1686426044139",
+        "accounts": [
+          {
+            "account": "G2cESDrhU6jRbJdZjYx3fbFwMm9GGXqnKSfhuttEFVVM",
+            "owner": "41ufdtS8dXEoXdDuurpK3wKgfNrF5TCGUDSKynEtE3EZ",
+            "preRaw": "1686426044139",
+            "postRaw": "1686426044139"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -4178,7 +4698,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "G2cESDrhU6jRbJdZjYx3fbFwMm9GGXqnKSfhuttEFVVM",
+          "destinationOwner": "41ufdtS8dXEoXdDuurpK3wKgfNrF5TCGUDSKynEtE3EZ",
           "amountRaw": "698173868835"
         },
         {
@@ -4187,7 +4709,9 @@
           "innerIndex": 17,
           "authority": "41ufdtS8dXEoXdDuurpK3wKgfNrF5TCGUDSKynEtE3EZ",
           "source": "G2cESDrhU6jRbJdZjYx3fbFwMm9GGXqnKSfhuttEFVVM",
+          "sourceOwner": "41ufdtS8dXEoXdDuurpK3wKgfNrF5TCGUDSKynEtE3EZ",
           "destination": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "destinationOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
           "amountRaw": "694898485253"
         },
         {
@@ -4196,7 +4720,9 @@
           "innerIndex": 18,
           "authority": "41ufdtS8dXEoXdDuurpK3wKgfNrF5TCGUDSKynEtE3EZ",
           "source": "G2cESDrhU6jRbJdZjYx3fbFwMm9GGXqnKSfhuttEFVVM",
+          "sourceOwner": "41ufdtS8dXEoXdDuurpK3wKgfNrF5TCGUDSKynEtE3EZ",
           "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
           "amountRaw": "3275383582"
         },
         {
@@ -4337,6 +4863,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "16590112",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "5q6ywC6xutpZMpAtsRDhsDziKzU1XrbXS2QHnWQKusv3",
+            "owner": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -4362,7 +4900,9 @@
           "innerIndex": 3,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "5q6ywC6xutpZMpAtsRDhsDziKzU1XrbXS2QHnWQKusv3",
+          "destinationOwner": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
           "amountRaw": "2823641051"
         },
         {
@@ -4371,7 +4911,9 @@
           "innerIndex": 4,
           "authority": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "source": "E37iFKKfS998obGjLhC4m2K1MrhGu85We55k9QhVLLtp",
+          "sourceOwner": "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
           "destination": "DRjEmP459yx1CJnbHeHnhcTnPP5AfwD3n3D83CrvuG1c",
+          "destinationOwner": "A7hAgCzFw14fejgCp387JUJRMNyz4j89JKnhtKU8piqW",
           "amountRaw": "13679036"
         },
         {
@@ -4380,7 +4922,9 @@
           "innerIndex": 10,
           "authority": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
           "source": "5q6ywC6xutpZMpAtsRDhsDziKzU1XrbXS2QHnWQKusv3",
+          "sourceOwner": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "2823641051"
         }
       ],
@@ -4493,6 +5037,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-1091937",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "Gd9b2Gv32vpTYGA3bcGfjQPDXjexjykY81mX3bFfHqkG",
+            "owner": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -4521,7 +5077,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "Gd9b2Gv32vpTYGA3bcGfjQPDXjexjykY81mX3bFfHqkG",
+          "destinationOwner": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
           "amountRaw": "19232305132"
         },
         {
@@ -4530,7 +5088,9 @@
           "innerIndex": 6,
           "authority": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
           "source": "Gd9b2Gv32vpTYGA3bcGfjQPDXjexjykY81mX3bFfHqkG",
+          "sourceOwner": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "19232305132"
         }
       ],
@@ -4613,6 +5173,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-10356",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "5tdrMNd6oxuAfdGtUWCsCz9yJnM7EAJLixMQg8uvYHDA",
+            "owner": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
@@ -4641,7 +5213,9 @@
           "innerIndex": 11,
           "authority": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
           "source": "BXkeCSLQ8H8TkiHQ2d1upss3aG5p8Ky6x9uxYjnQmTsc",
+          "sourceOwner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
           "destination": "5tdrMNd6oxuAfdGtUWCsCz9yJnM7EAJLixMQg8uvYHDA",
+          "destinationOwner": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
           "amountRaw": "89532231"
         },
         {
@@ -4650,7 +5224,9 @@
           "innerIndex": 14,
           "authority": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
           "source": "5tdrMNd6oxuAfdGtUWCsCz9yJnM7EAJLixMQg8uvYHDA",
+          "sourceOwner": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "89532231"
         }
       ],
@@ -4745,6 +5321,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-773396",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "5tdrMNd6oxuAfdGtUWCsCz9yJnM7EAJLixMQg8uvYHDA",
+            "owner": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -4773,7 +5361,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "5tdrMNd6oxuAfdGtUWCsCz9yJnM7EAJLixMQg8uvYHDA",
+          "destinationOwner": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
           "amountRaw": "78244640"
         },
         {
@@ -4782,7 +5372,9 @@
           "innerIndex": 5,
           "authority": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
           "source": "5tdrMNd6oxuAfdGtUWCsCz9yJnM7EAJLixMQg8uvYHDA",
+          "sourceOwner": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "78244640"
         }
       ],
@@ -4864,6 +5456,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-205313",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+            "owner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -4892,7 +5496,9 @@
           "innerIndex": 1,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "destinationOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "amountRaw": "18307830208"
         },
         {
@@ -4901,7 +5507,9 @@
           "innerIndex": 6,
           "authority": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "source": "3LrsCkzhFs83daiVbosxWUZ41Yu6awuADPMHTrMJ7vBY",
+          "sourceOwner": "FpEj6zGEnWdZED83ifuFzmu8rWmz4xwVTvLXVxRYfuT9",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "18307830208"
         }
       ],
@@ -4973,6 +5581,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "95416431",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "2QAEkQffX1QuBqqoCjhkrjE2hdQmbYeF2HXzzwWymuNN",
+            "owner": "9mqsQGo5qDZdynTYzm181gZXBKuWLWEjcG6Eeevb5kiG",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
@@ -5021,7 +5641,9 @@
           "innerIndex": 2,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "2QAEkQffX1QuBqqoCjhkrjE2hdQmbYeF2HXzzwWymuNN",
+          "destinationOwner": "9mqsQGo5qDZdynTYzm181gZXBKuWLWEjcG6Eeevb5kiG",
           "amountRaw": "68657461613"
         },
         {
@@ -5030,7 +5652,9 @@
           "innerIndex": 3,
           "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
           "destination": "AuuMap7zeVV2zFu6TyFWDe3mQGgHAGsF78zybka6ropT",
+          "destinationOwner": "3BpXnfJaUTiwXnJNe7Ej1rcbzqTTQUvLShZaWazebsVR",
           "amountRaw": "17381636"
         },
         {
@@ -5039,7 +5663,9 @@
           "innerIndex": 6,
           "authority": "9mqsQGo5qDZdynTYzm181gZXBKuWLWEjcG6Eeevb5kiG",
           "source": "2QAEkQffX1QuBqqoCjhkrjE2hdQmbYeF2HXzzwWymuNN",
+          "sourceOwner": "9mqsQGo5qDZdynTYzm181gZXBKuWLWEjcG6Eeevb5kiG",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "68657461613"
         }
       ],
@@ -5140,6 +5766,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "360977364",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "HVGB5dr5GCimfiAtufPGEYRLGhqGeKnBrkMY9cRhV5UN",
+            "owner": "H8rGnYyX5cNZTpX2hvnnuPArmjryc1TxmWD27zvxfQAW",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
@@ -5176,7 +5814,9 @@
           "innerIndex": 0,
           "authority": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
           "source": "7ePCBMy4rWPUDhscAZnnmomvcpUNfRdvsjee5G71JAf",
+          "sourceOwner": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
           "destination": "HVGB5dr5GCimfiAtufPGEYRLGhqGeKnBrkMY9cRhV5UN",
+          "destinationOwner": "H8rGnYyX5cNZTpX2hvnnuPArmjryc1TxmWD27zvxfQAW",
           "amountRaw": "70023162453"
         },
         {
@@ -5185,7 +5825,9 @@
           "innerIndex": 3,
           "authority": "H8rGnYyX5cNZTpX2hvnnuPArmjryc1TxmWD27zvxfQAW",
           "source": "HVGB5dr5GCimfiAtufPGEYRLGhqGeKnBrkMY9cRhV5UN",
+          "sourceOwner": "H8rGnYyX5cNZTpX2hvnnuPArmjryc1TxmWD27zvxfQAW",
           "destination": "7ePCBMy4rWPUDhscAZnnmomvcpUNfRdvsjee5G71JAf",
+          "destinationOwner": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
           "amountRaw": "66795094663"
         },
         {
@@ -5194,7 +5836,9 @@
           "innerIndex": 7,
           "authority": "H8rGnYyX5cNZTpX2hvnnuPArmjryc1TxmWD27zvxfQAW",
           "source": "HVGB5dr5GCimfiAtufPGEYRLGhqGeKnBrkMY9cRhV5UN",
+          "sourceOwner": "H8rGnYyX5cNZTpX2hvnnuPArmjryc1TxmWD27zvxfQAW",
           "destination": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "3228067790"
         }
       ],
@@ -5318,6 +5962,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-5002",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+            "owner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -5346,7 +6002,9 @@
           "innerIndex": 2,
           "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "destination": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "destinationOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "amountRaw": "3232208547"
         },
         {
@@ -5355,7 +6013,9 @@
           "innerIndex": 9,
           "authority": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "source": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "sourceOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "amountRaw": "3232208547"
         }
       ],
@@ -5432,6 +6092,18 @@
       "selectedOwnerInAccountKeys": true,
       "selectedOwnerLamportDelta": "-6611",
       "selectedOwnerTokenDeltaFromFreshRpc": "0",
+      "selectedOwnerTokenBalance": {
+        "preRaw": "0",
+        "postRaw": "0",
+        "accounts": [
+          {
+            "account": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+            "owner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+            "preRaw": "0",
+            "postRaw": "0"
+          }
+        ]
+      },
       "freshNonzeroPunchOwnerDeltas": [
         {
           "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
@@ -5460,7 +6132,9 @@
           "innerIndex": 2,
           "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
           "destination": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "destinationOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "amountRaw": "2801375532"
         },
         {
@@ -5469,7 +6143,9 @@
           "innerIndex": 6,
           "authority": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "source": "C7iZAbCjZ3iVqxmQHcvJ5Bawdh44gZet7Er9ocYEmNvA",
+          "sourceOwner": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
           "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
           "amountRaw": "2801375532"
         }
       ],
