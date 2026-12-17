@@ -10,6 +10,23 @@ const STAGE71 = "trade-attribution-stage71-main-wallet-recipient-reclassificatio
 const STAGE72 = "trade-attribution-stage72-residual-sell-contradictions.json";
 const STAGE73 = "trade-attribution-stage73-candidate-reconciliation.json";
 const OUTPUT = "trade-attribution-row-level-dataset.json";
+const AUTHORITY_INFO = "trade-attribution-authority-account-info.json";
+const HAWKFI_PROGRAM_ID = "FqGg2Y1FNxMiGd51Q6UETixWQkF5fB92MysbYogRJb3P";
+const MAIN_WALLET = "4K3a2ucXiGvuMJMPNneRDyzmNp6i4RdzXJmBdWwGwPEh";
+const HAWKFI_PROGRAM_PDA_AUTHORITIES = new Set([
+  "BsanKBEJAEiKt2pUjAK3HT53ZATz87VgWRAhBp9c6VXy",
+  "EQdeyzLQWdLzW4jBKTxboMWBJXhxZfKXuM357ceJEvMJ",
+  "BhoLgbxwU2aNfnGWqHanh16tGQ4RV57FFvQ1oV3BU6to",
+  "BK1ZrfXNi1hmwhE6WZB3QLA247gomR2VDvooXgnRQz2s",
+  "C7RBpvd7JYJajzy6tADthe6fBLDGNz5rrm6r7UcvKyR2",
+  "6ETbn64LArFNN4GdVoqDDvCaFSByAGs3wSWCdksARBbB",
+  "9sGXsVYtkUnXoUu98dGoLfcJXGN1rWS8xcQeKCo8jLvk",
+  "3Xpcufnuj2SYAUS7HfAXoi2tZCpHX1SU1uMDCCkXSCMt"
+]);
+const EXPECTED_HAWKFI_AUTOMATION_SIGNERS = new Set([
+  "HAWK3BVnwptKRFYfVoVGhBc2TYxpyG9jmAbkHeW9tyKE",
+  "dche7M2764e8AxNihBdn7uffVzZvTBNeL8x4LZg5E2c"
+]);
 
 function readJson(path) {
   return JSON.parse(fs.readFileSync(path, "utf8"));
@@ -36,6 +53,7 @@ const stage67 = readJson(STAGE67);
 const stage71 = readJson(STAGE71);
 const stage72 = readJson(STAGE72);
 const stage73 = readJson(STAGE73);
+const authorityInfo = readJson(AUTHORITY_INFO);
 
 assert(candidates.version === 2 && candidates.mint === MINT, "Candidate report version/mint mismatch");
 assert(manifest.version === 1 && manifest.mint === MINT, "Unresolved manifest version/mint mismatch");
@@ -64,6 +82,49 @@ for (const file of batchFiles) {
     }
   }
 }
+
+const authorityRecords = new Map((authorityInfo.authorities || []).map(x => [x.authority, x]));
+for (const address of HAWKFI_PROGRAM_PDA_AUTHORITIES) {
+  const metadata = authorityRecords.get(address)?.accountInfo;
+  assert(metadata?.ownerProgram === HAWKFI_PROGRAM_ID && metadata?.isOnCurve === false,
+    "HawkFi source authority is not a verified off-curve PDA: " + address);
+}
+
+const hawkFiProgramPdaRecipientSignatures = new Set();
+const hawkFiProgramPdaRecipientAuthorities = new Set();
+for (const source of candidates.transactions) {
+  const mainWalletPositiveDelta = (source.participantEvidence || []).some(p =>
+    p.wallet === MAIN_WALLET && BigInt(p.deltaRaw || "0") > 0n
+  );
+  if (!mainWalletPositiveDelta) continue;
+  const familyInbound = (source.punchTransfers || []).filter(t =>
+    HAWKFI_PROGRAM_PDA_AUTHORITIES.has(t.sourceOwner) &&
+    t.destinationOwner === MAIN_WALLET &&
+    BigInt(t.amountRaw || "0") > 0n
+  );
+  if (!familyInbound.length) continue;
+
+  const parsedEntry = parsed.get(source.signature);
+  assert(parsedEntry, "Missing parsed transaction for HawkFi PDA recipient: " + source.signature);
+  const parsedInbound = (parsedEntry.tx.punchTransfers || []).filter(t =>
+    HAWKFI_PROGRAM_PDA_AUTHORITIES.has(t.sourceOwner) &&
+    t.destinationOwner === MAIN_WALLET &&
+    BigInt(t.amountRaw || "0") > 0n
+  );
+  assert(parsedInbound.length > 0, "Parsed transaction does not independently confirm HawkFi PDA transfer: " + source.signature);
+  const signers = new Set(parsedEntry.tx.signers || []);
+  assert(!signers.has(MAIN_WALLET), "Main wallet unexpectedly signs HawkFi PDA recipient transaction: " + source.signature);
+  assert(signers.size === EXPECTED_HAWKFI_AUTOMATION_SIGNERS.size &&
+    [...EXPECTED_HAWKFI_AUTOMATION_SIGNERS].every(x => signers.has(x)),
+    "Unexpected signer set in HawkFi PDA recipient transaction: " + source.signature);
+
+  hawkFiProgramPdaRecipientSignatures.add(source.signature);
+  for (const transfer of parsedInbound) hawkFiProgramPdaRecipientAuthorities.add(transfer.sourceOwner);
+}
+assert(hawkFiProgramPdaRecipientSignatures.size === 78,
+  "Expected exactly 78 independently verified HawkFi program-PDA recipient rows; found " + hawkFiProgramPdaRecipientSignatures.size);
+assert(hawkFiProgramPdaRecipientAuthorities.size === 8,
+  "Expected all eight HawkFi program-PDA recipient authorities; found " + hawkFiProgramPdaRecipientAuthorities.size);
 
 const manifestSet = new Set(manifest.unresolved.map(x => x.signature));
 assert(manifestSet.size === 12832, "Unresolved manifest has duplicate or missing signatures");
@@ -121,6 +182,11 @@ for (const source of candidates.transactions) {
     status = "reclassified-intermediary-recipient";
     confidence = "reclassified-not-economic-trader";
     reason = "Stage 71 verified this transaction as a direct HawkFi intermediary-to-main-wallet PUNCH recipient row. The receiving wallet is not a transaction signer; retain the PUNCH movement as recipient evidence, not as a buyer attribution.";
+  }
+  if (hawkFiProgramPdaRecipientSignatures.has(source.signature)) {
+    status = "reclassified-hawkfi-program-pda-recipient";
+    confidence = "reclassified-not-economic-trader";
+    reason = "Independent parsed-batch review confirms a direct PUNCH transfer from one of eight off-curve PDAs owned by the HawkFi program to the main wallet. The recipient is not a signer; all 78 reviewed rows use the same two automation signers and show Meteora liquidity automation with a Jupiter swap. Treat the incoming PUNCH as program-mediated recipient/intermediary evidence, not as proof that the recipient bought PUNCH; the exact fee economics remain unproven.";
   }
   if (source.signature === feeClaimSignature) {
     status = "non-trade-liquidity-fee-claim";
@@ -180,7 +246,7 @@ for (const source of candidates.transactions) {
     attributionStatus: status,
     confidence: status === "high-confidence-buyer-or-seller-candidate" ? "high-candidate-not-final" :
       status === "multiple-owner-candidates-not-collapsed" ? "ambiguous" :
-      status === "reclassified-intermediary-recipient" ? "reclassified-not-economic-trader" :
+      status === "reclassified-intermediary-recipient" || status === "reclassified-hawkfi-program-pda-recipient" ? "reclassified-not-economic-trader" :
       status === "non-trade-liquidity-fee-claim" ? "non-trade-receipt" : "unresolved",
     directionCandidate: direction,
     buyerWallet: buyerParticipants.length === 1 && sellers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? buyerParticipants[0].wallet : null,
@@ -220,7 +286,16 @@ for (const source of candidates.transactions) {
       ownerCandidates: source.ownerCandidates || [],
       parsedEvidenceFile: parsedEntry?.file || null,
       parsedEvidenceAvailable: !!tx,
-      unresolvedReason: reason
+      unresolvedReason: reason,
+      hawkFiProgramPdaRecipient: hawkFiProgramPdaRecipientSignatures.has(source.signature) ? {
+        programId: HAWKFI_PROGRAM_ID,
+        sourceAuthorities: [...new Set((tx?.punchTransfers || [])
+          .filter(t => HAWKFI_PROGRAM_PDA_AUTHORITIES.has(t.sourceOwner) && t.destinationOwner === MAIN_WALLET)
+          .map(t => t.sourceOwner))],
+        mainWalletIsSigner: false,
+        parsedSigners: tx?.signers || [],
+        exactFeeEconomicsEstablished: false
+      } : null
     }
   };
 
@@ -234,8 +309,9 @@ assert(rows.length === 12832, "Output row count mismatch");
 assert(new Set(rows.map(x => x.signature)).size === 12832, "Output signatures are not unique");
 assert(rows.every(x => manifestSet.has(x.signature)), "Output contains signature outside unresolved manifest");
 assert(missingParsed === 0, "Parsed evidence missing for " + missingParsed + " transactions");
-assert(statusCounts["high-confidence-buyer-or-seller-candidate"] === 909, "Expected 909 provisional candidates after Stage 71 and Stage 72");
-assert(statusCounts["reclassified-intermediary-recipient"] === 212, "Expected 212 HawkFi intermediary recipient rows");
+assert(statusCounts["high-confidence-buyer-or-seller-candidate"] === 831, "Expected 831 provisional candidates after the HawkFi PDA recipient review");
+assert(statusCounts["reclassified-intermediary-recipient"] === 212, "Expected 212 direct HawkFi intermediary recipient rows");
+assert(statusCounts["reclassified-hawkfi-program-pda-recipient"] === 78, "Expected 78 additional HawkFi program-PDA recipient rows");
 assert(statusCounts["non-trade-liquidity-fee-claim"] === 1, "Expected one non-trade liquidity fee claim");
 assert(statusCounts["multiple-owner-candidates-not-collapsed"] === 36, "Expected 36 multiple-owner rows");
 assert(statusCounts["unresolved-routed-through-no-net-delta"] === 6350, "Expected 6,350 routed-through unresolved rows");
@@ -248,8 +324,8 @@ const output = {
   version: 2,
   mint: MINT,
   createdAt: new Date().toISOString(),
-  scope: "Reconciled row-level dataset for all 12,832 unresolved PUNCH transactions. Incorporates Stage 71 HawkFi recipient exclusions and Stage 72/73 review of the two residual buy/sell contradictions. The 909 remaining high-confidence rows are provisional candidates only; no transaction is confirmed and production is untouched.",
-  method: "Join Stage 54 corrected owner-candidate evidence to the unresolved manifest and all parsed batches. Preserve every nonzero on-curve owner delta, separate network fees, and apply only transaction-specific exclusions supported by Stage 71/72/73 evidence. Never infer a trader from signer, ATA, transfer authority, pool/PDA, or zero-net intermediary evidence alone.",
+  scope: "Reconciled row-level dataset for all 12,832 unresolved PUNCH transactions. Incorporates Stage 71 HawkFi recipient exclusions, an independently parsed review of 78 additional HawkFi-program-PDA recipient rows, and Stage 72/73 review of the two residual buy/sell contradictions. The 831 remaining high-confidence rows are provisional candidates only; no transaction is confirmed and production is untouched.",
+  method: "Join Stage 54 corrected owner-candidate evidence to the unresolved manifest and all parsed batches. Preserve every nonzero on-curve owner delta, separate network fees, and apply transaction-specific exclusions supported by Stage 71/72/73 plus independent parsed-batch verification of eight HawkFi-program-owned PDA authorities. Never infer a trader from signer, ATA, transfer authority, pool/PDA, or zero-net intermediary evidence alone.",
   sources: {
     unresolvedManifest: UNRESOLVED,
     candidateEvidence: CANDIDATES,
@@ -259,6 +335,8 @@ const output = {
     hawkFiRecipientReview: STAGE71,
     residualContradictionReview: STAGE72,
     candidateReconciliation: STAGE73,
+    hawkFiAuthorityAccountInfo: AUTHORITY_INFO,
+    hawkFiProgramPdaAuthorities: [...HAWKFI_PROGRAM_PDA_AUTHORITIES],
     parsedBatchFiles: batchFiles
   },
   summary: {
@@ -273,6 +351,8 @@ const output = {
     highConfidenceBuyCandidates: rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate" && x.directionCandidate === "buy").length,
     highConfidenceSellCandidates: rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate" && x.directionCandidate === "sell").length,
     reclassifiedIntermediaryRecipientTransactions: statusCounts["reclassified-intermediary-recipient"],
+    reclassifiedHawkFiProgramPdaRecipientTransactions: statusCounts["reclassified-hawkfi-program-pda-recipient"],
+    totalReclassifiedIntermediaryAndProgramPdaRecipients: (statusCounts["reclassified-intermediary-recipient"] || 0) + (statusCounts["reclassified-hawkfi-program-pda-recipient"] || 0),
     nonTradeLiquidityFeeClaimTransactions: statusCounts["non-trade-liquidity-fee-claim"],
     routedPunchOutputRecipientBuyCandidates: rows.filter(x => x.signature === routedOutputSignature && x.attributionStatus === "high-confidence-buyer-or-seller-candidate").length,
     multipleOwnerTransactionsKeptSeparate: statusCounts["multiple-owner-candidates-not-collapsed"],
