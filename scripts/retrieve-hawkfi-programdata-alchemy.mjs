@@ -88,3 +88,5 @@ console.log(JSON.stringify({
   executableSha256: result.executableSha256,
   elfMagicValid: elfValid
 }, null, 2));
+
+// Trigger the isolated Alchemy historical ProgramData probe.
