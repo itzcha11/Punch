@@ -1,0 +1,44 @@
+name: Helius attribution cross-check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - ".github/workflows/helius-attribution-crosscheck.yml"
+      - "scripts/crosscheck-helius-stage54.mjs"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: helius-parsed-events-full
+          path: .
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 50141441781
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Compare Helius actors against existing wallet evidence
+        run: node scripts/crosscheck-helius-stage54.mjs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helius-stage54-crosscheck
+          path: trade-attribution-helius-stage54-crosscheck.json
+          if-no-files-found: error
+          retention-days: 14
