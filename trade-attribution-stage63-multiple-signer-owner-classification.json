@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+  "createdAt": "2026-12-17T14:46:02.273Z",
+  "scope": "Full-cohort structural classification of all 2,250 ambiguous multiple-signer/no-owner transactions. Distinguishes protocol-owned token owners and off-curve PDAs from human wallet owners. No production writes and no automatic attribution.",
+  "source": {
+    "candidateReport": "trade-attribution-stage54-corrected-wallet-candidate-evaluation.json",
+    "signerNetworkReport": "trade-attribution-stage61-multi-signer-network-profile.json"
+  },
+  "summary": {
+    "targetTransactions": 2250,
+    "transactionsByOwnerClass": {
+      "program-owned-only": 2247,
+      "mixed-program-and-offcurve": 3
+    },
+    "changedOwnerAddressCount": 26,
+    "changedOwnerOccurrencesByProgram": [
+      [
+        "PumpSwap AMM",
+        3644
+      ],
+      [
+        "Pump.fun bonding curve",
+        699
+      ],
+      [
+        "Meteora DLMM",
+        147
+      ],
+      [
+        "HawkFi",
+        138
+      ],
+      [
+        "11111111111111111111111111111111",
+        8
+      ],
+      [
+        "off-curve-pda-not-present",
+        3
+      ],
+      [
+        "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+        1
+      ]
+    ],
+    "transactionsWithAnyOnCurveOwnerCandidate": 0,
+    "transactionsWithSignerAsChangedOwner": 0,
+    "transactionsWithAtaAsChangedOwner": 6,
+    "transactionsWithNoChangedOwners": 0,
+    "exceptionCount": 3,
+    "conclusion": "Program-owned pool/vault accounts and off-curve PDAs are not human buyer/seller wallets. Signers must not be substituted for missing owner evidence."
+  },
+  "mostFrequentChangedOwnerAddresses": [
+    [
+      "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+      2248
+    ],
+    [
+      "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+      1396
+    ],
+    [
+      "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+      621
+    ],
+    [
+      "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
+      94
+    ],
+    [
+      "7EHKrjV9nbGPbez1KXqCnbwDJjBh458hDQhYNmNYepYz",
+      53
+    ],
+    [
+      "HjbQfdBswHfNgky58weBvuYxWSQGFyJ5B367MbtELSr3",
+      49
+    ],
+    [
+      "8NobzF3J3wL28ASNUZML3WqQH4hb7g7ZTkhM9gVpGZ6e",
+      47
+    ],
+    [
+      "EQdeyzLQWdLzW4jBKTxboMWBJXhxZfKXuM357ceJEvMJ",
+      26
+    ],
+    [
+      "9sGXsVYtkUnXoUu98dGoLfcJXGN1rWS8xcQeKCo8jLvk",
+      25
+    ],
+    [
+      "6ETbn64LArFNN4GdVoqDDvCaFSByAGs3wSWCdksARBbB",
+      14
+    ],
+    [
+      "zzvsPZHZxYxWeBKviXBuh4ysSgQC37mY5ZrXr2qSDP1",
+      11
+    ],
+    [
+      "63fythyRoCWmGmJFWy8nz3f7vCD2MhKM6xWYSQvFdSsE",
+      9
+    ],
+    [
+      "3Xpcufnuj2SYAUS7HfAXoi2tZCpHX1SU1uMDCCkXSCMt",
+      9
+    ],
+    [
+      "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+      7
+    ],
+    [
+      "77ZGhfMbBtdzurDQhqDxykq5FBRUJpPhnay5kn6YeZrj",
+      7
+    ],
+    [
+      "BhoLgbxwU2aNfnGWqHanh16tGQ4RV57FFvQ1oV3BU6to",
+      7
+    ],
+    [
+      "C7RBpvd7JYJajzy6tADthe6fBLDGNz5rrm6r7UcvKyR2",
+      4
+    ],
+    [
+      "BgdZmN8Lc5LU1hmZKfkuqKerKqDNUQSybDrxKJ17W71M",
+      3
+    ],
+    [
+      "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc",
+      2
+    ],
+    [
+      "BK1ZrfXNi1hmwhE6WZB3QLA247gomR2VDvooXgnRQz2s",
+      2
+    ],
+    [
+      "BsanKBEJAEiKt2pUjAK3HT53ZATz87VgWRAhBp9c6VXy",
+      1
+    ],
+    [
+      "5U4aB79NaR76RSM1qFnEtB869wXP1NnVyRDp22whAUWj",
+      1
+    ],
+    [
+      "BCrfPisPNReKPjhwk2TLMFbM7mXSouwSqNMzduXbfoi",
+      1
+    ],
+    [
+      "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+      1
+    ],
+    [
+      "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+      1
+    ],
+    [
+      "Fs7AEA9qu7XPR9eUmaqp9Q21dkvHcNUrxAmhN1NBoJYq",
+      1
+    ]
+  ],
+  "exceptions": [
+    {
+      "signature": "3drjcQTWTyN55j3n2H7u6T2QQ2iauXFoAVHJfxoASNrQMqEpdAYta7K5r7ctFHdEfa1HiAUX8gvtwoRTdJsDrWcb",
+      "signers": [
+        "56vo9sLsGFtjuQskUnBHW5zeyewCv9a6t8m5sdhtSMra",
+        "BZKwkRerMDMCVSRJJBKfhr8PyTbiwxwB3tUncvwiLisL"
+      ],
+      "changedOwners": [
+        {
+          "address": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "kind": "program-owned",
+          "ownerProgram": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+          "programName": "PumpSwap AMM",
+          "accountClass": "program-owned-account"
+        },
+        {
+          "address": "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc",
+          "kind": "off-curve-pda",
+          "ownerProgram": null,
+          "programName": null,
+          "accountClass": "off-curve-pda-not-present"
+        }
+      ],
+      "ataWallets": [
+        "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc"
+      ],
+      "ownerCandidates": [],
+      "transferAuthorities": [
+        "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT"
+      ],
+      "punchTransfers": [
+        {
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destinationOwner": "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destination": "g5h5UYMPyKDoMDFvJpKy2XSmjiAC1kzp2zFf5MuozD9",
+          "type": "transferChecked",
+          "amountRaw": "15970282392"
+        }
+      ],
+      "originalDirection": "unknown",
+      "originalConfidence": "ambiguous"
+    },
+    {
+      "signature": "65Vj39VsbaLMx4Lgrsc6Wbwzb5WL344MvdCb8sSPWTXMaNqwAed5WYmgF6ZtohUUEk1fFBJzmKAvgNjZ82FigwnN",
+      "signers": [
+        "56vo9sLsGFtjuQskUnBHW5zeyewCv9a6t8m5sdhtSMra",
+        "BZKwkRerMDMCVSRJJBKfhr8PyTbiwxwB3tUncvwiLisL"
+      ],
+      "changedOwners": [
+        {
+          "address": "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc",
+          "kind": "off-curve-pda",
+          "ownerProgram": null,
+          "programName": null,
+          "accountClass": "off-curve-pda-not-present"
+        },
+        {
+          "address": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "kind": "program-owned",
+          "ownerProgram": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+          "programName": "PumpSwap AMM",
+          "accountClass": "program-owned-account"
+        }
+      ],
+      "ataWallets": [],
+      "ownerCandidates": [],
+      "transferAuthorities": [
+        "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc"
+      ],
+      "punchTransfers": [
+        {
+          "authority": "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc",
+          "sourceOwner": "37gcTRUomj3qwHkktypNcxafVTB4ZqxzbnYyBHDBaMLc",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "g5h5UYMPyKDoMDFvJpKy2XSmjiAC1kzp2zFf5MuozD9",
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "type": "transferChecked",
+          "amountRaw": "15970282392"
+        }
+      ],
+      "originalDirection": "unknown",
+      "originalConfidence": "ambiguous"
+    },
+    {
+      "signature": "3mabLWzVCsmLodbX71FLGgn9Uc7kRCfD8TCFi3yA17R8cxuv4aGGV1AG6HpicAzrx5i84w3wiMhDtRsPMf1p391n",
+      "signers": [
+        "AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51",
+        "HCnBDFWRULHuqB3pHrBXC61BeUMsfkBpn575gmNoe1ho"
+      ],
+      "changedOwners": [
+        {
+          "address": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "kind": "off-curve-pda",
+          "ownerProgram": null,
+          "programName": null,
+          "accountClass": "off-curve-pda-not-present"
+        },
+        {
+          "address": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
+          "kind": "program-owned",
+          "ownerProgram": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+          "programName": "Meteora DLMM",
+          "accountClass": "program-owned-account"
+        },
+        {
+          "address": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "kind": "program-owned",
+          "ownerProgram": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+          "programName": null,
+          "accountClass": "program-owned-account"
+        },
+        {
+          "address": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "kind": "program-owned",
+          "ownerProgram": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+          "programName": "PumpSwap AMM",
+          "accountClass": "program-owned-account"
+        }
+      ],
+      "ataWallets": [],
+      "ownerCandidates": [],
+      "transferAuthorities": [
+        "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+        "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn"
+      ],
+      "punchTransfers": [
+        {
+          "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "destinationOwner": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destination": "2JuYerNfLE9L6jG1up6iMJnsSz4cJSD2XxxCMYajPeef",
+          "type": "transferChecked",
+          "amountRaw": "51281148838"
+        },
+        {
+          "authority": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "sourceOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "source": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "type": "transferChecked",
+          "amountRaw": "12982569"
+        },
+        {
+          "authority": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "sourceOwner": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "destinationOwner": "59qcpCRAPxPGHG6fsxTh6FurrU18YnAvANNF2mnGw4D2",
+          "source": "2JuYerNfLE9L6jG1up6iMJnsSz4cJSD2XxxCMYajPeef",
+          "destination": "7ePCBMy4rWPUDhscAZnnmomvcpUNfRdvsjee5G71JAf",
+          "type": "transferChecked",
+          "amountRaw": "29445635662"
+        },
+        {
+          "authority": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "sourceOwner": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "2JuYerNfLE9L6jG1up6iMJnsSz4cJSD2XxxCMYajPeef",
+          "destination": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "type": "transferChecked",
+          "amountRaw": "297430663"
+        },
+        {
+          "authority": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "sourceOwner": "ARu4n5mFdZogZAravu7CcizaojWnS6oqka37gdLT5SZn",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "2JuYerNfLE9L6jG1up6iMJnsSz4cJSD2XxxCMYajPeef",
+          "destination": "BcddP7HCRFVVLHL5JyGwxgCCqSFX49r9RjXFC98WCGwA",
+          "type": "transferChecked",
+          "amountRaw": "21538082513"
+        }
+      ],
+      "originalDirection": "unknown",
+      "originalConfidence": "ambiguous"
+    }
+  ]
+}
