@@ -1,0 +1,30 @@
+name: Stage 46 routed-through participant profile
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/profile-stage46-routed-through.mjs'
+      - '.github/workflows/stage46-routed-through-profile.yml'
+      - 'docs/investigation/step-45-candidate-impact.md'
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Profile zero-net routed PUNCH participants
+        run: node scripts/profile-stage46-routed-through.mjs
+      - name: Upload routed-through profile
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage46-routed-through-profile
+          path: trade-attribution-stage46-routed-through-profile.json
+          if-no-files-found: error
