@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+  "createdAt": "2026-12-17T14:24:44.604Z",
+  "scope": "independent consistency check of Stage 54 high-confidence candidate directions against corrected aggregated PUNCH owner-delta signs; read-only investigation evidence, no production writes",
+  "source": "trade-attribution-stage54-corrected-wallet-candidate-evaluation.json",
+  "counts": {
+    "inspected": 12832,
+    "highConfidence": 1122,
+    "lowConfidence": 9424,
+    "ambiguous": 2286,
+    "highWithMissingSuggestedWallet": 0,
+    "highWithMissingOwnerEvidence": 0,
+    "highWithMultipleNonzeroOwnerDeltas": 0,
+    "highWithZeroOwnerDelta": 0,
+    "highDirectionMatchesDelta": 1122,
+    "highDirectionConflictsWithDelta": 0,
+    "highDirectionUnknown": 0,
+    "highGrossFlowAndNetDeltaSameSign": 1122,
+    "highGrossFlowAndNetDeltaOppositeSign": 0,
+    "highGrossFlowBalanced": 0,
+    "buysByDeltaSign": 1112,
+    "sellsByDeltaSign": 10
+  },
+  "conflictExamples": []
+}
