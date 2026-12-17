@@ -37,14 +37,14 @@ jobs:
       - name: Install free Blix open-source parser
         run: npm install --no-save github:blixvip/solana-swap-parser
 
-      - name: Test 20 unresolved PUNCH transactions against Helius RPC
+      - name: Test 50 stratified unresolved PUNCH transactions against Helius RPC
         run: node scripts/test-blix-unresolved-sample.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
 
       - uses: actions/upload-artifact@v4
         with:
-          name: blix-punch-20-sample
-          path: trade-attribution-blix-20-sample.json
+          name: blix-punch-50-sample
+          path: trade-attribution-blix-50-sample.json
           if-no-files-found: error
           retention-days: 14
