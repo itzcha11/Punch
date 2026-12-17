@@ -1,0 +1,32 @@
+name: Stage 48 stratified route validation
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/validate-stage48-stratified-routes.mjs'
+      - '.github/workflows/stage48-stratified-route-validation.yml'
+      - 'docs/investigation/step-47-routed-instruction-path-validation.md'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate stratified unresolved route sample
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/validate-stage48-stratified-routes.mjs
+      - name: Upload stratified route evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage48-stratified-route-validation
+          path: trade-attribution-stage48-stratified-route-validation.json
+          if-no-files-found: error
