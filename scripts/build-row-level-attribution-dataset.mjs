@@ -196,7 +196,7 @@ for (const source of candidates.transactions) {
   rows.push(row);
   statusCounts[status] = (statusCounts[status] || 0) + 1;
   classificationCounts[classification] = (classificationCounts[classification] || 0) + 1;
-  if (status.startsWith("unresolved")) unresolvedRows++;
+  if (status.startsWith("unresolved") || status === "multiple-owner-candidates-not-collapsed") unresolvedRows++;
 }
 
 assert(rows.length === 12832, "Output row count mismatch");
@@ -238,7 +238,7 @@ const output = {
     highConfidenceSellCandidates: 10,
     multipleOwnerTransactionsKeptSeparate: statusCounts["multiple-owner-candidates-not-collapsed"],
     routedThroughTransactionsNotMisattributed: routedRows,
-    explicitlyUnresolvedTransactions: unresolvedRows,
+    unresolvedOrAmbiguousTransactions: unresolvedRows,
     distinctCandidateWallets: candidateWallets.size,
     buyerParticipantCandidates: totalBuyParticipants,
     sellerParticipantCandidates: totalSellParticipants,
