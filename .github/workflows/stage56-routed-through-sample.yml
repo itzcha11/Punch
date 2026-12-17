@@ -1,0 +1,40 @@
+name: Stage 56 routed-through transaction sample
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage56-routed-through-sample.mjs'
+      - '.github/workflows/stage56-routed-through-sample.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve finalized routed-through transaction sample
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage56-routed-through-sample.mjs
+      - name: Commit Stage 56 sample report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage56-routed-through-sample.json
+          git diff --cached --quiet || git commit -m "audit: sample routed-through unresolved transactions"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
