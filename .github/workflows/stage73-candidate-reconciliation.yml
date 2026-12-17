@@ -1,0 +1,34 @@
+name: Stage 73 candidate reconciliation after recipient review
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/reconcile-stage73-candidate-refinement.mjs'
+      - '.github/workflows/stage73-candidate-reconciliation.yml'
+permissions:
+  contents: write
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate all 212 HawkFi recipient rows and both residual contradictions
+        run: node scripts/reconcile-stage73-candidate-refinement.mjs
+      - name: Commit reconciled candidate evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage73-candidate-reconciliation.json
+          git diff --cached --quiet || git commit -m "audit: reconcile candidate pool after recipient review"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
