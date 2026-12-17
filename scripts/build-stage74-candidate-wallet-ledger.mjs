@@ -2,16 +2,22 @@ import fs from "node:fs";
 
 const INPUT = "trade-attribution-row-level-dataset.json";
 const OUTPUT = "trade-attribution-stage74-wallet-ledger.json";
+const STAGE69 = "trade-attribution-stage69-program-scoped-swap-audit.json";
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const data = JSON.parse(fs.readFileSync(INPUT, "utf8"));
 if (data.version !== 2 || data.mint !== MINT || data.summary?.totalTransactions !== 12832) {
   throw new Error("Stage 74 requires the complete, expected 12,832-row dataset");
 }
+const stage69 = JSON.parse(fs.readFileSync(STAGE69, "utf8"));
+if (stage69.mint !== MINT || stage69.rows?.length !== 1122) throw new Error("Stage 69 instruction audit incomplete");
+const stage69BySignature = new Map(stage69.rows.map(x => [x.signature, x]));
 const rows = data.rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate");
 if (rows.length !== data.summary.highConfidenceCandidateTransactions) throw new Error("Candidate count mismatch");
 const seen = new Set();
 const wallets = new Map();
 let buys = 0, sells = 0, buyRaw = 0n, sellRaw = 0n;
+let pumpSwapInstructionRows = 0, routedOtherDexRows = 0;
+const instructionNames = new Map();
 for (const row of rows) {
   if (!row.signature || seen.has(row.signature)) throw new Error("Missing or duplicate candidate signature");
   seen.add(row.signature);
