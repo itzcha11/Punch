@@ -1,0 +1,34 @@
+name: Stage 63 multiple-signer owner classification
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage63-multiple-signer-owner-classification.mjs'
+      - '.github/workflows/stage63-multiple-signer-owner-classification.yml'
+permissions:
+  contents: write
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Classify all 2,250 multiple-signer/no-owner transactions
+        run: node scripts/audit-stage63-multiple-signer-owner-classification.mjs
+      - name: Commit Stage 63 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage63-multiple-signer-owner-classification.json
+          git diff --cached --quiet || git commit -m "audit: classify multiple-signer protocol-owned accounts"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
