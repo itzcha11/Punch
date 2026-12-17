@@ -1,0 +1,34 @@
+name: Build full row-level PUNCH attribution dataset
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/build-row-level-attribution-dataset.mjs'
+      - '.github/workflows/build-row-level-attribution-dataset.yml'
+permissions:
+  contents: write
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and validate all 12,832 transaction rows
+        run: node scripts/build-row-level-attribution-dataset.mjs
+      - name: Commit consolidated row-level dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-row-level-dataset.json
+          git diff --cached --quiet || git commit -m "data: add complete row-level attribution dataset"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
