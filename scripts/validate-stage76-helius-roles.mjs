@@ -31,10 +31,23 @@ for(let i=0;i<candidates.length;i++){
   const allInstructions=[...instructions,...inner];
   const programIds=[...new Set(allInstructions.map(x=>x.programId).filter(Boolean))];
   const ownerIndex=accountKeys.indexOf(c.wallet);
-  rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,feePayer:accountKeys[0]||null,walletIsFeePayer:accountKeys[0]===c.wallet,walletInAccountKeys:ownerIndex>=0,ownerPunchBalanceEntries:ownerBalances.map(b=>({accountIndex:b.accountIndex,uiTokenAmount:b.uiTokenAmount})),topLevelInstructionCount:instructions.length,innerInstructionCount:inner.length,programIds,transactionError:meta.err||null,error:null});
+  const allKeys=tx.transaction?.message?.accountKeys||[];
+  const describeInstruction=(ix,level,outerIndex)=>{
+   const accountRefs=(ix.accounts||[]).map(a=>{
+    const key=typeof a==="number"?accountKeys[a]:typeof a==="string"?a:a?.pubkey||String(a);
+    return {pubkey:key||null,index:typeof a==="number"?a:accountKeys.indexOf(key)};
+   });
+   return {level,outerIndex,programId:ix.programId||null,program:ix.program||null,parsedType:ix.parsed?.type||null,parsedInfo:ix.parsed?.info||null,accounts:accountRefs,data:ix.data||null};
+  };
+  const tokenAccountEvidence=ownerBalances.map(b=>({accountIndex:b.accountIndex,tokenAccount:accountKeys[b.accountIndex]||null,accountKeyMetadata:allKeys[b.accountIndex]||null,uiTokenAmount:b.uiTokenAmount}));
+  const instructionEvidence=[
+   ...instructions.map((ix,i)=>describeInstruction(ix,"top-level",i)),
+   ...inner.flatMap((ix,i)=>describeInstruction(ix,"inner",i))
+  ];
+  rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,feePayer:accountKeys[0]||null,walletIsFeePayer:accountKeys[0]===c.wallet,walletInAccountKeys:ownerIndex>=0,ownerPunchBalanceEntries:tokenAccountEvidence,topLevelInstructionCount:instructions.length,innerInstructionCount:inner.length,programIds,instructionEvidence,transactionError:meta.err||null,error:null});
  }catch(e){rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,error:String(e.message||e)});}
  console.log("Fetched "+(i+1)+"/"+candidates.length);
 }
-const output={version:2,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, message account keys, PUNCH token-balance owners and top-level/inner program IDs. Does not treat fee payer or program presence alone as trader proof.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length},rows};
+const output={version:3,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, all message account keys, PUNCH token-account addresses, parsed token transfer/swap instruction roles, and raw instruction account references. Does not treat fee payer or program presence alone as trader proof.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length},rows};
 fs.writeFileSync("trade-attribution-stage76-helius-role-crosscheck.json",JSON.stringify(output));
 console.log(JSON.stringify(output.summary,null,2));
