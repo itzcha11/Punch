@@ -1,0 +1,34 @@
+name: Stage 67 multiple-owner delta review
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage67-multiple-owner-delta-review.mjs'
+      - '.github/workflows/stage67-multiple-owner-delta-review.yml'
+permissions:
+  contents: write
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Review all 36 multiple-owner delta transactions
+        run: node scripts/audit-stage67-multiple-owner-delta-review.mjs
+      - name: Commit Stage 67 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage67-multiple-owner-delta-review.json
+          git diff --cached --quiet || git commit -m "audit: review multiple-owner PUNCH deltas"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
