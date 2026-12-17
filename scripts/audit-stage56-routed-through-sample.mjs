@@ -117,19 +117,44 @@ for (const pick of selected) {
   }
   const message = raw.transaction?.message || {};
   const accountKeys = (message.accountKeys || []).map(x => typeof x === "string" ? x : x.pubkey);
-  const preOwners = ownerBalances(raw.meta?.preTokenBalances, accountKeys);
-  const postOwners = ownerBalances(raw.meta?.postTokenBalances, accountKeys);
+  const preRows = (raw.meta?.preTokenBalances || []).filter(x => x.mint === MINT);
+  const postRows = (raw.meta?.postTokenBalances || []).filter(x => x.mint === MINT);
+  const preOwners = ownerBalances(preRows, accountKeys);
+  const postOwners = ownerBalances(postRows, accountKeys);
   const allOwners = new Set([...preOwners.keys(), ...postOwners.keys()]);
   const freshOwnerDeltas = [...allOwners].map(owner => ({
     owner,
     deltaRaw: ((postOwners.get(owner) || 0n) - (preOwners.get(owner) || 0n)).toString()
   })).filter(x => x.deltaRaw !== "0");
+  const ownerByTokenAccount = new Map([...preRows, ...postRows].map(row => [
+    accountKeys[row.accountIndex], row.owner || null
+  ]));
+  const tokenAccountBalances = new Map();
+  for (const row of preRows) {
+    const account = accountKeys[row.accountIndex];
+    const item = tokenAccountBalances.get(account) || { account, owner: row.owner || null, preRaw: "0", postRaw: "0" };
+    item.preRaw = String(row.uiTokenAmount?.amount || "0");
+    tokenAccountBalances.set(account, item);
+  }
+  for (const row of postRows) {
+    const account = accountKeys[row.accountIndex];
+    const item = tokenAccountBalances.get(account) || { account, owner: row.owner || null, preRaw: "0", postRaw: "0" };
+    item.owner = row.owner || item.owner;
+    item.postRaw = String(row.uiTokenAmount?.amount || "0");
+    tokenAccountBalances.set(account, item);
+  }
 
   const selectedWallet = pick.candidate.ownerCandidates?.[0] || null;
   const walletIndex = selectedWallet ? accountKeys.indexOf(selectedWallet) : -1;
   const walletLamportDelta = walletIndex >= 0
     ? String((raw.meta?.postBalances?.[walletIndex] || 0) - (raw.meta?.preBalances?.[walletIndex] || 0))
     : null;
+  const selectedOwnerTokenAccounts = [...tokenAccountBalances.values()].filter(x => x.owner === selectedWallet);
+  const selectedOwnerTokenBalance = {
+    preRaw: selectedOwnerTokenAccounts.reduce((sum, x) => sum + BigInt(x.preRaw), 0n).toString(),
+    postRaw: selectedOwnerTokenAccounts.reduce((sum, x) => sum + BigInt(x.postRaw), 0n).toString(),
+    accounts: selectedOwnerTokenAccounts
+  };
 
   const instructions = [];
   const addInstruction = (ix, outerIndex, innerIndex) => {
@@ -146,7 +171,8 @@ for (const pick of selected) {
       instructions.push({
         kind: "punch-token-transfer", outerIndex, innerIndex,
         authority: info.authority || null,
-        source: info.source || null, destination: info.destination || null,
+        source: info.source || null, sourceOwner: ownerByTokenAccount.get(info.source) || null,
+        destination: info.destination || null, destinationOwner: ownerByTokenAccount.get(info.destination) || null,
         amountRaw: String(info.tokenAmount?.amount ?? info.amount ?? "")
       });
     }
@@ -170,6 +196,7 @@ for (const pick of selected) {
     selectedOwnerInAccountKeys: walletIndex >= 0,
     selectedOwnerLamportDelta: walletLamportDelta,
     selectedOwnerTokenDeltaFromFreshRpc: freshOwnerDeltas.find(x => x.owner === selectedWallet)?.deltaRaw || "0",
+    selectedOwnerTokenBalance,
     freshNonzeroPunchOwnerDeltas: freshOwnerDeltas,
     signers: (message.accountKeys || []).filter(x => typeof x === "object" && x.signer).map(x => x.pubkey),
     instructions,
