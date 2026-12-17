@@ -1,0 +1,29 @@
+name: Stage 53 corrected owner-delta rebuild
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/rebuild-stage53-corrected-owner-deltas.mjs'
+      - '.github/workflows/stage53-corrected-owner-deltas.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recompute owner deltas across all unresolved transactions
+        run: node scripts/rebuild-stage53-corrected-owner-deltas.mjs
+      - name: Upload corrected owner-delta evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage53-corrected-owner-deltas
+          path: trade-attribution-stage53-corrected-owner-deltas.json
+          if-no-files-found: error
