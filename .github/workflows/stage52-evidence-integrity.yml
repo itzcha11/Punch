@@ -1,0 +1,29 @@
+name: Stage 52 evidence integrity and PUNCH transfer validation
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage52-evidence-integrity.mjs'
+      - '.github/workflows/stage52-evidence-integrity.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate repeated token-account rows and PUNCH transfer evidence
+        run: node scripts/audit-stage52-evidence-integrity.mjs
+      - name: Upload Stage 52 evidence-integrity report
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage52-evidence-integrity-audit
+          path: trade-attribution-stage52-evidence-integrity-audit.json
+          if-no-files-found: error
