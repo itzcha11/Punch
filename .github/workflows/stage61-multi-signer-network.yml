@@ -1,0 +1,38 @@
+name: Stage 61 multiple-signer network profile
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage61-multi-signer-network.mjs'
+      - '.github/workflows/stage61-multi-signer-network.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Profile the complete ambiguous multiple-signer cohort
+        run: node scripts/audit-stage61-multi-signer-network.mjs
+      - name: Commit Stage 61 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage61-multi-signer-network-profile.json
+          git diff --cached --quiet || git commit -m "audit: profile ambiguous multiple-signer cohort"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
