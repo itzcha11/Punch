@@ -1,0 +1,30 @@
+name: Stage 50 full unresolved owner-aware graph
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/build-stage50-owner-aware-graph.mjs'
+      - '.github/workflows/stage50-full-owner-aware-graph.yml'
+      - 'docs/investigation/step-49-transient-owner-enrichment.md'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build full owner-aware transfer graph
+        run: node scripts/build-stage50-owner-aware-graph.mjs
+      - name: Upload full owner-aware graph
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage50-full-owner-aware-graph
+          path: trade-attribution-stage50-full-owner-aware-graph.json
+          if-no-files-found: error
