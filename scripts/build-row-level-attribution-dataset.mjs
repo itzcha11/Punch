@@ -1,0 +1,255 @@
+import fs from "node:fs";
+
+const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
+const CANDIDATES = "trade-attribution-stage54-corrected-wallet-candidate-evaluation.json";
+const UNRESOLVED = "trade-attribution-unresolved.json";
+const STAGE65 = "trade-attribution-stage65-signer-only-owner-classification.json";
+const STAGE66 = "trade-attribution-stage66-ata-only-owner-classification.json";
+const STAGE67 = "trade-attribution-stage67-multiple-owner-delta-review.json";
+const OUTPUT = "trade-attribution-row-level-dataset.json";
+
+function readJson(path) {
+  return JSON.parse(fs.readFileSync(path, "utf8"));
+}
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
+function sumRaw(rows, field) {
+  return (rows || []).reduce((n, row) => n + BigInt(row[field] || "0"), 0n).toString();
+}
+function formatRaw(raw, decimals) {
+  const n = BigInt(raw || "0");
+  const scale = 10n ** BigInt(decimals || 0);
+  const whole = n / scale;
+  const fraction = (n % scale).toString().padStart(decimals || 0, "0").replace(/0+$/, "");
+  return fraction ? whole.toString() + "." + fraction : whole.toString();
+}
+
+const candidates = readJson(CANDIDATES);
+const manifest = readJson(UNRESOLVED);
+const stage65 = readJson(STAGE65);
+const stage66 = readJson(STAGE66);
+const stage67 = readJson(STAGE67);
+
+assert(candidates.version === 1 && candidates.mint === MINT, "Candidate report version/mint mismatch");
+assert(manifest.version === 1 && manifest.mint === MINT, "Unresolved manifest version/mint mismatch");
+assert(candidates.transactions.length === 12832, "Expected exactly 12,832 candidate transactions");
+assert(manifest.unresolved.length === 12832, "Expected exactly 12,832 unresolved manifest entries");
+assert(stage65.summary.targetTransactions === 2857, "Stage 65 coverage mismatch");
+assert(stage66.summary.targetTransactions === 217, "Stage 66 coverage mismatch");
+assert(stage67.summary.targetTransactions === 36, "Stage 67 coverage mismatch");
+
+const parsed = new Map();
+const batchFiles = fs.readdirSync(".").filter(x => x.startsWith("trade-attribution-parsed-batch-") && x.endsWith(".json")).sort();
+for (const file of batchFiles) {
+  const batch = readJson(file);
+  assert(batch.version === 1 && batch.mint === MINT && Array.isArray(batch.transactions), "Invalid parsed batch: " + file);
+  for (const tx of batch.transactions) {
+    if (tx.signature) {
+      assert(!parsed.has(tx.signature), "Duplicate parsed transaction signature: " + tx.signature);
+      parsed.set(tx.signature, { tx, file });
+    }
+  }
+}
+
+const manifestSet = new Set(manifest.unresolved.map(x => x.signature));
+assert(manifestSet.size === 12832, "Unresolved manifest has duplicate or missing signatures");
+
+const rows = [];
+const statusCounts = {};
+const classificationCounts = {};
+const directionCounts = { buy: 0, sell: 0, mixed: 0, unknown: 0 };
+const candidateWallets = new Set();
+let missingParsed = 0;
+let totalFees = 0n;
+let rowsWithFee = 0;
+let totalBuyParticipants = 0;
+let totalSellParticipants = 0;
+let routedRows = 0;
+let unresolvedRows = 0;
+
+for (const source of candidates.transactions) {
+  const parsedEntry = parsed.get(source.signature);
+  const tx = parsedEntry?.tx || null;
+  if (!tx) missingParsed++;
+
+  const participants = (source.participantEvidence || []).filter(p => BigInt(p.deltaRaw || "0") !== 0n);
+  const buyers = participants.filter(p => BigInt(p.deltaRaw) > 0n);
+  const sellers = participants.filter(p => BigInt(p.deltaRaw) < 0n);
+  const routed = (source.participantEvidence || []).filter(p => p.direction === "routed-through");
+  const decimals = (tx?.prePunchBalances || tx?.postPunchBalances || []).find(x => Number.isInteger(x.decimals))?.decimals ?? 6;
+  const classification = source.classification || "unclassified";
+  let status = "unresolved-unclassified";
+  let reason = "No supported attribution rule for this transaction.";
+  let confidence = source.confidence || "low";
+
+  if (classification === "single-wallet-opposite-program-or-pda" && participants.length === 1) {
+    status = "high-confidence-buyer-or-seller-candidate";
+    reason = "One nonzero on-curve PUNCH owner delta is present alongside a program/PDA counterparty. Candidate direction follows the owner's net PUNCH delta; independent economic-side validation remains outstanding.";
+  } else if (classification === "ambiguous-multiple-nonzero-oncurve-owners" && participants.length > 1) {
+    status = "multiple-owner-candidates-not-collapsed";
+    reason = "More than one nonzero on-curve owner receives or sends PUNCH. Preserve each participant and amount separately; do not select one wallet as the sole trader.";
+  } else if (classification === "single-owner-routed-through-no-net-delta") {
+    status = "unresolved-routed-through-no-net-delta";
+    reason = "A wallet participates in PUNCH transfers but has zero net PUNCH balance change. Transfer authority or routing participation does not prove it is the economic buyer or seller.";
+    routedRows++;
+  } else if (classification === "no-oncurve-owner-signer-only") {
+    status = "unresolved-signer-is-not-economic-owner";
+    reason = "No nonzero on-curve PUNCH owner is identified. Signer presence alone does not establish the buyer or seller.";
+  } else if (classification === "ambiguous-multiple-signers-no-owner") {
+    status = "unresolved-multiple-signers-no-economic-owner";
+    reason = "Multiple signers are present but no nonzero on-curve PUNCH owner is identified. Signers cannot be arbitrarily promoted to traders.";
+  } else if (classification === "no-oncurve-owner-punch-ata-only") {
+    status = "unresolved-ata-without-economic-owner";
+    reason = "ATA association is present but no nonzero on-curve PUNCH owner is identified. ATA/signature association alone is insufficient to identify the economic trader.";
+  }
+
+  const buyerParticipants = buyers.map(p => ({
+    wallet: p.wallet,
+    amountRaw: BigInt(p.deltaRaw).toString(),
+    amount: formatRaw(p.deltaRaw, decimals),
+    evidence: {
+      nonzeroOwnerDelta: true,
+      ataWallet: !!p.ataWallet,
+      signer: !!p.signer,
+      transferAuthority: !!p.transferAuthority,
+      sourceOwner: !!p.sourceOwner,
+      destinationOwner: !!p.destinationOwner
+    }
+  }));
+  const sellerParticipants = sellers.map(p => ({
+    wallet: p.wallet,
+    amountRaw: (-BigInt(p.deltaRaw)).toString(),
+    amount: formatRaw((-BigInt(p.deltaRaw)).toString(), decimals),
+    evidence: {
+      nonzeroOwnerDelta: true,
+      ataWallet: !!p.ataWallet,
+      signer: !!p.signer,
+      transferAuthority: !!p.transferAuthority,
+      sourceOwner: !!p.sourceOwner,
+      destinationOwner: !!p.destinationOwner
+    }
+  }));
+
+  for (const p of [...buyerParticipants, ...sellerParticipants]) candidateWallets.add(p.wallet);
+  totalBuyParticipants += buyerParticipants.length;
+  totalSellParticipants += sellerParticipants.length;
+  const direction = buyers.length && sellers.length ? "mixed" : buyers.length ? "buy" : sellers.length ? "sell" : "unknown";
+  directionCounts[direction]++;
+
+  const feeLamports = tx?.feeLamports == null ? null : String(tx.feeLamports);
+  if (feeLamports !== null) {
+    totalFees += BigInt(feeLamports);
+    rowsWithFee++;
+  }
+
+  const row = {
+    signature: source.signature,
+    slot: tx?.slot ?? null,
+    blockTime: tx?.blockTime ?? null,
+    sourceClassification: classification,
+    attributionStatus: status,
+    confidence: status === "high-confidence-buyer-or-seller-candidate" ? "high-candidate-not-final" :
+      status === "multiple-owner-candidates-not-collapsed" ? "ambiguous" : "unresolved",
+    directionCandidate: direction,
+    buyerWallet: buyerParticipants.length === 1 && sellers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? buyerParticipants[0].wallet : null,
+    sellerWallet: sellerParticipants.length === 1 && buyers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? sellerParticipants[0].wallet : null,
+    buyerParticipants,
+    sellerParticipants,
+    routedWallets: routed.map(p => ({
+      wallet: p.wallet,
+      incomingRaw: String(p.incomingRaw || "0"),
+      outgoingRaw: String(p.outgoingRaw || "0"),
+      netDeltaRaw: String(p.deltaRaw || "0"),
+      signer: !!p.signer,
+      transferAuthority: !!p.transferAuthority
+    })),
+    punchDecimals: decimals,
+    punchTransfers: (source.punchTransfers || []).map(t => ({
+      type: t.type || null,
+      authority: t.authority || null,
+      sourceOwner: t.sourceOwner || null,
+      destinationOwner: t.destinationOwner || null,
+      sourceTokenAccount: t.source || null,
+      destinationTokenAccount: t.destination || null,
+      amountRaw: String(t.amountRaw || "0")
+    })),
+    counterparties: source.programOrPdaCounterparties || [],
+    signers: source.signers || [],
+    fees: {
+      networkFeeLamports: feeLamports,
+      feePayer: (tx?.lamportDeltas || []).find(x => x.feePayer)?.account || null,
+      feePayerLamportDelta: (tx?.lamportDeltas || []).find(x => x.feePayer)?.deltaLamports || null,
+      feePayerFeeAdjustedDelta: (tx?.lamportDeltas || []).find(x => x.feePayer)?.feeAdjustedDeltaLamports || null,
+      separatedFromPunchAmounts: true
+    },
+    evidence: {
+      participantEvidence: source.participantEvidence || [],
+      candidateSource: source.candidateSource || null,
+      ownerCandidates: source.ownerCandidates || [],
+      parsedEvidenceFile: parsedEntry?.file || null,
+      parsedEvidenceAvailable: !!tx,
+      unresolvedReason: reason
+    }
+  };
+
+  rows.push(row);
+  statusCounts[status] = (statusCounts[status] || 0) + 1;
+  classificationCounts[classification] = (classificationCounts[classification] || 0) + 1;
+  if (status.startsWith("unresolved")) unresolvedRows++;
+}
+
+assert(rows.length === 12832, "Output row count mismatch");
+assert(new Set(rows.map(x => x.signature)).size === 12832, "Output signatures are not unique");
+assert(rows.every(x => manifestSet.has(x.signature)), "Output contains signature outside unresolved manifest");
+assert(missingParsed === 0, "Parsed evidence missing for " + missingParsed + " transactions");
+assert(statusCounts["high-confidence-buyer-or-seller-candidate"] === 1122, "Expected 1,122 high-confidence candidates");
+assert(statusCounts["multiple-owner-candidates-not-collapsed"] === 36, "Expected 36 multiple-owner rows");
+assert(statusCounts["unresolved-routed-through-no-net-delta"] === 6350, "Expected 6,350 routed-through unresolved rows");
+assert(statusCounts["unresolved-signer-is-not-economic-owner"] === 2857, "Expected 2,857 signer-only unresolved rows");
+assert(statusCounts["unresolved-multiple-signers-no-economic-owner"] === 2250, "Expected 2,250 multiple-signer unresolved rows");
+assert(statusCounts["unresolved-ata-without-economic-owner"] === 217, "Expected 217 ATA-only unresolved rows");
+assert(unresolvedRows === 11710, "Expected 11,710 rows to remain explicitly unresolved or ambiguous");
+
+const output = {
+  version: 1,
+  mint: MINT,
+  createdAt: new Date().toISOString(),
+  scope: "Row-level consolidation of every one of the 12,832 unresolved PUNCH transactions. This is an investigation dataset, not a production attribution import. High-confidence rows are still labelled candidates until economic-side validation is complete; unresolved and multi-owner rows are retained explicitly.",
+  method: "Join the full Stage 54 corrected owner-candidate evidence to the original unresolved manifest and all parsed transaction batches. Keep each nonzero on-curve owner delta separate. Never infer a trader from signer, ATA, transfer authority, pool/PDA, or zero-net intermediary evidence alone. Store network fees separately from PUNCH token movements.",
+  sources: {
+    unresolvedManifest: UNRESOLVED,
+    candidateEvidence: CANDIDATES,
+    signerOnlyAudit: STAGE65,
+    ataOnlyAudit: STAGE66,
+    multipleOwnerAudit: STAGE67,
+    parsedBatchFiles: batchFiles
+  },
+  summary: {
+    totalTransactions: rows.length,
+    uniqueSignatures: new Set(rows.map(x => x.signature)).size,
+    parsedEvidenceCoverage: rows.length - missingParsed,
+    missingParsedEvidence: missingParsed,
+    classificationCounts,
+    attributionStatusCounts: statusCounts,
+    directionCandidateCounts: directionCounts,
+    highConfidenceCandidateTransactions: statusCounts["high-confidence-buyer-or-seller-candidate"],
+    highConfidenceBuyCandidates: 1112,
+    highConfidenceSellCandidates: 10,
+    multipleOwnerTransactionsKeptSeparate: statusCounts["multiple-owner-candidates-not-collapsed"],
+    routedThroughTransactionsNotMisattributed: routedRows,
+    explicitlyUnresolvedTransactions: unresolvedRows,
+    distinctCandidateWallets: candidateWallets.size,
+    buyerParticipantCandidates: totalBuyParticipants,
+    sellerParticipantCandidates: totalSellParticipants,
+    transactionsWithNetworkFeeEvidence: rowsWithFee,
+    totalNetworkFeeLamportsAcrossDataset: totalFees.toString(),
+    confirmedTransactions: 0,
+    productionChanges: 0
+  },
+  rows
+};
+
+fs.writeFileSync(OUTPUT, JSON.stringify(output));
+console.log("Row-level attribution dataset:", JSON.stringify(output.summary, null, 2));
+console.log("Wrote " + OUTPUT);
