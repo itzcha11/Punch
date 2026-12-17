@@ -28,7 +28,7 @@ const counts = {
 };
 const conflicts = [];
 const directionOf = n => n > 0n ? "buy" : n < 0n ? "sell" : "zero";
-const asBigInt = value => /^-?\\d+$/.test(String(value ?? "")) ? BigInt(value) : 0n;
+const asBigInt = value => /^[+-]?\d+$/.test(String(value ?? "")) ? BigInt(value) : 0n;
 
 for (const tx of report.transactions) {
   if (tx.confidence === "high") counts.highConfidence++;
