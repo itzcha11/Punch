@@ -1,0 +1,42 @@
+name: Stage 77 full-candidate Ed25519 trade attribution
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/validate-stage77-ed25519-full-candidates.mjs
+      - .github/workflows/stage77-ed25519-full-candidates.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 75 candidate ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage75-blix-owner-validation
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50150883814
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate all candidates against signed authorisations and balance deltas
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/validate-stage77-ed25519-full-candidates.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage77-ed25519-full-candidate-validation
+          path: trade-attribution-stage77-ed25519-full-candidate-validation.json
+          if-no-files-found: error
+          retention-days: 14
