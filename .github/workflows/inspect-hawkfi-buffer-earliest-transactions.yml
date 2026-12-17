@@ -1,0 +1,39 @@
+name: Inspect earliest HawkFi buffer transactions
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/inspect-hawkfi-buffer-earliest-transactions.mjs'
+      - '.github/workflows/inspect-hawkfi-buffer-earliest-transactions.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hawkfi-buffer-earliest-transactions
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    name: Fetch 20 earliest buffer transaction payloads
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch transaction payloads
+        run: node scripts/inspect-hawkfi-buffer-earliest-transactions.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Preserve raw transaction payloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: hawkfi-buffer-earliest-transactions
+          path: hawkfi-buffer-earliest-transactions.json
+          if-no-files-found: error
+          retention-days: 30
