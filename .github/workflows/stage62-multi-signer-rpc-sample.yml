@@ -1,0 +1,36 @@
+name: Stage 62 multiple-signer finalized RPC sample
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage62-multi-signer-rpc-sample.mjs'
+      - '.github/workflows/stage62-multi-signer-rpc-sample.yml'
+permissions:
+  contents: write
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inspect representative multiple-signer transactions on finalized RPC
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage62-multi-signer-rpc-sample.mjs
+      - name: Commit Stage 62 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage62-multi-signer-rpc-sample.json
+          git diff --cached --quiet || git commit -m "audit: sample multiple-signer transactions on finalized RPC"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
