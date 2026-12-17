@@ -1,0 +1,39 @@
+name: Inspect fourth HawkFi intermediary transaction
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/inspect-fourth-hawkfi-transaction.mjs'
+      - '.github/workflows/inspect-fourth-hawkfi-transaction.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: punch-fourth-hawkfi-transaction
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    name: Fetch one selected transaction only
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Retrieve raw transaction metadata from Helius
+        run: node scripts/inspect-fourth-hawkfi-transaction.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Preserve raw CPI evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: fourth-hawkfi-raw-cpi
+          path: fourth-transaction-raw-cpi.json
+          if-no-files-found: error
+          retention-days: 14
