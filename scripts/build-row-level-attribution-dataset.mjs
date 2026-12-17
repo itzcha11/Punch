@@ -11,7 +11,7 @@ const STAGE72 = "trade-attribution-stage72-residual-sell-contradictions.json";
 const STAGE73 = "trade-attribution-stage73-candidate-reconciliation.json";
 const OUTPUT = "trade-attribution-row-level-dataset.json";
 const AUTHORITY_INFO = "trade-attribution-authority-account-info.json";
-const HAWKFI_PROGRAM_ID = "FqGg2Y1FNxMiGd51Q6UETixWQkF5fB92MysbYogRJb3P";
+const HAWKFI_PROGRAM_ID = "FqGg2Y1FNxMiGd51Q6UETixQWkF5fB92MysbYogRJb3P";
 const MAIN_WALLET = "4K3a2ucXiGvuMJMPNneRDyzmNp6i4RdzXJmBdWwGwPEh";
 const HAWKFI_PROGRAM_PDA_AUTHORITIES = new Set([
   "BsanKBEJAEiKt2pUjAK3HT53ZATz87VgWRAhBp9c6VXy",
