@@ -8,7 +8,7 @@ const OUTPUT="trade-attribution-stage53-corrected-owner-deltas.json";
 const manifest=JSON.parse(fs.readFileSync(UNRESOLVED,"utf8"));
 const base=JSON.parse(fs.readFileSync(BASE,"utf8"));
 const candidateReport=JSON.parse(fs.readFileSync(CANDIDATES,"utf8"));
-for(const d of [manifest,base,candidateReport])if(d.version!==1||d.mint!==MINT)throw new Error("Input version or mint mismatch");
+if(manifest.version!==1||base.version!==1||candidateReport.version!==2||manifest.mint!==MINT||base.mint!==MINT||candidateReport.mint!==MINT)throw new Error("Input version or mint mismatch: expected unresolved/base v1 and candidate report v2 for the same mint");
 
 const parsed=new Map();
 function load(file,batch=false){
