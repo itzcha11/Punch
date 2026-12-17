@@ -1,0 +1,31 @@
+name: Investigation evidence audit
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'docs/investigation/**'
+      - '.github/workflows/investigation-evidence-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Verify investigation evidence update
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out investigated commit
+        uses: actions/checkout@v4
+      - name: Record commit and validate evidence folder
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Branch: ${GITHUB_REF_NAME}"
+          echo "Commit: ${GITHUB_SHA}"
+          test -d docs/investigation
+          count="$(find docs/investigation -maxdepth 1 -type f -name '*.md' | wc -l)"
+          echo "Investigation Markdown reports: ${count}"
+          find docs/investigation -maxdepth 1 -type f -name '*.md' -print | sort
