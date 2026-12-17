@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import { fetchSwap } from "solana-swap-parser";
+import { parseSwap } from "solana-swap-parser";
 
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const input = JSON.parse(fs.readFileSync("trade-attribution-helius-parsed-events-full.json", "utf8"));
@@ -22,7 +22,25 @@ const results = [];
 
 for (const tx of sample) {
   try {
-    const parsed = await fetchSwap(tx.signature, { rpcUrl });
+    const response = await fetch(rpcUrl, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: tx.signature,
+        method: "getTransaction",
+        params: [tx.signature, {
+          encoding: "jsonParsed",
+          commitment: "confirmed",
+          maxSupportedTransactionVersion: 1
+        }]
+      })
+    });
+    if (!response.ok) throw new Error(`Helius HTTP ${response.status}`);
+    const rpc = await response.json();
+    if (rpc.error) throw new Error(rpc.error.message || JSON.stringify(rpc.error));
+    if (!rpc.result) throw new Error("Transaction not found by Helius");
+    const parsed = parseSwap(rpc.result);
     results.push({
       signature: tx.signature,
       expectedDirection: tx.outputMint === MINT ? "buy" : "sell",
