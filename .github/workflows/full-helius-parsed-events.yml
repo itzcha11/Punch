@@ -28,11 +28,18 @@ jobs:
         run: node scripts/run-helius-full-unresolved-parse.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Preserve full Parsed Events evidence as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: helius-parsed-events-full
+          path: trade-attribution-helius-parsed-events-full.json
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Commit full Parsed Events evidence
         run: |
           git config user.name "punch-bot"
           git config user.email "punch-bot@users.noreply.github.com"
           git add trade-attribution-helius-parsed-events-full.json
           git diff --cached --quiet || git commit -m "Capture full Helius Parsed Events evidence for unresolved PUNCH rows"
-          git pull --rebase origin investigate/full-unresolved-attribution
           git push origin HEAD:investigate/full-unresolved-attribution
