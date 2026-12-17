@@ -1,0 +1,30 @@
+name: Stage 44 full unresolved owner audit
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage44-full-owner-balances.mjs'
+      - '.github/workflows/stage44-full-owner-audit.yml'
+      - 'docs/investigation/step-43-owner-balance-reconciliation.md'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit owner balance aggregation across unresolved evidence
+        run: node scripts/audit-stage44-full-owner-balances.mjs
+      - name: Upload full owner audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage44-full-owner-audit
+          path: trade-attribution-stage44-full-owner-audit.json
+          if-no-files-found: error
