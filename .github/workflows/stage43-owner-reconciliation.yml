@@ -1,0 +1,31 @@
+name: Stage 43 owner balance reconciliation
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/reconcile-stage43-owner-balances.mjs'
+      - '.github/workflows/stage43-owner-reconciliation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconcile representative PUNCH owner balances
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/reconcile-stage43-owner-balances.mjs
+      - name: Upload reconciliation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage43-owner-reconciliation
+          path: trade-attribution-stage43-owner-reconciliation.json
+          if-no-files-found: error
