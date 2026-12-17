@@ -154,3 +154,4 @@ console.log("Stage 51 reconciliation audit:", JSON.stringify(summary));
 console.log("Transfer counts by token program:", JSON.stringify(programCounts));
 console.log("Wrote", OUTPUT);
 if (!summary.coverageComplete) throw new Error("Stage 51 coverage incomplete");
+
