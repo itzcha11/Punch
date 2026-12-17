@@ -17,7 +17,7 @@ const selected = [];
 const seenCategories = new Set();
 const seenSignatures = new Set();
 for (const tx of source.transactions) {
-  const category = tx.category || "uncategorized";
+  const category = (tx.swapInstructionLabels || []).join("+") || tx.reason || "uncategorized";
   if (!tx.signature || seenSignatures.has(tx.signature) || seenCategories.has(category)) continue;
   selected.push({ signature: tx.signature, category });
   seenSignatures.add(tx.signature);
