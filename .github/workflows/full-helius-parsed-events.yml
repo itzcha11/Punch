@@ -1,0 +1,38 @@
+name: Full Helius Parsed Events backfill for unresolved PUNCH transactions
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/run-helius-full-unresolved-parse.mjs'
+      - '.github/workflows/full-helius-parsed-events.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-helius-full-parsed-backfill
+  cancel-in-progress: false
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Parse all 12,832 unresolved signatures using Helius
+        run: node scripts/run-helius-full-unresolved-parse.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Commit full Parsed Events evidence
+        run: |
+          git config user.name "punch-bot"
+          git config user.email "punch-bot@users.noreply.github.com"
+          git add trade-attribution-helius-parsed-events-full.json
+          git diff --cached --quiet || git commit -m "Capture full Helius Parsed Events evidence for unresolved PUNCH rows"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
