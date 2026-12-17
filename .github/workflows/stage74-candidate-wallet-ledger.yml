@@ -1,0 +1,32 @@
+name: Build Stage 74 candidate wallet ledger
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/build-stage74-candidate-wallet-ledger.mjs
+      - trade-attribution-row-level-dataset.json
+      - .github/workflows/stage74-candidate-wallet-ledger.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and validate candidate wallet ledger
+        run: node scripts/build-stage74-candidate-wallet-ledger.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage74-candidate-wallet-ledger
+          path: trade-attribution-stage74-wallet-ledger.json
+          if-no-files-found: error
+          retention-days: 14
