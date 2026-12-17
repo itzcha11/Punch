@@ -60,6 +60,7 @@ for(const item of manifest.unresolved||[]){
  for(const x of [...tx.prePunchBalances,...tx.postPunchBalances]){
   if(x.account&&x.owner){setOwner(x.account,x.owner,"pre-post-balance",MINT);mintByAccount.set(x.account,MINT);}
  }
+ const balanceOwnerByAccount=new Map(ownerByAccount);
  const all=[];
  (tx.instructions||[]).forEach((ix,i)=>all.push({ix,outerIndex:i,innerIndex:null}));
  for(const g of tx.innerInstructions||[])(g.instructions||[]).forEach((ix,i)=>all.push({ix,outerIndex:g.index,innerIndex:i}));
@@ -115,8 +116,9 @@ for(const item of manifest.unresolved||[]){
   if(participant.signer&&participant.transferAuthority){counts.signerAndAuthorityEqualGrossParticipants++;if(net===0n)counts.signerAndAuthorityZeroNetParticipants++;}
  }
  if(equalFlowParticipants.length)counts.transactionsWithEqualGrossFlow++;
- const beforeUnknown=transfers.reduce((n,e)=>n+(!e.sourceOwner?1:0)+(!e.destinationOwner?1:0),0);
- const afterUnknown=beforeUnknown;
+ const beforeUnknown=transfers.reduce((n,e)=>n+
+  (!balanceOwnerByAccount.get(e.source)?1:0)+(!balanceOwnerByAccount.get(e.destination)?1:0),0);
+ const afterUnknown=transfers.reduce((n,e)=>n+(!e.sourceOwner?1:0)+(!e.destinationOwner?1:0),0);
  counts.totalPunchTransferEdges+=transfers.length;
  counts.endpointsBeforeInitialization+=beforeUnknown;
  counts.endpointsAfterInitialization+=afterUnknown;
