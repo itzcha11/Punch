@@ -1,0 +1,39 @@
+name: Retrieve HawkFi ProgramData via Alchemy
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/retrieve-hawkfi-programdata-alchemy.mjs'
+      - '.github/workflows/retrieve-hawkfi-programdata-alchemy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hawkfi-alchemy-historical-programdata
+  cancel-in-progress: false
+
+jobs:
+  retrieve:
+    name: Query one historical ProgramData account
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Query Alchemy historical account state
+        run: node scripts/retrieve-hawkfi-programdata-alchemy.mjs
+        env:
+          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
+      - name: Preserve historical account response
+        uses: actions/upload-artifact@v4
+        with:
+          name: hawkfi-alchemy-programdata-slot-480376763
+          path: hawkfi-alchemy-programdata-slot-480376763.json
+          if-no-files-found: error
+          retention-days: 30
