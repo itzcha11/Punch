@@ -34,3 +34,20 @@ This transaction also contains several HawkFi top-level instructions and additio
 Compare the exact HawkFi instruction variants and Token-2022 transfer amounts across the two previously confirmed ~8% claim-split transactions, the no-payment counterexample, and this transaction. Focus on the instruction data and source/destination token accounts, not merely the presence of the HawkFi PDA.
 
 No production attribution logic or wallet labels were changed.
+
+
+## Step 8 correction – exact source and destination account trace
+
+The raw CPI artifact was subsequently compared against the three-transaction artifact. The previous percentage comparison (48.989958 divided by the transaction-wide net increase of owner `7EHKrj...`) is not a meaningful fee-rate calculation and should not be used as one.
+
+The inner-instruction group for top-level instruction index 3 contains the relevant Token-2022 transfer:
+- Source token account: `8JDLXXteEE28vLMi4ahRfCzR8D8XkX2FXwEhx9GKreQH`, owned by `7EHKrj...`.
+- Destination token account: `8r1BK1gE7tKXKizvJ6pcq2xU76CMFgB5vpfFzKyMzWmX`, owned by `4K3a2uc...`.
+- Transfer authority: `HjbQfd...`.
+- Enclosing top-level HawkFi instruction: `JupiterDynamicCpiExactSourceProfitShare`.
+
+Therefore the observed 48.989958 PUNCH credit is a direct source-wallet-to-recipient transfer authorised by the HawkFi PDA. It is not a transfer out of the HawkFi PDA's own PUNCH balance and is not part of the same Meteora `ClaimFee2` split seen in Steps 3 and 4.
+
+The two approximately 8% examples instead have a Token-2022 transfer from the HawkFi-controlled token account `HK6HPN...` to the same recipient token account `8r1BK...`, with `HjbQfd...` as authority, inside the `MeteoraDlmmClaimFee2Automation` path.
+
+This correction supersedes the earlier descriptive percentage comparison. It does not establish the commercial meaning or configured rate of the `ExactSourceProfitShare` transfer.
