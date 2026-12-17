@@ -1,0 +1,40 @@
+name: Stage 60 no-owner authority sample
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage60-no-owner-authority-sample.mjs'
+      - '.github/workflows/stage60-no-owner-authority-sample.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recheck signer and ATA authority sample on finalized RPC
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage60-no-owner-authority-sample.mjs
+      - name: Commit Stage 60 sample report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage60-no-owner-authority-sample.json
+          git diff --cached --quiet || git commit -m "audit: sample no-owner signer and ATA authorities"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
