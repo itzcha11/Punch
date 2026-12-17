@@ -16,7 +16,12 @@ permissions:
 jobs:
   test-blix:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,14 +42,16 @@ jobs:
       - name: Install free Blix open-source parser
         run: npm install --no-save github:blixvip/solana-swap-parser
 
-      - name: Test 50 stratified unresolved PUNCH transactions against Helius RPC
+      - name: Test stratified unresolved PUNCH transaction batch against Helius RPC
         run: node scripts/test-blix-unresolved-sample.mjs
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          BATCH_INDEX: ${{ matrix.batch }}
+          BATCH_SIZE: 50
 
       - uses: actions/upload-artifact@v4
         with:
-          name: blix-punch-50-sample
-          path: trade-attribution-blix-50-sample.json
+          name: blix-punch-batch-${{ matrix.batch }}
+          path: trade-attribution-blix-batch-${{ matrix.batch }}.json
           if-no-files-found: error
           retention-days: 14
