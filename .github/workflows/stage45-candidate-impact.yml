@@ -1,0 +1,30 @@
+name: Stage 45 corrected delta candidate impact
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/analyse-stage45-candidate-impact.mjs'
+      - '.github/workflows/stage45-candidate-impact.yml'
+      - 'docs/investigation/step-44-full-owner-balance-audit.md'
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Quantify corrected owner-delta impact
+        run: node scripts/analyse-stage45-candidate-impact.mjs
+      - name: Upload candidate impact evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage45-candidate-impact
+          path: trade-attribution-stage45-candidate-impact.json
+          if-no-files-found: error
