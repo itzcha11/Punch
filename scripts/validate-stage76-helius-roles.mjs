@@ -48,6 +48,13 @@ for(let i=0;i<candidates.length;i++){
   const meta=tx.meta||{};
   const balances=[...(meta.preTokenBalances||[]),...(meta.postTokenBalances||[])];
   const ownerBalances=balances.filter(b=>b.mint===MINT&&b.owner===c.wallet);
+  const ownedPre=meta.preTokenBalances||[],ownedPost=meta.postTokenBalances||[];
+  const ownedByMint=new Map();
+  for(const [side,list] of [["pre",ownedPre],["post",ownedPost]])for(const b of list.filter(x=>x.owner===c.wallet)){
+   const entry=ownedByMint.get(b.mint)||{mint:b.mint,pre:0n,post:0n};
+   entry[side]+=BigInt(b.uiTokenAmount?.amount||"0");ownedByMint.set(b.mint,entry);
+  }
+  const ownerTokenBalanceDeltas=[...ownedByMint.values()].map(x=>({mint:x.mint,preAmount:x.pre.toString(),postAmount:x.post.toString(),deltaAmount:(x.post-x.pre).toString()}));
   const accountKeys=(tx.transaction?.message?.accountKeys||[]).map(k=>typeof k==="string"?k:k.pubkey);
   const instructions=tx.transaction?.message?.instructions||[];
   const inner=(meta.innerInstructions||[]).flatMap(x=>x.instructions||[]);
@@ -67,7 +74,7 @@ for(let i=0;i<candidates.length;i++){
    ...instructions.map((ix,i)=>describeInstruction(ix,"top-level",i)),
    ...inner.flatMap((ix,i)=>describeInstruction(ix,"inner",i))
   ];
-  rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,feePayer:accountKeys[0]||null,walletIsFeePayer:accountKeys[0]===c.wallet,walletInAccountKeys:ownerIndex>=0,ownerPunchBalanceEntries:tokenAccountEvidence,topLevelInstructionCount:instructions.length,innerInstructionCount:inner.length,programIds,instructionEvidence,transactionError:meta.err||null,error:null});
+  rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,ownerTokenBalanceDeltas,feePayer:accountKeys[0]||null,walletIsFeePayer:accountKeys[0]===c.wallet,walletInAccountKeys:ownerIndex>=0,ownerPunchBalanceEntries:tokenAccountEvidence,topLevelInstructionCount:instructions.length,innerInstructionCount:inner.length,programIds,instructionEvidence,transactionError:meta.err||null,error:null});
  }catch(e){rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,error:String(e.message||e)});}
  console.log("Fetched "+(i+1)+"/"+candidates.length);
 }
@@ -76,6 +83,12 @@ for(const row of rows){
  row.ed25519Authorizations=edInstructions.flatMap(ix=>decodeEd25519(ix)).map(x=>({...x,matchesCandidateWallet:x.publicKey===row.wallet,verifiedOnChain:!row.transactionError}));
  row.candidateWalletSignedAuthorization=row.ed25519Authorizations.some(x=>x.matchesCandidateWallet&&x.verifiedOnChain);
  row.signedAuthorizationMessages=row.ed25519Authorizations.filter(x=>x.matchesCandidateWallet).map(x=>x.message);
+ row.authorizationAmounts=row.signedAuthorizationMessages.map(message=>{
+  const mint=message.match(/(?:^|\\|)m=([^|]+)/)?.[1]||null;
+  const amount=message.match(/(?:^|\\|)t=(\\d+)/)?.[1]||null;
+  const delta=row.ownerTokenBalanceDeltas.find(x=>x.mint===mint);
+  return {mint,amountRaw:amount,ownerBalanceDeltaRaw:delta?.deltaAmount??null,exactSpendMatch:!!amount&&!!delta&&delta.deltaAmount===(-BigInt(amount)).toString()};
+ });
 }
 const accountAddresses=[...new Set(rows.flatMap(r=>(r.ownerPunchBalanceEntries||[]).map(b=>b.tokenAccount).filter(Boolean)))];
 const accountDetails=[];
@@ -90,6 +103,6 @@ for(let i=0;i<accountAddresses.length;i++){
  }catch(e){accountDetails.push({address,error:String(e.message||e)});}
  console.log("Inspected token account "+(i+1)+"/"+accountAddresses.length);
 }
-const output={version:3,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, all message account keys, PUNCH token-account addresses, parsed token transfer/swap instruction roles, and raw instruction account references. Decodes Ed25519 verification instructions and checks whether the candidate wallet public key signed the transaction authorization message. Successful transaction execution means the on-chain Ed25519 verification passed.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,uniquePunchTokenAccounts:accountAddresses.length,tokenAccountsFetched:accountDetails.filter(x=>x.exists).length,tokenAccountsWithDelegate:accountDetails.filter(x=>x.delegate).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length,candidateWalletSignedAuthorization:rows.filter(x=>x.candidateWalletSignedAuthorization).length,ed25519AuthorizationCount:rows.reduce((n,x)=>n+(x.ed25519Authorizations?.length||0),0),signedPunchSellAmountMatches:rows.filter(x=>x.expectedDirection==="sell"&&x.signedAuthorizationMessages.some(m=>m.includes("m="+MINT+"|t="))).length},rows,accountDetails};
+const output={version:3,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, all message account keys, PUNCH token-account addresses, parsed token transfer/swap instruction roles, and raw instruction account references. Decodes Ed25519 verification instructions and checks whether the candidate wallet public key signed the transaction authorization message. Successful transaction execution means the on-chain Ed25519 verification passed.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,uniquePunchTokenAccounts:accountAddresses.length,tokenAccountsFetched:accountDetails.filter(x=>x.exists).length,tokenAccountsWithDelegate:accountDetails.filter(x=>x.delegate).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length,candidateWalletSignedAuthorization:rows.filter(x=>x.candidateWalletSignedAuthorization).length,ed25519AuthorizationCount:rows.reduce((n,x)=>n+(x.ed25519Authorizations?.length||0),0),signedPunchSellAmountMatches:rows.filter(x=>x.expectedDirection==="sell"&&x.authorizationAmounts.some(a=>a.mint===MINT&&a.exactSpendMatch)).length,signedInputAmountMatches:rows.filter(x=>x.authorizationAmounts.some(a=>a.exactSpendMatch)).length},rows,accountDetails};
 fs.writeFileSync("trade-attribution-stage76-helius-role-crosscheck.json",JSON.stringify(output));
 console.log(JSON.stringify(output.summary,null,2));
