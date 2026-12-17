@@ -1,0 +1,2596 @@
+{
+  "version": 1,
+  "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+  "createdAt": "2026-12-17T14:32:28.970Z",
+  "scope": "fresh-finalized-RPC stratified sample of signer/ATA candidates that also authorize PUNCH transfers in the no-oncurve-owner cohort; checks whether each candidate actually owns a PUNCH token account or only authorizes a transfer; no automatic attribution and no production writes",
+  "source": {
+    "candidateReport": "trade-attribution-stage54-corrected-wallet-candidate-evaluation.json",
+    "parsedBase": "trade-attribution-parsed-diagnostics.json",
+    "parsedBatchFiles": [
+      "trade-attribution-parsed-batch-00000.json",
+      "trade-attribution-parsed-batch-00275.json",
+      "trade-attribution-parsed-batch-00775.json",
+      "trade-attribution-parsed-batch-01275.json",
+      "trade-attribution-parsed-batch-01775.json",
+      "trade-attribution-parsed-batch-02275.json",
+      "trade-attribution-parsed-batch-02775.json",
+      "trade-attribution-parsed-batch-03275.json",
+      "trade-attribution-parsed-batch-03775.json",
+      "trade-attribution-parsed-batch-04275.json",
+      "trade-attribution-parsed-batch-04775.json",
+      "trade-attribution-parsed-batch-05275.json",
+      "trade-attribution-parsed-batch-05775.json",
+      "trade-attribution-parsed-batch-07275.json",
+      "trade-attribution-parsed-batch-08775.json",
+      "trade-attribution-parsed-batch-10275.json",
+      "trade-attribution-parsed-batch-11775.json"
+    ],
+    "eligibleAuthorityInstances": 282
+  },
+  "summary": {
+    "eligibleAuthorityInstances": 282,
+    "availableBuckets": 13,
+    "selectedSample": 40,
+    "foundOnFinalizedRpc": 40,
+    "missingOnFinalizedRpc": 0,
+    "candidateOwnsPunchTokenAccount": 0,
+    "candidateDoesNotOwnPunchTokenAccount": 40,
+    "candidateIsSigner": 40,
+    "candidateIsTransferAuthority": 40,
+    "byEvidenceType": {
+      "signer+ata-authority": 31,
+      "signer-authority": 9
+    }
+  },
+  "samples": [
+    {
+      "signature": "4W3nVyhC5txq2pZEpLoCMjPE9YRWL3U32FR6YZJDwfVJvhUGLDWnxsmi4u2XReWbaxXev2JAAP9vNndk3Uq4p5UM",
+      "slot": 480250757,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-299628",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-15236115979"
+        },
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "15236115979"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 1,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "destinationOwner": null,
+          "amountRaw": "15236115979"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 6,
+          "authority": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+          "source": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "15236115979"
+        }
+      ],
+      "signers": [
+        "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK"
+      ],
+      "labels": [
+        "RouteV2",
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "3cpiD8njkfpGiHsR8K1cSb7eWTRHxrHnSpZ6dXDETAfzu8aHswji6zeT6F9ax7MVDX18TXCEAiJmD4KvUxaTSTNx",
+      "slot": 480648270,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|mixed",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-5915610",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-768221843458"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "760255098414"
+        },
+        {
+          "owner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "deltaRaw": "189684406"
+        },
+        {
+          "owner": "71QKoYbbPfVfGFWG9eJbe1iSGwT9cipndWpLVJ4tdNYB",
+          "deltaRaw": "7587376232"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "189684406"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 10,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "destinationOwner": null,
+          "amountRaw": "768221843458"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 19,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "760255098414"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 20,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "92ay4samuDKJMfz7Hup2duG3y4Ycxq7Lk2Cduyfzn52L",
+          "destinationOwner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "amountRaw": "189684406"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 21,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "A8Gg7CFbsDw9EDZmbd4YCRKMGhQWKtHnM8rdhpuCPFJp",
+          "destinationOwner": "71QKoYbbPfVfGFWG9eJbe1iSGwT9cipndWpLVJ4tdNYB",
+          "amountRaw": "7587376232"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 22,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "189684406"
+        }
+      ],
+      "signers": [
+        "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp"
+      ],
+      "labels": [
+        "RouteV2",
+        "Sell",
+        "BuyExactQuoteIn"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "mixed"
+    },
+    {
+      "signature": "9yDrStoakAWHjsVQko7PADBCuyjLYdCijUqdNEKup5nfWY2namF1KDNKHhJL5deiRiMN93aivCSKdX8EsHtHvyp",
+      "slot": 480246512,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|jupiter-route|sell-labelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-50050",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "-9530851459"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "9530851459"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 3,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "GSSNxAKBzLvCfmsifaLECWePgftL7p7wkLntpn4mY47o",
+          "destinationOwner": null,
+          "amountRaw": "9530851459"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 7,
+          "authority": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "source": "GSSNxAKBzLvCfmsifaLECWePgftL7p7wkLntpn4mY47o",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "9530851459"
+        }
+      ],
+      "signers": [
+        "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk"
+      ],
+      "labels": [
+        "RouteV2",
+        "Swap",
+        "SellV2"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "2xJdfgYUZsVoBVSmXti7Fj68C2i1pcEnPGoF3ySsreAePvNnGQsehHfTCws75NwZLEsSyBvJSuQ36MHeiqwfwxrY",
+      "slot": 481055960,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|jupiter-route|unlabelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-23584",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "206324988"
+        },
+        {
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "deltaRaw": "-206324988"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 5,
+          "innerIndex": 9,
+          "authority": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "source": "BXkeCSLQ8H8TkiHQ2d1upss3aG5p8Ky6x9uxYjnQmTsc",
+          "sourceOwner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "destination": "G3W76GRqxB2ZmTWPfMZ1cigijpGEY72FN1CYEE6QMrrf",
+          "destinationOwner": null,
+          "amountRaw": "206324988"
+        },
+        {
+          "outerIndex": 5,
+          "innerIndex": 13,
+          "authority": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "source": "G3W76GRqxB2ZmTWPfMZ1cigijpGEY72FN1CYEE6QMrrf",
+          "sourceOwner": null,
+          "destination": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "206324988"
+        }
+      ],
+      "signers": [
+        "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk"
+      ],
+      "labels": [
+        "Swap",
+        "RouteV2"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "unlabelled"
+    },
+    {
+      "signature": "4Nxq43GSUL5mA545mty7PMeWgPfP3N1bVwAEPVHy4M8PPozwrPfEjdmzJ5WWg9DcS4tHXsoN2QgaS4zadp7sebye",
+      "slot": 481006493,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|limit-order|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-1237650",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "74657967922"
+        },
+        {
+          "owner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "deltaRaw": "-74657967922"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 0,
+          "innerIndex": 10,
+          "authority": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "source": "GaEoSMkNvMQCYtMoyXqcRPaG8wLagfHSAFCmD89MGuX9",
+          "sourceOwner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "destination": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "destinationOwner": null,
+          "amountRaw": "74657967922"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 13,
+          "authority": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+          "source": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "74657967922"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 19,
+          "authority": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+          "source": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "sourceOwner": null,
+          "destination": "GaEoSMkNvMQCYtMoyXqcRPaG8wLagfHSAFCmD89MGuX9",
+          "destinationOwner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "amountRaw": "0"
+        }
+      ],
+      "signers": [
+        "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko"
+      ],
+      "labels": [
+        "FulfillOrderViaRouteSwap",
+        "Sell",
+        "CloseOrder"
+      ],
+      "routeFamily": "limit-order",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "53u6XKey2D5zMAKY4vFBybBefSLh4CHxQWKbEBf5VHHhKL783xHAURawtxxk5YS3g5588PR99iAL7JrC3EX8pWmu",
+      "slot": 480639635,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|other|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-508772350",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-364587313249"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "90021559"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "364497291690"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 1,
+          "innerIndex": 6,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "destinationOwner": null,
+          "amountRaw": "364587313249"
+        },
+        {
+          "outerIndex": 1,
+          "innerIndex": 19,
+          "authority": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+          "source": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "364497291690"
+        },
+        {
+          "outerIndex": 1,
+          "innerIndex": 20,
+          "authority": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+          "source": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "90021559"
+        }
+      ],
+      "signers": [
+        "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z"
+      ],
+      "labels": [
+        "Swap",
+        "BuyV2"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "57nYiz9x7EmPSbBDjMLqSCKyaByA55WfnK5nLfJSgw2jeMLQ6vCBWau1hEemhTgAFpyYyaKMrd9V7n3Xk7E3govp",
+      "slot": 480183249,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|other|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-69603",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "deltaRaw": "-187429701299"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "187429701299"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 6,
+          "authority": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "source": "6Jn7Y5iufL41cC7Aiet5rovKEzwWpxZntNunHDckC9e2",
+          "sourceOwner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "destination": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "destinationOwner": null,
+          "amountRaw": "187429701299"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 9,
+          "authority": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+          "source": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "187429701299"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 15,
+          "authority": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+          "source": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "sourceOwner": null,
+          "destination": "6Jn7Y5iufL41cC7Aiet5rovKEzwWpxZntNunHDckC9e2",
+          "destinationOwner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "amountRaw": "0"
+        }
+      ],
+      "signers": [
+        "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW"
+      ],
+      "labels": [
+        "ExecuteSwap",
+        "RouteSwap",
+        "Sell"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "2mHj6N518KLzkkG4Sp5QeBwjkt1Zs7W8Ccc1M2Fq25xX5g79S6FizFCvWCFQUyAhZKLFE98TGfcEs4waWRX2QtgZ",
+      "slot": 480250762,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|other|unlabelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-245216",
+      "freshNonzeroOwnerDeltas": [],
+      "instructions": [
+        {
+          "outerIndex": 5,
+          "innerIndex": 2,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "8aAmJh6McqQGQTby3hv9voGxPTsTvZDxtF6vSjaXV8Kk",
+          "destinationOwner": null,
+          "amountRaw": "18163937268"
+        },
+        {
+          "outerIndex": 5,
+          "innerIndex": 5,
+          "authority": "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB",
+          "source": "8aAmJh6McqQGQTby3hv9voGxPTsTvZDxtF6vSjaXV8Kk",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "18163937268"
+        }
+      ],
+      "signers": [
+        "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB"
+      ],
+      "labels": [
+        "Swap"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "unlabelled"
+    },
+    {
+      "signature": "5vdHzSN571Pyb3CEFFB1kzoJvW6re5FtnVRodqqpF9kXWEoZe7TTfBLHobzuH67UZPv3f984wVzMkLWEJhW1X6Tb",
+      "slot": 480647984,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|pumpfun-style|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-80001",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-1335777126164"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "329821513"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "1335447304651"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 17,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "destinationOwner": null,
+          "amountRaw": "1335777126164"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 30,
+          "authority": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+          "source": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "1335447304651"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 31,
+          "authority": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+          "source": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "329821513"
+        }
+      ],
+      "signers": [
+        "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP"
+      ],
+      "labels": [
+        "Swap2WithDestination",
+        "SwapV2",
+        "BuyV2"
+      ],
+      "routeFamily": "pumpfun-style",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "w1mcXzLA7Yb3HohuhtPZvwEhzBF5S17ho33mpzpb799xxYSBppsThomT2aYmBGAL48qYQ8Dk4VDVPsLQURXq1Bj",
+      "slot": 480658315,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|pumpfun-style|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "761021046",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "458607932186"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "2205962205"
+        },
+        {
+          "owner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "deltaRaw": "-460813894391"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 0,
+          "innerIndex": 7,
+          "authority": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "source": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "sourceOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "destination": "FUuKq7kd6DfX9nFkoTa2fHWHzy25r6WABrhXc7wBveiv",
+          "destinationOwner": null,
+          "amountRaw": "458607932186"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 8,
+          "authority": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "source": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "sourceOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "2205962205"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 17,
+          "authority": "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt",
+          "source": "FUuKq7kd6DfX9nFkoTa2fHWHzy25r6WABrhXc7wBveiv",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "458607932186"
+        }
+      ],
+      "signers": [
+        "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt"
+      ],
+      "labels": [
+        "Swap",
+        "SellV3",
+        "SellV2"
+      ],
+      "routeFamily": "pumpfun-style",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "5hsDpJMDEzm9k7uXeZnSA6LzoBML49fPp8FtSmiTkFYwKj8BBDLUiLmmHJt6NtznJeBMm6iVMynSAJVoUJEZnM6n",
+      "slot": 480206552,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-5002",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "1936740899"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-1936740899"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 2,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "G4zEZK4AAEx65roqvfz2o6oPb26NK9fDp3FrG54nvN1P",
+          "destinationOwner": null,
+          "amountRaw": "1936740899"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 7,
+          "authority": "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV",
+          "source": "G4zEZK4AAEx65roqvfz2o6oPb26NK9fDp3FrG54nvN1P",
+          "sourceOwner": null,
+          "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "1936740899"
+        }
+      ],
+      "signers": [
+        "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV"
+      ],
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "4tzrXb1XeHvqwQWk9bYD1b3jihkvjsMVPkEUq1jRPUmEvvRDmZMTo9bKeD8G7BjrnYuB1XK9G1Z6oRL22QF5GhXA",
+      "slot": 481015289,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|mixed",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-853351",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-31065041253"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "7670381"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "31057370872"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 19,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "destinationOwner": null,
+          "amountRaw": "31065041253"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 32,
+          "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+          "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "31057370872"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 33,
+          "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+          "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "7670381"
+        }
+      ],
+      "signers": [
+        "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx"
+      ],
+      "labels": [
+        "Swap2",
+        "SellV2",
+        "BuyV2"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "mixed"
+    },
+    {
+      "signature": "R9UxYZBxvgJW2dz66Lfn1wXgkm5o8ZrjsTdfk4mXZ5XwvT8FLXixjta17gVQiowc4HSJXzi9pydo223fb3VctuS",
+      "slot": 480197375,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-6001",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "-211326735"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "211326735"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 2,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "14id7sy4KGw6SnvJRYqYBfiMFc1C2aqqVfVsEzphcazr",
+          "destinationOwner": null,
+          "amountRaw": "211326735"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 5,
+          "authority": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+          "source": "14id7sy4KGw6SnvJRYqYBfiMFc1C2aqqVfVsEzphcazr",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "211326735"
+        }
+      ],
+      "signers": [
+        "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M"
+      ],
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "4W3nVyhC5txq2pZEpLoCMjPE9YRWL3U32FR6YZJDwfVJvhUGLDWnxsmi4u2XReWbaxXev2JAAP9vNndk3Uq4p5UM",
+      "slot": 480250757,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-299628",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-15236115979"
+        },
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "15236115979"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 1,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "destinationOwner": null,
+          "amountRaw": "15236115979"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 6,
+          "authority": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+          "source": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "15236115979"
+        }
+      ],
+      "signers": [
+        "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK"
+      ],
+      "labels": [
+        "RouteV2",
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "3cpiD8njkfpGiHsR8K1cSb7eWTRHxrHnSpZ6dXDETAfzu8aHswji6zeT6F9ax7MVDX18TXCEAiJmD4KvUxaTSTNx",
+      "slot": 480648270,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|mixed",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-5915610",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-768221843458"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "760255098414"
+        },
+        {
+          "owner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "deltaRaw": "189684406"
+        },
+        {
+          "owner": "71QKoYbbPfVfGFWG9eJbe1iSGwT9cipndWpLVJ4tdNYB",
+          "deltaRaw": "7587376232"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "189684406"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 10,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "destinationOwner": null,
+          "amountRaw": "768221843458"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 19,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "760255098414"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 20,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "92ay4samuDKJMfz7Hup2duG3y4Ycxq7Lk2Cduyfzn52L",
+          "destinationOwner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "amountRaw": "189684406"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 21,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "A8Gg7CFbsDw9EDZmbd4YCRKMGhQWKtHnM8rdhpuCPFJp",
+          "destinationOwner": "71QKoYbbPfVfGFWG9eJbe1iSGwT9cipndWpLVJ4tdNYB",
+          "amountRaw": "7587376232"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 22,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "189684406"
+        }
+      ],
+      "signers": [
+        "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp"
+      ],
+      "labels": [
+        "RouteV2",
+        "Sell",
+        "BuyExactQuoteIn"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "mixed"
+    },
+    {
+      "signature": "9yDrStoakAWHjsVQko7PADBCuyjLYdCijUqdNEKup5nfWY2namF1KDNKHhJL5deiRiMN93aivCSKdX8EsHtHvyp",
+      "slot": 480246512,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|jupiter-route|sell-labelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-50050",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "-9530851459"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "9530851459"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 3,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "GSSNxAKBzLvCfmsifaLECWePgftL7p7wkLntpn4mY47o",
+          "destinationOwner": null,
+          "amountRaw": "9530851459"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 7,
+          "authority": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "source": "GSSNxAKBzLvCfmsifaLECWePgftL7p7wkLntpn4mY47o",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "9530851459"
+        }
+      ],
+      "signers": [
+        "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk"
+      ],
+      "labels": [
+        "RouteV2",
+        "Swap",
+        "SellV2"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "2xJdfgYUZsVoBVSmXti7Fj68C2i1pcEnPGoF3ySsreAePvNnGQsehHfTCws75NwZLEsSyBvJSuQ36MHeiqwfwxrY",
+      "slot": 481055960,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|jupiter-route|unlabelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-23584",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "206324988"
+        },
+        {
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "deltaRaw": "-206324988"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 5,
+          "innerIndex": 9,
+          "authority": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "source": "BXkeCSLQ8H8TkiHQ2d1upss3aG5p8Ky6x9uxYjnQmTsc",
+          "sourceOwner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "destination": "G3W76GRqxB2ZmTWPfMZ1cigijpGEY72FN1CYEE6QMrrf",
+          "destinationOwner": null,
+          "amountRaw": "206324988"
+        },
+        {
+          "outerIndex": 5,
+          "innerIndex": 13,
+          "authority": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "source": "G3W76GRqxB2ZmTWPfMZ1cigijpGEY72FN1CYEE6QMrrf",
+          "sourceOwner": null,
+          "destination": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "206324988"
+        }
+      ],
+      "signers": [
+        "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk"
+      ],
+      "labels": [
+        "Swap",
+        "RouteV2"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "unlabelled"
+    },
+    {
+      "signature": "4Nxq43GSUL5mA545mty7PMeWgPfP3N1bVwAEPVHy4M8PPozwrPfEjdmzJ5WWg9DcS4tHXsoN2QgaS4zadp7sebye",
+      "slot": 481006493,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|limit-order|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-1237650",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "74657967922"
+        },
+        {
+          "owner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "deltaRaw": "-74657967922"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 0,
+          "innerIndex": 10,
+          "authority": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "source": "GaEoSMkNvMQCYtMoyXqcRPaG8wLagfHSAFCmD89MGuX9",
+          "sourceOwner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "destination": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "destinationOwner": null,
+          "amountRaw": "74657967922"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 13,
+          "authority": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+          "source": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "74657967922"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 19,
+          "authority": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+          "source": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "sourceOwner": null,
+          "destination": "GaEoSMkNvMQCYtMoyXqcRPaG8wLagfHSAFCmD89MGuX9",
+          "destinationOwner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "amountRaw": "0"
+        }
+      ],
+      "signers": [
+        "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko"
+      ],
+      "labels": [
+        "FulfillOrderViaRouteSwap",
+        "Sell",
+        "CloseOrder"
+      ],
+      "routeFamily": "limit-order",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "53u6XKey2D5zMAKY4vFBybBefSLh4CHxQWKbEBf5VHHhKL783xHAURawtxxk5YS3g5588PR99iAL7JrC3EX8pWmu",
+      "slot": 480639635,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|other|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-508772350",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-364587313249"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "90021559"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "364497291690"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 1,
+          "innerIndex": 6,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "destinationOwner": null,
+          "amountRaw": "364587313249"
+        },
+        {
+          "outerIndex": 1,
+          "innerIndex": 19,
+          "authority": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+          "source": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "364497291690"
+        },
+        {
+          "outerIndex": 1,
+          "innerIndex": 20,
+          "authority": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+          "source": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "90021559"
+        }
+      ],
+      "signers": [
+        "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z"
+      ],
+      "labels": [
+        "Swap",
+        "BuyV2"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "57nYiz9x7EmPSbBDjMLqSCKyaByA55WfnK5nLfJSgw2jeMLQ6vCBWau1hEemhTgAFpyYyaKMrd9V7n3Xk7E3govp",
+      "slot": 480183249,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|other|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-69603",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "deltaRaw": "-187429701299"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "187429701299"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 6,
+          "authority": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "source": "6Jn7Y5iufL41cC7Aiet5rovKEzwWpxZntNunHDckC9e2",
+          "sourceOwner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "destination": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "destinationOwner": null,
+          "amountRaw": "187429701299"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 9,
+          "authority": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+          "source": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "187429701299"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 15,
+          "authority": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+          "source": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "sourceOwner": null,
+          "destination": "6Jn7Y5iufL41cC7Aiet5rovKEzwWpxZntNunHDckC9e2",
+          "destinationOwner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "amountRaw": "0"
+        }
+      ],
+      "signers": [
+        "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW"
+      ],
+      "labels": [
+        "ExecuteSwap",
+        "RouteSwap",
+        "Sell"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "2mHj6N518KLzkkG4Sp5QeBwjkt1Zs7W8Ccc1M2Fq25xX5g79S6FizFCvWCFQUyAhZKLFE98TGfcEs4waWRX2QtgZ",
+      "slot": 480250762,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|other|unlabelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-245216",
+      "freshNonzeroOwnerDeltas": [],
+      "instructions": [
+        {
+          "outerIndex": 5,
+          "innerIndex": 2,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "8aAmJh6McqQGQTby3hv9voGxPTsTvZDxtF6vSjaXV8Kk",
+          "destinationOwner": null,
+          "amountRaw": "18163937268"
+        },
+        {
+          "outerIndex": 5,
+          "innerIndex": 5,
+          "authority": "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB",
+          "source": "8aAmJh6McqQGQTby3hv9voGxPTsTvZDxtF6vSjaXV8Kk",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "18163937268"
+        }
+      ],
+      "signers": [
+        "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB"
+      ],
+      "labels": [
+        "Swap"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "unlabelled"
+    },
+    {
+      "signature": "5vdHzSN571Pyb3CEFFB1kzoJvW6re5FtnVRodqqpF9kXWEoZe7TTfBLHobzuH67UZPv3f984wVzMkLWEJhW1X6Tb",
+      "slot": 480647984,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|pumpfun-style|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-80001",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-1335777126164"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "329821513"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "1335447304651"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 17,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "destinationOwner": null,
+          "amountRaw": "1335777126164"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 30,
+          "authority": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+          "source": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "1335447304651"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 31,
+          "authority": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+          "source": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "329821513"
+        }
+      ],
+      "signers": [
+        "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP"
+      ],
+      "labels": [
+        "Swap2WithDestination",
+        "SwapV2",
+        "BuyV2"
+      ],
+      "routeFamily": "pumpfun-style",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "w1mcXzLA7Yb3HohuhtPZvwEhzBF5S17ho33mpzpb799xxYSBppsThomT2aYmBGAL48qYQ8Dk4VDVPsLQURXq1Bj",
+      "slot": 480658315,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|pumpfun-style|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "761021046",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "458607932186"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "2205962205"
+        },
+        {
+          "owner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "deltaRaw": "-460813894391"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 0,
+          "innerIndex": 7,
+          "authority": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "source": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "sourceOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "destination": "FUuKq7kd6DfX9nFkoTa2fHWHzy25r6WABrhXc7wBveiv",
+          "destinationOwner": null,
+          "amountRaw": "458607932186"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 8,
+          "authority": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "source": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "sourceOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "2205962205"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 17,
+          "authority": "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt",
+          "source": "FUuKq7kd6DfX9nFkoTa2fHWHzy25r6WABrhXc7wBveiv",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "458607932186"
+        }
+      ],
+      "signers": [
+        "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt"
+      ],
+      "labels": [
+        "Swap",
+        "SellV3",
+        "SellV2"
+      ],
+      "routeFamily": "pumpfun-style",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "5hsDpJMDEzm9k7uXeZnSA6LzoBML49fPp8FtSmiTkFYwKj8BBDLUiLmmHJt6NtznJeBMm6iVMynSAJVoUJEZnM6n",
+      "slot": 480206552,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-5002",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "1936740899"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-1936740899"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 2,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "G4zEZK4AAEx65roqvfz2o6oPb26NK9fDp3FrG54nvN1P",
+          "destinationOwner": null,
+          "amountRaw": "1936740899"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 7,
+          "authority": "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV",
+          "source": "G4zEZK4AAEx65roqvfz2o6oPb26NK9fDp3FrG54nvN1P",
+          "sourceOwner": null,
+          "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "1936740899"
+        }
+      ],
+      "signers": [
+        "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV"
+      ],
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "4tzrXb1XeHvqwQWk9bYD1b3jihkvjsMVPkEUq1jRPUmEvvRDmZMTo9bKeD8G7BjrnYuB1XK9G1Z6oRL22QF5GhXA",
+      "slot": 481015289,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|mixed",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-853351",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-31065041253"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "7670381"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "31057370872"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 19,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "destinationOwner": null,
+          "amountRaw": "31065041253"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 32,
+          "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+          "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "31057370872"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 33,
+          "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+          "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "7670381"
+        }
+      ],
+      "signers": [
+        "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx"
+      ],
+      "labels": [
+        "Swap2",
+        "SellV2",
+        "BuyV2"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "mixed"
+    },
+    {
+      "signature": "R9UxYZBxvgJW2dz66Lfn1wXgkm5o8ZrjsTdfk4mXZ5XwvT8FLXixjta17gVQiowc4HSJXzi9pydo223fb3VctuS",
+      "slot": 480197375,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-6001",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "-211326735"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "211326735"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 2,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "14id7sy4KGw6SnvJRYqYBfiMFc1C2aqqVfVsEzphcazr",
+          "destinationOwner": null,
+          "amountRaw": "211326735"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 5,
+          "authority": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+          "source": "14id7sy4KGw6SnvJRYqYBfiMFc1C2aqqVfVsEzphcazr",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "211326735"
+        }
+      ],
+      "signers": [
+        "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M"
+      ],
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "4W3nVyhC5txq2pZEpLoCMjPE9YRWL3U32FR6YZJDwfVJvhUGLDWnxsmi4u2XReWbaxXev2JAAP9vNndk3Uq4p5UM",
+      "slot": 480250757,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-299628",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-15236115979"
+        },
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "15236115979"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 1,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "destinationOwner": null,
+          "amountRaw": "15236115979"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 6,
+          "authority": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+          "source": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "15236115979"
+        }
+      ],
+      "signers": [
+        "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK"
+      ],
+      "labels": [
+        "RouteV2",
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "3cpiD8njkfpGiHsR8K1cSb7eWTRHxrHnSpZ6dXDETAfzu8aHswji6zeT6F9ax7MVDX18TXCEAiJmD4KvUxaTSTNx",
+      "slot": 480648270,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|mixed",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-5915610",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-768221843458"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "760255098414"
+        },
+        {
+          "owner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "deltaRaw": "189684406"
+        },
+        {
+          "owner": "71QKoYbbPfVfGFWG9eJbe1iSGwT9cipndWpLVJ4tdNYB",
+          "deltaRaw": "7587376232"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "189684406"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 10,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "destinationOwner": null,
+          "amountRaw": "768221843458"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 19,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "760255098414"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 20,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "92ay4samuDKJMfz7Hup2duG3y4Ycxq7Lk2Cduyfzn52L",
+          "destinationOwner": "2aSWZ3QXsNLVVBr1UB1HxSw7sqMRR2pv2qa5ohsTi5Gp",
+          "amountRaw": "189684406"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 21,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "A8Gg7CFbsDw9EDZmbd4YCRKMGhQWKtHnM8rdhpuCPFJp",
+          "destinationOwner": "71QKoYbbPfVfGFWG9eJbe1iSGwT9cipndWpLVJ4tdNYB",
+          "amountRaw": "7587376232"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 22,
+          "authority": "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp",
+          "source": "9Lf5GgKfi9RsHP63HwvPdwgVyYFmwJe33B3CrSpVYbuC",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "189684406"
+        }
+      ],
+      "signers": [
+        "BbUZk8QFERmyKdHk7iWugEQaC3zeuFhyxVHQjb9BM2Hp"
+      ],
+      "labels": [
+        "RouteV2",
+        "Sell",
+        "BuyExactQuoteIn"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "mixed"
+    },
+    {
+      "signature": "9yDrStoakAWHjsVQko7PADBCuyjLYdCijUqdNEKup5nfWY2namF1KDNKHhJL5deiRiMN93aivCSKdX8EsHtHvyp",
+      "slot": 480246512,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|jupiter-route|sell-labelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-50050",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "-9530851459"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "9530851459"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 3,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "GSSNxAKBzLvCfmsifaLECWePgftL7p7wkLntpn4mY47o",
+          "destinationOwner": null,
+          "amountRaw": "9530851459"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 7,
+          "authority": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "source": "GSSNxAKBzLvCfmsifaLECWePgftL7p7wkLntpn4mY47o",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "9530851459"
+        }
+      ],
+      "signers": [
+        "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk"
+      ],
+      "labels": [
+        "RouteV2",
+        "Swap",
+        "SellV2"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "2xJdfgYUZsVoBVSmXti7Fj68C2i1pcEnPGoF3ySsreAePvNnGQsehHfTCws75NwZLEsSyBvJSuQ36MHeiqwfwxrY",
+      "slot": 481055960,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|jupiter-route|unlabelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-23584",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "206324988"
+        },
+        {
+          "owner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "deltaRaw": "-206324988"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 5,
+          "innerIndex": 9,
+          "authority": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "source": "BXkeCSLQ8H8TkiHQ2d1upss3aG5p8Ky6x9uxYjnQmTsc",
+          "sourceOwner": "HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC",
+          "destination": "G3W76GRqxB2ZmTWPfMZ1cigijpGEY72FN1CYEE6QMrrf",
+          "destinationOwner": null,
+          "amountRaw": "206324988"
+        },
+        {
+          "outerIndex": 5,
+          "innerIndex": 13,
+          "authority": "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk",
+          "source": "G3W76GRqxB2ZmTWPfMZ1cigijpGEY72FN1CYEE6QMrrf",
+          "sourceOwner": null,
+          "destination": "45tgmAPdhitREPXDY62P5AA9XSQ878Xeb9jSRJQoQPrh",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "206324988"
+        }
+      ],
+      "signers": [
+        "BULLSyMj9r1nMMeGi4Zk4bV6Cnx3JS8hrBZFiSDypPFk"
+      ],
+      "labels": [
+        "Swap",
+        "RouteV2"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "unlabelled"
+    },
+    {
+      "signature": "4Nxq43GSUL5mA545mty7PMeWgPfP3N1bVwAEPVHy4M8PPozwrPfEjdmzJ5WWg9DcS4tHXsoN2QgaS4zadp7sebye",
+      "slot": 481006493,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|limit-order|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-1237650",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "74657967922"
+        },
+        {
+          "owner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "deltaRaw": "-74657967922"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 0,
+          "innerIndex": 10,
+          "authority": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "source": "GaEoSMkNvMQCYtMoyXqcRPaG8wLagfHSAFCmD89MGuX9",
+          "sourceOwner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "destination": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "destinationOwner": null,
+          "amountRaw": "74657967922"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 13,
+          "authority": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+          "source": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "74657967922"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 19,
+          "authority": "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko",
+          "source": "2ev5SWrXbFyUfki28wpHouaG6GW8VcpN9LLwXHHJFJnk",
+          "sourceOwner": null,
+          "destination": "GaEoSMkNvMQCYtMoyXqcRPaG8wLagfHSAFCmD89MGuX9",
+          "destinationOwner": "81HHNStHsNMN8hrLbD2LFxzaikvzueZp4XWzvvmGePC1",
+          "amountRaw": "0"
+        }
+      ],
+      "signers": [
+        "Egj9LC3UxtYyPPhFH7spV67eT6dAaW7SdrdxwXw7M6ko"
+      ],
+      "labels": [
+        "FulfillOrderViaRouteSwap",
+        "Sell",
+        "CloseOrder"
+      ],
+      "routeFamily": "limit-order",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "53u6XKey2D5zMAKY4vFBybBefSLh4CHxQWKbEBf5VHHhKL783xHAURawtxxk5YS3g5588PR99iAL7JrC3EX8pWmu",
+      "slot": 480639635,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|other|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-508772350",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-364587313249"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "90021559"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "364497291690"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 1,
+          "innerIndex": 6,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "destinationOwner": null,
+          "amountRaw": "364587313249"
+        },
+        {
+          "outerIndex": 1,
+          "innerIndex": 19,
+          "authority": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+          "source": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "364497291690"
+        },
+        {
+          "outerIndex": 1,
+          "innerIndex": 20,
+          "authority": "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z",
+          "source": "G5YMGvh6mkWneN7nfR7hsi9XRVYdN7P71sCtHpVTHeMB",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "90021559"
+        }
+      ],
+      "signers": [
+        "7yPL5EmSNWiQUfuMDfov92ZHE7kLEvfbmMpMPq49WW9z"
+      ],
+      "labels": [
+        "Swap",
+        "BuyV2"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "57nYiz9x7EmPSbBDjMLqSCKyaByA55WfnK5nLfJSgw2jeMLQ6vCBWau1hEemhTgAFpyYyaKMrd9V7n3Xk7E3govp",
+      "slot": 480183249,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|other|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-69603",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "deltaRaw": "-187429701299"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "187429701299"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 6,
+          "authority": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "source": "6Jn7Y5iufL41cC7Aiet5rovKEzwWpxZntNunHDckC9e2",
+          "sourceOwner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "destination": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "destinationOwner": null,
+          "amountRaw": "187429701299"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 9,
+          "authority": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+          "source": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "187429701299"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 15,
+          "authority": "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW",
+          "source": "DdQxUoYDvCrNcX2pRptQ8gpNqRB79S1JNZLHJ33xm1AS",
+          "sourceOwner": null,
+          "destination": "6Jn7Y5iufL41cC7Aiet5rovKEzwWpxZntNunHDckC9e2",
+          "destinationOwner": "mP4tnNkwAtRLpSZG5CqcH3CVPJHgVw7XH3j6YRyayQP",
+          "amountRaw": "0"
+        }
+      ],
+      "signers": [
+        "28pryh85shDtwFWoU2PyWSdaTveKkDSr2AkRxQGEarBW"
+      ],
+      "labels": [
+        "ExecuteSwap",
+        "RouteSwap",
+        "Sell"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "2mHj6N518KLzkkG4Sp5QeBwjkt1Zs7W8Ccc1M2Fq25xX5g79S6FizFCvWCFQUyAhZKLFE98TGfcEs4waWRX2QtgZ",
+      "slot": 480250762,
+      "evidenceType": "signer-authority",
+      "bucket": "signer-authority|other|unlabelled",
+      "classification": "no-oncurve-owner-signer-only",
+      "confidence": "low",
+      "candidateWallet": "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-245216",
+      "freshNonzeroOwnerDeltas": [],
+      "instructions": [
+        {
+          "outerIndex": 5,
+          "innerIndex": 2,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "8aAmJh6McqQGQTby3hv9voGxPTsTvZDxtF6vSjaXV8Kk",
+          "destinationOwner": null,
+          "amountRaw": "18163937268"
+        },
+        {
+          "outerIndex": 5,
+          "innerIndex": 5,
+          "authority": "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB",
+          "source": "8aAmJh6McqQGQTby3hv9voGxPTsTvZDxtF6vSjaXV8Kk",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "18163937268"
+        }
+      ],
+      "signers": [
+        "7dCpddNZMG65RrGCf3gUcPmdmHufik4j7cYRxY5jchbB"
+      ],
+      "labels": [
+        "Swap"
+      ],
+      "routeFamily": "other",
+      "labelDirection": "unlabelled"
+    },
+    {
+      "signature": "5vdHzSN571Pyb3CEFFB1kzoJvW6re5FtnVRodqqpF9kXWEoZe7TTfBLHobzuH67UZPv3f984wVzMkLWEJhW1X6Tb",
+      "slot": 480647984,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|pumpfun-style|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-80001",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-1335777126164"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "329821513"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "1335447304651"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 17,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "destinationOwner": null,
+          "amountRaw": "1335777126164"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 30,
+          "authority": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+          "source": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "1335447304651"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 31,
+          "authority": "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP",
+          "source": "GbJqrpVq9p5X88pTnbQCdqQWz5K6x4X5UN9JegznDqme",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "329821513"
+        }
+      ],
+      "signers": [
+        "C2CpnRuGKri5ZoY1QZ1FN5rhNvSLxrRemVRRRScRBCgP"
+      ],
+      "labels": [
+        "Swap2WithDestination",
+        "SwapV2",
+        "BuyV2"
+      ],
+      "routeFamily": "pumpfun-style",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "w1mcXzLA7Yb3HohuhtPZvwEhzBF5S17ho33mpzpb799xxYSBppsThomT2aYmBGAL48qYQ8Dk4VDVPsLQURXq1Bj",
+      "slot": 480658315,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|pumpfun-style|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "761021046",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "458607932186"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "2205962205"
+        },
+        {
+          "owner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "deltaRaw": "-460813894391"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 0,
+          "innerIndex": 7,
+          "authority": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "source": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "sourceOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "destination": "FUuKq7kd6DfX9nFkoTa2fHWHzy25r6WABrhXc7wBveiv",
+          "destinationOwner": null,
+          "amountRaw": "458607932186"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 8,
+          "authority": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "source": "HPHSmkSX9bdy1JRG8PaaZaJ3jAJAJaq2pp1nVMJ1t2JR",
+          "sourceOwner": "C1FZXqw67UJoWqRnm2xTFWRmZsUDEzaqK3UJoVfPDEAk",
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "2205962205"
+        },
+        {
+          "outerIndex": 0,
+          "innerIndex": 17,
+          "authority": "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt",
+          "source": "FUuKq7kd6DfX9nFkoTa2fHWHzy25r6WABrhXc7wBveiv",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "458607932186"
+        }
+      ],
+      "signers": [
+        "B1TCCrLTHgRjrzuX9mAi4ZJ8ksvv6A6yvYPkcqSxGcAt"
+      ],
+      "labels": [
+        "Swap",
+        "SellV3",
+        "SellV2"
+      ],
+      "routeFamily": "pumpfun-style",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "5hsDpJMDEzm9k7uXeZnSA6LzoBML49fPp8FtSmiTkFYwKj8BBDLUiLmmHJt6NtznJeBMm6iVMynSAJVoUJEZnM6n",
+      "slot": 480206552,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-5002",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "1936740899"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-1936740899"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 2,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "G4zEZK4AAEx65roqvfz2o6oPb26NK9fDp3FrG54nvN1P",
+          "destinationOwner": null,
+          "amountRaw": "1936740899"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 7,
+          "authority": "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV",
+          "source": "G4zEZK4AAEx65roqvfz2o6oPb26NK9fDp3FrG54nvN1P",
+          "sourceOwner": null,
+          "destination": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "1936740899"
+        }
+      ],
+      "signers": [
+        "DiABSvTHyWaaaQY1rHKnU8x86My1eaQpqUERptg217kV"
+      ],
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "buy-labelled"
+    },
+    {
+      "signature": "4tzrXb1XeHvqwQWk9bYD1b3jihkvjsMVPkEUq1jRPUmEvvRDmZMTo9bKeD8G7BjrnYuB1XK9G1Z6oRL22QF5GhXA",
+      "slot": 481015289,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|mixed",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-853351",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-31065041253"
+        },
+        {
+          "owner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "deltaRaw": "7670381"
+        },
+        {
+          "owner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "deltaRaw": "31057370872"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 19,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "destinationOwner": null,
+          "amountRaw": "31065041253"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 32,
+          "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+          "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": null,
+          "destination": "Gpu49YFCwPE7QHaCuwA71oEmEi61Y6EjsJemp83CHhtK",
+          "destinationOwner": "J3aRkUPqSFVaPwAiiSc5nwHsUWCQWK9zz2kNxdwU8M5S",
+          "amountRaw": "31057370872"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 33,
+          "authority": "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx",
+          "source": "3Sdkt6aAb3LTM182REPU5pj2oQF3aWJqKNwwbA4kkUSP",
+          "sourceOwner": null,
+          "destination": "9n2V1z6MyHFibvbGKUB7n2owszKNCpiuSbv2fLGyUtsT",
+          "destinationOwner": "5YxQFdt3Tr9zJLvkFccqXVUwhdTWJQc1fFg2YPbxvxeD",
+          "amountRaw": "7670381"
+        }
+      ],
+      "signers": [
+        "8NFZhUmgyXRGd4RJHeJRv2482mKWo39Ah58r2hcuDcRx"
+      ],
+      "labels": [
+        "Swap2",
+        "SellV2",
+        "BuyV2"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "mixed"
+    },
+    {
+      "signature": "R9UxYZBxvgJW2dz66Lfn1wXgkm5o8ZrjsTdfk4mXZ5XwvT8FLXixjta17gVQiowc4HSJXzi9pydo223fb3VctuS",
+      "slot": 480197375,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|quote-swap-route|sell-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-6001",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "-211326735"
+        },
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "211326735"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 2,
+          "innerIndex": 2,
+          "authority": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "source": "CW58tHQzg62XDfM8YvRFML1kc7NonwKXpswQeewj3hM",
+          "sourceOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "destination": "14id7sy4KGw6SnvJRYqYBfiMFc1C2aqqVfVsEzphcazr",
+          "destinationOwner": null,
+          "amountRaw": "211326735"
+        },
+        {
+          "outerIndex": 2,
+          "innerIndex": 5,
+          "authority": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+          "source": "14id7sy4KGw6SnvJRYqYBfiMFc1C2aqqVfVsEzphcazr",
+          "sourceOwner": null,
+          "destination": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "destinationOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "amountRaw": "211326735"
+        }
+      ],
+      "signers": [
+        "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M"
+      ],
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "routeFamily": "quote-swap-route",
+      "labelDirection": "sell-labelled"
+    },
+    {
+      "signature": "4W3nVyhC5txq2pZEpLoCMjPE9YRWL3U32FR6YZJDwfVJvhUGLDWnxsmi4u2XReWbaxXev2JAAP9vNndk3Uq4p5UM",
+      "slot": 480250757,
+      "evidenceType": "signer+ata-authority",
+      "bucket": "signer-authority|jupiter-route|buy-labelled",
+      "classification": "no-oncurve-owner-punch-ata-only",
+      "confidence": "low",
+      "candidateWallet": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+      "candidateIsSigner": true,
+      "candidateIsTransferAuthority": true,
+      "candidateOwnsPunchTokenAccounts": false,
+      "candidatePunchTokenAccounts": [],
+      "candidateLamportDelta": "-299628",
+      "freshNonzeroOwnerDeltas": [
+        {
+          "owner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "deltaRaw": "-15236115979"
+        },
+        {
+          "owner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "deltaRaw": "15236115979"
+        }
+      ],
+      "instructions": [
+        {
+          "outerIndex": 3,
+          "innerIndex": 1,
+          "authority": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "source": "6MVkNuDpKh8UwBJFm2CNPJaPKyWkKfart6gR2dmBnFnG",
+          "sourceOwner": "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT",
+          "destination": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "destinationOwner": null,
+          "amountRaw": "15236115979"
+        },
+        {
+          "outerIndex": 3,
+          "innerIndex": 6,
+          "authority": "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK",
+          "source": "CHqusRQboGcqRckHRFvHkoZiZk7EiXBQVGaTUnh4eXMS",
+          "sourceOwner": null,
+          "destination": "8JF5kcKibaWchEJiG2xaPpcd8xm4YVqXhu9zhBrVoG3G",
+          "destinationOwner": "FSUXyUKbTJ4A5Ccz5M6Uo4J2myc3RsDKTPU9vZwyeXru",
+          "amountRaw": "15236115979"
+        }
+      ],
+      "signers": [
+        "Bo3zan9LhNdnBiNysCBsSm5gn1Z235LTr8RzuvVNYzmK"
+      ],
+      "labels": [
+        "RouteV2",
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "routeFamily": "jupiter-route",
+      "labelDirection": "buy-labelled"
+    }
+  ]
+}
