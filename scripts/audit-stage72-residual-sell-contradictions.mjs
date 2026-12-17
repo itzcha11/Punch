@@ -10,9 +10,9 @@ function readJson(path) { return JSON.parse(fs.readFileSync(path, "utf8")); }
 function scopedInstructions(logs) {
   const stack = [], result = [];
   for (const line of logs || []) {
-    const invoke = line.match(/^Program ([1-9A-HJ-NP-Za-km-z]+) invoke \\[(\\d+)\\]/);
+    const invoke = line.match(/^Program ([1-9A-HJ-NP-Za-km-z]+) invoke \[(\d+)\]/);
     if (invoke) { const depth = Number(invoke[2]); stack.length = Math.max(0, depth - 1); stack[depth - 1] = invoke[1]; continue; }
-    const ix = line.match(/^Program log: Instruction:\\s*([A-Za-z0-9_]+)/i);
+    const ix = line.match(/^Program log: Instruction:\s*([A-Za-z0-9_]+)/i);
     if (ix) result.push({ programId: stack.at(-1) || null, name: ix[1], log: line });
     const ended = line.match(/^Program ([1-9A-HJ-NP-Za-km-z]+) (?:success|failed)/);
     if (ended) { const index = stack.lastIndexOf(ended[1]); if (index >= 0) stack.length = index; }
