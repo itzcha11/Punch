@@ -1,0 +1,33 @@
+name: Stage 76 Helius instruction-role cross-check
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/validate-stage76-helius-roles.mjs
+      - .github/workflows/stage76-helius-role-crosscheck.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cross-check 22 owner-level swap matches with Helius decoded roles
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/validate-stage76-helius-roles.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage76-helius-role-crosscheck
+          path: trade-attribution-stage76-helius-role-crosscheck.json
+          if-no-files-found: error
+          retention-days: 14
