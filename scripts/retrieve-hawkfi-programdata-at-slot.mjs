@@ -90,3 +90,5 @@ console.log(JSON.stringify({
     executableSha256: result.account.executableSha256
   } : null
 }, null, 2));
+
+// Re-push marker: execute the historical ProgramData retrieval workflow.
