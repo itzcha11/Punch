@@ -21,6 +21,17 @@ const instructionNames = new Map();
 for (const row of rows) {
   if (!row.signature || seen.has(row.signature)) throw new Error("Missing or duplicate candidate signature");
   seen.add(row.signature);
+  const evidence = stage69BySignature.get(row.signature);
+  if (!evidence) throw new Error("Missing program-scoped instruction evidence " + row.signature);
+  const pumpInstructions = evidence.pumpSwapInstructions || [];
+  const otherInstructions = (evidence.otherProgramSwapLabels || []).filter(i => !/^Flash(?:Pre|Post)Swap$/i.test(i.name || ""));
+  if (pumpInstructions.length) pumpSwapInstructionRows++;
+  else if (otherInstructions.length) routedOtherDexRows++;
+  else throw new Error("Candidate lacks explicit DEX swap instruction " + row.signature);
+  for (const ix of [...pumpInstructions, ...otherInstructions]) {
+    const name = ix.name || "unknown";
+    instructionNames.set(name, (instructionNames.get(name) || 0) + 1);
+  }
   if (row.directionCandidate === "buy") {
     if (row.buyerParticipants?.length !== 1 || row.sellerParticipants?.length) throw new Error("Invalid buy candidate " + row.signature);
     const p = row.buyerParticipants[0];
@@ -47,8 +58,8 @@ const ranked = [...wallets.values()].map(w => ({
 const output = {
   version: 1, mint: MINT, generatedAt: new Date().toISOString(),
   scope: "Candidate-only wallet ledger for the complete unresolved dataset. Not merged into production holdings.",
-  validation: { inputRows: data.rows.length, candidateRows: rows.length, uniqueCandidateSignatures: seen.size, candidateWallets: ranked.length },
-  summary: { buys, sells, buyTokens: fmt(buyRaw), sellTokens: fmt(sellRaw), candidateWallets: ranked.length },
+  validation: { inputRows: data.rows.length, candidateRows: rows.length, uniqueCandidateSignatures: seen.size, candidateWallets: ranked.length, candidatesWithExplicitDexInstruction: pumpSwapInstructionRows + routedOtherDexRows },
+  summary: { buys, sells, buyTokens: fmt(buyRaw), sellTokens: fmt(sellRaw), candidateWallets: ranked.length, pumpSwapInstructionRows, routedOtherDexRows, instructionNames: Object.fromEntries([...instructionNames.entries()].sort((a,b)=>b[1]-a[1])) },
   wallets: ranked
 };
 fs.writeFileSync(OUTPUT, JSON.stringify(output));
