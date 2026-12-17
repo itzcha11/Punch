@@ -1,0 +1,32 @@
+name: Stage 42 transaction decomposition
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/decompose-stage42-transactions.mjs'
+      - '.github/workflows/stage42-transaction-decomposition.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  decompose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Decompose representative transactions
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/decompose-stage42-transactions.mjs
+      - name: Upload decomposition evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage42-transaction-decomposition
+          path: trade-attribution-stage42-decomposition.json
+          if-no-files-found: error
