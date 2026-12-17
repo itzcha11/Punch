@@ -118,6 +118,6 @@ const report = {
   },
   results
 };
-const output = `trade-attribution-blix-batch-${String(batchIndex).padStart(2, "0")}.json`;
+const output = `trade-attribution-blix-batch-${batchIndex}.json`;
 fs.writeFileSync(output, JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report.summary, null, 2));
