@@ -31,7 +31,7 @@ const stage65 = readJson(STAGE65);
 const stage66 = readJson(STAGE66);
 const stage67 = readJson(STAGE67);
 
-assert(candidates.version === 1 && candidates.mint === MINT, "Candidate report version/mint mismatch");
+assert(candidates.version === 2 && candidates.mint === MINT, "Candidate report version/mint mismatch");
 assert(manifest.version === 1 && manifest.mint === MINT, "Unresolved manifest version/mint mismatch");
 assert(candidates.transactions.length === 12832, "Expected exactly 12,832 candidate transactions");
 assert(manifest.unresolved.length === 12832, "Expected exactly 12,832 unresolved manifest entries");
