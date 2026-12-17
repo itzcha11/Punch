@@ -35,3 +35,5 @@ jobs:
             hawkfi-firewatch-download-diagnostic.json
           if-no-files-found: warn
           retention-days: 14
+
+# Trigger attempt: harmless workflow-file update to activate the branch push filter.
