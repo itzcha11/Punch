@@ -84,8 +84,9 @@ for(const row of rows){
  row.candidateWalletSignedAuthorization=row.ed25519Authorizations.some(x=>x.matchesCandidateWallet&&x.verifiedOnChain);
  row.signedAuthorizationMessages=row.ed25519Authorizations.filter(x=>x.matchesCandidateWallet).map(x=>x.message);
  row.authorizationAmounts=row.signedAuthorizationMessages.map(message=>{
-  const mint=message.match(/(?:^|\\|)m=([^|]+)/)?.[1]||null;
-  const amount=message.match(/(?:^|\\|)t=(\\d+)/)?.[1]||null;
+  const fields=Object.fromEntries(message.split("|").slice(1).map(part=>{const i=part.indexOf("=");return i<0?["", ""]:[part.slice(0,i),part.slice(i+1)];}));
+  const mint=fields.m||null;
+  const amount=fields.t||null;
   const delta=row.ownerTokenBalanceDeltas.find(x=>x.mint===mint);
   return {mint,amountRaw:amount,ownerBalanceDeltaRaw:delta?.deltaAmount??null,exactSpendMatch:!!amount&&!!delta&&delta.deltaAmount===(-BigInt(amount)).toString()};
  });
