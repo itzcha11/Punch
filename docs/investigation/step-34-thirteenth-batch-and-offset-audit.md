@@ -18,9 +18,7 @@ Date: 2026-12-17
 
 Sorted decimal offsets:
 
-`88,044; 153,824; 240,856; 328,900; 406,824; 880,440; 1,031,228; 1,046,408; 1,108,140; 1,147,968; 1,148,620; 1,205,292; 1,213,388; 1,338,? `
-
-Note: the complete decoded offsets are recorded in the artifact. (The full list is also available in the workflow output.)
+`88,044; 153,824; 240,856; 328,900; 406,824; 1,031,228; 1,046,408; 1,108,140; 1,148,620; 1,177,968; 1,205,292; 1,213,388; 1,337,864; 1,526,096; 1,541,276; 1,600,984; 1,823,624; 1,835,768; 1,850,948; 1,860,056`
 
 ## Combined audit refresh
 
@@ -47,12 +45,6 @@ The 20 new writes contribute exactly 20,240 additional bytes. They reduce missin
 ## Scope and limitations
 
 The scan now covers 250 of 906 signatures on page two, leaving 656 signatures in that page-two history uninspected, plus the separate first page. The observed high-water mark is not proof of full executable length. No complete executable can yet be claimed.
-
-The batch 13 offsets, in ascending order, are:
-
-`88,044; 153,824; 240,856; 328,900; 406,824; 880,440; 1,031,228; 1,046,408; 1,108,140; 1,147,968; 1,148,620; 1,205,292; 1,213,388; 1,337,864; 1,541,276; 1,526,096; 1,600,984; 1,830,? `
-
-For reproducibility, the exact offsets as decoded from the 20 transactions are: 1,148,620; 1,850,948; 1,860,056; 1,823,624; 1,213,388; 153,824; 1,337,864; 1,205,292; 88,044; 1,541,276; 1,177,968; 406,824; 240,856; 1,835,768; 1,600,984; 1,046,408; 1,108,140; 1,031,228; 1,526,096; 328,900.
 
 ## Next step
 
