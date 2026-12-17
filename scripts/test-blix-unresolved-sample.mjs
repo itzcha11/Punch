@@ -41,6 +41,7 @@ for (const tx of sample) {
     if (rpc.error) throw new Error(rpc.error.message || JSON.stringify(rpc.error));
     if (!rpc.result) throw new Error("Transaction not found by Helius");
     const parsed = parseSwap(rpc.result);
+    const actorParsed = tx.actor ? parseSwap(rpc.result, { wallet: tx.actor }) : null;
     results.push({
       signature: tx.signature,
       expectedDirection: tx.outputMint === MINT ? "buy" : "sell",
@@ -51,6 +52,12 @@ for (const tx of sample) {
       blixBoughtMint: parsed?.bought?.mint || null,
       blixSoldMint: parsed?.sold?.mint || null,
       blixOthers: parsed?.others || [],
+      actorBlixType: actorParsed?.type || null,
+      actorBlixWallet: actorParsed?.wallet || null,
+      actorBlixBoughtMint: actorParsed?.bought?.mint || null,
+      actorBlixSoldMint: actorParsed?.sold?.mint || null,
+      actorBlixBoughtAmount: actorParsed?.bought?.amount || null,
+      actorBlixSoldAmount: actorParsed?.sold?.amount || null,
       dex: parsed?.dex || null,
       error: null
     });
@@ -73,7 +80,10 @@ const report = {
     feePayerNoneWithOthers: results.filter(x => x.blixType === "none" && x.blixOthers?.length).length,
     blixDirectPunchBuy: results.filter(x => x.blixType === "buy" && x.blixBoughtMint === MINT).length,
     blixDirectPunchSell: results.filter(x => x.blixType === "sell" && x.blixSoldMint === MINT).length,
-    heliusActorAppearsInBlixOthers: results.filter(x => x.heliusActor && x.blixOthers?.some(o => o.wallet === x.heliusActor)).length
+    heliusActorAppearsInBlixOthers: results.filter(x => x.heliusActor && x.blixOthers?.some(o => o.wallet === x.heliusActor)).length,
+    actorWalletDirectPunchBuy: results.filter(x => x.actorBlixType === "buy" && x.actorBlixBoughtMint === MINT).length,
+    actorWalletDirectPunchSell: results.filter(x => x.actorBlixType === "sell" && x.actorBlixSoldMint === MINT).length,
+    actorWalletPunchSwap: results.filter(x => x.actorBlixType === "swap" && (x.actorBlixBoughtMint === MINT || x.actorBlixSoldMint === MINT)).length
   },
   results
 };
