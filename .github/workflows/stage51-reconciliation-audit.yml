@@ -1,0 +1,29 @@
+name: Stage 51 owner-delta and token-transfer reconciliation
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage51-reconciliation.mjs'
+      - '.github/workflows/stage51-reconciliation-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recompute all unresolved owner deltas and validate transfer program IDs
+        run: node scripts/audit-stage51-reconciliation.mjs
+      - name: Upload Stage 51 reconciliation evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage51-reconciliation-audit
+          path: trade-attribution-stage51-reconciliation-audit.json
+          if-no-files-found: error
