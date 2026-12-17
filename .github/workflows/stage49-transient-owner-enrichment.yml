@@ -1,0 +1,32 @@
+name: Stage 49 transient token-account owner enrichment
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/enrich-stage49-transient-owners.mjs'
+      - '.github/workflows/stage49-transient-owner-enrichment.yml'
+      - 'docs/investigation/step-48-stratified-route-validation.md'
+
+permissions:
+  contents: read
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve transient PUNCH token-account owners
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/enrich-stage49-transient-owners.mjs
+      - name: Upload transient owner evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage49-transient-owner-enrichment
+          path: trade-attribution-stage49-transient-owner-enrichment.json
+          if-no-files-found: error
