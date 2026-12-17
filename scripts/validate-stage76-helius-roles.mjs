@@ -3,18 +3,38 @@ const KEY=process.env.HELIUS_API_KEY;
 if(!KEY) throw new Error("HELIUS_API_KEY missing");
 const candidates=[{"signature":"ZG2NnciWR4ccYWP3xa4TufjZQdUbWnhxPk6nKdhgDBYABA8AEVL91iZ1pMFM5S6NKFybJYX7SjxVj8MH3siRiKb","wallet":"4h5zVfXKgCRy519NhoRZAVzUzabyfzGgFB3xqqJfmry3","direction":"buy"},{"signature":"5vqaTsjwgxxcCAQy5pgxxjRHqGRMg1k3CQbon8gwJArHRadkgPKWYoK74tDDWzFAEb2nMbB6xkxbAk1pDXAafX41","wallet":"4VpRAun1ZMFYrCwZq3FcDuxdZso277rEGXqXZ2tzdvCT","direction":"buy"},{"signature":"2Vd9W4iw7T7Y7g34YVa3MhQokrqhpcbhoUABwZJ74AMrtTT9kwTLj2cCM7XrHyMVCkiLhmcoRNFCXhsQHT2RotEY","wallet":"6embkH5te4kC2JSUQ8bhR93Pq2CSaPuciUTLK75DfSH2","direction":"sell"},{"signature":"44oTtHTs1bcocbiBEKFeCuH1pJo6q8tVr5EbhDJseS1fwP8d9V4QfGQp1KKTmvrio13LcttuyEJa5o4Gts19ynGK","wallet":"2xSEwnahFSWsUxZmwPAMVXUbyTFfwhQDGSvu4q2ZvBGe","direction":"sell"},{"signature":"56k2VDoe4ErFYfDkx9ao1z9WWmwEiXZjkEfzrkR59jhedDg9BrsBXfc3mqyjiDq7Xhp9Mt9VnQzQ3ttigDBiP63W","wallet":"4h5zVfXKgCRy519NhoRZAVzUzabyfzGgFB3xqqJfmry3","direction":"sell"},{"signature":"2jTvBm4MtPZmzRaJHaDcM1RNQ34ihDVP346vD9aA1XNAioQpF891Kdke4RHJjdBDxdXb7cC1tZ2SinQbhBvyCyB7","wallet":"AMEnxarFswUnxLBuXNF6wMgArZgpntxn8EmxLseino6U","direction":"buy"},{"signature":"3DPAYXk8fHZmLV9emqBr8FrVSNsdJkjLCJbTuFCWAAu8K3Q5sHBhSHZr9KsEVVV6AdVMw8BPvUhsEQr2KFAsKv3P","wallet":"DZ4YQGtXBWJfTST5VvcyiwRiFS4ta23Q3Ta5mph3nrDK","direction":"buy"},{"signature":"5n7FzQSA34PAtDXPQp3g6TC34bkhXsk6XTVudTe7Ha33roqMdSVquPBrAJHgaZsL7UqP2qwZF2jM22JqdHsKHGTi","wallet":"DZ4YQGtXBWJfTST5VvcyiwRiFS4ta23Q3Ta5mph3nrDK","direction":"sell"},{"signature":"3h27K1tnFaYLDLJKTmRY99usLAEx2EQY7K3Fchqd7twZwYpAR94R7hCr5EQsegV7RJQjrEWWfPqzSQoKEsvdkgBh","wallet":"4h5zVfXKgCRy519NhoRZAVzUzabyfzGgFB3xqqJfmry3","direction":"sell"},{"signature":"mjgGbsxzkaMxyGCnr3xauRQQaXVs1ZjCQUay5MYY2aJ4Kx6g3WLRvQvAbnjtAhmgt7hBepkVQvZ3uAFkNym5vGC","wallet":"ACjrgdxaFUHeHUtcn29U5Mi7h7EbTr3vmFPtnzHT6Y5f","direction":"buy"},{"signature":"4WDmeRBMbdM8dxaBDR2xphgh2SF7b8QvidCCJUTi34R4uquKpwqJp9fnGcQLdG4ixsDRHMCjk45CwAd1CiX7XLWy","wallet":"DZ4YQGtXBWJfTST5VvcyiwRiFS4ta23Q3Ta5mph3nrDK","direction":"sell"},{"signature":"4gRNf3YKqrtjCvFHeZhEoBR8KYnbdECKdKY4uSyTKKmz5vVsvu4MyiDKK1QS3qKn5MiU4T22VjkqoT7hf9AiGJK9","wallet":"ACjrgdxaFUHeHUtcn29U5Mi7h7EbTr3vmFPtnzHT6Y5f","direction":"sell"},{"signature":"5DzHQPjd2PSTJrYLWj8meg974gDsQDYXmKSEsn95h3fTBgjbg3L9KXFCZe8eK46qxSpkzRyP1GYMUSwwr1FRhj1a","wallet":"CJMU4G1vA6p6aVYpSJqxEGGpythHJ7J9fX2awcFdqGk7","direction":"buy"},{"signature":"5C182U7FGmTxWHYHC9mJApoKfXTdAydiMHbffwqoA61Q7cTPcUGQDrFycTAPTqAijyVtmMBRPixbnhkjf5MBD2XK","wallet":"4UCxXsiy4btkD8FQyiDxikXoJXXfoXTMSNa5jMNuGPkD","direction":"buy"},{"signature":"2mbQAE3QB3NrezTKc1fHjfLiDLD7rBqK67azonFq6LRUTqQBsWN5ptheXs68iAbHudrH95sgxtn8bAuTh4AQ139f","wallet":"CxBnUb8TbQHYRNXTkVsAoeqvmCG42ko2vcWKFZsnrEdT","direction":"buy"},{"signature":"2tZDjNMnet5WbMejNBXEfzXrrY1hnA6gnaoVtiW195WGM1NSoVtXWWefaduoqUooTVJqcxFtKrMGoUrLmc8dfqXs","wallet":"CxBnUb8TbQHYRNXTkVsAoeqvmCG42ko2vcWKFZsnrEdT","direction":"sell"},{"signature":"4RUUu6voiBB5XkvjnvZy8kqoggAq7o1ANaPZEm8Co4JPxbrS4kF8kHMig5C7maHPLQF9mswCWW4owsz72QyjaCVb","wallet":"5CxwcFAwDKJEmNi99Jhd4FP15XNbxAeGqDRT9jGLd83e","direction":"sell"},{"signature":"2g45VFw9fQ74nK3WH7bqNDAxk8WshbV39UZtTKxHspMGBda34jz8ySHKqXXfwdWabosjSVBojz9YbP6aHVS6pEz1","wallet":"3VpF5bwPhwmjYVjhoCudpE8wNTfake5ULo4cTEFydzZR","direction":"sell"},{"signature":"663sC7BQPzaEhbrKDBYQmvVA6Umj74BTD9C3VY59RRa1zRgpH6GBZkrrRdmbunfhNrF1Nhgg7oHAiwG6qmHAyFts","wallet":"39PjmB5kkngK6zp8wYc7imgPHvRrQN4ARZNH26f9wvJN","direction":"buy"},{"signature":"FVkRCi77sYUwbsK4vCAWcSvZEvF1nuttqUFXHKKB95pMYUoRDupgDnf3ev9moViqpc93yTzxCDTTCU9j8HpEtzx","wallet":"4UCxXsiy4btkD8FQyiDxikXoJXXfoXTMSNa5jMNuGPkD","direction":"buy"},{"signature":"5vn35uXkABdFzw6XwJRwrPsDRGSoaxX3SvbMbWYo7on2LUVJFmf58cz9uJxJ5UpNPzFEjJDKt7EFjyTPYoESRbpf","wallet":"4UCxXsiy4btkD8FQyiDxikXoJXXfoXTMSNa5jMNuGPkD","direction":"buy"},{"signature":"3eoJeq1BiAsnjgen6eBPset4kim8sRPa9LuKDChKeNrqKfpfGcgBY9dauPUbqU5VKSv5pjKstFLtSrA7X6hdVLxE","wallet":"4UCxXsiy4btkD8FQyiDxikXoJXXfoXTMSNa5jMNuGPkD","direction":"buy"}];
 const MINT="DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
-const endpoint=`https://api-mainnet.helius-rpc.com/v0/transactions/?api-key=${KEY}`;
-const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({transactions:candidates.map(x=>x.signature),showRaw:true}),signal:AbortSignal.timeout(60000)});
-if(!response.ok) throw new Error("Helius Enhanced Transactions HTTP "+response.status+": "+(await response.text()).slice(0,1000));
-const payload=await response.json();
-if(!Array.isArray(payload)) throw new Error("Unexpected Helius Enhanced Transactions response: expected array");
-const bySig=new Map(payload.filter(x=>x?.signature).map(x=>[x.signature,x]));
-const rows=candidates.map(c=>{
- const tx=bySig.get(c.signature);
- const transfers=(tx?.tokenTransfers||[]).filter(t=>t.mint===MINT && (t.fromUserAccount===c.wallet||t.toUserAccount===c.wallet));
- return {signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,found:!!tx,type:tx?.type||null,source:tx?.source||null,description:tx?.description||null,feePayer:tx?.feePayer||null,walletIsFeePayer:tx?.feePayer===c.wallet,punchTransfers:transfers.map(t=>({fromUserAccount:t.fromUserAccount,toUserAccount:t.toUserAccount,tokenAmount:t.tokenAmount,tokenStandard:t.tokenStandard||null})),walletHasPunchTransfer:transfers.length>0};
-});
-const summary={requested:candidates.length,returned:payload.length,missing:candidates.length-payload.length,heliusClassifiedSwap:rows.filter(x=>x.type==="SWAP").length,heliusOtherType:rows.filter(x=>x.type&&x.type!=="SWAP").length,walletHasPunchTransfer:rows.filter(x=>x.walletHasPunchTransfer).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,byDirection:{buy:rows.filter(x=>x.expectedDirection==="buy").length,sell:rows.filter(x=>x.expectedDirection==="sell").length}};
-const output={version:1,createdAt:new Date().toISOString(),method:"Helius Parsed Transactions decoded instruction-role cross-check for the 22 Blix owner-level PUNCH swap matches. One batch request.",summary,rows};
+const rpcUrl=`https://mainnet.helius-rpc.com/?api-key=${KEY}`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function getTx(signature){
+ let last;
+ for(let attempt=0;attempt<5;attempt++){
+  try{
+   const res=await fetch(rpcUrl,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:signature,method:"getTransaction",params:[signature,{encoding:"jsonParsed",commitment:"confirmed",maxSupportedTransactionVersion:1}]}),signal:AbortSignal.timeout(30000)});
+   if(res.status===429||res.status>=500) throw new Error("Helius RPC HTTP "+res.status);
+   if(!res.ok) throw new Error("Helius RPC HTTP "+res.status);
+   const p=await res.json(); if(p.error) throw new Error(p.error.message); if(!p.result) throw new Error("Transaction not found"); return p.result;
+  }catch(e){last=e;if(attempt<4)await sleep(Math.min(1000*2**attempt,10000));}
+ }
+ throw last;
+}
+const rows=[];
+for(let i=0;i<candidates.length;i++){
+ const c=candidates[i];
+ try{
+  const tx=await getTx(c.signature);
+  const meta=tx.meta||{};
+  const balances=[...(meta.preTokenBalances||[]),...(meta.postTokenBalances||[])];
+  const ownerBalances=balances.filter(b=>b.mint===MINT&&b.owner===c.wallet);
+  const accountKeys=(tx.transaction?.message?.accountKeys||[]).map(k=>typeof k==="string"?k:k.pubkey);
+  const instructions=tx.transaction?.message?.instructions||[];
+  const inner=(meta.innerInstructions||[]).flatMap(x=>x.instructions||[]);
+  const allInstructions=[...instructions,...inner];
+  const programIds=[...new Set(allInstructions.map(x=>x.programId).filter(Boolean))];
+  const ownerIndex=accountKeys.indexOf(c.wallet);
+  rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,feePayer:accountKeys[0]||null,walletIsFeePayer:accountKeys[0]===c.wallet,walletInAccountKeys:ownerIndex>=0,ownerPunchBalanceEntries:ownerBalances.map(b=>({accountIndex:b.accountIndex,uiTokenAmount:b.uiTokenAmount})),topLevelInstructionCount:instructions.length,innerInstructionCount:inner.length,programIds,transactionError:meta.err||null,error:null});
+ }catch(e){rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,error:String(e.message||e)});}
+ console.log("Fetched "+(i+1)+"/"+candidates.length);
+}
+const output={version:2,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, message account keys, PUNCH token-balance owners and top-level/inner program IDs. Does not treat fee payer or program presence alone as trader proof.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length},rows};
 fs.writeFileSync("trade-attribution-stage76-helius-role-crosscheck.json",JSON.stringify(output));
-console.log(JSON.stringify(summary,null,2));
+console.log(JSON.stringify(output.summary,null,2));
