@@ -1,0 +1,35 @@
+name: Stage 75 Blix owner-level validation of all candidates
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/validate-stage75-blix-owner-candidates.mjs
+      - .github/workflows/stage75-blix-owner-validation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the open-source Blix parser
+        run: npm install --no-save github:blixvip/solana-swap-parser
+      - name: Validate all 831 candidates against owner-specific balance changes
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/validate-stage75-blix-owner-candidates.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage75-blix-owner-validation
+          path: trade-attribution-stage75-blix-owner-validation.json
+          if-no-files-found: error
+          retention-days: 14
