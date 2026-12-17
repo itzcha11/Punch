@@ -1,0 +1,39 @@
+name: Retrieve historical HawkFi ProgramData
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/retrieve-hawkfi-programdata-at-slot.mjs'
+      - '.github/workflows/retrieve-hawkfi-programdata-at-slot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hawkfi-historical-programdata
+  cancel-in-progress: false
+
+jobs:
+  retrieve:
+    name: Retrieve one historical ProgramData account state
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Query Helius historical account state
+        run: node scripts/retrieve-hawkfi-programdata-at-slot.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Preserve historical account response
+        uses: actions/upload-artifact@v4
+        with:
+          name: hawkfi-programdata-slot-480376763
+          path: hawkfi-programdata-at-slot.json
+          if-no-files-found: error
+          retention-days: 30
