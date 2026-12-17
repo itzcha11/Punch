@@ -1,0 +1,38 @@
+name: Stage 57 routed-through actor profile
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/profile-stage57-routed-through-actors.mjs'
+      - '.github/workflows/stage57-routed-through-actor-profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Profile all routed-through transactions
+        run: node scripts/profile-stage57-routed-through-actors.mjs
+      - name: Commit Stage 57 profile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage57-routed-through-actor-profile.json
+          git diff --cached --quiet || git commit -m "audit: profile routed-through actor evidence"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
