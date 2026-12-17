@@ -48,6 +48,19 @@ for(let i=0;i<candidates.length;i++){
  }catch(e){rows.push({signature:c.signature,wallet:c.wallet,expectedDirection:c.direction,error:String(e.message||e)});}
  console.log("Fetched "+(i+1)+"/"+candidates.length);
 }
-const output={version:3,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, all message account keys, PUNCH token-account addresses, parsed token transfer/swap instruction roles, and raw instruction account references. Does not treat fee payer or program presence alone as trader proof.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length},rows};
+const accountAddresses=[...new Set(rows.flatMap(r=>(r.ownerPunchBalanceEntries||[]).map(b=>b.tokenAccount).filter(Boolean)))];
+const accountDetails=[];
+for(let i=0;i<accountAddresses.length;i++){
+ const address=accountAddresses[i];
+ try{
+  const response=await fetch(rpcUrl,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:address,method:"getAccountInfo",params:[address,{encoding:"jsonParsed",commitment:"confirmed"}]}),signal:AbortSignal.timeout(30000)});
+  if(!response.ok) throw new Error("Helius RPC HTTP "+response.status);
+  const payload=await response.json();if(payload.error)throw new Error(payload.error.message);
+  const value=payload.result?.value;const parsed=value?.data?.parsed?.info||{};
+  accountDetails.push({address,exists:!!value,accountProgramOwner:value?.owner||null,lamports:value?.lamports??null,tokenMint:parsed.mint||null,tokenAccountOwner:parsed.owner||null,delegate:parsed.delegate||null,delegatedAmount:parsed.delegatedAmount||null,state:parsed.state||null,isNative:parsed.isNative??null,error:null});
+ }catch(e){accountDetails.push({address,error:String(e.message||e)});}
+ console.log("Inspected token account "+(i+1)+"/"+accountAddresses.length);
+}
+const output={version:3,createdAt:new Date().toISOString(),method:"Independent raw Solana getTransaction RPC cross-check of the 22 Stage 75 Blix owner-level matches. Captures fee payer, all message account keys, PUNCH token-account addresses, parsed token transfer/swap instruction roles, and raw instruction account references. Does not treat fee payer or program presence alone as trader proof.",summary:{requested:candidates.length,fetched:rows.filter(x=>!x.error).length,failed:rows.filter(x=>x.error).length,uniquePunchTokenAccounts:accountAddresses.length,tokenAccountsFetched:accountDetails.filter(x=>x.exists).length,tokenAccountsWithDelegate:accountDetails.filter(x=>x.delegate).length,walletIsFeePayer:rows.filter(x=>x.walletIsFeePayer).length,walletPresentInAccountKeys:rows.filter(x=>x.walletInAccountKeys).length,ownerPunchBalanceEvidence:rows.filter(x=>x.ownerPunchBalanceEntries?.length).length},rows,accountDetails};
 fs.writeFileSync("trade-attribution-stage76-helius-role-crosscheck.json",JSON.stringify(output));
 console.log(JSON.stringify(output.summary,null,2));
