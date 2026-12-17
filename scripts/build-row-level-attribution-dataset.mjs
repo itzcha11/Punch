@@ -6,6 +6,9 @@ const UNRESOLVED = "trade-attribution-unresolved.json";
 const STAGE65 = "trade-attribution-stage65-signer-only-owner-classification.json";
 const STAGE66 = "trade-attribution-stage66-ata-only-owner-classification.json";
 const STAGE67 = "trade-attribution-stage67-multiple-owner-delta-review.json";
+const STAGE71 = "trade-attribution-stage71-main-wallet-recipient-reclassification.json";
+const STAGE72 = "trade-attribution-stage72-residual-sell-contradictions.json";
+const STAGE73 = "trade-attribution-stage73-candidate-reconciliation.json";
 const OUTPUT = "trade-attribution-row-level-dataset.json";
 
 function readJson(path) {
@@ -30,6 +33,9 @@ const manifest = readJson(UNRESOLVED);
 const stage65 = readJson(STAGE65);
 const stage66 = readJson(STAGE66);
 const stage67 = readJson(STAGE67);
+const stage71 = readJson(STAGE71);
+const stage72 = readJson(STAGE72);
+const stage73 = readJson(STAGE73);
 
 assert(candidates.version === 2 && candidates.mint === MINT, "Candidate report version/mint mismatch");
 assert(manifest.version === 1 && manifest.mint === MINT, "Unresolved manifest version/mint mismatch");
@@ -38,6 +44,13 @@ assert(manifest.unresolved.length === 12832, "Expected exactly 12,832 unresolved
 assert(stage65.summary.targetTransactions === 2857, "Stage 65 coverage mismatch");
 assert(stage66.summary.targetTransactions === 217, "Stage 66 coverage mismatch");
 assert(stage67.summary.targetTransactions === 36, "Stage 67 coverage mismatch");
+assert(stage71.summary.rowsReclassifiedOutOfHighConfidenceCandidates === 212, "Stage 71 recipient review mismatch");
+assert(stage72.summary.residualTransactionsInspected === 2, "Stage 72 residual review mismatch");
+assert(stage73.summary.provisionalCandidatesAfterFeeClaimReclassification.total === 909, "Stage 73 candidate reconciliation mismatch");
+
+const intermediarySignatures = new Set(stage71.rows.map(x => x.signature));
+const feeClaimSignature = "W2n61J7KvfiEtG2zt81MWGCLzaRYzK1h5vmLW6NLpi7wzYsJzyngYDykDmJccKj34TMSGxQoiCQ15eAR1Rof4N8";
+const routedOutputSignature = "4GW9CPvHwT9HAzp82hkvGy6EUScBXCECohv7EH7XSQkwKzQUKLjFb6x2uR8YH1vtBCiPd1km6YEnhcgru8bc1UA3";
 
 const parsed = new Map();
 const batchFiles = fs.readdirSync(".").filter(x => x.startsWith("trade-attribution-parsed-batch-") && x.endsWith(".json")).sort();
@@ -104,6 +117,22 @@ for (const source of candidates.transactions) {
     reason = "ATA association is present but no nonzero on-curve PUNCH owner is identified. ATA/signature association alone is insufficient to identify the economic trader.";
   }
 
+  if (intermediarySignatures.has(source.signature)) {
+    status = "reclassified-intermediary-recipient";
+    confidence = "reclassified-not-economic-trader";
+    reason = "Stage 71 verified this transaction as a direct HawkFi intermediary-to-main-wallet PUNCH recipient row. The receiving wallet is not a transaction signer; retain the PUNCH movement as recipient evidence, not as a buyer attribution.";
+  }
+  if (source.signature === feeClaimSignature) {
+    status = "non-trade-liquidity-fee-claim";
+    confidence = "non-trade-receipt";
+    reason = "Stage 72/73 shows the positive PUNCH owner delta occurs during Meteora DLMM RemoveLiquidityByRange2/ClaimFee2. The later PumpSwap SellV2 is a separate instruction leg; this PUNCH increase is a liquidity-fee claim, not a PUNCH buy.";
+  }
+  if (source.signature === routedOutputSignature) {
+    status = "high-confidence-buyer-or-seller-candidate";
+    confidence = "high-candidate-not-final";
+    reason = "Stage 72/73 verifies a two-hop PUNCH transfer from an off-curve PDA through an intermediate PDA to this wallet, alongside a dPro1 Swap. The PumpSwap SellV2 label belongs to another leg of the multi-program route and does not establish that this wallet sold PUNCH. Retain as a buy-side output-recipient candidate, not a confirmed trader.";
+  }
+
   const buyerParticipants = buyers.map(p => ({
     wallet: p.wallet,
     amountRaw: BigInt(p.deltaRaw).toString(),
@@ -149,8 +178,7 @@ for (const source of candidates.transactions) {
     blockTime: tx?.blockTime ?? null,
     sourceClassification: classification,
     attributionStatus: status,
-    confidence: status === "high-confidence-buyer-or-seller-candidate" ? "high-candidate-not-final" :
-      status === "multiple-owner-candidates-not-collapsed" ? "ambiguous" : "unresolved",
+    confidence: confidence === "high" && status !== "high-confidence-buyer-or-seller-candidate" ? "unresolved" : confidence,
     directionCandidate: direction,
     buyerWallet: buyerParticipants.length === 1 && sellers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? buyerParticipants[0].wallet : null,
     sellerWallet: sellerParticipants.length === 1 && buyers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? sellerParticipants[0].wallet : null,
@@ -203,7 +231,9 @@ assert(rows.length === 12832, "Output row count mismatch");
 assert(new Set(rows.map(x => x.signature)).size === 12832, "Output signatures are not unique");
 assert(rows.every(x => manifestSet.has(x.signature)), "Output contains signature outside unresolved manifest");
 assert(missingParsed === 0, "Parsed evidence missing for " + missingParsed + " transactions");
-assert(statusCounts["high-confidence-buyer-or-seller-candidate"] === 1122, "Expected 1,122 high-confidence candidates");
+assert(statusCounts["high-confidence-buyer-or-seller-candidate"] === 909, "Expected 909 provisional candidates after Stage 71 and Stage 72");
+assert(statusCounts["reclassified-intermediary-recipient"] === 212, "Expected 212 HawkFi intermediary recipient rows");
+assert(statusCounts["non-trade-liquidity-fee-claim"] === 1, "Expected one non-trade liquidity fee claim");
 assert(statusCounts["multiple-owner-candidates-not-collapsed"] === 36, "Expected 36 multiple-owner rows");
 assert(statusCounts["unresolved-routed-through-no-net-delta"] === 6350, "Expected 6,350 routed-through unresolved rows");
 assert(statusCounts["unresolved-signer-is-not-economic-owner"] === 2857, "Expected 2,857 signer-only unresolved rows");
@@ -212,17 +242,20 @@ assert(statusCounts["unresolved-ata-without-economic-owner"] === 217, "Expected 
 assert(unresolvedRows === 11710, "Expected 11,710 rows to remain explicitly unresolved or ambiguous");
 
 const output = {
-  version: 1,
+  version: 2,
   mint: MINT,
   createdAt: new Date().toISOString(),
-  scope: "Row-level consolidation of every one of the 12,832 unresolved PUNCH transactions. This is an investigation dataset, not a production attribution import. High-confidence rows are still labelled candidates until economic-side validation is complete; unresolved and multi-owner rows are retained explicitly.",
-  method: "Join the full Stage 54 corrected owner-candidate evidence to the original unresolved manifest and all parsed transaction batches. Keep each nonzero on-curve owner delta separate. Never infer a trader from signer, ATA, transfer authority, pool/PDA, or zero-net intermediary evidence alone. Store network fees separately from PUNCH token movements.",
+  scope: "Reconciled row-level dataset for all 12,832 unresolved PUNCH transactions. Incorporates Stage 71 HawkFi recipient exclusions and Stage 72/73 review of the two residual buy/sell contradictions. The 909 remaining high-confidence rows are provisional candidates only; no transaction is confirmed and production is untouched.",
+  method: "Join Stage 54 corrected owner-candidate evidence to the unresolved manifest and all parsed batches. Preserve every nonzero on-curve owner delta, separate network fees, and apply only transaction-specific exclusions supported by Stage 71/72/73 evidence. Never infer a trader from signer, ATA, transfer authority, pool/PDA, or zero-net intermediary evidence alone.",
   sources: {
     unresolvedManifest: UNRESOLVED,
     candidateEvidence: CANDIDATES,
     signerOnlyAudit: STAGE65,
     ataOnlyAudit: STAGE66,
     multipleOwnerAudit: STAGE67,
+    hawkFiRecipientReview: STAGE71,
+    residualContradictionReview: STAGE72,
+    candidateReconciliation: STAGE73,
     parsedBatchFiles: batchFiles
   },
   summary: {
@@ -234,9 +267,17 @@ const output = {
     attributionStatusCounts: statusCounts,
     directionCandidateCounts: directionCounts,
     highConfidenceCandidateTransactions: statusCounts["high-confidence-buyer-or-seller-candidate"],
-    highConfidenceBuyCandidates: 1112,
-    highConfidenceSellCandidates: 10,
+    highConfidenceBuyCandidates: rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate" && x.directionCandidate === "buy").length,
+    highConfidenceSellCandidates: rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate" && x.directionCandidate === "sell").length,
+    reclassifiedIntermediaryRecipientTransactions: statusCounts["reclassified-intermediary-recipient"],
+    nonTradeLiquidityFeeClaimTransactions: statusCounts["non-trade-liquidity-fee-claim"],
+    routedPunchOutputRecipientBuyCandidates: rows.filter(x => x.signature === routedOutputSignature && x.attributionStatus === "high-confidence-buyer-or-seller-candidate").length,
     multipleOwnerTransactionsKeptSeparate: statusCounts["multiple-owner-candidates-not-collapsed"],
+    provisionalCandidatePoolAfterRecipientAndFeeReview: {
+      buys: rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate" && x.directionCandidate === "buy").length,
+      sells: rows.filter(x => x.attributionStatus === "high-confidence-buyer-or-seller-candidate" && x.directionCandidate === "sell").length,
+      total: statusCounts["high-confidence-buyer-or-seller-candidate"]
+    },
     routedThroughTransactionsNotMisattributed: routedRows,
     unresolvedOrAmbiguousTransactions: unresolvedRows,
     distinctCandidateWallets: candidateWallets.size,
