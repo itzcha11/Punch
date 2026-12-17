@@ -1,0 +1,50 @@
+name: Test Blix parser on unresolved PUNCH sample
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - "scripts/test-blix-unresolved-sample.mjs"
+      - ".github/workflows/test-blix-unresolved-sample.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  test-blix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: helius-parsed-events-full
+          path: .
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 50141441781
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install free Blix open-source parser
+        run: npm install --no-save github:blixvip/solana-swap-parser
+
+      - name: Test 20 unresolved PUNCH transactions against Helius RPC
+        run: node scripts/test-blix-unresolved-sample.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blix-punch-20-sample
+          path: trade-attribution-blix-20-sample.json
+          if-no-files-found: error
+          retention-days: 14
