@@ -1,0 +1,38 @@
+name: Stage 59 no-owner actor profile
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/profile-stage59-no-owner-actors.mjs'
+      - '.github/workflows/stage59-no-owner-actor-profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Profile all transactions without an on-curve PUNCH owner
+        run: node scripts/profile-stage59-no-owner-actors.mjs
+      - name: Commit Stage 59 profile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage59-no-owner-actor-profile.json
+          git diff --cached --quiet || git commit -m "audit: profile no-owner signer and ATA evidence"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
