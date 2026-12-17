@@ -1,0 +1,38 @@
+name: Test Helius Parsed Events on unresolved PUNCH sample
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/test-helius-parsed-events.mjs'
+      - '.github/workflows/test-helius-parsed-events.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: punch-parsed-unresolved-diagnostics
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test Parsed Events using existing Helius key
+        run: node scripts/test-helius-parsed-events.mjs
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+      - name: Commit sample evidence
+        run: |
+          git config user.name "punch-bot"
+          git config user.email "punch-bot@users.noreply.github.com"
+          git add trade-attribution-helius-parsed-events-test.json
+          git diff --cached --quiet || git commit -m "Test Helius Parsed Events against unresolved PUNCH sample"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
