@@ -178,7 +178,10 @@ for (const source of candidates.transactions) {
     blockTime: tx?.blockTime ?? null,
     sourceClassification: classification,
     attributionStatus: status,
-    confidence: confidence === "high" && status !== "high-confidence-buyer-or-seller-candidate" ? "unresolved" : confidence,
+    confidence: status === "high-confidence-buyer-or-seller-candidate" ? "high-candidate-not-final" :
+      status === "multiple-owner-candidates-not-collapsed" ? "ambiguous" :
+      status === "reclassified-intermediary-recipient" ? "reclassified-not-economic-trader" :
+      status === "non-trade-liquidity-fee-claim" ? "non-trade-receipt" : "unresolved",
     directionCandidate: direction,
     buyerWallet: buyerParticipants.length === 1 && sellers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? buyerParticipants[0].wallet : null,
     sellerWallet: sellerParticipants.length === 1 && buyers.length === 0 && status === "high-confidence-buyer-or-seller-candidate" ? sellerParticipants[0].wallet : null,
