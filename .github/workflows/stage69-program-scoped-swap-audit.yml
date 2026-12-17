@@ -1,0 +1,34 @@
+name: Stage 69 program-scoped swap audit
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/audit-stage69-program-scoped-swap-audit.mjs'
+      - '.github/workflows/stage69-program-scoped-swap-audit.yml'
+permissions:
+  contents: write
+concurrency:
+  group: punch-investigation-report-commits
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: investigate/full-unresolved-attribution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Map swap instruction labels to invoking programs for all candidates
+        run: node scripts/audit-stage69-program-scoped-swap-audit.mjs
+      - name: Commit Stage 69 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trade-attribution-stage69-program-scoped-swap-audit.json
+          git diff --cached --quiet || git commit -m "audit: map swap labels to invoking programs"
+          git pull --rebase origin investigate/full-unresolved-attribution
+          git push origin HEAD:investigate/full-unresolved-attribution
