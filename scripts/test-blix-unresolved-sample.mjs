@@ -14,9 +14,13 @@ const candidates = input.transactions.filter(tx =>
   ((tx.inputMint === MINT) !== (tx.outputMint === MINT))
 );
 
-// Keep a balanced, reproducible sample from both PUNCH directions.
-const buys = candidates.filter(tx => tx.outputMint === MINT).slice(0, 10);
-const sells = candidates.filter(tx => tx.inputMint === MINT).slice(0, 10);
+// Keep a balanced, reproducible sample spread across both PUNCH directions.
+function spreadSample(rows, count) {
+  if (rows.length <= count) return rows;
+  return Array.from({ length: count }, (_, i) => rows[Math.floor(i * (rows.length - 1) / (count - 1))]);
+}
+const buys = spreadSample(candidates.filter(tx => tx.outputMint === MINT), 25);
+const sells = spreadSample(candidates.filter(tx => tx.inputMint === MINT), 25);
 const sample = [...buys, ...sells];
 const results = [];
 
@@ -69,10 +73,12 @@ for (const tx of sample) {
 const report = {
   version: 1,
   createdAt: new Date().toISOString(),
-  method: "Blix solana-swap-parser run against 20 unresolved PUNCH swap signatures using Helius RPC. Fee-payer result and alternative balance-change participants are retained separately; no wallet is automatically promoted to confirmed.",
+  method: "Blix solana-swap-parser run against 50 unresolved PUNCH swap signatures using Helius RPC. Fee-payer result and alternative balance-change participants are retained separately; no wallet is automatically promoted to confirmed.",
   datasetRows: input.transactions.length,
   eligiblePunchSwaps: candidates.length,
   sampleSize: sample.length,
+  sampleBuyCount: buys.length,
+  sampleSellCount: sells.length,
   summary: {
     fetched: results.filter(x => !x.error && x.blixType !== "not-found").length,
     unavailable: results.filter(x => x.blixType === "not-found").length,
@@ -83,9 +89,11 @@ const report = {
     heliusActorAppearsInBlixOthers: results.filter(x => x.heliusActor && x.blixOthers?.some(o => o.wallet === x.heliusActor)).length,
     actorWalletDirectPunchBuy: results.filter(x => x.actorBlixType === "buy" && x.actorBlixBoughtMint === MINT).length,
     actorWalletDirectPunchSell: results.filter(x => x.actorBlixType === "sell" && x.actorBlixSoldMint === MINT).length,
+    actorWalletTransfer: results.filter(x => x.actorBlixType === "transfer").length,
+    actorWalletNone: results.filter(x => x.actorBlixType === "none").length,
     actorWalletPunchSwap: results.filter(x => x.actorBlixType === "swap" && (x.actorBlixBoughtMint === MINT || x.actorBlixSoldMint === MINT)).length
   },
   results
 };
-fs.writeFileSync("trade-attribution-blix-20-sample.json", JSON.stringify(report, null, 2));
+fs.writeFileSync("trade-attribution-blix-50-sample.json", JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report.summary, null, 2));
