@@ -1,0 +1,63 @@
+import fs from "node:fs";
+import { fetchSwap } from "solana-swap-parser";
+
+const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
+const input = JSON.parse(fs.readFileSync("trade-attribution-helius-parsed-events-full.json", "utf8"));
+if (!Array.isArray(input.transactions) || input.transactions.length !== 12832) {
+  throw new Error("Expected the preserved 12,832-transaction Helius dataset");
+}
+if (!process.env.HELIUS_API_KEY) throw new Error("HELIUS_API_KEY secret is missing");
+
+const rpcUrl = `https://mainnet.helius-rpc.com/?api-key=${process.env.HELIUS_API_KEY}`;
+const candidates = input.transactions.filter(tx =>
+  tx.summaryType === "swap" &&
+  ((tx.inputMint === MINT) !== (tx.outputMint === MINT))
+);
+
+// Keep a balanced, reproducible sample from both PUNCH directions.
+const buys = candidates.filter(tx => tx.outputMint === MINT).slice(0, 10);
+const sells = candidates.filter(tx => tx.inputMint === MINT).slice(0, 10);
+const sample = [...buys, ...sells];
+const results = [];
+
+for (const tx of sample) {
+  try {
+    const parsed = await fetchSwap(tx.signature, { rpcUrl });
+    results.push({
+      signature: tx.signature,
+      expectedDirection: tx.outputMint === MINT ? "buy" : "sell",
+      heliusActor: tx.actor || null,
+      heliusActorRoles: (tx.actorRoles || []).map(x => x.role),
+      blixType: parsed?.type || "not-found",
+      blixWallet: parsed?.wallet || null,
+      blixBoughtMint: parsed?.bought?.mint || null,
+      blixSoldMint: parsed?.sold?.mint || null,
+      blixOthers: parsed?.others || [],
+      dex: parsed?.dex || null,
+      error: null
+    });
+  } catch (error) {
+    results.push({ signature: tx.signature, expectedDirection: tx.outputMint === MINT ? "buy" : "sell", error: String(error.message || error) });
+  }
+}
+
+const report = {
+  version: 1,
+  createdAt: new Date().toISOString(),
+  method: "Blix solana-swap-parser run against 20 unresolved PUNCH swap signatures using Helius RPC. Fee-payer result and alternative balance-change participants are retained separately; no wallet is automatically promoted to confirmed.",
+  datasetRows: input.transactions.length,
+  eligiblePunchSwaps: candidates.length,
+  sampleSize: sample.length,
+  summary: {
+    fetched: results.filter(x => !x.error && x.blixType !== "not-found").length,
+    unavailable: results.filter(x => x.blixType === "not-found").length,
+    errors: results.filter(x => x.error).length,
+    feePayerNoneWithOthers: results.filter(x => x.blixType === "none" && x.blixOthers?.length).length,
+    blixDirectPunchBuy: results.filter(x => x.blixType === "buy" && x.blixBoughtMint === MINT).length,
+    blixDirectPunchSell: results.filter(x => x.blixType === "sell" && x.blixSoldMint === MINT).length,
+    heliusActorAppearsInBlixOthers: results.filter(x => x.heliusActor && x.blixOthers?.some(o => o.wallet === x.heliusActor)).length
+  },
+  results
+};
+fs.writeFileSync("trade-attribution-blix-20-sample.json", JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report.summary, null, 2));
