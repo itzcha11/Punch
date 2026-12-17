@@ -1,0 +1,32 @@
+name: Stage 47 instruction path sample validation
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/validate-stage47-instruction-paths.mjs'
+      - '.github/workflows/stage47-instruction-path-validation.yml'
+      - 'docs/investigation/step-46-routed-through-profile.md'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve and decompose routed-through samples
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/validate-stage47-instruction-paths.mjs
+      - name: Upload instruction path evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage47-instruction-path-samples
+          path: trade-attribution-stage47-instruction-path-samples.json
+          if-no-files-found: error
