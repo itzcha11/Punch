@@ -104,7 +104,7 @@ for(const item of manifest.unresolved||[]){
  });
  if(mismatch&&mismatchExamples.length<100)mismatchExamples.push({
   signature:item.signature,storedOwnerDeltas:stored,correctedOwnerDeltas:corrected,
-  mismatchedOwners,multiAccountOwners:[...multiOwners],
+  mismatchedOwners:mismatchOwners,multiAccountOwners:[...multiOwners],
   candidate:correctedTransactions.at(-1).candidate
  });
 }
