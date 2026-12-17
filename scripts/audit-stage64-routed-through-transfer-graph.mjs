@@ -10,7 +10,7 @@ if (rows.length !== 6350) throw new Error("Expected 6,350 routed-through transac
 
 const ownerClasses = new Map();
 const flowShapes = {};
-const programCounts = {};
+const programCounts = new Map();
 const walletCounts = new Map();
 const examples = [];
 let signerMatch=0, authorityMatch=0, sourceAndDestination=0, equalAmounts=0, noEdges=0, nonzeroDelta=0, otherOnCurveOwnerTx=0;
