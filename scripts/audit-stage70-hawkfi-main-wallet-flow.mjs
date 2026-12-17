@@ -5,7 +5,8 @@ const INPUT = "trade-attribution-stage54-corrected-wallet-candidate-evaluation.j
 const OUTPUT = "trade-attribution-stage70-hawkfi-main-wallet-flow-audit.json";
 const HAWKFI = "HjbQfdBswHfNgky58weBvuYxWSQGFyJ5B367MbtELSr3";
 const MAIN_WALLET = "4K3a2ucXiGvuMJMPNneRDyzmNp6i4RdzXJmBdWwGwPEh";
-const PUMPSWAP = "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA";
+const PUMPSWAP_PROGRAM = "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA";
+const PUMPSWAP_VAULT_OWNER = "FnMRwJWA9N4j4GjdXhvt2DHuS6XC4aCpfubrWbmSHmVT";
 
 const report = JSON.parse(fs.readFileSync(INPUT, "utf8"));
 if (report.mint !== MINT || report.transactions?.length !== 12832) {
@@ -68,7 +69,7 @@ for (const tx of report.transactions) {
   const found = parsed.get(tx.signature);
   if (!found) { missingParsed++; continue; }
   const labels = scopedInstructions(found.tx.logMessages || []);
-  const pumpSwapLabels = labels.filter(x => x.programId === PUMPSWAP);
+  const pumpSwapLabels = labels.filter(x => x.programId === PUMPSWAP_PROGRAM);
   const hasSell = pumpSwapLabels.some(x => /^Sell/i.test(x.name));
   const hasBuy = pumpSwapLabels.some(x => /^Buy/i.test(x.name));
   if (hasSell) withPumpSwapSell++;
@@ -78,10 +79,10 @@ for (const tx of report.transactions) {
 
   const received = inbound.reduce((n,e)=>n+BigInt(e.amountRaw||"0"),0n);
   const poolInput = (tx.punchTransfers || []).filter(e =>
-    e.sourceOwner === HAWKFI && e.destinationOwner === PUMPSWAP
+    e.sourceOwner === HAWKFI && e.destinationOwner === PUMPSWAP_VAULT_OWNER
   ).reduce((n,e)=>n+BigInt(e.amountRaw||"0"),0n);
   const poolOutput = (tx.punchTransfers || []).filter(e =>
-    e.sourceOwner === PUMPSWAP && e.destinationOwner === HAWKFI
+    e.sourceOwner === PUMPSWAP_VAULT_OWNER && e.destinationOwner === HAWKFI
   ).reduce((n,e)=>n+BigInt(e.amountRaw||"0"),0n);
   totalReceived += received;
   totalSoldToPool += poolInput;
@@ -134,7 +135,7 @@ const output = {
   scope: "Transaction-level audit of every direct PUNCH transfer from HawkFi intermediary HjbQfdBswHfNgky58weBvuYxWSQGFyJ5B367MbtELSr3 to main wallet 4K3a2ucXiGvuMJMPNneRDyzmNp6i4RdzXJmBdWwGwPEh across the 12,832-transaction cohort. Checks whether the same transaction contains PumpSwap buy/sell instructions and PUNCH flows from HawkFi to PumpSwap. A repeated ratio is a pattern, not proof of its contractual or economic meaning. No production writes.",
   method: "Join Stage 54 owner-labelled PUNCH transfer edges with finalized parsed logs. Scope PumpSwap instructions to the PumpSwap program ID rather than relying on instruction names alone. Compare HawkFi-to-main-wallet PUNCH receipts with HawkFi-to-PumpSwap PUNCH inputs. Keep transactions with no pool input and outlier ratios separate.",
   sources: { candidateReport: INPUT, parsedBatchFiles: batchFiles },
-  wallets: { hawkFi: HAWKFI, mainWallet: MAIN_WALLET, pumpSwapProgram: PUMPSWAP },
+  wallets: { hawkFi: HAWKFI, mainWallet: MAIN_WALLET, pumpSwapProgram: PUMPSWAP_PROGRAM, pumpSwapVaultOwner: PUMPSWAP_VAULT_OWNER },
   summary,
   rows
 };
