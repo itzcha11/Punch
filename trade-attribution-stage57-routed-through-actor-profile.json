@@ -1,0 +1,2492 @@
+{
+  "version": 1,
+  "mint": "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump",
+  "createdAt": "2026-12-17T14:27:34.522Z",
+  "scope": "full-cohort descriptive profile of all 6,350 Stage 54 single-owner routed-through/no-net-PUNCH-delta transactions; correlates existing signer and transfer-authority evidence with parsed swap instruction labels; not an automatic attribution decision and no production writes",
+  "source": {
+    "candidateReport": "trade-attribution-stage54-corrected-wallet-candidate-evaluation.json",
+    "parsedBase": "trade-attribution-parsed-diagnostics.json",
+    "parsedBatchFiles": [
+      "trade-attribution-parsed-batch-00000.json",
+      "trade-attribution-parsed-batch-00275.json",
+      "trade-attribution-parsed-batch-00775.json",
+      "trade-attribution-parsed-batch-01275.json",
+      "trade-attribution-parsed-batch-01775.json",
+      "trade-attribution-parsed-batch-02275.json",
+      "trade-attribution-parsed-batch-02775.json",
+      "trade-attribution-parsed-batch-03275.json",
+      "trade-attribution-parsed-batch-03775.json",
+      "trade-attribution-parsed-batch-04275.json",
+      "trade-attribution-parsed-batch-04775.json",
+      "trade-attribution-parsed-batch-05275.json",
+      "trade-attribution-parsed-batch-05775.json",
+      "trade-attribution-parsed-batch-07275.json",
+      "trade-attribution-parsed-batch-08775.json",
+      "trade-attribution-parsed-batch-10275.json",
+      "trade-attribution-parsed-batch-11775.json"
+    ]
+  },
+  "summary": {
+    "cohort": 6350,
+    "parsed": 6350,
+    "missingParsed": 0,
+    "uniqueOwner": 6350,
+    "ownerSigner": 6350,
+    "ownerTransferAuthority": 6350,
+    "ownerBothSignerAndAuthority": 6350,
+    "ownerNeitherSignerNorAuthority": 0,
+    "buyLabelled": 2825,
+    "sellLabelled": 3126,
+    "mixedLabelled": 68,
+    "unlabelled": 331,
+    "bothActorEvidenceAndDirectionalLabel": 5951,
+    "byFamily": {
+      "quote-swap-route": 5318,
+      "other": 677,
+      "pumpfun-style": 210,
+      "jupiter-route": 145
+    },
+    "byDirection": {
+      "sell-labelled": 3126,
+      "buy-labelled": 2825,
+      "unlabelled": 331,
+      "mixed": 68
+    },
+    "byEvidenceAndDirection": {
+      "signer|transfer-authority|sell-labelled": 3126,
+      "signer|transfer-authority|buy-labelled": 2825,
+      "signer|transfer-authority|unlabelled": 331,
+      "signer|transfer-authority|mixed": 68
+    },
+    "topInstructionLabels": [
+      [
+        "Swap",
+        4005
+      ],
+      [
+        "SellV2",
+        2915
+      ],
+      [
+        "BuyExactQuoteInV2",
+        2575
+      ],
+      [
+        "Swap2",
+        2008
+      ],
+      [
+        "SwapV2",
+        630
+      ],
+      [
+        "Sell",
+        283
+      ],
+      [
+        "BuyExactQuoteInV3",
+        217
+      ],
+      [
+        "SellV3",
+        217
+      ],
+      [
+        "BuyExactQuoteIn",
+        210
+      ],
+      [
+        "RouteV2",
+        142
+      ],
+      [
+        "Buy",
+        120
+      ],
+      [
+        "Route",
+        116
+      ],
+      [
+        "RouteWithAttestation",
+        41
+      ],
+      [
+        "BuyV2",
+        23
+      ],
+      [
+        "SwapSponsored",
+        22
+      ],
+      [
+        "SellExactIn",
+        19
+      ],
+      [
+        "SwapBaseInput",
+        18
+      ],
+      [
+        "BuyV3",
+        5
+      ],
+      [
+        "SwapExactAmountIn",
+        4
+      ],
+      [
+        "MultiSwap2",
+        4
+      ],
+      [
+        "RouteWithTokenLedger",
+        3
+      ],
+      [
+        "SwapExactOut2",
+        2
+      ],
+      [
+        "SwapWithDestination",
+        2
+      ],
+      [
+        "RouteSwap",
+        2
+      ],
+      [
+        "Swaps",
+        1
+      ],
+      [
+        "SwapWithFeeLog",
+        1
+      ],
+      [
+        "SwapExactIn",
+        1
+      ],
+      [
+        "SwapRouteV3",
+        1
+      ],
+      [
+        "swap_v4",
+        1
+      ]
+    ]
+  },
+  "examples": [
+    {
+      "signature": "28pUMyQSKrdpoxJmEYJHmLvCJ5VjwassJy4RxxBPahbmBuEwqPP4xu2hV1DXcD17BVfk2NEyfCqvKtdxkaH9CKGg",
+      "wallet": "HDit5ykDkngcy194QnCk2yaEKCvpDMVQ15pevzhQ68C6",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "RouteWithAttestation",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "HDit5ykDkngcy194QnCk2yaEKCvpDMVQ15pevzhQ68C6",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "350802015429",
+        "outgoingRaw": "350802015429",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4ajTpcLqbV7uRhwQPcWSU85iFSsEycGQTXZgLyddTHt6ZK7ta9Mbf7k3jH3mR2JhXzK96sckpzdfBNbeJK8z2z5A",
+      "wallet": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "FUEL3Te8gvaohxwQMapfMTeJVHh2z1BL9fvTCcHZeYEh",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "116471921",
+        "outgoingRaw": "116471921",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2x7BEhu6tmR42M57KUmLRc81p42vxBQyxLvRP5BjV2RVGygr57C4Ek15yySgPvsXrmXWB6rPeKJzt6RKnW8hZ9Km",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "78244640",
+        "outgoingRaw": "78244640",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3BzFbRS8xAWdKaySAHbGxh7UxSvzKqrsyqZXwJx8Whpjd8JCGxkdfYzMPorUkV7jQUSrDkB1eQPbviNx6JCcmAvJ",
+      "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteIn",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "16159659711",
+        "outgoingRaw": "16159659711",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "kErkyUB2fcqNdATUFVfnrMejBj1TzXLYyAdqnZuaG7kcgJjLAjXdVC51VkKkLk2UGmySCjfbenRCGnKSGPmKurH",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1556533623",
+        "outgoingRaw": "1556533623",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3DXT8TViMkuvoGz7cPPuFcFW2v8VqgJMWZcLV4qZyvuWBxVg6weSQsvPxQ2VYYhmHCjZgoU1oUoErUDvw9FSAQ5n",
+      "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "19232305132",
+        "outgoingRaw": "19232305132",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4WEjQiYEQz5Xa2qP6eBdVf2HpXALWY24kMmYox57kfyYgnCDxpyYDxqHsv2opsm8Ut1ULPGYtyRUqbXxXoHts7p4",
+      "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "7081518476",
+        "outgoingRaw": "7081518476",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "WL5XhQfFwpo1WNhC7pq6hU7zN1ggteiG1yHo4rQQ6i32GioSQdef3bYM2h2H6WLK24gKLGTzJ63AMjqNp5mTurN",
+      "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "98336022628",
+        "outgoingRaw": "98336022628",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2ct3LBigjpbewZYKKYMiQRbwKdupoEYfD6hUnCnqajrJ7pHqZ6MhX7mmZwMqCvYxRob7ZvLHWnqu3nqXkNZFYVMX",
+      "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Swap",
+        "Sell"
+      ],
+      "participantEvidence": {
+        "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "14121888642",
+        "outgoingRaw": "14121888642",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "27FUcuKLASNdpmGqbqQ8teYqX7dTQesB9FRWU1jREy8FfNyxMx6C8CS6BHcgBy7vrC1p1C12bAQFFLpAgdXV1vjQ",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "6750902057",
+        "outgoingRaw": "6750902057",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5o5JXLDW56x6oX6uxMt9aHeV1J872R5jnTiAb9tkN7wUa2ZiXUTPEFDu9KfiASroEXADgMC6sG1gdTGZTW6Aw3Qe",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3184961675",
+        "outgoingRaw": "3184961675",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4y6HJ8x79VwcnvKu2YQ3w6D9339w5M73UMMKzZuEsiVQKYfWDWWTzswokbYGuYvTUAtfmW4XBywa6XUVridEpSch",
+      "wallet": "4BQ88S4bexD5NnembiLZe5LHdvopgdjCWMypfCRrfQ3Q",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "4BQ88S4bexD5NnembiLZe5LHdvopgdjCWMypfCRrfQ3Q",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "7706412593",
+        "outgoingRaw": "7706412593",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "59ZktAdiN6e12oRZUixRnCTTTFbs4ZDcbUTVspKub9ZApabvemFiFdVN3hJbaWon1ndqWRwPWEowoL4tJX8T2KL5",
+      "wallet": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "RouteWithAttestation",
+        "BuyExactQuoteInV2",
+        "BuyExactQuoteInV3"
+      ],
+      "participantEvidence": {
+        "wallet": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "88826305167",
+        "outgoingRaw": "88826305167",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4Lqd55KkyvgeQR2WrxPWMEJXQTUr76TdewzAf3vFTU3HvboLY9NmbZ8Ksi85dm2bKdbkkaVJP8vNw7ervBsmCdKi",
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Buy",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "66100215031",
+        "outgoingRaw": "66100215031",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5aNv9FRPAuHWJDsv4LfNzYSQbtp1bkVKgfjyJnqBJctzZ3wgVneVA1UuTNor7myffEDo4q1e3SSHYGqhheotNJhQ",
+      "wallet": "4BQ88S4bexD5NnembiLZe5LHdvopgdjCWMypfCRrfQ3Q",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "4BQ88S4bexD5NnembiLZe5LHdvopgdjCWMypfCRrfQ3Q",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "18859181126",
+        "outgoingRaw": "18859181126",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "31WnBHf1dEjFs1g48J2YQ4U2Xg8sCCW3dzEh4odEf6nyWWp2S2tSNjxK8xwpgJB5fXpjif6faeWEREigMcGnxTSr",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "312133691",
+        "outgoingRaw": "312133691",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "bfX7yhCp9BbXrgMVdyWs6CELQ1BtsWcSExhzsxKBw8pz5nEMPKXwZFkHZMihUMyn4HvohEPeKJYuarMAtdjYcpy",
+      "wallet": "Aet81p95mmuKjmMZPqDPmnupgU6RmQT3MmM4JojBEcst",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "Aet81p95mmuKjmMZPqDPmnupgU6RmQT3MmM4JojBEcst",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "80695836",
+        "outgoingRaw": "80695836",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3ZmXwq6MkyyGfJUFvCCcmKdptAmHKQVjQSvzV3FuzBfPVcwxmBATTWd4SXLFAjsmv437n5Pjbj8mS248MSX5p7MG",
+      "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "RouteWithAttestation",
+        "BuyExactQuoteInV2",
+        "BuyExactQuoteInV3"
+      ],
+      "participantEvidence": {
+        "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "113725429151",
+        "outgoingRaw": "113725429151",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2Xua94yCVjB8gXSRJ92JmQWFLWw8HAtNhj7UrYppGMn6WGN5dTEJkBLURr9YqJJf93NUDzRKhEutfwbJ5SS6tFT7",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1965016357",
+        "outgoingRaw": "1965016357",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3SSZTnk1cHp8KS3ossc4ZpGsWyApBW24F1cRR82tbhsSqw5FR4XtKWcVQT4x8iKAwAo65BbQCymox3afoTtVyeE6",
+      "wallet": "moodt1QXNtbmiheUJr9EGfch7h5mTxcWqCLyzXxWNu6",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "moodt1QXNtbmiheUJr9EGfch7h5mTxcWqCLyzXxWNu6",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "6600875081",
+        "outgoingRaw": "6600875081",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3E9WytSuTX9cQ8A1BwPgp8GMwahaRmsPakrF6JWfkprHpnxtMdAa7HT1kCL1X2kJZJ3FcLVyYvMt74CS7tiH7xEB",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "4143119390",
+        "outgoingRaw": "4143119390",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2awuPz6412DhEGLMY7gYRGdnxxHedzCoHBpkRiuGvYAiyVRCmoJ1WZF6PAKLVvZ2n2fc28uuqycR5wK8Eqm8pz6Z",
+      "wallet": "7qoqCZ55XEoZGwCM1Wp8NLZPPc1EAy1RsiwTZ31iGU6P",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "SwapV2",
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "7qoqCZ55XEoZGwCM1Wp8NLZPPc1EAy1RsiwTZ31iGU6P",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3950417714",
+        "outgoingRaw": "3950417714",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5BJsMptQaexnmWQLtFvuXDFumkx5Hsga7tgSn1JWRsHxvAzRGm8EzGVwVKpr2LokM3ArAmMkzg64JfqdRKfizwSN",
+      "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "pumpfun-style",
+      "labels": [
+        "RouteWithAttestation",
+        "SellV3",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "51906659124",
+        "outgoingRaw": "51906659124",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5GC3hKbuaeJZaFBc3JuayH86QKT7ZUB9n5dMa5kXkCTZvAozwSeirvEHZ2ZUJ4yh49nrw4QufRevxQ78hGnuw367",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "5438046076",
+        "outgoingRaw": "5438046076",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "32Wh4LetfeTrtdyZPb4inPWJtC1WYnuf5MDnJLkYaQkqjYh68FVtYqKJi1Mmt4rLDtUPTYPMF9E5vJNAeJRtJ8Zn",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "163020155",
+        "outgoingRaw": "163020155",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2ZghCBSi1xFCrGn9EZbX8CG2MkRydcaFXePfz7brXKHWT4SuQoxkQWhfDXbsYKaxdqyGmPLFVYJoReVYZ3KhaJKe",
+      "wallet": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "pumpfun-style",
+      "labels": [
+        "RouteWithAttestation",
+        "SellV3",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "34598352519",
+        "outgoingRaw": "34598352519",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4PfpsrrbtHokF4EXor58rtsPTmta43qECzAwp9oL2NHAbvA675tanGDRGjjuru6XosHCaF5ovp9viZeF2cq8sXKy",
+      "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "pumpfun-style",
+      "labels": [
+        "RouteWithAttestation",
+        "SellV3",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2823641051",
+        "outgoingRaw": "2823641051",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2fxoc8Z5sxq98TvoZGT2h3ndvYtnV9r8Cwz6DZvfyoKemu6ekEDbjv4uUKBeYa6cXrrS7kPAjmzwTpL6wXmQVwMH",
+      "wallet": "393Kw2gMyQquHozhAi2WucdhECuyMJAxTWncjNmJ2xG7",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "BuyExactQuoteInV2",
+        "BuyExactQuoteInV3"
+      ],
+      "participantEvidence": {
+        "wallet": "393Kw2gMyQquHozhAi2WucdhECuyMJAxTWncjNmJ2xG7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3330912821",
+        "outgoingRaw": "3330912821",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2QS6Dc4ZCTK5eSuF2X5d7qUJe99du6DBsgCA1KRaCdHNm7spTD8zVLhxNHhBhZHZdbRoQtx8NjRDpZDgzowLa3fF",
+      "wallet": "393Kw2gMyQquHozhAi2WucdhECuyMJAxTWncjNmJ2xG7",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "pumpfun-style",
+      "labels": [
+        "Swap",
+        "SellV3",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "393Kw2gMyQquHozhAi2WucdhECuyMJAxTWncjNmJ2xG7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3207302129",
+        "outgoingRaw": "3207302129",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "25KCDqnaHz4Fp9tyChV9xc4tXF1aps5nscJTjHkwpQbr83MR3BKQXgdmLurzeBRTfA65YA9uaFstPUQgNZKzGtmu",
+      "wallet": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "pumpfun-style",
+      "labels": [
+        "RouteWithAttestation",
+        "SellV3",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "HgDUutHx8MCNPaNBio4s84yAXLAzgAZPVRnuArYruL9X",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "48195087470",
+        "outgoingRaw": "48195087470",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5GYdkCrQ8z9kswmpqXq2Fitxnm9rqALtxqA2vckrn8CnmoB2BBR9ykys2WFTuw9JRj6hPmGdx1un1uoEUrUTamij",
+      "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "pumpfun-style",
+      "labels": [
+        "RouteWithAttestation",
+        "SellV3",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "F43ezMoA9DZHUpoGwkiqXPjPkdbC5Arc7SadQJZzNBz2",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "47282435515",
+        "outgoingRaw": "47282435515",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4HMZ9S9waaLoL1MoCrh7cUSnm2uePSo1U3umMZUGvszYiHdikctpD6yBkZY1TwfXWJJqQkKeMy83Bpzf2vATcTub",
+      "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2554960685",
+        "outgoingRaw": "2554960685",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2qmd8HBySQQWEU21q4doWVt9W5sEaS9HRKjEPKh19PvWFbBVewWiP4t5oSttyYRgEp1jkMHyXwCdj5uWcdktxEEK",
+      "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "9094429850",
+        "outgoingRaw": "9094429850",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "yERxy5Xjrvn8F48T9cT9xhDRiQj3cL9vz7Kmv3X7YrYurxaCoL2rZmqt83yqujHD358zBoMV1y1XssNecBiS6LB",
+      "wallet": "F1aeaWYLWG5tn7NxGq7jCUWctTwFgtjuTCVm5WSvesMm",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteIn",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "F1aeaWYLWG5tn7NxGq7jCUWctTwFgtjuTCVm5WSvesMm",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2279512787",
+        "outgoingRaw": "2279512787",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4va21ieayupDJEM5Buh9BhCFQYZnU8G6vV9Z9DSi8vQYXb7sUaVhuHmAWcz7xxQnApMUdbTiNm796d8tGeJ2vugr",
+      "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1998075367",
+        "outgoingRaw": "1998075367",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5vq6NrpYrmPnHHCmnNu9UcHSk1im2TAczmHUeP4H7ruHDPsWVS4xPNB9T7Hb2yRxoNMXAKtC21NFsnPSCg4SHjc6",
+      "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "8246346496",
+        "outgoingRaw": "8246346496",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "EzSr1Ck6Cw9vf8SG9af6Y4PW6yQnD55CyGSPH6ZPkr7jDMT64dJivSGeMwtLpZcLKmRfEhKLwzifaNRBHp5rGf3",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "6439377867",
+        "outgoingRaw": "6439377867",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4vEdYzTepHAJ4oKmBLnQGA9qoHzAxH8So1tyWGYGASp6v7t1DLG7GdibDPFKfDGw2aQ2qJTUMCBSc5WyAZMfnH2j",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "870194944",
+        "outgoingRaw": "870194944",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "23tei8V2VySKf1wwJu9PQZRPn9ZbE6ambQpvWezcgxQfpd5BeCJYQp6BtWJPYSiRdoeKEiB2WKrThfiSPD3eCYV7",
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Buy",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "6521170335",
+        "outgoingRaw": "6521170335",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4jgue2c5rZbwc92LUMASfMU2AaNrukTDhA1omCYoKPfAwvp5T6aeMXEEV3e4LSTBihZyrkZZo5xc76kYehC7H9fB",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1762760539",
+        "outgoingRaw": "1762760539",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "R1Fxak1g3mj1kyUHmzm5wHL78iHdWH1gqNrcZAMdE47vpekuWEdLZHTWP84QfpQKN5uXYUhW8QhqTKn3mWPVSHA",
+      "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1888633467",
+        "outgoingRaw": "1888633467",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2nuBy3Mn323bct5aAYz2n4i89aim35H32o57wKCed1buPabpy8F8Rae9aUG41JH1q8PEYYkyvs8cvT4gawRAgfYA",
+      "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "859952872",
+        "outgoingRaw": "859952872",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5wiozAFc46Rjo9soAGCT4QR9tKj5gUPLA82GShGLnC4yC8xVBYiv7tXmZ3ztDSnBoTwDYJhE7Y4Xs1fgV8SgQCTu",
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Buy",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "8143058272",
+        "outgoingRaw": "8143058272",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "KB6fwtdrmZyZGm7HSYEqSjoneVJCHyjVFbXG1VFUZFVrVNa8DA6EaBdJMVDXqwPeJRXrD562YLYqZCQk2LLhJjB",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1472804630",
+        "outgoingRaw": "1472804630",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3HoyKXhq69Jkdj8KFrnCor1PcKgUMNtFwA86ELYsPNdDy6AmPZQ8pFLHU39kfPoApehhB6LtM8P4FE4tj31aZqCy",
+      "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1462256365",
+        "outgoingRaw": "1462256365",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5Azmu55bWHj9Udc5VS1MaeXwuPWCtjNi8znkuofXvu8LsoLwZc6Ufh9LEVhWer7vxdphAf9Zk7bqtbmT1GMuzZ1S",
+      "wallet": "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "CatyeC3LgBxub7HcpW2n7cZZZ66CUKdcZ8DzHucHrSiP",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "89266281722",
+        "outgoingRaw": "89266281722",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "mykSeDC64DuLk455seL7WRgZbYb7utnE9XEKfRgbwPYW9mhr13wVY37WApvrbNSWo7kEEsqYQtwqAoBZQGDuooh",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "7953235757",
+        "outgoingRaw": "7953235757",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5sfdSMDFfutgFwX3aX5emkd3mNBZcgUjArgcgGfnwbZKe5BEYcdscPucP2cZ6mXoXbsHoMibqr4BMKrbJZ25ad7U",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1566637531",
+        "outgoingRaw": "1566637531",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2dSniJb4PyXtCM9Pb7Lkn1hzLDkFtD7ggwuQ4AiHdNfqmwxbxrwmMJfBPKadQFWmwPPbtaLby9yRXpJ8iVbtVcu1",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1276148321",
+        "outgoingRaw": "1276148321",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "38QX6F8qzUYtFZekCQp6CFSn9xsAkrJFJ4zhY66DcbPLf37cAtN5hBuEy9DiCDjc4rEzq6qsUxK93qbiYreZthj9",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "4682523804",
+        "outgoingRaw": "4682523804",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "54Q7irc4tAmUfXn7X7T7iiutPZaMfEGjCqnaiYpQaggULW4TvTcDTDGdy6kKstGDhn1dSuF7d9vRCsnPrC27heds",
+      "wallet": "73oMyqXWacuBVf6c2SCtQSCLBC9FYQsMX3LJ1jVA1P9k",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "73oMyqXWacuBVf6c2SCtQSCLBC9FYQsMX3LJ1jVA1P9k",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "10320173686",
+        "outgoingRaw": "10320173686",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3htfraJcQmF4AdiruuLYEhiTSHbnoy69W5syz4HCrZ99h6SpG4XatZL9HDSZPf4JP24Dv6gipf6QTrvZp232oHGU",
+      "wallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2756296786",
+        "outgoingRaw": "2756296786",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2kv4M2DyUzJdJwMhSuA9A7RxGsd9TLg4jzttpgor1W78go1Rxph43usJunSwrJweoUm37eMrjTMyVmHDMowa6BGT",
+      "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2705980584",
+        "outgoingRaw": "2705980584",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3wWFeNCVtiddFmCszYgDUPGzvxCZK6PZ8u51DEuBFgBcSCaaAZ7agTgYSB5KPuVBeaVpccgwwyLxMZ8VXiGCWvyL",
+      "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1945837599",
+        "outgoingRaw": "1945837599",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "rS2Y3NnP3izrTn9xzFHXd4MtZhTV7nJeTFc9h5THCFLJrdSaPjhX6W4V7WGV6gtjBmrnhUgK6vZakvZzQcgNpxW",
+      "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "28359350481",
+        "outgoingRaw": "28359350481",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "63YFGVh4NqZjCew81aoaGqgQhWieWfUXuSjsdh3dJF1vRerLWUD8snaRsR3HkdBka8LufJLYePUkc1K2V4arizKY",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3234687179",
+        "outgoingRaw": "3234687179",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "C2zMMzu6ebEGqA5h4iP3fHwau1jGJkVkyfYeNWPgnZJ6rUxbs5f2Tu4BBMpyfyQGztuGfyFDL18sZbeTAttaeiS",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "698303356",
+        "outgoingRaw": "698303356",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "61x5mTcHLfr25ZHGreX2h8hWwQqEUQG76xLpBcjL6DSRzrR21FEbna2W5wueUCgrStbgttzFU2eD91f38nVXuEqR",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "27986611",
+        "outgoingRaw": "27986611",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "HreRFWVVoCc9z1FtepjpPEWPDxiPESAnS9VTjGvuK34DX6jkZrNpZ3kwuMVuZDnV7RAgxaFo6nbiEjRo4Ubyq4Q",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1171802328",
+        "outgoingRaw": "1171802328",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3rZLjXtrJAtithHJDyJnZPcLee38LTuXxJLByZoaTE7bEdNWKCnDC3oH5DWK8WcSXFdnPtW7UAnZvNdiVSLTL1hz",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "46461036",
+        "outgoingRaw": "46461036",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2bX1hocgLzjDCgYxzdgeHLPgaasm7CVnGZGRisGq1h8sqPvtCuwHYqZC25gAv9AzvJtQPAZy7T3YFtYYnj7H6D8t",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "217640455",
+        "outgoingRaw": "217640455",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3UeZCER6uYbVJFURJEk6EmGaMvuveBCihN8BDDMDhJMJUmdnqYhRLgyWuKMrfcwEMpsMzuhrgRsXVtW6fiGfrKDZ",
+      "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "9689910730",
+        "outgoingRaw": "9689910730",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5wz8GsWPoShPkNRckknbixuYFoBJGLc1PTELJNWKJ9RHb23V22LDvh7G27ME9guNFsMWisigMEkGvbDTJVGfNiCx",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "330795543",
+        "outgoingRaw": "330795543",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5xyvrJ2GTaJEk9iJRY8Szy1jTmUtMYo5YLru7XYgT835RnUAufisoLz8JyXEAyQc7F9NJMJAvuiqbeJ47jzdY7TS",
+      "wallet": "CzYQ2kFnBxsNEt9Zy34vQ3n5fSDhvA4o4XaTnq1rLvyr",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "CzYQ2kFnBxsNEt9Zy34vQ3n5fSDhvA4o4XaTnq1rLvyr",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "88580164",
+        "outgoingRaw": "88580164",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "Y2RcPX7wCkqjZDasZyY25YQp83UF1oBVCUBwwWUFdBNzUqDXAQcNSRLUmcb53AkME7uKYi3xigmAeMEor9cmjkR",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2475279993",
+        "outgoingRaw": "2475279993",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5RL2AVMp5QjBn3ApJkgQi1HEkmo1BT1vfFhaRRBEHjFxZ5YWYFBkGpuTwBszZhsdsdNn6WxUoQSzRyZ7c4Ymzjg4",
+      "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Swap",
+        "Sell"
+      ],
+      "participantEvidence": {
+        "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "4947259920",
+        "outgoingRaw": "4947259920",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "PdJBiFKfN2SHpMFcxCm9JLdUJuuC8KvHmnYtVKiyqLQoJ9yivJSptKwuEQ6LgkhggwUNGTdRktMRQohnQPUyABN",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1680246997",
+        "outgoingRaw": "1680246997",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3UmGb37f578f2TkNBMy4fySkDBkpUyGuc3SNZAfZvwaDfoq9AoKjsmtJhBCPsmW9yQwK59545LDaaA1PRKWYmaz9",
+      "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "97783227",
+        "outgoingRaw": "97783227",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4QVpVn51xnEwAp1yVVwUPUfUjV9ka2oybbb6FunvNjvkVEFJUuvQLhacjGZ3qEsujyGTDY7FQQvtpxvZmFRg3uww",
+      "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1886701773",
+        "outgoingRaw": "1886701773",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5bA4J5CBuxXQPeuA3Qp4SDXgq6EaJWU7aW66JByiYW3niwkR5rC5X8FJd8TWhRsaEfhRoJPwdZfuGD2Ktq4nRbL9",
+      "wallet": "4h4ZbAPF62fJ4CWJhg1AsrKtTz6zbKeHWhqP9TtggBou",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "4h4ZbAPF62fJ4CWJhg1AsrKtTz6zbKeHWhqP9TtggBou",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "5265489447",
+        "outgoingRaw": "5265489447",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3Y88tmop945SjMkxpq8HBvW9dpx31yD3W7c7T1VVhvZ46T5fVevygT5DjmpF5ZfXKoTa8CeVq1KkYSKqUnPHK6Xw",
+      "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "790964049",
+        "outgoingRaw": "790964049",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "jSsp9T8Ao1qFXRrR1KhBPNvirC44ABwkXMGdB29JgF7YEqm75xYr5dCUAtkDuppweFcAhCXznHbL5zAMj42pm1P",
+      "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "73799413",
+        "outgoingRaw": "73799413",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3rAMWE39U5rFyCabvGZ9sPgK2RdMt6HAZnYDXpsQp2a5zjRzQx4x2uqMyAVAiGsxLd8d5BZmizLHHUfi82mJPfuZ",
+      "wallet": "nc2Q3YkYvu7ZR81N2z5Zmmq2pcc3waAA1aaUSXYLe3E",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "nc2Q3YkYvu7ZR81N2z5Zmmq2pcc3waAA1aaUSXYLe3E",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "12801838732",
+        "outgoingRaw": "12801838732",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4VPXMSihBS6fbAeCWxoTyZXWx1ktki1AZ1aMXYkmoenb3TkayH2Rf16MF1ygvkZL3GoYupnDD8NntdDkzDGr7M6z",
+      "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "7471109828",
+        "outgoingRaw": "7471109828",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2TPLdhF5uYSQtBUJGibsCfXjQoeXdVJhXfWsqBrYM9Die1vohTRa3N5toPMSYahvm8YsT51XkZhTzVKeBZ2Bx1vv",
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Swap",
+        "Sell"
+      ],
+      "participantEvidence": {
+        "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "17827698991",
+        "outgoingRaw": "17827698991",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5Y9KTSTPBQdNUtDBPmJMEM9yH49niqgQmAqTnGFyLRApeP1UDUUpqWKNJVPiyM1i9akSP2DbXxt6GFCFjgPmrNKY",
+      "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "A5vwMZVPTEJ31HHpWRAhKAxyoM2SQqbzAnYHbfsbCm7x",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "8744573478",
+        "outgoingRaw": "8744573478",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4mnaa5wD6oJ7gavzJq68RP4DtHDNKcoU4JrN8dukdTkmaPCVq58QCexJkosnEsuJwEKAtgdoeanr5dhwhDdHqGNf",
+      "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "2cLLQUcwXJqoR4NHxRpZ6NQ6imJawDSbz5YppazGknAs",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "308603648",
+        "outgoingRaw": "308603648",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "yRPMWhaeyx2pn2hh2S3TWrGsd2YcckZe2PUq5MjGmf8DJi16itfq4Q8u3DU4igzPaoNtWZT6NozwhqjGZ8WXo68",
+      "wallet": "3dqgJeUPA1heZVLZq6H6jwdF7pnHAgeTTQnwLWD3cotm",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "3dqgJeUPA1heZVLZq6H6jwdF7pnHAgeTTQnwLWD3cotm",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3978851452",
+        "outgoingRaw": "3978851452",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2DVQWnz8pHoKzp63FMwvAQ471hXM1c5xcbzpnHnCfmiJtAcxcHDNiPKkkPMXPuHqmw82SQNKN1aF2rGzrQDm82Ff",
+      "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "16009186856",
+        "outgoingRaw": "16009186856",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4YEynz1WDf7q7AMberpr6uyhTqjSYzQSqMjxagg7VmQVo1ZKTtfLJTszDZq3gbBfyphTPTHWja6kmotiwoC4mbHo",
+      "wallet": "7sZtPSeKENmWG8YREniiDiyfLRM2QcD7ufLJWA5nT5nd",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "7sZtPSeKENmWG8YREniiDiyfLRM2QcD7ufLJWA5nT5nd",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "4257641526",
+        "outgoingRaw": "4257641526",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "pjHrBxVp3QZ8HayCfcadqfekPKT3VNR2S1efMv9BKRH8FTm9aMvxajeKfMAsrohFDsxECoNSn5TcFK5eHScaG7R",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1349093513",
+        "outgoingRaw": "1349093513",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5pnZyK73u7z68wy6d52xMhYeKTnpAbPQxh4zwFePnvMPEwzGEJy9nJaTSBsjyPCEThCqGkzCNeAAT4a6uC4YPiFP",
+      "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "HAm3jtdsDWG15vkUYVUGur7ZMYo8HQ5Kz7hpw3W7Q43y",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "7178669128",
+        "outgoingRaw": "7178669128",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2JjZJLeKhH3twjSTF8Hhz6c2y52XrK9EygfiiYU6Yi8zVYv4heRZ7fozTR4KMJTqA3PLKVGmXtSSpgCKkACrPFTA",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1275593614",
+        "outgoingRaw": "1275593614",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5vZuyYKzaMkncqaZB6mcYCH78eDkmAAx9i7o4fEjWBoYuiTqxSkj1tchpo7nHjN43dJ58oF14Y1kaDckWd1RKvbD",
+      "wallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2284918494",
+        "outgoingRaw": "2284918494",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3muJgeuZY3Yi7kuTpsX9D3T8dHebsj6hXwibTGmwnDnYcbv1XXUnsbtHm1gaHcCwrPMMkhGG55MuRhofTQh5BQQC",
+      "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "8L2y55D11k63CAftvW7uMM2mBhtMxLoLnivG9uY2bt8j",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2425586302",
+        "outgoingRaw": "2425586302",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2cyETUy5NmwKtM6XuzKfrE2f6jGwkFEwFpFKCx98joqq9cb7dHpNy8PHfiLJLZN7jP5z7XdhjPeGp1aTM8c9MLmV",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1045046475",
+        "outgoingRaw": "1045046475",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2hr8t3SNxTP8d5iS27wKVY7QcJB81Ew7KL5KJQKNhDbk5BZq2sPWsGQqFNpFELe3icoepZBQeomvJ3YpPDqBrjpo",
+      "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "C39ohmu1fxbQubgW9JVgDBHrKzgvr7RNrySdntdzfTyW",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1828876332",
+        "outgoingRaw": "1828876332",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4m7VQNsFramZusQVUfHqA9avmKF3sdpsGLQeAyFZzfQqA4Rws6GvbWiiNCKK93JM4yFmGcTo9GxuyxyX5VtiSSPs",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "5322556022",
+        "outgoingRaw": "5322556022",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4zvgLhxmiTc937RFDYiJE1DbpeTTFJsDLcRsPTcwF8jqia96vcUJtJUk4HHddzMdWa1ngWdd6AUDEre11PyBE2y9",
+      "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "GxDC9e7SP9mzhDo4re5HbpLa2RW7gB9DtmThx4i4pXSq",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2877167893",
+        "outgoingRaw": "2877167893",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "1PMSZ9Z5aegQsCAKAJfg2XtVprvJsZftZogY6WZDcJw9BpTHLbC7brFZSdZ36f7EhxTchmsLj6fvL1yuWWDbyte",
+      "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteIn",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "5wi3iu37tJv72n8Z8Xz8bnz9wvkSS16mM4SThKAh4wkn",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3752043772",
+        "outgoingRaw": "3752043772",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2PrNWrooVUB9z7riEZz9rRcD1VwHHRBFxEn2N4x9kPmMP1Mzy6HFKenCUJRFGZcY3MqFaG72G17YWYhmGdHaCK6",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2253322673",
+        "outgoingRaw": "2253322673",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "34xZtPdiS9dDj7AfKziwK3wvDqGLDWSZRcUZLsyduzPMSEU9AzUkMXvfT8np57myT7fRt1c7UX3VwzErQ4dZEZtr",
+      "wallet": "8tWhkQfchNW6HgZv1BgABf57NHxdFiFCi7RaEgiUoKtM",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "8tWhkQfchNW6HgZv1BgABf57NHxdFiFCi7RaEgiUoKtM",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "1959461299",
+        "outgoingRaw": "1959461299",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "3pdxnKV42VfiHKEJWHQk7F6o7zUCBzqTDrUsJcJ2r2S1Nv6RHYXgAjEpEYc6f5CUBV53EZ87CQ9gpVzkS5hYVci2",
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Buy",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "3232208547",
+        "outgoingRaw": "3232208547",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5vHHRuCCSLk6PaCNtG4wtZ4ZeTRt6nUL8JjF2qvmR1TaMpSCtETZ8Avzr2koVyp7Yb5t5i9SoBEU5rhCfFGog4b9",
+      "wallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "kassMNS15tTRwejZBkrtECwEk7ZYDeC5gMHMRGhBS1M",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2437312780",
+        "outgoingRaw": "2437312780",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "MUdTx7jjZH1jsrwhspEgYdwWwEjrCQ4P8eFNqtrqvcge6YjzwbE5KQxj1UHX2rwXEtCxruHcB9CsqmVbGBPuLuR",
+      "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "6nRjkx3h1Tw1vxn93eTtgf9pL8P17Mu2sEiynNVHTC8n",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "29214729823",
+        "outgoingRaw": "29214729823",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "33apxhfVzBZ35yMLMfKbEvVRBihMTZx2byG7mfWegVrhjHTtB4tnPfyARBxyA9tUeHzouMZx9won4WSjEYecagfz",
+      "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "other",
+      "labels": [
+        "Swap",
+        "Sell"
+      ],
+      "participantEvidence": {
+        "wallet": "xK95GQnx3U4GcvXiShTjhxycJFhtBUz56PgZeoVWjR7",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "2801375532",
+        "outgoingRaw": "2801375532",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2DQLTfdhfGn5fLewJ6pRPLXYMHncXev2rQWXS27vPg8XVZYecAXpmvXKjFz9qEp3SGkrBETeRNJALm7fAh63iLF3",
+      "wallet": "99996dNQFoGdC2g3Sqs5X8sLEqQB5twwa46i8gFa9999",
+      "directionLabel": "sell-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "Swap",
+        "SellV2"
+      ],
+      "participantEvidence": {
+        "wallet": "99996dNQFoGdC2g3Sqs5X8sLEqQB5twwa46i8gFa9999",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "26046500153",
+        "outgoingRaw": "26046500153",
+        "signer": true,
+        "ataWallet": true,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "4nCY8TSZt6b3vyEBQjSUQhXFmzt9LTRG5Dis8NsqsHRR6Zj3Eybd4wVjgQKM2BjQtmBLPcNWUMRddbw7TyG3JkNP",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "366170787",
+        "outgoingRaw": "366170787",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "2qLF1qdJtospNYdZ7bh3crkKaxyYcwqQA3xwuGh1UodNKemKHu8GDrPG5neMy4MqwEuHYQt4SW7aogMrebx7m7CL",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "54659773",
+        "outgoingRaw": "54659773",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    },
+    {
+      "signature": "5r1ganLs6Moa2xvCMqF83xjEpxF5sM3BaHuJXtZbV3zHyYbuRCEHntZGg8NXwE2cq6UzsUPAL4ruQzuZKNE2oyRV",
+      "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+      "directionLabel": "buy-labelled",
+      "routeFamily": "quote-swap-route",
+      "labels": [
+        "BuyExactQuoteInV2",
+        "Swap"
+      ],
+      "participantEvidence": {
+        "wallet": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "deltaRaw": "0",
+        "direction": "routed-through",
+        "incomingRaw": "210012488",
+        "outgoingRaw": "210012488",
+        "signer": true,
+        "ataWallet": false,
+        "transferAuthority": true,
+        "sourceOwner": true,
+        "destinationOwner": true
+      },
+      "priorDirection": "unknown"
+    }
+  ]
+}
