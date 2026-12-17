@@ -49,3 +49,5 @@ console.log(JSON.stringify({
   newestReturnedSlot: result.newestReturnedSlot,
   paginationMayBeRequired: result.paginationMayBeRequired
 },null,2));
+
+// Trigger a single read-only buffer-history inspection.
