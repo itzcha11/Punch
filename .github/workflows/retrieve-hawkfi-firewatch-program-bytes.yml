@@ -1,0 +1,37 @@
+name: Retrieve HawkFi historical binary from FireWatch
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - 'scripts/retrieve-hawkfi-firewatch-program-bytes.mjs'
+      - '.github/workflows/retrieve-hawkfi-firewatch-program-bytes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retrieve:
+    name: Download and validate historical HawkFi ELF
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out investigation branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Retrieve FireWatch program bytes
+        run: node scripts/retrieve-hawkfi-firewatch-program-bytes.mjs
+      - name: Upload binary and retrieval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hawkfi-firewatch-slot-475826552
+          path: |
+            hawkfi-program-slot-475826552.so
+            hawkfi-firewatch-download-diagnostic.json
+          if-no-files-found: warn
+          retention-days: 14
