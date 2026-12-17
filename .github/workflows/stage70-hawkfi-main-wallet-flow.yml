@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add trade-attribution-stage70-hawkfi-main-wallet-flow.json
+          git add trade-attribution-stage70-hawkfi-main-wallet-flow-audit.json
           git diff --cached --quiet || git commit -m "audit: trace HawkFi main-wallet PUNCH flows"
           git pull --rebase origin investigate/full-unresolved-attribution
           git push origin HEAD:investigate/full-unresolved-attribution
