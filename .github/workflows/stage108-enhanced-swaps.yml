@@ -1,0 +1,45 @@
+name: Stage 108 enhanced swap verification for top holders
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage108-enhanced-swaps.mjs
+      - .github/workflows/stage108-enhanced-swaps.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  enhanced-swaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 107 holder history
+        uses: actions/download-artifact@v4
+        with:
+          name: stage107-top-holder-history
+          path: input/stage107
+          repository: ${{ github.repository }}
+          run-id: 50316792393
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify recent PUNCH movements against enhanced swap data
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage108-enhanced-swaps.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage108-enhanced-swaps
+          path: |
+            trade-attribution-stage108-enhanced-swaps.json
+            trade-attribution-stage108-summary.json
+          if-no-files-found: warn
+          retention-days: 30
