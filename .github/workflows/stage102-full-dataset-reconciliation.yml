@@ -1,0 +1,58 @@
+name: Stage 102 full 12,832 transaction evidence reconciliation
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage102-full-dataset-reconciliation.mjs
+      - .github/workflows/stage102-full-dataset-reconciliation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 93 verified trade ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 97 routed-flow evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage97-consolidated-evidence
+          path: input/stage97
+          repository: ${{ github.repository }}
+          run-id: 50300899827
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 101 pass-through classification
+        uses: actions/download-artifact@v4
+        with:
+          name: stage101-route-classification
+          path: input/stage101
+          repository: ${{ github.repository }}
+          run-id: 50309140750
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reconcile all 12,832 source signatures
+        run: node scripts/audit-stage102-full-dataset-reconciliation.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage102-full-dataset-reconciliation
+          path: |
+            trade-attribution-stage102-full-dataset-reconciliation.json
+            trade-attribution-stage102-summary.json
+          if-no-files-found: error
+          retention-days: 30
