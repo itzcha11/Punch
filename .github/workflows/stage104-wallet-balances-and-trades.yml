@@ -1,0 +1,45 @@
+name: Stage 104 wallet balances and verified buys sells
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage104-wallet-balances-and-trades.mjs
+      - .github/workflows/stage104-wallet-balances-and-trades.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  wallet-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 93 verified trade ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Query current PUNCH balances and aggregate verified buys/sells
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage104-wallet-balances-and-trades.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage104-wallet-balances-and-trades
+          path: |
+            trade-attribution-stage104-wallet-balances-and-trades.json
+            trade-attribution-stage104-summary.json
+          if-no-files-found: warn
+          retention-days: 30
