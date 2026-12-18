@@ -29,7 +29,7 @@ for(const file of files){
  for(const tx of batch.transactions){
   const row=targetBySig.get(tx.signature);if(!row)continue;
   if(results.has(tx.signature))throw Error("Duplicate parsed target "+tx.signature);
-  const routed=row.routedWallets||[],edges=tx.punchTransfers||[],labels=labelsByProgram(tx.logMessages||[]);
+  const routed=row.routedWallets||[],edges=row.punchTransfers||[],labels=labelsByProgram(tx.logMessages||[]);
   const ixList=[];
   for(let i=0;i<(tx.instructions||[]).length;i++){const ix=tx.instructions[i];ixList.push({programId:ix.programId,accounts:ix.accounts||[],topLevel:true,index:i})}
   for(const group of tx.innerInstructions||[])for(let i=0;i<(group.instructions||[]).length;i++){const ix=group.instructions[i];ixList.push({programId:ix.programId,accounts:ix.accounts||[],topLevel:false,index:group.index})}
