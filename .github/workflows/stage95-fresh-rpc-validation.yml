@@ -1,0 +1,50 @@
+name: Stage 95 fresh Helius validation of routed transactions
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage95-fresh-rpc-validation.mjs
+      - .github/workflows/stage95-fresh-rpc-validation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 93 verified ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 94 routed-flow audit
+        uses: actions/download-artifact@v4
+        with:
+          name: stage94-routed-flow-audit
+          path: input/stage94
+          repository: ${{ github.repository }}
+          run-id: 50287298820
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Freshly validate every routed transaction against Helius RPC
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage95-fresh-rpc-validation.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage95-fresh-rpc-validation
+          path: trade-attribution-stage95-fresh-rpc-validation.json
+          if-no-files-found: error
+          retention-days: 14
