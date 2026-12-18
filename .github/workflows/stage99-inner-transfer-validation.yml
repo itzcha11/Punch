@@ -1,0 +1,41 @@
+name: Stage 99 validate missing Token-2022 transfer legs
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage99-inner-transfer-validation.mjs
+      - .github/workflows/stage99-inner-transfer-validation.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 98 partial-flow diagnosis
+        uses: actions/download-artifact@v4
+        with:
+          name: stage98-partial-flow-diagnosis
+          path: input/stage98
+          repository: ${{ github.repository }}
+          run-id: 50304672179
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Validate Token-2022 PUNCH inner transfers
+        run: node scripts/audit-stage99-inner-transfer-validation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage99-inner-transfer-validation
+          path: trade-attribution-stage99-inner-transfer-validation.json
+          if-no-files-found: error
+          retention-days: 14
