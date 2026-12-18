@@ -7,7 +7,7 @@ const prior = JSON.parse(fs.readFileSync(INPUT, "utf8"));
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 if (prior.mint !== MINT || prior.holders?.length !== 20) throw new Error("Stage 107 report is missing or incomplete");
 
-const endpoint = "https://api.helius.xyz/v0/transactions/?api-key=" + KEY;
+const endpoint = "https://api-mainnet.helius-rpc.com/v0/transactions/?api-key=" + KEY;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function enhanced(signatures, batchNo) {
   let last;
