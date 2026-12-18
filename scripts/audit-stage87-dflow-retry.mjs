@@ -1,0 +1,34 @@
+import fs from "node:fs";
+const KEY = process.env.HELIUS_API_KEY;
+if (!KEY) throw new Error("HELIUS_API_KEY missing");
+const s80 = JSON.parse(fs.readFileSync("input/stage80.json","utf8"));
+const s81 = JSON.parse(fs.readFileSync("input/stage81.json","utf8"));
+const signature = "TKNhEDYSEeVqCEHotNM2XtfpecFCaXbWaJusMVV4XtSmSRbQbGQGSoy4GtFr9jY15wZ7vPe2VHJ33hspSthTD1o";
+const row = s81.results.find(x=>x.signature===signature);
+const ev = s80.results.find(x=>x.signature===signature);
+if (!row || !ev) throw new Error("Target transaction missing from source artifacts");
+const program = "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH";
+const ix = (row.touchedInstructions||[]).find(x=>x.programId===program);
+if (!ix) throw new Error("DFlow instruction missing");
+const alphabet="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+function decode58(s){let n=0n;for(const c of s){const d=alphabet.indexOf(c);if(d<0)throw Error("bad base58");n=n*58n+BigInt(d)}let h=n.toString(16);if(h.length%2)h="0"+h;const b=n===0n?Buffer.alloc(0):Buffer.from(h,"hex");let z=0;while(z<s.length&&s[z]==="1")z++;return Buffer.concat([Buffer.alloc(z),b])}
+const disc=decode58(ix.data||"").subarray(0,8).toString("hex");
+const expected=["a8ac184dc59c8765","5f7bd5f67a0156e7"];
+if(!expected.includes(disc)) throw Error("Unexpected DFlow discriminator "+disc);
+const dest=(ix.accounts||[])[4];
+const rpc="https://mainnet.helius-rpc.com/?api-key="+KEY;
+let tx,last;
+for(let i=0;i<8;i++){try{const r=await fetch(rpc,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"getTransaction",params:[signature,{encoding:"jsonParsed",commitment:"confirmed",maxSupportedTransactionVersion:1}]}),signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error("HTTP "+r.status);const j=await r.json();if(j.error)throw Error(j.error.message);if(!j.result)throw Error("No transaction result");tx=j.result;break}catch(e){last=e;await new Promise(r=>setTimeout(r,Math.min(1500*2**i,20000)))}}
+if(!tx)throw last||Error("RPC retry failed");
+const keys=tx.transaction.message.accountKeys.map(k=>typeof k==="string"?k:k.pubkey);
+const accountIndex=keys.indexOf(dest);
+const balances=tx.meta?.postTokenBalances||[];
+const pre=tx.meta?.preTokenBalances||[];
+const postPunch=balances.find(x=>x.accountIndex===accountIndex&&x.mint==="DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump");
+const prePunch=pre.find(x=>x.accountIndex===accountIndex&&x.mint==="DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump");
+const delta=BigInt(postPunch?.uiTokenAmount?.amount||"0")-BigInt(prePunch?.uiTokenAmount?.amount||"0");
+const expectedAmount=BigInt(ev.candidatePunchAmountRaw||"0");
+const owner=postPunch?.owner||prePunch?.owner||null;
+const result={signature,wallet:row.wallet,discriminator:disc,destinationTokenAccount:dest,destinationOwner:owner,destinationMint:postPunch?.mint||prePunch?.mint||null,destinationDeltaRaw:delta.toString(),expectedAmountRaw:expectedAmount.toString(),success:!tx.meta?.err,destinationOwnerMatch:owner===row.wallet,positiveDelta:delta>0n,exactAmount:delta===expectedAmount,confirmed:!tx.meta?.err&&owner===row.wallet&&(postPunch?.mint||prePunch?.mint)==="DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump"&&delta>0n&&delta===expectedAmount,productionChanges:0};
+fs.writeFileSync("trade-attribution-stage87-dflow-retry.json",JSON.stringify({summary:{audited:1,confirmed:result.confirmed?1:0,productionChanges:0},result},null,2));
+console.log(JSON.stringify({summary:{audited:1,confirmed:result.confirmed?1:0},result},null,2));
