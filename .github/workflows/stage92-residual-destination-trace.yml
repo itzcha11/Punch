@@ -1,0 +1,50 @@
+name: Stage 92 residual DEX destination trace
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage92-residual-destination-trace.mjs
+      - .github/workflows/stage92-residual-destination-trace.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 90 ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage90-reconciled-verified-ledger
+          path: input/stage90
+          repository: ${{ github.repository }}
+          run-id: 50285904002
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 91 Blix audit
+        uses: actions/download-artifact@v4
+        with:
+          name: stage91-residual-blix-audit
+          path: input/stage91
+          repository: ${{ github.repository }}
+          run-id: 50286457975
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Trace exact residual destination accounts
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage92-residual-destination-trace.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage92-residual-destination-trace
+          path: trade-attribution-stage92-residual-destination-trace.json
+          if-no-files-found: error
+          retention-days: 14
