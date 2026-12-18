@@ -12,7 +12,7 @@ if (!Array.isArray(ledger.trades) || ledger.trades.length !== 831) throw new Err
 
 const amountRaw = trade => {
   const value = trade.candidatePunchAmountRaw ?? trade.expectedAmountRaw ?? trade.expectedPunchDeltaRaw ?? trade.destinationDeltaRaw ?? trade.destinationAccountDeltaRaw ?? trade.punchDeltaRaw;
-  if (value === undefined || value === null || !/^-?\\d+$/.test(String(value))) throw new Error("Invalid verified PUNCH amount: " + trade.signature);
+  if (value === undefined || value === null || !/^-?[0-9]+$/.test(String(value))) throw new Error("Invalid verified PUNCH amount: " + trade.signature);
   const parsed = BigInt(String(value));
   return parsed < 0n ? -parsed : parsed;
 };
