@@ -1,0 +1,57 @@
+name: Stage 97 consolidate verified transaction evidence
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage97-consolidate-evidence.mjs
+      - .github/workflows/stage97-consolidate-evidence.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 93 verified ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 95 preserved RPC results
+        uses: actions/download-artifact@v4
+        with:
+          name: stage95-fresh-rpc-validation
+          path: input/stage95
+          repository: ${{ github.repository }}
+          run-id: 50291554882
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 96 targeted retry
+        uses: actions/download-artifact@v4
+        with:
+          name: stage96-targeted-retry
+          path: input/stage96
+          repository: ${{ github.repository }}
+          run-id: 50300435848
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Consolidate and validate evidence
+        run: node scripts/audit-stage97-consolidate-evidence.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage97-consolidated-evidence
+          path: trade-attribution-stage97-consolidated-evidence.json
+          if-no-files-found: error
+          retention-days: 14
