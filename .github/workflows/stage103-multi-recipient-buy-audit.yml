@@ -1,0 +1,50 @@
+name: Stage 103 multi-recipient buy attribution audit
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage103-multi-recipient-buys.mjs
+      - .github/workflows/stage103-multi-recipient-buy-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 102 full-dataset reconciliation
+        uses: actions/download-artifact@v4
+        with:
+          name: stage102-full-dataset-reconciliation
+          path: input/stage102
+          repository: ${{ github.repository }}
+          run-id: 50309709241
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 93 verified trade ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Audit multiple-recipient buy candidates
+        run: node scripts/audit-stage103-multi-recipient-buys.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage103-multi-recipient-audit
+          path: |
+            trade-attribution-stage103-multi-recipient-audit.json
+            trade-attribution-stage103-summary.json
+          if-no-files-found: error
+          retention-days: 30
