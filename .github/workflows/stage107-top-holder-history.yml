@@ -1,0 +1,45 @@
+name: Stage 107 top holder recent transaction history
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage107-top-holder-history.mjs
+      - .github/workflows/stage107-top-holder-history.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  top-holder-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 106 holder and trade join
+        uses: actions/download-artifact@v4
+        with:
+          name: stage106-holder-trade-join
+          path: input/stage106
+          repository: ${{ github.repository }}
+          run-id: 50315272522
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Inspect recent transaction history for largest holders
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage107-top-holder-history.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage107-top-holder-history
+          path: |
+            trade-attribution-stage107-top-holder-history.json
+            trade-attribution-stage107-summary.json
+          if-no-files-found: warn
+          retention-days: 30
