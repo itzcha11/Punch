@@ -1,0 +1,40 @@
+name: Stage 100 reconcile wallet PUNCH balance deltas
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage100-wallet-balance-reconciliation.mjs
+      - .github/workflows/stage100-wallet-balance-reconciliation.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 98 partial-flow diagnosis
+        uses: actions/download-artifact@v4
+        with:
+          name: stage98-partial-flow-diagnosis
+          path: input/stage98
+          repository: ${{ github.repository }}
+          run-id: 50304672179
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reconcile all 23 wallets against fresh Helius token balances
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage100-wallet-balance-reconciliation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage100-wallet-balance-reconciliation
+          path: trade-attribution-stage100-wallet-balance-reconciliation.json
+          if-no-files-found: error
+          retention-days: 14
