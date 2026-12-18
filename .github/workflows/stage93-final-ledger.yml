@@ -1,0 +1,50 @@
+name: Stage 93 final verified trade ledger
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage93-final-ledger.mjs
+      - .github/workflows/stage93-final-ledger.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 90 ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage90-reconciled-verified-ledger
+          path: input/stage90
+          repository: ${{ github.repository }}
+          run-id: 50285904002
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 92 residual destination audit
+        uses: actions/download-artifact@v4
+        with:
+          name: stage92-residual-destination-trace
+          path: input/stage92
+          repository: ${{ github.repository }}
+          run-id: 50286650616
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reconcile final verified ledger
+        run: node scripts/audit-stage93-final-ledger.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: |
+            trade-attribution-stage93-final-verified-ledger.json
+            trade-attribution-stage93-summary.json
+          if-no-files-found: error
+          retention-days: 30
