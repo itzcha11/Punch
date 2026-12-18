@@ -14,7 +14,7 @@ const stats = new Map();
 for (const trade of ledger.trades) {
   if (!trade.signature || !trade.wallet || !["buy", "sell"].includes(trade.direction)) throw new Error("Malformed verified trade row");
   const rawText = String(trade.candidatePunchAmountRaw ?? trade.punchDeltaRaw ?? "");
-  if (!/^\\d+$/.test(rawText)) throw new Error("Invalid verified PUNCH amount: " + trade.signature);
+  if (!/^\d+$/.test(rawText)) throw new Error("Invalid verified PUNCH amount: " + trade.signature);
   const raw = BigInt(rawText);
   const row = stats.get(trade.wallet) || { verifiedBuys: 0, verifiedSells: 0, buyRaw: 0n, sellRaw: 0n, signatures: [] };
   if (trade.direction === "buy") { row.verifiedBuys++; row.buyRaw += raw; }
