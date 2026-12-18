@@ -1,0 +1,48 @@
+name: Stage 113 expanded holder swap verification batch 05
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage113-expanded-holder-batch.mjs
+      - .github/workflows/stage113-expanded-holder-batch.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  expanded-holder-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 106 complete holder and trade join
+        uses: actions/download-artifact@v4
+        with:
+          name: stage106-holder-trade-join
+          path: input/stage106
+          repository: ${{ github.repository }}
+          run-id: 50315272522
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Inspect holders 101 to 200 and verify swaps
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+          HOLDER_OFFSET: "100"
+          HOLDER_LIMIT: "100"
+          SIGNATURE_LIMIT: "25"
+        run: node scripts/audit-stage113-expanded-holder-batch.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage113-expanded-holder-batch-01
+          path: |
+            trade-attribution-stage113-batch-01.json
+            trade-attribution-stage113-summary.json
+          if-no-files-found: warn
+          retention-days: 30
