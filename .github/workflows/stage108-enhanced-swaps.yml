@@ -43,3 +43,5 @@ jobs:
             trade-attribution-stage108-summary.json
           if-no-files-found: warn
           retention-days: 30
+
+# Trigger Stage 108 after the workflow definition is present on the branch.
