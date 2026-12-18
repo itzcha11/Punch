@@ -1,0 +1,44 @@
+name: Stage 91 residual high-confidence Blix audit
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage91-residual-blix.mjs
+      - .github/workflows/stage91-residual-blix.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install open-source Blix parser
+        run: npm install --no-save github:blixvip/solana-swap-parser
+      - name: Download Stage 90 reconciled ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage90-reconciled-verified-ledger
+          path: input/stage90
+          repository: ${{ github.repository }}
+          run-id: 50285904002
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Audit residual candidates
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage91-residual-blix.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage91-residual-blix-audit
+          path: trade-attribution-stage91-residual-blix-audit.json
+          if-no-files-found: error
+          retention-days: 14
