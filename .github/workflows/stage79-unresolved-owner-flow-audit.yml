@@ -1,0 +1,42 @@
+name: Stage 79 unresolved candidate owner-flow audit
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage79-unresolved-owner-flows.mjs
+      - .github/workflows/stage79-unresolved-owner-flow-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download complete Stage 75 Blix results
+        uses: actions/download-artifact@v4
+        with:
+          name: stage75-blix-owner-validation
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50150883814
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Audit owner token deltas and transfer roles for all 809 unresolved candidates
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage79-unresolved-owner-flows.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage79-unresolved-owner-flow-audit
+          path: trade-attribution-stage79-unresolved-owner-flow-audit.json
+          if-no-files-found: error
+          retention-days: 14
