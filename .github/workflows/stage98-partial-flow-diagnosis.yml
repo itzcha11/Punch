@@ -1,0 +1,41 @@
+name: Stage 98 diagnose partial routed-flow transactions
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage98-partial-flow-diagnosis.mjs
+      - .github/workflows/stage98-partial-flow-diagnosis.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 94 routed-flow audit
+        uses: actions/download-artifact@v4
+        with:
+          name: stage94-routed-flow-audit
+          path: input/stage94
+          repository: ${{ github.repository }}
+          run-id: 50287298820
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Diagnose partial DEX-matched transfer flows
+        run: node scripts/audit-stage98-partial-flow-diagnosis.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage98-partial-flow-diagnosis
+          path: trade-attribution-stage98-partial-flow-diagnosis.json
+          if-no-files-found: error
+          retention-days: 14
