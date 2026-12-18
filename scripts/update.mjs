@@ -1695,7 +1695,11 @@ const tierCounts = {
 };
 
 for (const holder of holders) {
-  if (holder.tier && !holder.tierProvisional) tierCounts[holder.tier]++;
+  // Exclude confirmed program-owned addresses from public tier totals.
+  // Keep unknown classifications (isWallet === null) until they are verified.
+  if (holder.isWallet !== false && holder.tier && !holder.tierProvisional) {
+    tierCounts[holder.tier]++;
+  }
 }
 
 const statusCounts = { tracked: 0, unreconciled: 0, inferred: 0, observed: 0, provisional: 0 };
