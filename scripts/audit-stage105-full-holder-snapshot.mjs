@@ -46,6 +46,7 @@ async function getPage(page) {
 
 const accounts = new Map();
 const ownerRaw = new Map();
+const ownerAccountCounts = new Map();
 let page = 1;
 while (true) {
   if (page > 10000) throw new Error("Safety stop: exceeded 10,000 Helius pages");
@@ -64,8 +65,8 @@ while (true) {
     const raw = BigInt(rawText);
     accounts.set(address, { address, owner: row.owner, amountRaw: rawText, frozen: Boolean(row.frozen) });
     ownerRaw.set(row.owner, (ownerRaw.get(row.owner) || 0n) + raw);
+    ownerAccountCounts.set(row.owner, (ownerAccountCounts.get(row.owner) || 0) + 1);
   }
-  if (rows.length < 1000) break;
   page++;
   await sleep(150);
 }
@@ -77,7 +78,7 @@ const holders = [...ownerRaw.entries()]
     wallet,
     balanceRaw: raw.toString(),
     balanceTokens: fmt(raw),
-    tokenAccountCount: [...accounts.values()].filter(a => a.owner === wallet).length,
+    tokenAccountCount: ownerAccountCounts.get(wallet) || 0,
     candidateInStage104: priorWallets.has(wallet),
     stage104BalanceTokens: priorWallets.get(wallet)?.currentBalanceTokens ?? null
   }))
