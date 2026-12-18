@@ -1,0 +1,51 @@
+name: Stage 106 join current holders to verified buys and sells
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage106-holder-trade-join.mjs
+      - .github/workflows/stage106-holder-trade-join.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  holder-trade-join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 105 full holder snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: stage105-full-holder-snapshot
+          path: input/stage105
+          repository: ${{ github.repository }}
+          run-id: 50311540114
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 93 verified trade ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Join current holders to verified buys and sells
+        run: node scripts/audit-stage106-holder-trade-join.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage106-holder-trade-join
+          path: |
+            trade-attribution-stage106-holder-trade-join.json
+            trade-attribution-stage106-summary.json
+          if-no-files-found: warn
+          retention-days: 30
