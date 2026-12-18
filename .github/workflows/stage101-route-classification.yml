@@ -1,0 +1,46 @@
+name: Stage 101 classify wallet-internal and external PUNCH flows
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage101-route-classification.mjs
+      - .github/workflows/stage101-route-classification.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 100 balance reconciliation
+        uses: actions/download-artifact@v4
+        with:
+          name: stage100-wallet-balance-reconciliation
+          path: input/stage100
+          repository: ${{ github.repository }}
+          run-id: 50308798621
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 98 instruction diagnosis
+        uses: actions/download-artifact@v4
+        with:
+          name: stage98-partial-flow-diagnosis
+          path: input/stage98
+          repository: ${{ github.repository }}
+          run-id: 50304672179
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Classify internal and external token flows
+        run: node scripts/audit-stage101-route-classification.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage101-route-classification
+          path: trade-attribution-stage101-route-classification.json
+          if-no-files-found: error
+          retention-days: 14
