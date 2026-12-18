@@ -13,7 +13,7 @@ if (!Array.isArray(ledger.trades) || ledger.trades.length !== 831) throw new Err
 const stats = new Map();
 for (const trade of ledger.trades) {
   if (!trade.signature || !trade.wallet || !["buy", "sell"].includes(trade.direction)) throw new Error("Malformed verified trade row");
-  const rawText = String(trade.punchDeltaRaw ?? trade.candidatePunchAmountRaw ?? "");
+  const rawText = String(trade.candidatePunchAmountRaw ?? trade.punchDeltaRaw ?? "");
   if (!/^\\d+$/.test(rawText)) throw new Error("Invalid verified PUNCH amount: " + trade.signature);
   const raw = BigInt(rawText);
   const row = stats.get(trade.wallet) || { verifiedBuys: 0, verifiedSells: 0, buyRaw: 0n, sellRaw: 0n, signatures: [] };
@@ -46,7 +46,7 @@ const holderWallets = new Set(holders.map(h => h.wallet));
 let totalBuyRaw = 0n, totalSellRaw = 0n, holderBuyRaw = 0n, holderSellRaw = 0n;
 let totalBuys = 0, totalSells = 0, holderBuys = 0, holderSells = 0;
 for (const t of ledger.trades) {
-  const raw = BigInt(String(t.punchDeltaRaw ?? t.candidatePunchAmountRaw));
+  const raw = BigInt(String(t.candidatePunchAmountRaw ?? t.punchDeltaRaw));
   if (t.direction === "buy") { totalBuys++; totalBuyRaw += raw; if (holderWallets.has(t.wallet)) { holderBuys++; holderBuyRaw += raw; } }
   else { totalSells++; totalSellRaw += raw; if (holderWallets.has(t.wallet)) { holderSells++; holderSellRaw += raw; } }
 }
