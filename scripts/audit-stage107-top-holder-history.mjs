@@ -43,7 +43,7 @@ for (let i = 0; i < targets.length; i++) {
   let positiveRaw = 0n, negativeRaw = 0n, txWithDelta = 0;
   for (let j = 0; j < signatures.length; j++) {
     const sig = signatures[j].signature;
-    const tx = await call("getTransaction", [sig, { encoding: "jsonParsed", commitment: "confirmed", maxSupportedTransactionVersion: 0 }], "stage107-tx-" + i + "-" + j);
+    const tx = await call("getTransaction", [sig, { encoding: "jsonParsed", commitment: "confirmed", maxSupportedTransactionVersion: 1 }], "stage107-tx-" + i + "-" + j);
     if (!tx || !tx.meta) {
       transactions.push({ signature: sig, status: "unavailable" });
       await sleep(100);
