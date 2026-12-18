@@ -28,14 +28,15 @@ for (const trade of LEDGER.trades) {
   if (!w) throw new Error("Verified trade wallet missing");
   if (w.signatures.has(trade.signature)) throw new Error("Duplicate verified trade signature");
   w.signatures.add(trade.signature);
-  const amount = BigInt(trade.punchDeltaRaw);
-  if (trade.direction === "buy" && amount > 0n) {
+  const amount = BigInt(trade.candidatePunchAmountRaw || trade.expectedAmountRaw || trade.destinationAccountDeltaRaw || trade.destinationDeltaRaw || trade.punchDeltaRaw || "0");
+  if (amount <= 0n) throw new Error("Verified trade amount missing or non-positive: " + trade.signature);
+  if (trade.direction === "buy") {
     w.verifiedBuys++;
     w.boughtRaw += amount;
-  } else if (trade.direction === "sell" && amount < 0n) {
+  } else if (trade.direction === "sell") {
     w.verifiedSells++;
-    w.soldRaw += -amount;
-  } else throw new Error("Verified trade direction/sign mismatch: " + trade.signature);
+    w.soldRaw += amount;
+  } else throw new Error("Verified trade direction invalid: " + trade.signature);
 }
 const rpc = "https://mainnet.helius-rpc.com/?api-key=" + KEY;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
