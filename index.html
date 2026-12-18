@@ -876,9 +876,10 @@ function renderStats(){
   $("chipSince").textContent=dur((snap()-Date.parse(DATA.meta.launch))/3600000)+" "+t("since");
 }
 function renderTiers(){
+  const publicHolders=DATA.holders.filter(h=>h.isWallet!==false);
   const counts=[0,0,0,0];
-  DATA.holders.forEach(h=>{if(Number.isInteger(h.tier))counts[h.tier]++});
-  const total=DATA.holders.length||1;
+  publicHolders.forEach(h=>{if(Number.isInteger(h.tier))counts[h.tier]++});
+  const total=publicHolders.length||1;
   $("tierGrid").innerHTML=T[lang].tiers.map((n,i)=>{
     const pct=counts[i]/total*100;
     return `<button class="tier t${i+1}" type="button" data-tier="${i}" aria-pressed="${F.tiers.has(i)}" aria-label="${n}: ${counts[i]} ${t("wallets")}">
