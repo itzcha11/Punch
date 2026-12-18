@@ -1,0 +1,52 @@
+name: Stage 82 Router destination attribution
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage82-router-destinations.mjs
+      - .github/workflows/stage82-router-destination-audit.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 80 evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage80-signer-funding-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50273814696
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename Stage 80 input
+        run: mv input/trade-attribution-stage80-signer-funding-audit.json input/stage80.json
+      - name: Download Stage 81 evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage81-instruction-account-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50276641775
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename Stage 81 input
+        run: mv input/trade-attribution-stage81-instruction-account-audit.json input/stage81.json
+      - name: Classify documented router destinations
+        run: node scripts/audit-stage82-router-destinations.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage82-router-destination-audit
+          path: trade-attribution-stage82-router-destination-audit.json
+          if-no-files-found: error
+          retention-days: 14
