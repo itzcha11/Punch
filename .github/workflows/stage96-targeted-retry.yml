@@ -1,0 +1,59 @@
+name: Stage 96 targeted retry of Stage 95 RPC failures
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage96-targeted-retry.mjs
+      - .github/workflows/stage96-targeted-retry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 93 verified ledger
+        uses: actions/download-artifact@v4
+        with:
+          name: stage93-final-verified-ledger
+          path: input/stage93
+          repository: ${{ github.repository }}
+          run-id: 50286848185
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 94 routed-flow audit
+        uses: actions/download-artifact@v4
+        with:
+          name: stage94-routed-flow-audit
+          path: input/stage94
+          repository: ${{ github.repository }}
+          run-id: 50287298820
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 95 preserved results
+        uses: actions/download-artifact@v4
+        with:
+          name: stage95-fresh-rpc-validation
+          path: input/stage95
+          repository: ${{ github.repository }}
+          run-id: 50291554882
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Retry only Stage 95 failed signatures at low concurrency
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage96-targeted-retry.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage96-targeted-retry
+          path: trade-attribution-stage96-targeted-retry.json
+          if-no-files-found: error
+          retention-days: 14
