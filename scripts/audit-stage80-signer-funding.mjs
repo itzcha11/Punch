@@ -24,9 +24,9 @@ function keyOf(k){return typeof k==="string"?k:k?.pubkey||null;}
 function scopedLogs(logs){
  const stack=[],out=[];
  for(const line of logs||[]){
-  const invoke=line.match(/^Program ([1-9A-HJ-NP-Za-km-z]+) invoke \\[(\\d+)\\]/);
+  const invoke=line.match(/^Program ([1-9A-HJ-NP-Za-km-z]+) invoke \[(\d+)\]/);
   if(invoke){const d=Number(invoke[2]);stack.length=Math.max(0,d-1);stack[d-1]=invoke[1];continue;}
-  const ix=line.match(/^Program log: Instruction:\\s*([A-Za-z0-9_]+)/i);
+  const ix=line.match(/^Program log: Instruction:\s*([A-Za-z0-9_]+)/i);
   if(ix)out.push({programId:stack.at(-1)||null,name:ix[1]});
   const end=line.match(/^Program ([1-9A-HJ-NP-Za-km-z]+) (?:success|failed)/);
   if(end){const i=stack.lastIndexOf(end[1]);if(i>=0)stack.length=i;}
