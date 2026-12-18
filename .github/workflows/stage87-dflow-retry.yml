@@ -1,0 +1,52 @@
+name: Stage 87 retry DFlow rate-limited transaction
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage87-dflow-retry.mjs
+      - .github/workflows/stage87-dflow-retry.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 80 evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage80-signer-funding-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50273814696
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: mv input/trade-attribution-stage80-signer-funding-audit.json input/stage80.json
+      - name: Download Stage 81 evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage81-instruction-account-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50276641775
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: mv input/trade-attribution-stage81-instruction-account-audit.json input/stage81.json
+      - name: Retry the one rate-limited DFlow transaction
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage87-dflow-retry.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage87-dflow-retry
+          path: trade-attribution-stage87-dflow-retry.json
+          if-no-files-found: error
+          retention-days: 14
