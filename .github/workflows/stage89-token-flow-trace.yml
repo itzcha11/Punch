@@ -1,0 +1,54 @@
+name: Stage 89 unresolved token flow trace
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage89-token-flow-trace.mjs
+      - .github/workflows/stage89-token-flow-trace.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 84 Bitget evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage84-bitget-instruction-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50281060762
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename Stage 84 input
+        run: mv input/trade-attribution-stage84-bitget-instruction-audit.json input/stage84.json
+      - name: Download Stage 85 other-program evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage85-other-program-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50281962355
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename Stage 85 input
+        run: mv input/trade-attribution-stage85-other-program-audit.json input/stage85.json
+      - name: Trace routed PUNCH token flows
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage89-token-flow-trace.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage89-token-flow-trace
+          path: trade-attribution-stage89-token-flow-trace.json
+          if-no-files-found: error
+          retention-days: 14
