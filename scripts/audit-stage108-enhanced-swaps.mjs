@@ -106,7 +106,7 @@ for (const holder of prior.holders) {
     wallet: holder.wallet,
     currentBalanceTokens: holder.currentBalanceTokens,
     recentMovementTransactions: movements.length,
-    enhancedSwapCandidates: movements.filter(x => x.heliusType?.toUpperCase() === "SWAP").length,
+    enhancedSwapCandidates: movements.filter(x => String(x.heliusType || "").toLowerCase() === "swap").length,
     verifiedRecentBuys: buys,
     verifiedRecentSells: sells,
     verifiedRecentBuyTokens: buyTokens,
