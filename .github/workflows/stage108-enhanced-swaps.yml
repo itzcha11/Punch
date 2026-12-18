@@ -47,3 +47,5 @@ jobs:
 # Trigger Stage 108 after the workflow definition is present on the branch.
 
 # Retry Stage 108 after correcting the Helius API host.
+
+# Endpoint now uses api-mainnet.helius-rpc.com.
