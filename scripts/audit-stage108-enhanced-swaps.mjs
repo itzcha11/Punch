@@ -7,7 +7,7 @@ const prior = JSON.parse(fs.readFileSync(INPUT, "utf8"));
 const MINT = "DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 if (prior.mint !== MINT || prior.holders?.length !== 20) throw new Error("Stage 107 report is missing or incomplete");
 
-const endpoint = "https://api-mainnet.helius-rpc.com/v0/transactions/?api-key=" + KEY;
+const endpoint = "https://mainnet.helius-rpc.com/v1/parsed-events/transactions?api-key=" + KEY;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function enhanced(signatures, batchNo) {
   let last;
@@ -21,7 +21,7 @@ async function enhanced(signatures, batchNo) {
       });
       if (!response.ok) throw new Error("HTTP " + response.status + ": " + (await response.text()).slice(0, 500));
       const body = await response.json();
-      if (!Array.isArray(body)) throw new Error("Enhanced API returned a non-array response");
+      if (!Array.isArray(body)) throw new Error("Parsed Events returned a non-array response");
       return body;
     } catch (error) {
       last = error;
@@ -47,7 +47,7 @@ for (let i = 0; i < candidates.length; i += 100) {
   const batch = candidates.slice(i, i + 100);
   console.log("Enhanced transaction batch", Math.floor(i / 100) + 1, "/", Math.ceil(candidates.length / 100), "size", batch.length);
   const response = await enhanced(batch.map(x => x.signature), Math.floor(i / 100) + 1);
-  for (const tx of response) if (tx?.signature) parsed.set(tx.signature, tx);
+  for (const result of response) if (result?.signature && result.parserStatus === "OK" && result.parsed) parsed.set(result.signature, result.parsed);
   await sleep(200);
 }
 
@@ -68,7 +68,7 @@ for (const holder of prior.holders) {
     const transfers = (tx.tokenTransfers || []).filter(t => t.mint === MINT);
     const incoming = transfers.some(t => t.toUserAccount === holder.wallet);
     const outgoing = transfers.some(t => t.fromUserAccount === holder.wallet);
-    const isSwap = String(tx.type || "").toUpperCase() === "SWAP";
+    const isSwap = String(tx.summary?.type || "").toLowerCase() === "swap";
     if (isSwap) swapCandidates++;
     let classification = "unresolved";
     if (isSwap && movement.punchDeltaTokens > 0 && incoming && !outgoing) {
@@ -86,20 +86,16 @@ for (const holder of prior.holders) {
       signature: movement.signature,
       punchDeltaTokens: movement.punchDeltaTokens,
       classification,
-      heliusType: tx.type || null,
-      source: tx.source || null,
-      description: tx.description || null,
+      heliusType: tx.summary?.type || null,
+      source: tx.summary?.parsedData?.protocol || null,
+      description: tx.summary?.description || null,
       punchTransferEvidence: transfers.map(t => ({
         fromUserAccount: t.fromUserAccount || null,
         toUserAccount: t.toUserAccount || null,
-        tokenAmount: t.tokenAmount ?? null
+        rawTokenAmount: t.rawTokenAmount ?? null,
+        decimals: t.decimals ?? null
       })),
-      swapEvidence: tx.events?.swap ? {
-        nativeInput: tx.events.swap.nativeInput || null,
-        nativeOutput: tx.events.swap.nativeOutput || null,
-        tokenInputs: tx.events.swap.tokenInputs || [],
-        tokenOutputs: tx.events.swap.tokenOutputs || []
-      } : null
+      swapEvidence: tx.summary?.parsedData || null
     });
   }
   verifiedBuyTokens += buyTokens;
@@ -131,9 +127,9 @@ const summary = {
   verifiedRecentSellTokens: verifiedSellTokens,
   unresolvedMovements: unresolved,
   unavailableEnhancedTransactions: unavailable,
-  method: "Helius Enhanced Transactions API. A recent PUNCH movement is counted as a buy/sell only when Helius labels the transaction SWAP and the PUNCH tokenTransfers explicitly identify the holder as recipient/sender. This is a conservative recent-history subset, not lifetime totals.",
+  method: "Helius Parsed Events API. A recent PUNCH movement is counted as a buy/sell only when Helius labels the transaction SWAP and the PUNCH tokenTransfers explicitly identify the holder as recipient/sender. This is a conservative recent-history subset, not lifetime totals.",
   productionChanges: 0
 };
-fs.writeFileSync("trade-attribution-stage108-enhanced-swaps.json", JSON.stringify({ version: 1, summary, holders: walletRows }, null, 2));
+fs.writeFileSync("trade-attribution-stage108-enhanced-swaps.json", JSON.stringify({ version: 2, summary, holders: walletRows }, null, 2));
 fs.writeFileSync("trade-attribution-stage108-summary.json", JSON.stringify({ summary, holders: walletRows.map(({ movements, ...x }) => x) }, null, 2));
 console.log("STAGE 108 SUMMARY", JSON.stringify(summary, null, 2));
