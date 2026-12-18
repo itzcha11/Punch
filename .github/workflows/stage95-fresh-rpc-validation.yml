@@ -43,6 +43,7 @@ jobs:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
         run: node scripts/audit-stage95-fresh-rpc-validation.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: stage95-fresh-rpc-validation
           path: trade-attribution-stage95-fresh-rpc-validation.json
