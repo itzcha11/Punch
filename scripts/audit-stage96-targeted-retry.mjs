@@ -4,7 +4,7 @@ if(!KEY)throw new Error("HELIUS_API_KEY missing");
 const MINT="DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump";
 const audit=JSON.parse(fs.readFileSync("input/stage94/trade-attribution-stage94-routed-flow-audit.json","utf8"));
 const prior=JSON.parse(fs.readFileSync("input/stage93/trade-attribution-stage93-final-verified-ledger.json","utf8"));
-const previous=JSON.parse(fs.readFileSync("input/stage95/trade-attribution-stage96-targeted-retry.json","utf8"));
+const previous=JSON.parse(fs.readFileSync("input/stage95/trade-attribution-stage95-fresh-rpc-validation.json","utf8"));
 const retrySigs=new Set(previous.transactions.filter(x=>x.error).map(x=>x.signature));
 if(audit.mint!==MINT||audit.summary.targetTransactions!==6350||audit.summary.withFullIncomingAndOutgoingCoverage!==6327||prior.mint!==MINT||prior.summary.confirmedUniqueTransactions!==831)throw Error("Stage 95 input validation failed");
 const priorSigs=new Set(prior.trades.map(x=>x.signature));
