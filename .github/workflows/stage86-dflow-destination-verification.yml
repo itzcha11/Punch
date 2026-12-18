@@ -1,0 +1,54 @@
+name: Stage 86 DFlow destination account verification
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage86-dflow-destination.mjs
+      - .github/workflows/stage86-dflow-destination-verification.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 80 evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage80-signer-funding-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50273814696
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename Stage 80 input
+        run: mv input/trade-attribution-stage80-signer-funding-audit.json input/stage80.json
+      - name: Download Stage 81 evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: stage81-instruction-account-audit
+          path: input
+          repository: ${{ github.repository }}
+          run-id: 50276641775
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rename Stage 81 input
+        run: mv input/trade-attribution-stage81-instruction-account-audit.json input/stage81.json
+      - name: Verify DFlow destination token accounts
+        env:
+          HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
+        run: node scripts/audit-stage86-dflow-destination.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage86-dflow-destination-verification
+          path: trade-attribution-stage86-dflow-destination-verification.json
+          if-no-files-found: error
+          retention-days: 14
