@@ -1,0 +1,82 @@
+name: Stage 90 reconciled verified trade ledger
+
+on:
+  push:
+    branches:
+      - investigate/full-unresolved-attribution
+    paths:
+      - scripts/audit-stage90-reconciled-ledger.mjs
+      - .github/workflows/stage90-reconciled-ledger.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download Stage 78
+        uses: actions/download-artifact@v4
+        with:
+          name: stage78-validated-trade-ledger
+          path: input/stage78
+          repository: ${{ github.repository }}
+          run-id: 50158957903
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 82
+        uses: actions/download-artifact@v4
+        with:
+          name: stage82-router-destination-audit
+          path: input/stage82
+          repository: ${{ github.repository }}
+          run-id: 50277881906
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 83
+        uses: actions/download-artifact@v4
+        with:
+          name: stage83-okx-pumpswap-audit
+          path: input/stage83
+          repository: ${{ github.repository }}
+          run-id: 50279872332
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 86
+        uses: actions/download-artifact@v4
+        with:
+          name: stage86-dflow-destination-verification
+          path: input/stage86
+          repository: ${{ github.repository }}
+          run-id: 50282485343
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 87
+        uses: actions/download-artifact@v4
+        with:
+          name: stage87-dflow-retry
+          path: input/stage87
+          repository: ${{ github.repository }}
+          run-id: 50283365762
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download Stage 89
+        uses: actions/download-artifact@v4
+        with:
+          name: stage89-token-flow-trace
+          path: input/stage89
+          repository: ${{ github.repository }}
+          run-id: 50285186050
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Reconcile and validate
+        run: node scripts/audit-stage90-reconciled-ledger.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage90-reconciled-verified-ledger
+          path: |
+            trade-attribution-stage90-reconciled-ledger.json
+            trade-attribution-stage90-summary.json
+          if-no-files-found: error
+          retention-days: 30
