@@ -661,7 +661,7 @@ const T={
 en:{brandName:"Punch",title:"Punch",navTiers:"Holder Board",navBoard:"Leaderboard",navMarket:"Market",
 eyebrow:"Holder board · updates every 30 minutes",
 lead:"See how long you have held, whether you have sold, and which tier that puts you in. Patient holders rise to the top.",
-launched:"Launched 11 Dec 2026, 09:29 GMT",chipApple:"Hold 3 days for Diamond",since:"since launch",
+launched:"Launched 11 Dec 2026, 09:29 GMT",chipApple:"Hold more than 6 days for Diamond",since:"since launch",
 copy:"Copy address",copied:"Address copied",copyAddr:"Copy address",walletCopied:"Wallet address copied",copyFail:"Could not copy",
 sample:"Example data. These wallets and figures are placeholders until the live holder data is connected.",
 loadingScan:p=>`Holding history is still loading (${p}% complete). Tiers may change until it finishes.`,
@@ -669,7 +669,7 @@ stHolders:"Holders",stCap:"Market cap",stMedian:"Median time held",stNever:"Neve
 tiersH:"Holder tiers",tiersSub:"Tiers follow how long a wallet has held without its balance reaching zero. Buying more or selling some does not reset the clock.",
 tierRule:"The clock starts when a wallet's PUNCH balance goes from zero to above zero, whether it bought or received tokens by transfer. It restarts only if the balance reaches zero. Every wallet that holds PUNCH has a tier.",
 verified:(n,m)=>`${n} of ${m} wallets verified on chain`,
-tiers:["Leaf","Banana","Plush","Diamond"],tierRules:["Under 1 day","1 to 2 days","2 to 3 days","3 days or more"],wallets:"wallets",pctHolders:p=>`${p}% of holders`,
+tiers:["Leaf","Banana","Plush","Diamond"],tierRules:["Under 1 day","1 to 3 days","3 to 6 days","More than 6 days"],wallets:"wallets",pctHolders:p=>`${p}% of holders`,
 boardH:"Leaderboard",boardSub:"Every wallet that holds PUNCH, ranked by tier and then by time held. Tap a row for the full wallet profile.",
 lookLabel:"Wallet address",lookPh:"Paste a wallet address to find it",check:"Find",notFound:"That wallet is not in the current snapshot. It may not hold PUNCH.",
 all:"All",thWallet:"Wallet",thTier:"Tier",thHeld:"Time held",thBal:"PUNCH Balance",thSelling:"Selling",showMore:"Show more",
@@ -733,7 +733,7 @@ stHolders:"ホルダー数",stCap:"時価総額",stMedian:"保有時間の中央
 tiersH:"ホルダー段位",tiersSub:"段位は、残高がゼロにならずに保有し続けた時間で決まります。買い増しや一部売却では時計はリセットされません。",
 tierRule:"ウォレットの時計は、PUNCHの残高がゼロから正の値になった時点（購入または送金での受け取り）で始まり、残高がゼロになった場合のみ再スタートします。PUNCHを保有するすべてのウォレットに段位があります。",
 verified:(n,m)=>`${m}ウォレット中${n}件をオンチェーンで確認済み`,
-tiers:["葉っぱ","バナナ","ぬいぐるみ","ダイヤモンド"],tierRules:["1日未満","1〜2日","2〜3日","3日以上"],wallets:"ウォレット",pctHolders:p=>`ホルダーの${p}%`,
+tiers:["葉っぱ","バナナ","ぬいぐるみ","ダイヤモンド"],tierRules:["1日未満","1〜3日","3〜6日","6日超"],wallets:"ウォレット",pctHolders:p=>`ホルダーの${p}%`,
 boardH:"ランキング",boardSub:"PUNCHを保有するすべてのウォレットを、段位、保有時間の順に表示します。行をタップすると詳細が開きます。",
 lookLabel:"ウォレットアドレス",lookPh:"ウォレットアドレスを貼り付けて検索",check:"検索",notFound:"このウォレットは現在のスナップショットにありません。PUNCHを保有していない可能性があります。",
 all:"すべて",thWallet:"ウォレット",thTier:"段位",thHeld:"保有時間",thBal:"PUNCH残高",thSelling:"売却",showMore:"もっと見る",
@@ -787,8 +787,8 @@ cBought:"購入量",cSold:"売却量",cNet:"純流入",cShare:"売却の割合",
 disc:"これはコミュニティによるファンページであり、投資助言ではありません。段位はホルダーへの感謝の仕組みであり、利益や価格上昇を約束するものではありません。",
 upd:d=>`スナップショット ${d} GMT`,priceUpdated:d=>`価格更新 ${d} GMT`,d:"日",h:"時間",loc:"ja-JP",nloc:"ja-JP"}
 };
-const THRESH=[0,24,48,72];                       // hours of continuous holding
-const TIER_KEYS=["Leaf","Banana","Plush","Apple"];
+const THRESH=[0,24,72,144];                     // hours of continuous holding
+const TIER_KEYS=["Leaf","Banana","Plush","Diamond"];
 const EMOJI=["🍃","🍌","🧸","💎"];
 let lang="en",DATA=null,shown=20,range="all",mode="candles",selected="",firstPaint=true;
 const F0=()=>({q:"",tiers:new Set(),hMin:"",hMax:"",bMin:"",bMax:"",sold:"any",soldMax:""});
