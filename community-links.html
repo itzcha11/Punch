@@ -116,6 +116,7 @@
     .showcase-item{--accent:#f4773b;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,52px);align-items:center;padding:26px 0 48px;border-bottom:1px solid rgba(65,71,105,.13);scroll-margin-top:30px}
     .showcase-item:nth-child(2){--accent:#9273df}
     .showcase-item:nth-child(3){--accent:#22aa98}
+    .showcase-item:nth-child(4){--accent:#e5a044}
     .showcase-visual{display:flex;flex-direction:column;gap:13px;min-width:0;text-decoration:none}
     .showcase-number{display:none}
     .artwork{position:relative;isolation:isolate;display:grid;place-items:center;min-width:0;overflow:hidden;border-radius:24px}
@@ -124,6 +125,12 @@
     .nft-art{background:linear-gradient(135deg,#fff0e7,#ffe2d0 48%,#f9f2ef)}
     .holders-art{background:linear-gradient(135deg,#f0eaff,#e7e1fb 55%,#f8f5ff)}
     .gallery-art{background:linear-gradient(135deg,#e1f7f2,#d8f1eb 55%,#f5fbf9)}
+    .story-art{background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.96),rgba(255,244,224,.78) 42%,transparent 72%),linear-gradient(135deg,#fff3df,#f7e6ca 55%,#f8f1e7)}
+    .story-orbit{position:absolute;width:72%;height:72%;border:1px solid rgba(194,133,57,.22);border-radius:50%;transform:rotate(-18deg)}
+    .story-orbit:before,.story-orbit:after{content:"";position:absolute;inset:12%;border:1px solid rgba(194,133,57,.16);border-radius:50%;transform:rotate(42deg)}
+    .story-wordmark{position:relative;z-index:1;text-align:center;color:#4a3828;font:800 clamp(4rem,11vw,8rem)/.82 var(--display);letter-spacing:-.09em;text-shadow:0 12px 35px rgba(151,105,49,.12)}
+    .story-wordmark small{display:block;margin-top:19px;color:#b77b37;font:800 .62rem/1 var(--sans);letter-spacing:.28em}
+    .story-caption{position:absolute;z-index:2;right:16px;bottom:15px;padding:9px 12px;border:1px solid rgba(255,255,255,.85);border-radius:10px;background:rgba(255,255,255,.82);color:#a16c32;font-size:.56rem;font-weight:800;letter-spacing:.13em}
     .scene-orbit{position:absolute;border:1px solid rgba(222,105,54,.22);border-radius:50%;pointer-events:none}
     .orbit-a{width:75%;height:65%;transform:rotate(-24deg)}
     .orbit-b{width:58%;height:90%;transform:rotate(28deg);border-color:rgba(222,105,54,.13)}
@@ -463,6 +470,7 @@
     <a class="progress-item" href="#section-nft" data-progress="nft" title="Punch Forever"><i></i><span>1 &nbsp;PUNCH FOREVER</span></a>
     <a class="progress-item" href="#section-holders" data-progress="holders" title="The Holder Community"><i></i><span>2 &nbsp;HOLDER COMMUNITY</span></a>
     <a class="progress-item" href="#section-gallery" data-progress="gallery" title="Punch Gallery"><i></i><span>3 &nbsp;PUNCH GALLERY</span></a>
+    <a class="progress-item" href="#section-story" data-progress="story" title="The True Story - Haru"><i></i><span>4 &nbsp;THE TRUE STORY · HARU</span></a>
     <a class="progress-item" href="#accounts-heading" data-progress="accounts" title="Our X accounts"><i></i><span>OUR X ACCOUNTS</span></a>
   </nav>
   <main class="wrap">
@@ -534,6 +542,23 @@
           <div class="artwork gallery-art screenshot-art gallery-scene" aria-label="Punch community gallery website preview"><div class="gallery-halo"></div><div class="gallery-backprint"></div><div class="preview-window gallery-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH GALLERY</span></div><img class="site-preview" src="images/punchGallery.png" alt="Punch community gallery website" loading="lazy"></div><span class="gallery-sticker">PUNCH<br>AROUND<br>THE WORLD</span><span class="gallery-glint">✳</span></div>
         </a>
       </article>
+
+      <article class="showcase-item story-feature" id="section-story">
+        <h2 class="showcase-heading"><span class="sh-emoji" aria-hidden="true">📖</span><span class="sh-text"><span class="sh-title">THE TRUE STORY - HARU</span><small>THE MAN BEHIND THE WORK</small></span></h2>
+        <div class="showcase-copy">
+          <h2>He built it.<br>He was pushed out.</h2>
+          <p>Haru worked tirelessly to grow the original Punch community, taking it from a quiet launch to a roughly $48M all-time-high market cap. He documented creator-fee spending, supported Punch’s zoo, and kept showing up. After being pushed out of the project he helped build, he returned in Punch’s memory with his work and wallet in the open, locking tokens and sharing them with holders and contributors.</p>
+          <div class="fact-strip">
+            <div><strong>~$48M</strong><span>ORIGINAL PUNCH ATH</span></div>
+            <div><strong>¥2.4M</strong><span>ZOO DONATIONS DISCLOSED</span></div>
+            <div><strong>Zero sells</strong><span>NEW PUNCH · CHECKED DEC 14</span></div>
+          </div>
+          <a class="showcase-visit" href="https://haru-no-kiseki.pages.dev/" target="_blank" rel="noopener noreferrer">Read Haru’s story <span>↗</span></a>
+        </div>
+        <a class="showcase-visual" href="https://haru-no-kiseki.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Read The True Story - Haru">
+          <div class="artwork story-art"><div class="story-orbit"></div><div class="story-wordmark">HARU<small>THE TRUE STORY</small></div><span class="story-caption">WORK · LOSS · LEGACY</span></div>
+        </a>
+      </article>
     </section>
     <div class="rule accounts-rule" id="accounts-heading">OUR X ACCOUNTS</div>
     <section class="x-accounts-grid" id="accounts" aria-label="Punch community X accounts">
@@ -594,7 +619,7 @@
     (() => {
       const nav = document.querySelector('.directory-progress');
       const links = [...document.querySelectorAll('[data-progress]')];
-      const ids = ['intro', 'section-nft', 'section-holders', 'section-gallery', 'accounts-heading'];
+      const ids = ['intro', 'section-nft', 'section-holders', 'section-gallery', 'section-story', 'accounts-heading'];
       const find = id => { const el = document.getElementById(id); return el && (el.closest('.scene-track') || el); };
       const marks = { get length() { return ids.length; }, forEach(fn) { ids.forEach((id, i) => fn({ element: find(id), key: links[i] && links[i].dataset.progress }, i)); } };
       if (!nav || !marks.length) return;
@@ -682,11 +707,11 @@
         return stage;
       };
 
-      /* 3 community websites title scene */
+      /* 4 community websites title scene */
       const websites = document.getElementById('websites');
       const sites = document.createElement('div');
       sites.className = 'scene-track scene-sites';
-      sites.innerHTML = '<div class="scene-stage"><div class="big-count" aria-hidden="true">3</div><div class="big-label">COMMUNITY WEBSITES</div><div class="big-sub">SCROLL TO EXPLORE EACH ONE</div></div>';
+      sites.innerHTML = '<div class="scene-stage"><div class="big-count" aria-hidden="true">4</div><div class="big-label">COMMUNITY WEBSITES</div><div class="big-sub">SCROLL TO EXPLORE EACH ONE</div></div>';
       websites.parentNode.insertBefore(sites, websites);
       scenes.push({ el: sites, update(p) {
         const q = sites.querySelector('.big-count'), l = sites.querySelector('.big-label'), u = sites.querySelector('.big-sub');
@@ -782,7 +807,7 @@
       frame();
 
       /* side rail jumps to the finished composition of each scene */
-      const jump = { nft: 0, holders: 1, gallery: 2 };
+      const jump = { nft: 0, holders: 1, gallery: 2, story: 3 };
       document.querySelectorAll('[data-progress]').forEach(link => link.addEventListener('click', event => {
         const key = link.dataset.progress;
         let el = null, p = 0;
