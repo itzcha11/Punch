@@ -262,6 +262,16 @@
     html.cine .scene-accounts{height:165vh}
     html.cine .scene-accounts .scene-stage{gap:20px}
     html.cine .scene-accounts .rule{color:#211c19}
+    .holders-art{background:linear-gradient(135deg,#fff0e6,#ffe3d1 55%,#fff8f2)}
+    .holders-glow{background:#f4773b;opacity:.2}
+    .float-chip{color:#a85b3b;box-shadow:0 7px 20px rgba(180,94,52,.1)}
+    .chip-two b{color:#e97843}
+    .holders-spark{color:#e97843}
+    .gallery-art{background:linear-gradient(135deg,#fff1e8,#ffe6d7 55%,#fff8f3)}
+    .gallery-halo{border-color:rgba(222,105,54,.2)}
+    .gallery-backprint{border-color:rgba(222,105,54,.16)}
+    .gallery-sticker{background:#f4773b;box-shadow:0 8px 20px rgba(190,95,50,.18)}
+    .gallery-glint{color:#e97843}
     @media(max-width:900px){
       .hero-kicker{font-size:.58rem;letter-spacing:.14em}
       .scroll-cue{font-size:.68rem;margin-top:30px}
@@ -589,7 +599,7 @@
         const toolbar = document.querySelector('.topline');
         const accountsScene = scenes.find(scene => scene.el.classList.contains('scene-accounts'));
         const accountsProgress = accountsScene ? progress(accountsScene.el) : 0;
-        const showToolbar = y < vh() * .22 || accountsProgress > .62;
+        const showToolbar = y < vh() * .9 || accountsProgress > .08;
         if (toolbar) {
           toolbar.style.opacity = showToolbar ? '1' : '0';
           toolbar.style.transform = showToolbar ? '' : 'translateY(-145%)';
