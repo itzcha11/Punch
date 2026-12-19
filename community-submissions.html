@@ -120,6 +120,15 @@ h2{font:800 clamp(1.8rem,4.5vw,2.6rem)/1.1 var(--display);letter-spacing:-.035em
 .field input,.field select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 13px;background:#fff;color:var(--ink);font:400 .9rem var(--sans)}
 .field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .submit-button{min-height:48px;margin-top:6px}
+#punch-submit-form .field input,#punch-submit-form .field select,#punch-submit-form .field textarea{width:100%;min-height:48px;border:1px solid #e8dfd5;border-radius:13px;padding:12px 14px;background:rgba(255,255,255,.9);color:var(--ink);font:400 .9rem/1.5 var(--sans);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+#punch-submit-form .field textarea{min-height:104px;resize:vertical}
+#punch-submit-form .field input:focus,#punch-submit-form .field select:focus,#punch-submit-form .field textarea:focus{border-color:var(--orange);background:#fff;box-shadow:0 0 0 4px rgba(242,106,33,.1)}
+#punch-submit-form .field input::placeholder,#punch-submit-form .field textarea::placeholder{color:#aaa096}
+#punch-submit-form .submit-button{width:100%;min-height:52px}
+#punch-submit-form .submit-button:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
+#punch-submit-status{min-height:1.5em;margin:0;text-align:center;font-size:.86rem;font-weight:600;color:var(--green)}
+#punch-submit-status[data-state="error"]{color:var(--rose)}
+#punch-submit-status:empty{display:none}
 .draft-note{display:none;border:1px solid #ead8c5;border-radius:12px;padding:12px 14px;color:var(--muted);background:rgba(255,255,255,.72);font-size:.82rem}
 .draft-note.show{display:block}
 footer{margin-top:64px;padding:26px 0 48px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.78rem}
@@ -163,12 +172,36 @@ footer{margin-top:64px;padding:26px 0 48px;border-top:1px solid var(--line);text
 <section id="rules"><div class="wrap"><h2 data-t="critTitle"></h2><p class="section-sub" data-t="critSub"></p><div class="criteria" id="criteria"></div><h2 data-t="rulesTitle"></h2><ul class="rules" id="rulesList"></ul></div></section>
 <section class="tint"><div class="wrap"><h2 data-t="payTitle"></h2><div class="payouts"><table><thead><tr id="payCols"></tr></thead></table><div class="empty"><strong data-t="payEmpty"></strong><span data-t="payEmptySub"></span></div></div></div></section>
 <section><div class="wrap"><h2 data-t="exTitle"></h2><p class="section-sub" data-t="exSub"></p><div class="examples" id="examples"></div></div></section>
-<section class="submit" id="submit"><div class="submit-inner"><h2 data-t="formTitle"></h2><p class="section-sub" data-t="formNote"></p><form class="form" id="submissionForm"><label class="field"><span data-t="fUrl"></span><input type="url" placeholder="https://x.com/..." required></label><div class="field-grid"><label class="field"><span data-t="fSns"></span><select id="sns"></select></label><label class="field"><span data-t="fKind"></span><select id="kind"></select></label></div><label class="field"><span data-t="fWallet"></span><input type="text" placeholder="Solana address"></label><button class="submit-button" type="submit" data-t="fButton"></button><div class="draft-note" id="draftNote" role="status" data-t="draftNotice"></div></form></div></section>
+<section class="submit" id="submit">
+  <div class="submit-inner">
+    <h2 data-t="formTitle"></h2>
+    <p class="section-sub" data-t="formNote"></p>
+    <form class="form" id="punch-submit-form" novalidate>
+      <label class="field"><span>投稿URL / Post URL</span><input name="url" type="url" required placeholder="https://x.com/..."></label>
+      <div class="field-grid">
+        <label class="field"><span>SNS / Platform</span><select name="sns" required>
+          <option value="X">X</option><option value="TikTok">TikTok</option><option value="YouTube">YouTube</option><option value="Instagram">Instagram</option>
+        </select></label>
+        <label class="field"><span>種類 / Type</span><select name="kind" required>
+          <option value="illustration">イラスト・画像 / Illustration</option><option value="video">動画 / Video</option><option value="meme">ミーム / Meme</option><option value="article">記事 / Article</option><option value="webtool">Webツール / Web tool</option>
+        </select></label>
+      </div>
+      <label class="field"><span>Xアカウント / X account</span><input name="x" type="text" placeholder="@yourname" autocomplete="off"></label>
+      <label class="field"><span>受け取りウォレット（Solana） / Payout wallet (Solana)</span><input name="wallet" type="text" required placeholder="Solana address" autocomplete="off" spellcheck="false"></label>
+      <label class="field"><span>メモ / Note</span><textarea name="memo" rows="3" maxlength="500" placeholder="作品の説明など / About your work"></textarea></label>
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button class="submit-button" type="submit" data-t="fButton"></button>
+      <p id="punch-submit-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 </main><footer data-t="footer"></footer>
 <script>
 const copy={
-ja:{navSubmit:"提出する",kicker:"パンチ・コミュニティ クリエイター報酬",heroTitle:"パンチを作って、広めて、\n報酬を受け取ろう。",heroLead:"パンチのオリジナルコンテンツやWebツールを作ってSNSに投稿。基準以上のエンゲージメントを獲得したら、1件ごとに100,000 PUNCHを支払います。",ctaPrimary:"成果物を提出する",ctaSecondary:"ルールを見る",poolLabel:"報酬プール（総量）",used:"0% 使用済み",remaining:"残り 10,000,000 PUNCH",remainingLabel:"残り",perSubmission:"1件あたり",paidOut:"支払い済み",paidOutValue:"0件 / 0",slotsLeft:"残り枠",slotsValue:"100件",stepsTitle:"参加の流れ",critTitle:"支払い基準",critSub:"投稿から7日以内に、どれか1つを満たせば対象です。",rulesTitle:"ルール",payTitle:"支払い状況",payEmpty:"まだ支払いはありません",payEmptySub:"基準をクリアした投稿は、ここに日付・クリエイター・報酬額が並びます。",exTitle:"投稿例",exSub:"こういう投稿が対象になります（見本として掲載）。",cleared:"基準クリア",viewPost:"Xで投稿を見る",formTitle:"成果物を提出",formNote:"叩き台のため、まだ送信はできません。",fUrl:"投稿URL",fSns:"SNS",fKind:"種類",fWallet:"受け取りウォレット（Solana）",fButton:"提出する",draftNotice:"このフォームはデザイン案です。投稿の送信はまだ有効ではありません。",footer:"$PUNCH Community · Creator Rewards（叩き台）"},
-en:{navSubmit:"Submit",kicker:"PUNCH community creator rewards",heroTitle:"Create for Punch,\nspread it, get rewarded.",heroLead:"Make original Punch content or a web tool and post it on social media. Once it reaches the engagement bar, you get 100,000 PUNCH per submission.",ctaPrimary:"Submit your work",ctaSecondary:"See the rules",poolLabel:"Reward pool (total)",used:"0% used",remaining:"10,000,000 PUNCH left",remainingLabel:"Remaining",perSubmission:"Per submission",paidOut:"Paid out",paidOutValue:"0 / 0 PUNCH",slotsLeft:"Slots left",slotsValue:"100",stepsTitle:"How it works",critTitle:"Payout criteria",critSub:"Hit any one of these within 7 days of posting.",rulesTitle:"Rules",payTitle:"Payouts",payEmpty:"No payouts yet",payEmptySub:"Posts that clear the bar will be listed here with date, creator and reward.",exTitle:"Example posts",exSub:"This is the kind of post that qualifies (shown as examples).",cleared:"Cleared",viewPost:"View post on X",formTitle:"Submit your work",formNote:"This is a draft. Submissions are not live yet.",fUrl:"Post URL",fSns:"Platform",fKind:"Type",fWallet:"Payout wallet (Solana)",fButton:"Submit",draftNotice:"This is a design draft. Submissions are not live yet.",footer:"$PUNCH Community · Creator Rewards (draft)"}};
+ja:{navSubmit:"提出する",kicker:"パンチ・コミュニティ クリエイター報酬",heroTitle:"パンチを作って、広めて、\n報酬を受け取ろう。",heroLead:"パンチのオリジナルコンテンツやWebツールを作ってSNSに投稿。基準以上のエンゲージメントを獲得したら、1件ごとに100,000 PUNCHを支払います。",ctaPrimary:"成果物を提出する",ctaSecondary:"ルールを見る",poolLabel:"報酬プール（総量）",used:"0% 使用済み",remaining:"残り 10,000,000 PUNCH",remainingLabel:"残り",perSubmission:"1件あたり",paidOut:"支払い済み",paidOutValue:"0件 / 0",slotsLeft:"残り枠",slotsValue:"100件",stepsTitle:"参加の流れ",critTitle:"支払い基準",critSub:"投稿から7日以内に、どれか1つを満たせば対象です。",rulesTitle:"ルール",payTitle:"支払い状況",payEmpty:"まだ支払いはありません",payEmptySub:"基準をクリアした投稿は、ここに日付・クリエイター・報酬額が並びます。",exTitle:"投稿例",exSub:"こういう投稿が対象になります（見本として掲載）。",cleared:"基準クリア",viewPost:"Xで投稿を見る",formTitle:"成果物を提出",formNote:"投稿URL、プラットフォーム、種類、Solanaウォレットを入力して作品を提出してください。",fUrl:"投稿URL",fSns:"SNS",fKind:"種類",fWallet:"受け取りウォレット（Solana）",fButton:"提出する",draftNotice:"",footer:"$PUNCH Community · Creator Rewards（叩き台）"},
+en:{navSubmit:"Submit",kicker:"PUNCH community creator rewards",heroTitle:"Create for Punch,\nspread it, get rewarded.",heroLead:"Make original Punch content or a web tool and post it on social media. Once it reaches the engagement bar, you get 100,000 PUNCH per submission.",ctaPrimary:"Submit your work",ctaSecondary:"See the rules",poolLabel:"Reward pool (total)",used:"0% used",remaining:"10,000,000 PUNCH left",remainingLabel:"Remaining",perSubmission:"Per submission",paidOut:"Paid out",paidOutValue:"0 / 0 PUNCH",slotsLeft:"Slots left",slotsValue:"100",stepsTitle:"How it works",critTitle:"Payout criteria",critSub:"Hit any one of these within 7 days of posting.",rulesTitle:"Rules",payTitle:"Payouts",payEmpty:"No payouts yet",payEmptySub:"Posts that clear the bar will be listed here with date, creator and reward.",exTitle:"Example posts",exSub:"This is the kind of post that qualifies (shown as examples).",cleared:"Cleared",viewPost:"View post on X",formTitle:"Submit your work",formNote:"Share your post URL, platform, content type and Solana wallet to submit your work.",fUrl:"Post URL",fSns:"Platform",fKind:"Type",fWallet:"Payout wallet (Solana)",fButton:"Submit",draftNotice:"",footer:"$PUNCH Community · Creator Rewards (draft)"}};
 const data={
 steps:[
 {n:1,title:["作る","Create"],body:["パンチのイラスト・動画・ミーム・記事などのオリジナルコンテンツ、またはWebツールを作る。","Make original Punch art, video, memes or articles, or build a web tool."]},
@@ -204,7 +237,40 @@ document.getElementById("examples").innerHTML=data.examples.map(e=>'<article cla
 document.getElementById("sns").innerHTML=data.sns.map(x=>'<option>'+x+'</option>').join("");document.getElementById("kind").innerHTML=data.kinds.map(x=>'<option>'+x[lang==="ja"?0:1]+'</option>').join("");
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
-document.getElementById("submissionForm").addEventListener("submit",e=>{e.preventDefault();document.getElementById("draftNote").classList.add("show")});
+/* Live Creator Rewards submission form. */
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbz-w8zm2HknR9xn5rSm7dcwVILzHbkrh4xiz49cBmCYhWWkkfSQwnHOVDThe-1mUG-jNA/exec';
+  var MSG={
+    ja:{sending:'送信中…',done:'提出しました。投稿から7日以内に基準を達成したか確認します。',duplicate:'この投稿はすでに提出されています。',busy:'混み合っています。少し待ってからもう一度送信してください。',failed:'送信できませんでした。時間をおいてもう一度お試しください。',url:'投稿URLを正しく入力してください。',wallet:'Solanaウォレットアドレスを正しく入力してください。',x:'Xアカウントは @ のあとに英数字と _ の15文字以内で入力してください。',memo:'メモは500文字以内にしてください。',other:'入力内容を確認してください。'},
+    en:{sending:'Sending…',done:'Submitted. We will check whether it reaches the bar within 7 days of posting.',duplicate:'This post has already been submitted.',busy:'Busy right now. Please wait a moment and submit again.',failed:'Could not send. Please try again later.',url:'Please enter a valid post URL.',wallet:'Please enter a valid Solana wallet address.',x:'X account: letters, numbers and _ only, up to 15 characters.',memo:'Note must be 500 characters or fewer.',other:'Please check your entries.'}
+  };
+  var form=document.getElementById('punch-submit-form');
+  var status=document.getElementById('punch-submit-status');
+  if(!form||!status)return;
+  var button=form.querySelector('button[type="submit"]');
+  function t(key){var lang=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0?'en':'ja';return MSG[lang][key]}
+  function show(key,ok){status.textContent=t(key);status.dataset.state=ok?'success':'error'}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var f=form.elements;
+    var data={url:f.url.value.trim(),sns:f.sns.value,kind:f.kind.value,x:f.x.value.trim(),wallet:f.wallet.value.trim(),memo:f.memo.value.trim(),website:f.website.value};
+    if(!/^https?:\/\/\S+$/i.test(data.url))return show('url');
+    if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(data.wallet))return show('wallet');
+    if(data.x&&!/^@?[A-Za-z0-9_]{1,15}$/.test(data.x)&&!/^https?:\/\//i.test(data.x))return show('x');
+    if(data.memo.length>500)return show('memo');
+    button.disabled=true;show('sending',true);
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(function(res){return res.json()})
+      .then(function(result){
+        if(result.ok){form.reset();show('done',true)}
+        else if(result.error==='duplicate'){show('duplicate')}
+        else if(result.error==='busy'){show('busy')}
+        else{show(MSG.ja[result.field]?result.field:'other')}
+      })
+      .catch(function(){show('failed')})
+      .then(function(){button.disabled=false});
+  });
+})();
 render();
 </script>
   <script type="module" src="visitor-counter.js"></script>
