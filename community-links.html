@@ -226,11 +226,14 @@
       .x-accounts-grid{grid-template-columns:1fr;padding:12px;gap:11px}
       .leader-card{min-height:105px;padding:14px}
       .leader-avatar{width:54px;height:54px}
-      .footer{margin-top:38px;padding:24px 19px 17px;border-radius:19px}
-      .footer-link-groups{grid-template-columns:1fr;gap:22px}
-      .footer-group{gap:11px}
-      .footer-group a{font-size:.76rem}
-      .footer-signoff{margin-top:22px}
+      .footer{margin-top:30px;padding:21px 15px 15px;border-radius:18px}
+      .footer-heading{margin-bottom:17px;font-size:1.02rem}
+      .footer-link-groups{grid-template-columns:1fr;gap:19px}
+      .footer-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .footer-label{grid-column:1/-1;margin-bottom:2px}
+      .footer-group a{min-width:0;min-height:40px;justify-content:space-between;gap:5px;padding:9px 10px;border:1px solid rgba(75,81,112,.09);border-radius:11px;background:rgba(255,255,255,.68);font-size:.67rem;line-height:1.3}
+      .footer-group a span{flex:none}
+      .footer-signoff{margin-top:19px;padding-top:14px;font-size:.51rem;letter-spacing:.1em}
     }
     @media(max-width:430px){
       .token-copy{max-width:66%;gap:5px;padding:4px 4px 4px 8px}
@@ -479,7 +482,7 @@
     }
     /* Mobile keeps the same cinematic scroll sequence, with a compact single-column stage. */
     @media(max-width:760px){
-      html.cine .showcase-item{height:360vh}
+      html.cine .showcase-item{height:245vh}
       html.cine .scene-stage{
         top:0;height:100vh;height:100svh;min-height:560px;
         padding:78px 0 18px;grid-template-columns:minmax(0,1fr);
@@ -505,12 +508,12 @@
       html.cine .preview-window{border-width:3px;border-radius:10px}
       html.cine .scene-tag{right:8px;bottom:8px;padding:6px 8px;font-size:.45rem}
       html.cine .scene-num{font-size:min(36vh,38vw)}
-      html.cine .scene-sites{height:210vh}
+      html.cine .scene-sites{height:155vh}
       html.cine .scene-sites .scene-stage{padding:0 10px}
       html.cine .big-count{font-size:min(34vh,40vw)}
       html.cine .big-label{font-size:clamp(1.2rem,6vw,2rem);letter-spacing:.09em}
       html.cine .big-sub{max-width:280px;font-size:.57rem;line-height:1.6;letter-spacing:.16em}
-      html.cine .scene-accounts{height:190vh}
+      html.cine .scene-accounts{height:145vh}
       html.cine .scene-accounts .scene-stage{padding:72px 0 18px;gap:12px}
       html.cine .scene-accounts .rule{margin:0 0 8px;font-size:.95rem}
       html.cine .scene-accounts .x-accounts-grid{grid-template-columns:1fr;gap:9px;padding:10px}
@@ -521,6 +524,7 @@
       html.cine .directory-progress{display:none}
     }
     @media(max-width:430px){
+      .footer-group a{font-size:.63rem;padding:8px 9px}
       html.cine .scene-stage{padding-left:0;padding-right:0}
       html.cine .showcase-copy h2{font-size:clamp(1.65rem,7.4vw,2.15rem)}
       html.cine .showcase-copy>p{-webkit-line-clamp:3}
@@ -619,7 +623,7 @@
           <div class="fact-strip">
             <div><strong>~$48M</strong><span>ORIGINAL PUNCH ATH</span></div>
             <div><strong>¥2.4M</strong><span>ZOO DONATIONS DISCLOSED</span></div>
-            <div><strong>0</strong><span>NEW PUNCH SELLS · CHECKED DEC 14</span></div>
+            <div><strong>OPEN BOOK</strong><span>CREATOR-FEE SPENDING SHARED</span></div>
           </div>
           <a class="showcase-visit" href="https://haru-no-kiseki.pages.dev/" target="_blank" rel="noopener noreferrer">Read Haru’s story <span>↗</span></a>
         </div>
