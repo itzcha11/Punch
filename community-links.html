@@ -368,6 +368,37 @@
       html.cine .scroll-cue,html.cine .scroll-cue b{animation:none!important}
     }
 
+
+    /* Final scroll-cue layout: quiet, centred at the bottom of the intro. */
+    html.cine .hero{padding-bottom:82px}
+    html.cine .hero .scroll-cue{
+      position:absolute;left:50%;right:auto;bottom:22px;top:auto;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:9px;width:max-content;margin:0;padding:0;
+      border:0;border-radius:0;background:none;box-shadow:none;
+      color:#85818a;font:700 .58rem/1 var(--sans);letter-spacing:.22em;
+      transform:translateX(-50%);animation:none;
+    }
+    html.cine .hero .scroll-cue:hover{color:#df713f;transform:translateX(-50%)}
+    html.cine .hero .scroll-cue b{
+      display:block;position:relative;width:1px;height:23px;margin:0;
+      border:0;border-radius:0;background:linear-gradient(to bottom,rgba(244,119,59,.18),#f4773b);
+      box-shadow:none;font-size:0;animation:scroll-line 1.8s ease-in-out infinite;
+    }
+    html.cine .hero .scroll-cue b:after{
+      content:"";position:absolute;left:-3px;bottom:0;width:6px;height:6px;
+      border:0;border-right:1px solid #e97843;border-bottom:1px solid #e97843;
+      border-radius:0;background:none;transform:rotate(45deg);
+    }
+    html.cine .hero .scroll-cue b i{display:none}
+    html.cine .scene-sites .scene-stage{transform:translateY(-5vh)}
+    html.cine .scene-sites .big-label{margin-top:1.2vh}
+    html.cine .scene-sites .big-sub{margin-top:1.5vh}
+    @media(max-width:760px){
+      html.cine .hero{padding-bottom:76px}
+      html.cine .hero .scroll-cue{bottom:18px;gap:8px;font-size:.54rem;letter-spacing:.18em}
+      html.cine .scene-sites .scene-stage{transform:translateY(-3vh)}
+    }
   </style>
 </head>
 <body>
@@ -606,8 +637,8 @@
         const q = sites.querySelector('.big-count'), l = sites.querySelector('.big-label'), u = sites.querySelector('.big-sub');
         const a = ease(seg(p, .12, .24)), b = ease(seg(p, .27, .39)), c = ease(seg(p, .40, .52)), x = ease(seg(p, .84, .98));
         q.style.opacity = a * (1 - x); q.style.transform = 'scale(' + (1.28 - .28 * a) + ')'; q.style.filter = 'blur(' + ((1 - a) * 16) + 'px)';
-        l.style.opacity = b * (1 - x); l.style.transform = 'translateY(' + ((1 - b) * 40 - x * 30) + 'px)';
-        u.style.opacity = c * (1 - x); u.style.transform = 'translateY(' + ((1 - c) * 24 - x * 20) + 'px)';
+        l.style.opacity = b * (1 - x); l.style.transform = 'translateY(' + ((1 - b) * 24 - x * 58) + 'px)';
+        u.style.opacity = c * (1 - x); u.style.transform = 'translateY(' + ((1 - c) * 18 - x * 48) + 'px)';
       } });
 
       /* one cinematic scene per website: number, heading, text, then image */
