@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="A collection of links from across the Punch community.">
+  <title>Community Links · PUNCH</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#08090d;--panel:rgba(20,22,29,.68);--line:rgba(255,255,255,.105);--ink:#f7f5f2;--muted:#9999a4;--orange:#ff783c;--display:"Bricolage Grotesque",sans-serif;--sans:"Inter",sans-serif}
+    *{box-sizing:border-box}
+    html{min-height:100%;scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--sans);padding:0 22px 100px}
+    a{color:inherit}
+    .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 50% -15%,rgba(255,116,57,.15),transparent 48%),radial-gradient(ellipse at 85% 65%,rgba(93,70,180,.11),transparent 38%),#08090d}
+    .ambient:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .orb{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.16;animation:drift 18s ease-in-out infinite alternate}
+    .orb.one{background:#f36c32;top:12%;left:-230px}.orb.two{background:#6550b8;right:-250px;top:42%;animation-delay:-8s}
+    .wrap{width:min(1080px,100%);margin:0 auto}
+    .topline{display:flex;justify-content:space-between;align-items:center;padding:27px 0}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:800 1.05rem var(--display);letter-spacing:.06em}
+    .brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#ff9a60,#e84f20);box-shadow:0 5px 24px rgba(242,99,43,.25);font-size:17px}
+    .back{font-size:.82rem;color:#b6b3bd;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.035);transition:.2s}
+    .back:hover{color:white;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.075);transform:translateY(-1px)}
+    .hero{text-align:center;padding:75px 0 50px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid rgba(255,135,82,.22);border-radius:999px;background:rgba(255,112,55,.075);color:#ffad83;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow i{width:6px;height:6px;border-radius:50%;background:#ff8a54;box-shadow:0 0 12px #ff743c}
+    h1{margin:22px 0 12px;font:800 clamp(3.3rem,9vw,6.7rem)/.92 var(--display);letter-spacing:-.065em}
+    h1 span{background:linear-gradient(100deg,#fff 15%,#ffc09d 52%,#f36d39 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{max-width:510px;margin:0 auto;color:#a4a2ad;font-size:1rem;line-height:1.8}
+    .rule{display:flex;align-items:center;gap:15px;max-width:800px;margin:0 auto 24px;color:#74737e;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    .rule:before,.rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13))}
+    .rule:after{transform:rotate(180deg)}
+    .links-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;perspective:1200px}
+    .link-card{--accent:#ff8955;position:relative;display:flex;flex-direction:column;min-height:290px;padding:25px 23px 22px;overflow:hidden;text-decoration:none;border:1px solid rgba(255,255,255,.115);border-radius:23px;background:linear-gradient(145deg,rgba(31,33,42,.82),rgba(15,16,22,.78));box-shadow:0 18px 55px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.055);backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;animation:card-in .8s both}
+    .link-card:nth-child(2){--accent:#b6a0ff;animation-delay:.12s}.link-card:nth-child(3){--accent:#ffb96e;animation-delay:.24s}
+    .link-card:before{content:"";position:absolute;width:210px;height:210px;right:-110px;top:-120px;border-radius:50%;background:var(--accent);filter:blur(75px);opacity:.15;transition:opacity .35s,transform .5s}
+    .link-card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.07),transparent 38%);pointer-events:none}
+    .link-card:hover{transform:translateY(-9px) rotateX(2deg);border-color:color-mix(in srgb,var(--accent) 48%,transparent);box-shadow:0 28px 70px rgba(0,0,0,.36),0 0 35px color-mix(in srgb,var(--accent) 11%,transparent),inset 0 1px 0 rgba(255,255,255,.09)}
+    .link-card:hover:before{opacity:.28;transform:scale(1.25)}
+    .card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+    .number{font:500 .72rem ui-monospace,monospace;color:#85838e;letter-spacing:.08em}
+    .symbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:15px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font-size:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+    .card-copy{position:relative;z-index:1;margin-top:30px}
+    .card-copy h2{margin:0;font:700 1.55rem/1.15 var(--display);letter-spacing:-.035em}
+    .card-copy p{min-height:49px;margin:10px 0 0;color:#a5a3ad;font-size:.86rem;line-height:1.7}
+    .card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:25px}
+    .domain{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8f8d98;font:500 .69rem ui-monospace,monospace}
+    .open{display:inline-flex;align-items:center;gap:8px;flex:none;padding:9px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.06);color:#f4f1ee;font-size:.75rem;font-weight:700;transition:background .2s,border-color .2s}
+    .link-card:hover .open{background:color-mix(in srgb,var(--accent) 17%,rgba(255,255,255,.06));border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+    .open b{font-size:1rem;font-weight:500;transition:transform .2s}.link-card:hover .open b{transform:translate(2px,-2px)}
+    .bottom-note{margin:46px auto 0;text-align:center;color:#777681;font-size:.76rem}
+    .bottom-note strong{color:#aaa8b1;font-weight:600}
+    .footer{margin:22px auto 0;text-align:center;color:#575762;font-size:.68rem;letter-spacing:.08em}
+    @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(70px,55px,0) scale(1.18)}}
+    @keyframes card-in{from{opacity:0;transform:translateY(28px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(max-width:760px){.hero{padding:58px 0 40px}.links-grid{grid-template-columns:1fr;max-width:520px;margin:auto}.link-card{min-height:235px}.card-copy{margin-top:22px}.card-copy p{min-height:0}.card-bottom{padding-top:20px}}
+    @media(max-width:480px){body{padding-inline:16px}.topline{padding:18px 0}.hero{padding:49px 0 35px}h1{font-size:clamp(3rem,15vw,4.3rem)}.intro{font-size:.9rem}.link-card{padding:21px;min-height:225px}.bottom-note{margin-top:35px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
+  <main class="wrap">
+    <div class="topline">
+      <a class="brand" href="https://thankyoupunch.xyz/" aria-label="Punch home"><span class="brand-mark">✦</span>PUNCH</a>
+      <a class="back" href="https://thankyoupunch.xyz/">← Back to main site</a>
+    </div>
+    <section class="hero">
+      <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
+      <h1>One community.<br><span>Many places.</span></h1>
+      <p class="intro">Explore the places keeping the Punch community connected. A few useful links, all together in one spot.</p>
+    </section>
+    <div class="rule">Explore the community</div>
+    <section class="links-grid" aria-label="Community websites">
+      <a class="link-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="number">LINK / 01</span><span class="symbol" aria-hidden="true">✳</span></div>
+        <div class="card-copy"><h2>Punch Forever</h2><p>Discover another corner of the Punch community.</p></div>
+        <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Visit site <b>↗</b></span></div>
+      </a>
+      <a class="link-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="number">LINK / 02</span><span class="symbol" aria-hidden="true">✦</span></div>
+        <div class="card-copy"><h2>Thank You Punch</h2><p>The main Punch community hub and holder experience.</p></div>
+        <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Visit site <b>↗</b></span></div>
+      </a>
+      <a class="link-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
+        <div class="card-top"><span class="number">LINK / 03</span><span class="symbol" aria-hidden="true">◈</span></div>
+        <div class="card-copy"><h2>Thank You Punch</h2><p>Explore the alternate Thank You Punch experience.</p></div>
+        <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">Visit site <b>↗</b></span></div>
+      </a>
+    </section>
+    <p class="bottom-note"><strong>Have a link to add?</strong> This directory can grow as the community does.</p>
+    <div class="footer">MADE FOR THE PUNCH COMMUNITY · PUNCH</div>
+  </main>
+  <script type="module" src="visitor-counter.js"></script>
+</body>
+</html>
