@@ -616,6 +616,21 @@
       .token-address{font-size:9px}
     }
 
+
+    .hero-period{
+      display:inline-block;
+      opacity:.16;
+      animation:period-pulse 3.2s ease-in-out infinite;
+      will-change:opacity;
+    }
+    @keyframes period-pulse{
+      0%,100%{opacity:.16}
+      50%{opacity:1}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero-period{animation:none;opacity:1}
+    }
+
   </style>
 </head>
 <body>
@@ -632,7 +647,7 @@
     <div class="toast" id="token-toast" role="status" aria-live="polite"></div>
     <section class="hero">
       <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
-      <h1>One community.<br><span>Many places.</span></h1>
+      <h1>One community.<br><span>Many places<span class="hero-period">.</span></span></h1>
       <p class="intro">Explore the different corners of the Punch community. Pick the place you want to visit.</p>
 
     </section>
