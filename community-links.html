@@ -60,7 +60,10 @@
     .rule:before{max-width:42px;flex:0 0 42px}
     .rule:after{background:linear-gradient(90deg,#dfe0e7,transparent)}
     .showcase-list{display:flex;flex-direction:column;gap:0;width:100%;margin:0 auto}
-    .showcase-item{--accent:#f4773b;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,5vw,66px);align-items:center;padding:42px 0 48px;border-bottom:1px solid rgba(65,71,105,.13);scroll-margin-top:30px}
+    .showcase-item{--accent:#f4773b;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,52px);align-items:center;padding:30px 0 48px;border-bottom:1px solid rgba(65,71,105,.13);scroll-margin-top:30px}
+    .showcase-heading{grid-column:1/-1;margin:0 0 2px;text-align:center;color:#292b40;font:800 clamp(1rem,1.8vw,1.25rem)/1.3 var(--display);letter-spacing:.12em}
+    .showcase-heading span{margin-right:9px;font-size:1.35em;vertical-align:-.08em}
+    .showcase-heading small{display:block;margin-top:5px;color:#9295a3;font:800 .55rem var(--sans);letter-spacing:.2em}
     .showcase-item:nth-child(2){--accent:#9273df}
     .showcase-item:nth-child(3){--accent:#22aa98}
     .showcase-visual{display:flex;flex-direction:column;gap:13px;min-width:0;text-decoration:none}
@@ -75,7 +78,7 @@
     .scene-orbit{position:absolute;border:1px solid rgba(222,105,54,.22);border-radius:50%;pointer-events:none}
     .orbit-a{width:75%;height:65%;transform:rotate(-24deg)}
     .orbit-b{width:58%;height:90%;transform:rotate(28deg);border-color:rgba(222,105,54,.13)}
-    .preview-window{position:relative;z-index:2;width:86%;height:78%;overflow:hidden;border:5px solid rgba(255,255,255,.9);border-radius:15px;background:#fff;box-shadow:0 18px 42px rgba(66,55,65,.2);transform:rotate(-2deg);transition:transform .35s}
+    .preview-window{position:relative;z-index:2;width:91%;height:86%;overflow:hidden;border:5px solid rgba(255,255,255,.96);border-radius:15px;background:#fff;box-shadow:0 18px 42px rgba(66,55,65,.16);transform:rotate(-1deg);transition:transform .35s}
     .showcase-visual:hover .preview-window{transform:rotate(0) scale(1.015)}
     .nft-window{width:82%;height:82%;transform:rotate(1.5deg)}
     .holders-window{transform:rotate(-2deg)}
@@ -84,7 +87,7 @@
     .preview-bar i{width:5px;height:5px;border-radius:50%;background:#f3a27e}
     .preview-bar i:nth-child(2){background:#c1b1ed}.preview-bar i:nth-child(3){background:#9ed8c9}
     .preview-bar span{margin-left:auto;color:#9698a5;font-size:6px;font-weight:800;letter-spacing:.13em}
-    .site-preview{display:block;width:100%;height:100%;padding-top:20px;object-fit:cover;object-position:top center}
+    .site-preview{display:block;width:100%;height:100%;padding:20px 12px 12px;object-fit:contain;object-position:center;background:#fff}
     .scene-tag{position:absolute;z-index:3;right:13px;bottom:13px;padding:8px 11px;border:1px solid rgba(255,255,255,.7);border-radius:9px;background:rgba(255,255,255,.85);box-shadow:0 5px 15px rgba(80,60,50,.08);color:#a85b3b;font-size:.53rem;font-weight:800;letter-spacing:.1em}
     .scene-tag b{margin-left:7px}
     .scene-spark{position:absolute;top:13%;right:12%;color:#e58c5e;font-size:2rem}
@@ -103,6 +106,7 @@
     .showcase-kicker span{font-size:1.45rem;letter-spacing:0}
     .showcase-copy h2{margin:0;color:#202236;font:800 clamp(2.15rem,4vw,3.55rem)/1.01 var(--display);letter-spacing:-.055em}
     .showcase-copy h2 em{color:var(--accent);font-style:normal}
+    .gallery-feature .showcase-copy h2 em{color:#e97843}
     .showcase-copy>p{max-width:490px;margin:20px 0 23px;color:#6f7488;font-size:.91rem;line-height:1.85}
     .fact-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:15px 0 17px;border-top:1px solid rgba(73,80,112,.12);border-bottom:1px solid rgba(73,80,112,.12)}
     .fact-strip>div{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -123,15 +127,16 @@
     .leader-handle{color:#888c9d;font-size:.76rem}
     .archive-description{display:block;margin-top:7px;color:#777b8c;font-size:.69rem;line-height:1.5}
     .leader-arrow{flex:none;color:#d66d43;font-size:1.2rem}
+    .account-visit{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:#d36a3e;font-size:.68rem;font-weight:800;letter-spacing:.04em}
     .bottom-note{margin:26px auto 0;text-align:center;color:#888b99;font-size:.8rem}
     .bottom-note strong{color:#4c5063}
     .footer{margin:16px auto 0;text-align:center;color:#a0a2ad;font-size:.65rem;letter-spacing:.1em}
-    .directory-progress{position:fixed;z-index:30;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:13px;padding:13px 11px;border:1px solid rgba(90,96,126,.12);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 8px 30px rgba(45,50,80,.08);backdrop-filter:blur(14px)}
+    .directory-progress{position:fixed;z-index:30;left:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:15px;padding:15px 13px;border:1px solid rgba(90,96,126,.12);border-radius:16px;background:rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(45,50,80,.08);backdrop-filter:blur(14px)}
     .progress-item{display:flex;align-items:center;gap:9px;color:#9296a6;text-decoration:none;font-size:.58rem;font-weight:800;letter-spacing:.08em;transition:color .2s}
     .progress-item i{display:block;width:7px;height:7px;border:1.5px solid #a9adba;border-radius:50%;transition:all .2s}
     .progress-item.active{color:#34364a}
     .progress-item.active i{width:9px;height:9px;border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 4px rgba(244,119,59,.13)}
-    @media(max-width:1320px){.directory-progress{display:none}}
+    @media(max-width:1050px){.directory-progress{display:none}}
     @media(max-width:900px){.showcase-item{gap:30px}.showcase-copy h2{font-size:clamp(2rem,4.2vw,3rem)}}
     @media(max-width:760px){
       body{padding:0 17px 32px}
@@ -181,9 +186,9 @@
 <body>
   <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
   <nav class="directory-progress" aria-label="Page sections">
-    <a class="progress-item active" href="#section-nft" data-progress="section-nft"><i></i> NFT COLLECTION</a>
-    <a class="progress-item" href="#section-holders" data-progress="section-holders"><i></i> HOLDERS</a>
-    <a class="progress-item" href="#section-gallery" data-progress="section-gallery"><i></i> GALLERY</a>
+    <a class="progress-item active" href="#intro" data-progress="intro"><i></i> INTRO</a>
+    <a class="progress-item" href="#websites" data-progress="websites"><i></i> OUR WEBSITES</a>
+    <a class="progress-item" href="#accounts" data-progress="accounts"><i></i> OUR X ACCOUNTS</a>
   </nav>
   <main class="wrap">
     <div class="topline">
@@ -195,16 +200,16 @@
       </button>
     </div>
     <div class="token-toast" id="token-toast" role="status" aria-live="polite"></div>
-    <section class="hero">
+    <section class="hero" id="intro">
       <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
       <h1>One community.<br><span>Many places<span class="hero-period">.</span></span></h1>
       <p class="intro">Explore the projects, people and memories that make up the Punch community.</p>
-      <a class="scroll-cue" href="#websites" aria-label="Scroll to community websites"><span>SCROLL TO EXPLORE</span><b>↓</b></a>
 
     </section>
     <div class="rule">OUR WEBSITES</div>
     <section class="showcase-list" id="websites" aria-label="Community websites">
       <article class="showcase-item nft-feature" id="section-nft">
+        <h2 class="showcase-heading"><span>💎</span> PUNCH FOREVER <small>THE COLLECTION</small></h2>
         <a class="showcase-visual" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Explore the Punch Forever NFT collection">
           <div class="showcase-number">01 <span>THE COLLECTION</span></div>
           <div class="artwork nft-art screenshot-art nft-scene" aria-label="Punch Forever NFT website preview"><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="preview-window nft-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH FOREVER</span></div><img class="site-preview" src="images/nft.png" alt="Punch Forever NFT website" loading="lazy"></div><span class="scene-tag nft-tag">THE COLLECTION <b>↗</b></span><span class="scene-spark">✦</span></div>
@@ -223,6 +228,7 @@
       </article>
 
       <article class="showcase-item holders-feature" id="section-holders">
+        <h2 class="showcase-heading"><span>🎁</span> THE HOLDER COMMUNITY <small>HOLDER REWARDS &amp; COMMUNITY</small></h2>
         <a class="showcase-visual" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Punch holders and community dashboard">
           <div class="showcase-number">02 <span>HOLDER REWARDS &amp; COMMUNITY</span></div>
           <div class="artwork holders-art screenshot-art holders-scene" aria-label="Punch holder board website preview"><div class="holders-glow"></div><div class="preview-window holders-window"><div class="preview-bar"><i></i><i></i><i></i><span>COMMUNITY DASHBOARD</span></div><img class="site-preview" src="images/holderBoard.png" alt="Punch holder board website" loading="lazy"></div><span class="float-chip chip-one">✦ HOLDER REWARDS</span><span class="float-chip chip-two">COMMUNITY <b>●</b></span><span class="holders-spark">✧</span></div>
@@ -241,6 +247,7 @@
       </article>
 
       <article class="showcase-item gallery-feature" id="section-gallery">
+        <h2 class="showcase-heading"><span>📸</span> PUNCH GALLERY <small>OUR MEMORIES OF PUNCH</small></h2>
         <a class="showcase-visual" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Visit the Thank you Punch memorial gallery">
           <div class="showcase-number">03 <span>THE MEMORIAL GALLERY</span></div>
           <div class="artwork gallery-art screenshot-art gallery-scene" aria-label="Punch community gallery website preview"><div class="gallery-halo"></div><div class="gallery-backprint"></div><div class="preview-window gallery-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH GALLERY</span></div><img class="site-preview" src="images/punchGallery.png" alt="Punch community gallery website" loading="lazy"></div><span class="gallery-sticker">PUNCH<br>AROUND<br>THE WORLD</span><span class="gallery-glint">✳</span></div>
@@ -259,15 +266,15 @@
       </article>
     </section>
     <div class="rule accounts-rule">OUR X ACCOUNTS</div>
-    <section class="x-accounts-grid" aria-label="Punch community X accounts">
+    <section class="x-accounts-grid" id="accounts" aria-label="Punch community X accounts">
       <a class="leader-card account-card" href="https://x.com/MemememHen" target="_blank" rel="noopener noreferrer" aria-label="Our Leader, visit Haru on X">
         <img class="leader-avatar" src="images/Haru.jpg" alt="Haru's X profile picture">
-        <span class="leader-copy"><span class="leader-label">Our Leader</span><span class="leader-name">Haru</span><span class="leader-handle">@MemememHen</span><span class="archive-description">Haru recently shared a letter of appreciation from Ichikawa City for his donation to the zoo, documenting his support for Punch’s home.</span></span>
+        <span class="leader-copy"><span class="leader-label">Our Leader</span><span class="leader-name">Haru</span><span class="leader-handle">@MemememHen</span><span class="archive-description">Haru recently shared a letter of appreciation from Ichikawa City for his donation to the zoo, documenting his support for Punch’s home.</span><span class="account-visit">View Haru on X ↗</span></span>
         <span class="leader-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="leader-card account-card archive-card" href="https://x.com/Punch_forever_" target="_blank" rel="noopener noreferrer" aria-label="Our Community Archive, visit Punch Forever on X">
         <img class="leader-avatar" src="images/punchArchive.jpg" alt="Punch community archive profile picture">
-        <span class="leader-copy"><span class="leader-label">Our Community Archive</span><span class="leader-name">Punch Forever</span><span class="leader-handle">@Punch_forever_</span><span class="archive-description">A home for archiving community work and preserving the things the Punch community creates.</span></span>
+        <span class="leader-copy"><span class="leader-label">Our Community Archive</span><span class="leader-name">Punch Forever</span><span class="leader-handle">@Punch_forever_</span><span class="archive-description">A home for archiving community work and preserving the things the Punch community creates.</span><span class="account-visit">Visit the community archive ↗</span></span>
         <span class="leader-arrow" aria-hidden="true">↗</span>
       </a>
     </section>
@@ -315,15 +322,20 @@
   </script>
   <script>
     (() => {
-      const sections = [...document.querySelectorAll('.showcase-item')];
       const links = [...document.querySelectorAll('[data-progress]')];
-      if (!('IntersectionObserver' in window) || !sections.length) return;
+      const targets = [
+        { element: document.getElementById('intro'), key: 'intro' },
+        ...[...document.querySelectorAll('.showcase-item')].map(element => ({ element, key: 'websites' })),
+        { element: document.getElementById('accounts'), key: 'accounts' }
+      ].filter(item => item.element);
+      if (!('IntersectionObserver' in window) || !targets.length) return;
       const observer = new IntersectionObserver(entries => {
         const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
         if (!visible) return;
-        links.forEach(link => link.classList.toggle('active', link.dataset.progress === visible.target.id));
+        const activeKey = targets.find(item => item.element === visible.target)?.key;
+        links.forEach(link => link.classList.toggle('active', link.dataset.progress === activeKey));
       }, { rootMargin: '-28% 0px -42% 0px', threshold: [0.05,0.2,0.45,0.7] });
-      sections.forEach(section => observer.observe(section));
+      targets.forEach(item => observer.observe(item.element));
     })();
   </script>
   <script type="module" src="visitor-counter.js"></script>
