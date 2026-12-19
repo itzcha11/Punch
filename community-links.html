@@ -11,8 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-    :root{--paper:#f5f1e9;--ink:#211f1c;--muted:#77736d;--orange:#ed713c;--line:#e3ddd2;--display:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
+    :root{--paper:#f5f1e9;--ink:#1d1712;--muted:#77736d;--orange:#f26a21;--orange-deep:#d4520c;--line:#e3ddd2;--display:'Bricolage Grotesque','Noto Sans JP',system-ui,sans-serif;--body:'Inter','Noto Sans JP',system-ui,-apple-system,'Segoe UI',sans-serif}
     *{box-sizing:border-box}
     html{min-height:100%;scroll-behavior:smooth}
     body{margin:0;padding:0 28px 48px;min-height:100vh;overflow-x:hidden;background:var(--paper);color:var(--ink);font:400 15px/1.6 var(--body)}
@@ -33,13 +32,19 @@
     .token-copy.copied .token-copy-action{background:#e4f1e5;color:#32774c}
     .toast{position:fixed;left:50%;bottom:24px;z-index:20;padding:11px 18px;border-radius:10px;background:#24211e;color:#fff;font-size:.84rem;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:.22s}
     .toast.on{opacity:1;transform:translate(-50%,0)}
-    .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:40px;margin:0;padding:78px 0 52px;text-align:left}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:0;border:0;background:none;color:#c45f35;font-size:.68rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-    .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(237,113,60,.12)}
-    h1{margin:18px 0 0;color:var(--ink);font:700 clamp(3.7rem,7vw,6.4rem)/.91 var(--display);letter-spacing:-.075em}
-    .hero h1>span{background:none;color:var(--orange);-webkit-text-fill-color:var(--orange)}
-    .hero-period{display:inline!important;margin:0!important;padding:0!important;opacity:1!important;animation:none!important;transform:none!important;color:var(--orange)!important;-webkit-text-fill-color:var(--orange)!important}
-    .intro{max-width:360px;margin:0 0 7px auto;color:#716c64;font-size:1rem;line-height:1.85}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px;margin:0;padding:70px 0 24px;text-align:left}
+    .hero-copy{min-width:0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:0;border-radius:999px;background:#fff0e4;color:var(--orange-deep);font:600 .78rem var(--body);letter-spacing:.04em;text-transform:none}
+    .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.8s ease-out infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,106,33,.35)}70%{box-shadow:0 0 0 7px rgba(242,106,33,0)}100%{box-shadow:0 0 0 0 rgba(242,106,33,0)}}
+    .hero h1{margin:18px 0 0;color:var(--ink);font:800 clamp(3.6rem,7.5vw,7.2rem)/.95 var(--display);letter-spacing:-.04em}
+    .hero h1 span{display:inline-block;background:linear-gradient(100deg,var(--ink) 40%,var(--orange-deep));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+    .hero-period{display:inline!important;margin:0!important;padding:0!important;opacity:1!important;animation:none!important;transform:none!important;background:linear-gradient(100deg,var(--ink) 40%,var(--orange-deep))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+    .intro{max-width:44ch;margin:24px 0 0 auto;color:var(--muted);font-size:1.08rem;line-height:1.75}
+    .scroll-cue{display:flex;justify-content:center;margin:0 0 22px}
+    .scroll-cue a{display:flex;flex-direction:column;align-items:center;gap:5px;color:#a69a8d;text-decoration:none;font:700 .62rem var(--body);letter-spacing:.15em;text-transform:uppercase}
+    .scroll-cue .down-arrow{display:grid;place-items:center;width:34px;height:34px;border:1px solid #e7d9ca;border-radius:50%;background:rgba(255,255,255,.68);color:var(--orange-deep);font-size:1.25rem;line-height:1;animation:scroll-bob 1.5s ease-in-out infinite}
+    @keyframes scroll-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
     .rule{display:flex;align-items:center;gap:14px;margin:0 0 17px;color:#82796e;font-size:.67rem;font-weight:800;letter-spacing:.18em}
     .rule:before{content:"";width:26px;height:2px;flex:none;background:var(--orange)}
     .rule:after{content:"";height:1px;flex:1;background:var(--line)}
@@ -87,7 +92,7 @@
     .bottom-note strong{color:#4d463e}
     .footer{margin:14px 0 0;text-align:center;color:#aaa195;font-size:.62rem;font-weight:700;letter-spacing:.13em}
     @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-    @media(max-width:900px){.hero{padding:58px 0 40px}.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-wrap:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}.artwork{height:205px;flex-basis:205px}}
+    @media(max-width:900px){.hero{padding:58px 0 22px;gap:24px}.hero h1{font-size:clamp(3.4rem,8vw,5.8rem)}.links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card-wrap:last-child{grid-column:1/-1;width:calc(50% - 8px);justify-self:center}.artwork{height:205px;flex-basis:205px}}
     @media(max-width:640px){
       body{padding:0 16px 30px}
       .topline{gap:9px;padding:15px 0}
@@ -96,9 +101,10 @@
       .token-copy{max-width:72%;gap:6px;padding:7px}
       .token-live{font-size:8px}.token-address{font-size:8px;letter-spacing:-.04em}
       .token-copy-action{gap:4px;padding:5px}.token-copy-action span{font-size:8px}
-      .hero{display:block;padding:48px 0 34px}
-      h1{font-size:clamp(3.15rem,14vw,4.6rem);margin-top:19px}
-      .intro{max-width:330px;margin:22px 0 0;font-size:.91rem}
+      .hero{display:block;padding:48px 0 20px}
+      .hero h1{font-size:clamp(3.15rem,14vw,5rem);margin-top:19px}
+      .intro{max-width:330px;margin:22px 0 0;font-size:.96rem}
+      .scroll-cue{margin-bottom:20px}
       .links-grid{grid-template-columns:1fr;gap:20px}
       .card-wrap:last-child{grid-column:auto;width:100%}
       .link-card{padding:19px}
@@ -127,12 +133,14 @@
     </div>
     <div class="toast" id="token-toast" role="status" aria-live="polite"></div>
     <section class="hero">
-      <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
-      <h1>One community.<br><span>Many places<span class="hero-period">.</span></span></h1>
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
+        <h1>One community.<br><span>Many places<span class="hero-period">.</span></span></h1>
+      </div>
       <p class="intro">Explore the different corners of the Punch community. Pick the place you want to visit.</p>
-
     </section>
-    <div class="rule">OUR WEBSITES</div>
+    <div class="scroll-cue"><a href="#community-websites" aria-label="Scroll down to explore community websites"><span>SCROLL TO EXPLORE</span><span class="down-arrow" aria-hidden="true">↓</span></a></div>
+    <div class="rule" id="community-websites">OUR WEBSITES</div>
     <section class="links-grid" aria-label="Community websites">
       <div class="card-wrap nft-wrap">
         <div class="card-index">01</div>
