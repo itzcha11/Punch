@@ -126,8 +126,6 @@ if(board){
  '<section id="communityActivity" class="block rv community-feature"><div class="sec-head"><div><h2>'+tr("feedTitle")+'</h2><p class="sub">'+tr("feedSub")+'</p></div></div><div id="communityFeed" class="activity-feed"><div class="community-empty">'+tr("starting")+'</div></div><button id="communityFeedMore" class="btn ghost more" type="button" hidden>Show more</button></section>'
  );
 }
-const nav=document.querySelector("nav.main");
-if(nav)nav.insertAdjacentHTML("beforeend",'<a href="#communityActivity">'+tr("feedTitle")+'</a><a href="community-submissions.html">Community Submissions</a>');
 const cardDialog=document.createElement("dialog");
 cardDialog.className="sheet punch-card-dialog";
 cardDialog.id="punchCardDialog";
