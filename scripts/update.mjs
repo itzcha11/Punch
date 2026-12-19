@@ -1631,6 +1631,7 @@ if (scanCaughtUpThisRun) {
       activityState.wallets[holder.wallet] = {
         active: true,
         firstHeld: holder.firstHeld || null,
+        plush: (holder.tier === "Plush" || holder.tier === "Diamond") && !holder.tierProvisional,
         diamond: holder.tier === "Diamond" && !holder.tierProvisional,
         sevenDay: hours >= 168,
         top100: rank <= 100,
