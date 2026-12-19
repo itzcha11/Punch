@@ -69,6 +69,58 @@
     html.js .showcase-heading .sh-emoji{transform:scale(.4) rotate(-24deg);transition:transform .8s cubic-bezier(.2,.9,.3,1.5) .2s}
     html.js .showcase-heading.in .sh-emoji{transform:none}
     .showcase-heading.in:hover .sh-emoji,.showcase-heading:hover .sh-emoji{transform:rotate(-8deg) scale(1.08)}
+
+    /* Mobile keeps the same cinematic scroll sequence, with a compact single-column stage. */
+    @media(max-width:760px){
+      html.cine .showcase-item{height:360vh}
+      html.cine .scene-stage{
+        top:0;height:100vh;height:100svh;min-height:560px;
+        padding:78px 0 18px;grid-template-columns:minmax(0,1fr);
+        grid-template-rows:auto auto auto;gap:7px;align-content:center;
+      }
+      html.cine .scene-stage .showcase-heading{grid-column:1;margin:0;gap:10px}
+      html.cine .sh-emoji{width:42px;height:42px;border-radius:13px;font-size:1.45rem}
+      html.cine .sh-text{gap:5px}
+      html.cine .sh-title{font-size:1.08rem}
+      html.cine .showcase-heading small{font-size:.52rem;letter-spacing:.16em}
+      html.cine .showcase-copy{grid-column:1;padding:0 2px}
+      html.cine .showcase-copy h2{font-size:clamp(1.75rem,7.6vw,2.55rem);line-height:.98}
+      html.cine .showcase-copy>p{
+        display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;
+        overflow:hidden;margin:8px 0 10px;font-size:.73rem;line-height:1.48;
+      }
+      html.cine .fact-strip{gap:6px;padding:8px 0}
+      html.cine .fact-strip strong{font-size:.76rem}
+      html.cine .fact-strip span{font-size:.39rem;line-height:1.3;letter-spacing:.04em}
+      html.cine .showcase-visit{margin-top:10px;padding:9px 13px;font-size:.7rem}
+      html.cine .showcase-visual{grid-column:1;gap:0}
+      html.cine .showcase-visual .artwork{height:clamp(118px,19svh,160px);border-radius:16px}
+      html.cine .preview-window{border-width:3px;border-radius:10px}
+      html.cine .scene-tag{right:8px;bottom:8px;padding:6px 8px;font-size:.45rem}
+      html.cine .scene-num{font-size:min(36vh,38vw)}
+      html.cine .scene-sites{height:210vh}
+      html.cine .scene-sites .scene-stage{padding:0 10px}
+      html.cine .big-count{font-size:min(34vh,40vw)}
+      html.cine .big-label{font-size:clamp(1.2rem,6vw,2rem);letter-spacing:.09em}
+      html.cine .big-sub{max-width:280px;font-size:.57rem;line-height:1.6;letter-spacing:.16em}
+      html.cine .scene-accounts{height:190vh}
+      html.cine .scene-accounts .scene-stage{padding:72px 0 18px;gap:12px}
+      html.cine .scene-accounts .rule{margin:0 0 8px;font-size:.95rem}
+      html.cine .scene-accounts .x-accounts-grid{grid-template-columns:1fr;gap:9px;padding:10px}
+      html.cine .scene-accounts .leader-card{min-height:88px;padding:11px;gap:11px}
+      html.cine .scene-accounts .leader-avatar{width:46px;height:46px}
+      html.cine .scene-accounts .leader-name{font-size:1rem}
+      html.cine .scene-accounts .archive-description{font-size:.61rem}
+      html.cine .directory-progress{display:none}
+    }
+    @media(max-width:430px){
+      html.cine .scene-stage{padding-left:0;padding-right:0}
+      html.cine .showcase-copy h2{font-size:clamp(1.65rem,7.4vw,2.15rem)}
+      html.cine .showcase-copy>p{-webkit-line-clamp:3}
+      html.cine .showcase-visual .artwork{height:clamp(112px,17svh,140px)}
+      html.cine .fact-strip strong{font-size:.69rem}
+      html.cine .fact-strip span{font-size:.36rem}
+    }
     @media(prefers-reduced-motion:reduce){html.js .reveal,html.js .showcase-heading .sh-emoji{opacity:1!important;transform:none!important}}
     html:not(.cine) .scroll-cue{display:none}
     html.cine .hero{position:relative;min-height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 40px;will-change:opacity,transform}
@@ -551,7 +603,7 @@
           <div class="fact-strip">
             <div><strong>~$48M</strong><span>ORIGINAL PUNCH ATH</span></div>
             <div><strong>¥2.4M</strong><span>ZOO DONATIONS DISCLOSED</span></div>
-            <div><strong>Zero sells</strong><span>NEW PUNCH · CHECKED DEC 14</span></div>
+            <div><strong>0</strong><span>NEW PUNCH SELLS · CHECKED DEC 14</span></div>
           </div>
           <a class="showcase-visit" href="https://haru-no-kiseki.pages.dev/" target="_blank" rel="noopener noreferrer">Read Haru’s story <span>↗</span></a>
         </div>
@@ -655,46 +707,6 @@
       const ease = t => 1 - Math.pow(1 - t, 3);
       const pop = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
       if (reduce) return;
-
-      if (!wide) {
-        if (!('IntersectionObserver' in window)) return;
-        root.classList.add('js');
-        const pick = (selector, extra, step) => [...document.querySelectorAll(selector)].forEach((el, i) => {
-          el.classList.add('reveal');
-          if (extra) el.classList.add(extra);
-          if (step) el.style.setProperty('--d', (i * step) + 's');
-        });
-        pick('.rule'); pick('.showcase-heading'); pick('.showcase-copy'); pick('.showcase-visual'); pick('.leader-card', '', .12); pick('.bottom-note');
-        const io = new IntersectionObserver(entries => entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-        }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
-        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-        const toolbar = document.querySelector('.topline');
-        const heroSection = document.getElementById('intro');
-        const accountsHeading = document.getElementById('accounts-heading');
-        let toolbarQueued = false;
-        const updateMobileToolbar = () => {
-          toolbarQueued = false;
-          if (!toolbar || !heroSection || !accountsHeading) return;
-          const pastIntro = window.scrollY > heroSection.offsetTop + heroSection.offsetHeight * .86;
-          const atAccounts = accountsHeading.getBoundingClientRect().top < window.innerHeight * .9;
-          const show = !pastIntro || atAccounts;
-          document.documentElement.classList.toggle('directory-chrome-hidden', !show);
-          toolbar.style.opacity = show ? '1' : '0';
-          toolbar.style.transform = show ? '' : 'translateY(-145%)';
-          toolbar.style.pointerEvents = show ? 'auto' : 'none';
-        };
-        const queueMobileToolbar = () => {
-          if (!toolbarQueued) {
-            toolbarQueued = true;
-            requestAnimationFrame(updateMobileToolbar);
-          }
-        };
-        window.addEventListener('scroll', queueMobileToolbar, { passive: true });
-        window.addEventListener('resize', queueMobileToolbar);
-        updateMobileToolbar();
-        return;
-      }
 
       root.classList.add('cine');
       const hero = document.getElementById('intro');
