@@ -1475,10 +1475,10 @@ function getTier(firstHeld) {
   const hours = (Date.now() - heldAt) / HOUR;
 
   if (hours < 24) return "Leaf";
-  if (hours < 48) return "Banana";
-  if (hours < 72) return "Plush";
+  if (hours < 72) return "Banana";
+  if (hours <= 144) return "Plush";
 
-  return "Apple";
+  return "Diamond";
 }
 
 // ---- 9. Build complete current holder list ----
@@ -1588,7 +1588,7 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
 // existing holders are not incorrectly announced as newly joined.
 const activityNow = new Date().toISOString();
 const activityState = state.communityActivity;
-const activityTierOrder = { Leaf: 0, Banana: 1, Plush: 2, Apple: 3 };
+const activityTierOrder = { Leaf: 0, Banana: 1, Plush: 2, Diamond: 3 };
 const activityRanked = [...holders].sort((a, b) =>
   (activityTierOrder[b.tier] ?? -1) - (activityTierOrder[a.tier] ?? -1) ||
   (Date.parse(a.firstHeld || 0) || 0) - (Date.parse(b.firstHeld || 0) || 0) ||
@@ -1618,7 +1618,7 @@ if (scanCaughtUpThisRun) {
       activityState.wallets[holder.wallet] = {
         active: true,
         firstHeld: holder.firstHeld || null,
-        diamond: holder.tier === "Apple" && !holder.tierProvisional,
+        diamond: holder.tier === "Diamond" && !holder.tierProvisional,
         sevenDay: hours >= 168,
         top100: rank <= 100,
         top20: rank <= 20
@@ -1691,7 +1691,7 @@ const tierCounts = {
   Leaf: 0,
   Plush: 0,
   Banana: 0,
-  Apple: 0
+  Diamond: 0
 };
 
 for (const holder of holders) {
