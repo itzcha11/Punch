@@ -66,6 +66,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         opacity: 1;
         transform: translateY(0) scale(1);
       }
+      html.directory-chrome-hidden #punch-live-visitors {
+        opacity: 0 !important;
+        transform: translateY(9px) scale(.97) !important;
+      }
       #punch-live-visitors .punch-live-dot {
         position: relative;
         flex: 0 0 8px;
