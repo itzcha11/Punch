@@ -1165,7 +1165,65 @@
       .link-card,.card-wrap,.orb,.float-star{animation:none!important;transition:none!important}
     }
 
-  </style>
+
+    /* Editorial, scroll-led community directory */
+    .hero{padding-bottom:46px}
+    .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;margin:26px auto 0;color:#8c91a4;text-decoration:none;font-size:.58rem;font-weight:800;letter-spacing:.2em}
+    .scroll-cue b{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(244,119,59,.28);border-radius:50%;color:#e97843;font-size:1.2rem;animation:scroll-bob 1.6s ease-in-out infinite}
+    @keyframes scroll-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    .rule{margin-top:0}
+    .showcase-list{display:flex;flex-direction:column;gap:42px;margin:0 auto;width:100%}
+    .showcase-item{--accent:#f4773b;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,66px);align-items:center;padding:34px 0 42px;border-bottom:1px solid rgba(65,71,105,.13);scroll-margin-top:35px}
+    .showcase-item:nth-child(2){--accent:#9273df}
+    .showcase-item:nth-child(3){--accent:#22aa98}
+    .showcase-visual{display:flex;flex-direction:column;gap:13px;min-width:0;text-decoration:none}
+    .showcase-number{display:flex;align-items:center;gap:13px;padding-left:4px;color:var(--accent);font:800 .78rem var(--sans);letter-spacing:.12em}
+    .showcase-number span{color:#9397a7;font-size:.61rem;letter-spacing:.17em}
+    .showcase-visual .artwork{width:100%;height:clamp(260px,31vw,390px);min-height:0;flex:none;border:1px solid color-mix(in srgb,var(--accent) 19%,white);border-radius:24px;box-shadow:0 20px 55px rgba(42,47,75,.1);transition:transform .35s,box-shadow .35s}
+    .showcase-visual:hover .artwork{transform:translateY(-5px) scale(1.008);box-shadow:0 27px 65px rgba(42,47,75,.15)}
+    .showcase-visual .preview-window{max-width:88%}
+    .showcase-copy{min-width:0;padding:10px 0}
+    .showcase-kicker{display:flex;align-items:center;gap:9px;margin-bottom:16px;color:var(--accent);font-size:.65rem;font-weight:800;letter-spacing:.16em}
+    .showcase-kicker span{font-size:1.45rem;letter-spacing:0}
+    .showcase-copy h2{margin:0;color:#202236;font:800 clamp(2.15rem,4vw,3.55rem)/1.01 var(--display);letter-spacing:-.055em}
+    .showcase-copy h2 em{color:var(--accent);font-style:normal}
+    .showcase-copy>p{max-width:490px;margin:20px 0 23px;color:#6f7488;font-size:.91rem;line-height:1.85}
+    .fact-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:15px 0 17px;border-top:1px solid rgba(73,80,112,.12);border-bottom:1px solid rgba(73,80,112,.12)}
+    .fact-strip>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .fact-strip strong{color:#292b40;font:800 clamp(.86rem,1.3vw,1.08rem) var(--display);letter-spacing:-.025em;white-space:nowrap}
+    .fact-strip strong small{font:700 .65em var(--sans);color:var(--accent)}
+    .fact-strip span{color:#9699a8;font-size:.51rem;font-weight:800;letter-spacing:.1em;line-height:1.45}
+    .showcase-visit{display:inline-flex;align-items:center;gap:18px;margin-top:22px;padding:12px 17px;border:1px solid color-mix(in srgb,var(--accent) 30%,white);border-radius:999px;background:color-mix(in srgb,var(--accent) 8%,white);color:#34364a;text-decoration:none;font-size:.78rem;font-weight:800;transition:transform .2s,background .2s}
+    .showcase-visit span{color:var(--accent);font-size:1rem}
+    .showcase-visit:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 15%,white)}
+    .x-accounts-grid{margin-top:0}
+    .leader-copy{min-width:0}
+    .leader-copy .archive-description{display:block;max-width:390px;margin-top:8px;font-size:.69rem;line-height:1.55}
+    .directory-progress{position:fixed;z-index:30;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:13px 11px;border:1px solid rgba(90,96,126,.12);border-radius:18px;background:rgba(255,255,255,.78);box-shadow:0 8px 30px rgba(45,50,80,.08);backdrop-filter:blur(14px)}
+    .progress-item{display:flex;align-items:center;gap:9px;color:#9296a6;text-decoration:none;font-size:.58rem;font-weight:800;letter-spacing:.08em;transition:color .2s}
+    .progress-item i{display:block;width:7px;height:7px;border:1.5px solid #a9adba;border-radius:50%;transition:all .2s}
+    .progress-item.active{color:#34364a}
+    .progress-item.active i{width:9px;height:9px;border-color:#f4773b;background:#f4773b;box-shadow:0 0 0 4px rgba(244,119,59,.13)}
+    @media(max-width:1250px){.directory-progress{left:8px;transform:translateY(-50%) scale(.9);transform-origin:left center}}
+    @media(max-width:1050px){.directory-progress{display:none}.showcase-item{gap:30px}.showcase-copy h2{font-size:clamp(2rem,4.2vw,3rem)}}
+    @media(max-width:760px){
+      .hero{padding:48px 0 34px}
+      .showcase-list{gap:12px}
+      .showcase-item{grid-template-columns:1fr;gap:19px;padding:23px 0 30px}
+      .showcase-visual{gap:9px}
+      .showcase-visual .artwork{height:clamp(220px,58vw,340px);border-radius:19px}
+      .showcase-copy{padding:0 3px}
+      .showcase-kicker{margin-bottom:10px}
+      .showcase-copy h2{font-size:clamp(2.2rem,9vw,3.1rem)}
+      .showcase-copy>p{margin:13px 0 17px;font-size:.86rem;line-height:1.75}
+      .fact-strip{gap:8px;padding:12px 0}
+      .fact-strip strong{font-size:.88rem}
+      .fact-strip span{font-size:.46rem;letter-spacing:.07em}
+      .showcase-visit{margin-top:17px}
+      .x-accounts-grid{margin-top:0}
+    }
+    @media(prefers-reduced-motion:reduce){.scroll-cue b{animation:none}}
+\n  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
@@ -1182,44 +1240,70 @@
     <section class="hero">
       <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
       <h1>One community.<br><span>Many places<span class="hero-period">.</span></span></h1>
-      <p class="intro">Explore the different corners of the Punch community. Pick the place you want to visit.</p>
+      <p class="intro">Explore the projects, people and memories that make up the Punch community.</p>\n      <a class="scroll-cue" href="#websites" aria-label="Scroll to community websites"><span>SCROLL TO EXPLORE</span><b>↓</b></a>
 
     </section>
     <div class="rule">OUR WEBSITES</div>
-    <section class="links-grid" aria-label="Community websites">
-      <div class="card-wrap nft-wrap">
-        <div class="card-index">01</div>
-        <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker"><span class="kicker-emoji">💎</span> THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
-          <p>Discover the Punch Forever NFT collection.</p>
+    <section class="showcase-list" id="websites" aria-label="Community websites">
+      <article class="showcase-item nft-feature" id="section-nft">
+        <a class="showcase-visual" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Explore the Punch Forever NFT collection">
+          <div class="showcase-number">01 <span>THE COLLECTION</span></div>
           <div class="artwork nft-art screenshot-art nft-scene" aria-label="Punch Forever NFT website preview"><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="preview-window nft-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH FOREVER</span></div><img class="site-preview" src="images/nft.png" alt="Punch Forever NFT website" loading="lazy"></div><span class="scene-tag nft-tag">THE COLLECTION <b>↗</b></span><span class="scene-spark">✦</span></div>
-          <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Explore collection <b>↗</b></span></div>
         </a>
-      </div>
-      <div class="card-wrap holders-wrap">
-        <div class="card-index">02</div>
-        <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker"><span class="kicker-emoji">🎁</span> HOLDER REWARDS &amp; COMMUNITY</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
-          <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
+        <div class="showcase-copy">
+          <div class="showcase-kicker"><span>💎</span> PUNCH FOREVER</div>
+          <h2>A little monkey.<br>A forever memory.</h2>
+          <p>For the little monkey who held on. Punch was a baby macaque at a small zoo near Tokyo who found comfort in an orange plush toy. The world fell in love with him. He passed away on 11 December 2026. This collection of 2,028 hand-drawn portraits keeps his memory on-chain, forever.</p>
+          <div class="fact-strip">
+            <div><strong>2,028</strong><span>HAND-DRAWN NFTS</span></div>
+            <div><strong>30,000 <small>$PUNCH</small></strong><span>COLLECTION ALLOCATION</span></div>
+            <div><strong>Sun 20 Dec</strong><span>WHITELIST MINT · 11:00 GMT</span></div>
+          </div>
+          <a class="showcase-visit" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">Explore the collection <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="showcase-item holders-feature" id="section-holders">
+        <a class="showcase-visual" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer" aria-label="Visit the Punch holders and community dashboard">
+          <div class="showcase-number">02 <span>HOLDER REWARDS &amp; COMMUNITY</span></div>
           <div class="artwork holders-art screenshot-art holders-scene" aria-label="Punch holder board website preview"><div class="holders-glow"></div><div class="preview-window holders-window"><div class="preview-bar"><i></i><i></i><i></i><span>COMMUNITY DASHBOARD</span></div><img class="site-preview" src="images/holderBoard.png" alt="Punch holder board website" loading="lazy"></div><span class="float-chip chip-one">✦ HOLDER REWARDS</span><span class="float-chip chip-two">COMMUNITY <b>●</b></span><span class="holders-spark">✧</span></div>
-          <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Enter community <b>↗</b></span></div>
         </a>
-      </div>
-      <div class="card-wrap gallery-wrap">
-        <div class="card-index">03</div>
-        <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker"><span class="kicker-emoji">📸</span> COMMUNITY PHOTO GALLERY</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
-          <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
+        <div class="showcase-copy">
+          <div class="showcase-kicker"><span>🎁</span> THE HOLDER COMMUNITY</div>
+          <h2>Your time holding<br>counts for something.</h2>
+          <p>See how long you have held, whether you have sold, and which tier that puts you in. Patient holders rise through the ranks, while the community board brings activity, milestones and holder progress together in one place.</p>
+          <div class="fact-strip">
+            <div><strong>Hold time</strong><span>TRACK YOUR JOURNEY</span></div>
+            <div><strong>Holder tiers</strong><span>SEE YOUR PROGRESS</span></div>
+            <div><strong>Live activity</strong><span>COMMUNITY MILESTONES</span></div>
+          </div>
+          <a class="showcase-visit" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">Visit the holder community <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="showcase-item gallery-feature" id="section-gallery">
+        <a class="showcase-visual" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Visit the Thank you Punch memorial gallery">
+          <div class="showcase-number">03 <span>THE MEMORIAL GALLERY</span></div>
           <div class="artwork gallery-art screenshot-art gallery-scene" aria-label="Punch community gallery website preview"><div class="gallery-halo"></div><div class="gallery-backprint"></div><div class="preview-window gallery-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH GALLERY</span></div><img class="site-preview" src="images/punchGallery.png" alt="Punch community gallery website" loading="lazy"></div><span class="gallery-sticker">PUNCH<br>AROUND<br>THE WORLD</span><span class="gallery-glint">✳</span></div>
-          <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
         </a>
-      </div>
+        <div class="showcase-copy">
+          <div class="showcase-kicker"><span>📸</span> OUR MEMORIES OF PUNCH</div>
+          <h2><em>Thank you,</em><br>Punch.</h2>
+          <p>A place to share your photos, messages and memories of Punch. A growing memorial made by people around the world, bringing together the little moments and photographs that made him so loved.</p>
+          <div class="fact-strip">
+            <div><strong>298</strong><span>COMMUNITY POSTS</span></div>
+            <div><strong>840</strong><span>PHOTOS SHARED</span></div>
+            <div><strong>Worldwide</strong><span>MEMORIES OF PUNCH</span></div>
+          </div>
+          <a class="showcase-visit" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">Visit the memorial gallery <span>↗</span></a>
+        </div>
+      </article>
     </section>
     <div class="rule accounts-rule">OUR X ACCOUNTS</div>
     <section class="x-accounts-grid" aria-label="Punch community X accounts">
       <a class="leader-card account-card" href="https://x.com/MemememHen" target="_blank" rel="noopener noreferrer" aria-label="Our Leader, visit Haru on X">
         <img class="leader-avatar" src="images/Haru.jpg" alt="Haru's X profile picture">
-        <span class="leader-copy"><span class="leader-label">Our Leader</span><span class="leader-name">Haru</span><span class="leader-handle">@MemememHen</span></span>
+        <span class="leader-copy"><span class="leader-label">Our Leader</span><span class="leader-name">Haru</span><span class="leader-handle">@MemememHen</span><span class="archive-description">Haru recently shared a letter of appreciation from Ichikawa City for his donation to the zoo, documenting his support for Punch’s home.</span></span>
         <span class="leader-arrow" aria-hidden="true">↗</span>
       </a>
       <a class="leader-card account-card archive-card" href="https://x.com/Punch_forever_" target="_blank" rel="noopener noreferrer" aria-label="Our Community Archive, visit Punch Forever on X">
@@ -1270,6 +1354,17 @@
       button.addEventListener('click', copyAddress);
     })();
   </script>
+    (() => {
+      const sections = [...document.querySelectorAll('.showcase-item')];
+      const links = [...document.querySelectorAll('[data-progress]')];
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+        if (!visible) return;
+        links.forEach(link => link.classList.toggle('active', link.dataset.progress === visible.target.id));
+      }, { rootMargin: '-28% 0px -42% 0px', threshold: [0.05,0.2,0.45,0.7] });
+      sections.forEach(section => observer.observe(section));
+    })();
   <script type="module" src="visitor-counter.js"></script>
 </body>
 </html>
