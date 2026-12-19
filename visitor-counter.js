@@ -43,14 +43,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         z-index: 2147483647 !important;
         display: inline-flex !important;
         visibility: visible !important;
-        opacity: 1 !important;
+        opacity: 0;
+        transform: translateY(9px) scale(.97);
+        transition: opacity .28s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+        will-change: opacity, transform;
         align-items: center;
         gap: 9px;
         max-width: calc(100vw - 32px);
         padding: 9px 13px;
         border: 1px solid rgba(255,255,255,.12);
         border-radius: 999px;
-        background: rgba(18, 20, 24, .88);
+        background: rgba(18, 20, 24, .62);
         color: #f4f5f6;
         box-shadow: 0 5px 22px rgba(0,0,0,.18);
         backdrop-filter: blur(12px);
@@ -58,6 +61,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         font: 500 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         letter-spacing: .01em;
         pointer-events: none;
+      }
+      #punch-live-visitors.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
       }
       #punch-live-visitors .punch-live-dot {
         position: relative;
@@ -99,6 +106,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
         }
       }
       @media (prefers-reduced-motion: reduce) {
+        #punch-live-visitors, #punch-live-visitors.is-visible { transition: none; }
         #punch-live-visitors .punch-live-dot::after { animation: none; }
       }
     `;
@@ -109,7 +117,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     badge.dataset.state = "connecting";
     badge.setAttribute("role", "status");
     badge.setAttribute("aria-live", "polite");
-    badge.innerHTML = '<span class="punch-live-dot" aria-hidden="true"></span><span class="punch-live-label">Connecting to live visitors…</span>';
+    badge.innerHTML = '<span class="punch-live-dot" aria-hidden="true"></span><span class="punch-live-label"></span>';
     document.body.appendChild(badge);
     liveBadge = badge;
 
@@ -133,6 +141,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       realtime: { params: { eventsPerSecond: 10 } }
     });
     const visitorId = getVisitorId();
+    let hasCount = false;
     const channel = client.channel("punch-live-site-presence", {
       config: { presence: { key: visitorId } }
     });
@@ -141,6 +150,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
       const state = channel.presenceState();
       const count = Object.keys(state).length;
       badge.dataset.state = "online";
+      hasCount = true;
+      badge.classList.add("is-visible");
       label.textContent = count + (count === 1
         ? " person currently on the website"
         : " people currently on the website");
@@ -156,12 +167,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
             await channel.track({ online_at: new Date().toISOString() });
             updateCount();
           } catch (_) {
-            badge.dataset.state = "offline";
-            label.textContent = "Live visitor count unavailable";
+            if (!hasCount) badge.classList.remove("is-visible");
           }
         } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
-          badge.dataset.state = "offline";
-          label.textContent = "Live visitor count unavailable";
+          if (!hasCount) badge.classList.remove("is-visible");
         }
       });
 
