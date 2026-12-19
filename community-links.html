@@ -1084,7 +1084,88 @@
     @media(prefers-reduced-motion:reduce){
       .hero h1 .hero-period{animation:none!important;opacity:1}
     }
-\n  </style>
+\n
+    /* Cohesive page structure */
+    body{background:#f6f5f2;color:#242536;padding:0 24px 42px}
+    .ambient{background:radial-gradient(ellipse at 8% 8%,rgba(255,177,137,.23),transparent 34%),radial-gradient(ellipse at 92% 16%,rgba(184,174,236,.2),transparent 34%),#f6f5f2}
+    .ambient:before{background-image:radial-gradient(rgba(83,91,125,.09) .7px,transparent .7px);background-size:24px 24px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 78%)}
+    .orb{opacity:.13;filter:blur(100px)}
+    .wrap{display:block;width:min(1160px,100%);min-height:0;padding:0 0 12px;margin:0 auto}
+    .topline{position:relative;top:auto;left:auto;transform:none;width:100%;padding:22px 0 18px;border-bottom:1px solid rgba(56,61,88,.09)}
+    .brand{font-size:1.08rem}
+    .site-punch-logo{width:38px;height:38px}
+    .token-copy{max-width:min(590px,70%)}
+    .hero{margin:0;padding:62px 0 38px;text-align:center}
+    .eyebrow{padding:8px 14px;letter-spacing:.14em}
+    h1{font-size:clamp(3.4rem,7vw,5.8rem);line-height:.96;margin:22px 0 14px}
+    .intro{max-width:570px;font-size:.98rem;line-height:1.75;color:#777b8c}
+    .rule{max-width:none;width:100%;justify-content:flex-start;gap:14px;margin:0 0 18px;color:#7b7e8d;font-size:.68rem;letter-spacing:.19em}
+    .rule:before{max-width:42px;flex:0 0 42px;background:#e1e1e7}
+    .rule:after{background:linear-gradient(90deg,#e1e1e7,transparent)}
+    .links-grid{gap:20px;align-items:stretch}
+    .card-wrap{display:flex;flex-direction:column}
+    .card-index{margin:0 0 10px 3px;font-size:.7rem;color:#74788b}
+    .link-card{height:auto;min-height:0;flex:1;padding:20px;border-radius:23px;background:#fff;box-shadow:0 12px 34px rgba(42,47,75,.065),0 2px 7px rgba(42,47,75,.025);border-color:rgba(68,73,103,.11)}
+    .link-card:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(42,47,75,.11)}
+    .card-heading{min-height:76px;align-items:flex-start}
+    .card-kicker{font-size:.57rem;letter-spacing:.12em;margin-bottom:9px}
+    .kicker-emoji{font-size:1.9rem;vertical-align:-.2em}
+    .nft-card .kicker-emoji,.gallery-card .kicker-emoji{font-size:2.1rem}
+    .card-heading h2{font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.1}
+    .link-card>p{min-height:52px;margin:10px 0 16px;font-size:.82rem;line-height:1.65}
+    .artwork{height:205px;min-height:205px;flex:0 0 205px;border-radius:16px}
+    .preview-window{max-width:86%}
+    .card-bottom{padding-top:16px;margin-top:17px;border-top:1px solid rgba(73,80,112,.09)}
+    .domain{font-size:.64rem}
+    .open{font-size:.72rem;padding:9px 12px;white-space:nowrap}
+    .accounts-rule{margin-top:48px}
+    .x-accounts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px;border:1px solid rgba(75,81,112,.09);border-radius:24px;background:rgba(255,255,255,.62);box-shadow:0 10px 30px rgba(42,47,75,.035)}
+    .leader-card{min-height:116px;padding:17px 19px;border:1px solid rgba(75,81,112,.1);border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(42,47,75,.045);transition:transform .22s,box-shadow .22s,border-color .22s}
+    .leader-card:hover{transform:translateY(-3px);border-color:rgba(244,119,59,.3);box-shadow:0 12px 26px rgba(42,47,75,.08)}
+    .leader-avatar{width:62px;height:62px}
+    .leader-label{color:#d36a3e;font-size:.64rem;letter-spacing:.12em}
+    .leader-name{color:#252638;font-size:1.12rem}
+    .leader-handle{color:#888c9d;font-size:.76rem}
+    .archive-description{color:#777b8c;font-size:.72rem;line-height:1.5}
+    .leader-arrow{color:#d66d43}
+    .bottom-note{margin:26px auto 0;color:#888b99;font-size:.8rem}
+    .bottom-note strong{color:#4c5063}
+    .footer{margin:16px auto 0;color:#a0a2ad;font-size:.65rem}
+    @media(max-width:900px){
+      .links-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .card-wrap:last-child{grid-column:1/-1;max-width:calc(50% - 10px);width:100%;justify-self:center}
+      .artwork{height:190px;min-height:190px;flex-basis:190px}
+    }
+    @media(max-width:640px){
+      body{padding:0 16px 30px}
+      .topline{width:100%;padding:16px 0;gap:12px}
+      .brand{gap:7px;font-size:.95rem}
+      .site-punch-logo{width:32px;height:32px}
+      .token-copy{max-width:70%;gap:6px;padding:8px}
+      .token-address{font-size:8px;letter-spacing:-.025em}
+      .token-live{font-size:8px}
+      .token-copy-action{gap:4px;padding:5px}
+      .token-copy-action span{font-size:8px}
+      .hero{padding:48px 0 30px}
+      h1{font-size:clamp(3rem,13vw,4.4rem)}
+      .intro{font-size:.9rem;padding:0 8px}
+      .links-grid{grid-template-columns:1fr;gap:22px}
+      .card-wrap:last-child{grid-column:auto;max-width:none}
+      .link-card{padding:19px}
+      .card-heading{min-height:0}
+      .card-heading h2{font-size:1.65rem}
+      .artwork{height:210px;min-height:210px;flex-basis:210px}
+      .accounts-rule{margin-top:38px}
+      .x-accounts-grid{grid-template-columns:1fr;padding:12px;gap:11px}
+      .leader-card{min-height:105px;padding:14px}
+      .leader-avatar{width:54px;height:54px}
+      .archive-description{max-width:250px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .link-card,.card-wrap,.orb,.float-star{animation:none!important;transition:none!important}
+    }
+
+  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
