@@ -1665,6 +1665,12 @@ if (scanCaughtUpThisRun) {
       const isPlushOrAbove =
         (holder.tier === "Plush" || holder.tier === "Diamond") &&
         !holder.tierProvisional;
+
+      // Reset milestone flags when a future tier-rule change means the wallet
+      // no longer qualifies. If it qualifies again later, it can earn the tier anew.
+      if (!isPlushOrAbove) previous.plush = false;
+      if (holder.tier !== "Diamond" || holder.tierProvisional) previous.diamond = false;
+
       if (!previous.plush && isPlushOrAbove) {
         addActivityEvent("plush", holder, rank);
         previous.plush = true;
