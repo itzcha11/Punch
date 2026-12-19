@@ -514,6 +514,76 @@
       .accounts-rule{margin-top:27px}
     }
 
+
+    /* Each destination gets its own visual language, with clear dividers between them. */
+    .links-grid{gap:0;align-items:stretch}
+    .card-wrap{padding:0 17px;position:relative}
+    .card-wrap:first-child{padding-left:0}
+    .card-wrap:last-child{padding-right:0}
+    .card-wrap:not(:last-child):after{
+      content:"";position:absolute;right:-1px;top:8%;height:84%;width:2px;
+      background:linear-gradient(180deg,transparent,rgba(91,91,112,.18) 15%,rgba(91,91,112,.18) 85%,transparent);
+      border-radius:2px;
+    }
+    .link-card{height:calc(100% - 22px)}
+    .nft-card{
+      border-radius:7px 29px 7px 29px;
+      border:2px solid #e95a27;
+      background:linear-gradient(145deg,#241b19 0%,#3a2119 48%,#17171d 100%);
+      box-shadow:0 18px 42px rgba(121,54,27,.2),inset 0 0 0 5px rgba(255,142,83,.08);
+      color:#fff;
+    }
+    .nft-card:before{background:#ff6b31;opacity:.35}
+    .nft-card:after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px);opacity:.7}
+    .nft-card .card-heading h2{color:#fff3e9}
+    .nft-card .card-kicker{color:#ff9a6c}
+    .nft-card>p{color:#e3c6b8}
+    .nft-card .domain{color:#e0a78d}
+    .nft-card .card-bottom{border-color:rgba(255,174,132,.22)}
+    .nft-card .artwork{border:2px solid rgba(255,173,132,.65)}
+    .holders-card{
+      border-radius:30px;
+      border:2px solid #8050c9;
+      background:linear-gradient(155deg,#24183e 0%,#39235e 52%,#211a34 100%);
+      box-shadow:0 18px 42px rgba(80,49,127,.22),inset 0 1px rgba(255,255,255,.12);
+      color:#fff;
+    }
+    .holders-card:before{background:#bd8aff;opacity:.38}
+    .holders-card:after{background:radial-gradient(circle,rgba(255,224,157,.35) 1px,transparent 1.5px);background-size:18px 18px;mask-image:linear-gradient(135deg,#000,transparent 65%);opacity:.65}
+    .holders-card .card-heading h2{color:#fff8e9}
+    .holders-card .card-kicker{color:#e4c58a}
+    .holders-card>p{color:#d8c9ef}
+    .holders-card .domain{color:#c9b3e8}
+    .holders-card .card-bottom{border-color:rgba(224,197,138,.25)}
+    .holders-card .artwork{border:2px solid rgba(224,197,138,.65);background:linear-gradient(135deg,#f8edce,#c9a7f5 55%,#8b66c5)}
+    .holders-card .float-chip{border-color:#e5ce9b;background:#fff8e8;color:#5b3c85}
+    .holders-card .open{background:#e7c77f;color:#34234b;border-color:#e7c77f}
+    .holders-card:hover .open{background:#f4dfa8;color:#34234b}
+    .gallery-card{
+      border-radius:22px 22px 6px 22px;
+      border:2px solid #168f83;
+      background:linear-gradient(160deg,#fff 0%,#f0fffb 48%,#c8f0e6 100%);
+      box-shadow:0 18px 42px rgba(30,125,112,.17),inset 0 1px 0 #fff;
+    }
+    .gallery-card:before{background:#3dcdb3;opacity:.32}
+    .gallery-card:after{background:linear-gradient(120deg,rgba(255,255,255,.9),transparent 50%),radial-gradient(rgba(9,105,94,.12) .8px,transparent .8px);background-size:auto,12px 12px}
+    .gallery-card .card-heading h2{color:#075f59}
+    .gallery-card .card-kicker{color:#087e73}
+    .gallery-card>p{color:#527b77}
+    .gallery-card .artwork{border:7px solid #fff;box-shadow:0 8px 22px rgba(18,111,99,.15),0 0 0 1px rgba(8,127,112,.2)}
+    .gallery-card .gallery-window{border-radius:5px;transform:rotate(0)}
+    .gallery-card .gallery-backprint{border-radius:5px}
+    .gallery-card .card-bottom{border-color:rgba(7,115,105,.2)}
+    .gallery-card .open{background:#087f73;color:white;border-color:#087f73}
+    .gallery-card:hover .open{background:#055e57;color:white}
+    @media(max-width:760px){
+      .links-grid{gap:20px}
+      .card-wrap,.card-wrap:first-child,.card-wrap:last-child{padding:0}
+      .card-wrap:not(:last-child):after{display:none}
+      .link-card{height:auto}
+      .nft-card,.holders-card,.gallery-card{border-radius:22px}
+    }
+
   </style>
 </head>
 <body>
@@ -530,15 +600,15 @@
     <section class="hero">
       <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
       <h1>One community.<br><span>Many places.</span></h1>
-      <p class="intro">Three separate websites. Three different ways to explore Punch. Choose the destination you want to visit below.</p>
+      <p class="intro">Explore the different corners of the Punch community. Pick the place you want to visit.</p>
 
     </section>
-    <div class="rule">3 SEPARATE WEBSITES</div>
+    <div class="rule">OUR WEBSITES</div>
     <section class="links-grid" aria-label="Community websites">
       <div class="card-wrap nft-wrap">
         <div class="card-index">01</div>
         <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker">THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
+          <div class="card-heading"><div><div class="card-kicker">💎 &nbsp; THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
           <p>Discover the Punch Forever NFT collection.</p>
           <div class="artwork nft-art screenshot-art nft-scene" aria-label="Punch Forever NFT website preview"><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="preview-window nft-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH FOREVER</span></div><img class="site-preview" src="images/nft.png" alt="Punch Forever NFT website" loading="lazy"></div><span class="scene-tag nft-tag">THE COLLECTION <b>↗</b></span><span class="scene-spark">✦</span></div>
           <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Explore collection <b>↗</b></span></div>
@@ -547,7 +617,7 @@
       <div class="card-wrap holders-wrap">
         <div class="card-index">02</div>
         <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker">YOUR COMMUNITY HUB</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
+          <div class="card-heading"><div><div class="card-kicker">🎁 &nbsp; HOLDER REWARDS &amp; COMMUNITY</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
           <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
           <div class="artwork holders-art screenshot-art holders-scene" aria-label="Punch holder board website preview"><div class="holders-glow"></div><div class="preview-window holders-window"><div class="preview-bar"><i></i><i></i><i></i><span>COMMUNITY DASHBOARD</span></div><img class="site-preview" src="images/holderBoard.png" alt="Punch holder board website" loading="lazy"></div><span class="float-chip chip-one">✦ HOLDER REWARDS</span><span class="float-chip chip-two">COMMUNITY <b>●</b></span><span class="holders-spark">✧</span></div>
           <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Enter community <b>↗</b></span></div>
@@ -556,7 +626,7 @@
       <div class="card-wrap gallery-wrap">
         <div class="card-index">03</div>
         <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker">PUNCH AROUND THE WORLD</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
+          <div class="card-heading"><div><div class="card-kicker">📸 &nbsp; COMMUNITY PHOTO GALLERY</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
           <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
           <div class="artwork gallery-art screenshot-art gallery-scene" aria-label="Punch community gallery website preview"><div class="gallery-halo"></div><div class="gallery-backprint"></div><div class="preview-window gallery-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH GALLERY</span></div><img class="site-preview" src="images/punchGallery.png" alt="Punch community gallery website" loading="lazy"></div><span class="gallery-sticker">PUNCH<br>AROUND<br>THE WORLD</span><span class="gallery-glint">✳</span></div>
           <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
