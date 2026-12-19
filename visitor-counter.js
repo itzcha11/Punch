@@ -20,17 +20,30 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     }
   }
 
+  let liveBadge = null;
+  let liveStyle = null;
+  let repairObserver = null;
+
   function mountCounter() {
-    if (document.getElementById("punch-live-visitors")) return null;
+    const existing = document.getElementById("punch-live-visitors");
+    if (existing) {
+      liveBadge = existing;
+      return existing;
+    }
 
     const style = document.createElement("style");
+    liveStyle = style;
     style.textContent = `
       #punch-live-visitors {
-        position: fixed;
-        left: max(16px, env(safe-area-inset-left));
-        bottom: max(16px, env(safe-area-inset-bottom));
-        z-index: 9998;
-        display: inline-flex;
+        position: fixed !important;
+        left: max(16px, env(safe-area-inset-left)) !important;
+        bottom: max(16px, env(safe-area-inset-bottom)) !important;
+        right: auto !important;
+        top: auto !important;
+        z-index: 2147483647 !important;
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
         align-items: center;
         gap: 9px;
         max-width: calc(100vw - 32px);
@@ -98,6 +111,17 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     badge.setAttribute("aria-live", "polite");
     badge.innerHTML = '<span class="punch-live-dot" aria-hidden="true"></span><span class="punch-live-label">Connecting to live visitors…</span>';
     document.body.appendChild(badge);
+    liveBadge = badge;
+
+    // Keep the counter mounted even if another page script rebuilds parts of the DOM.
+    if (!repairObserver && document.documentElement && "MutationObserver" in window) {
+      repairObserver = new MutationObserver(() => {
+        if (!document.head.contains(liveStyle)) document.head.appendChild(liveStyle);
+        if (liveBadge && !document.body.contains(liveBadge)) document.body.appendChild(liveBadge);
+      });
+      repairObserver.observe(document.documentElement, { childList: true, subtree: true });
+    }
+
     return badge;
   }
 
@@ -144,6 +168,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
     window.addEventListener("pagehide", () => {
       try { channel.untrack(); } catch (_) {}
     }, { once: true });
+
+    window.addEventListener("pageshow", () => {
+      mountCounter();
+    });
   }
 
   if (document.readyState === "loading") {
