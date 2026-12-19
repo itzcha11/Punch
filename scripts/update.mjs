@@ -1588,6 +1588,16 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
 // existing holders are not incorrectly announced as newly joined.
 const activityNow = new Date().toISOString();
 const activityState = state.communityActivity;
+// Version 2 moves the Diamond milestone from 3 days to more than 6 days.
+// Remove historical Diamond events created under the old threshold and allow
+// qualifying wallets to earn the corrected milestone on the next complete scan.
+if (activityState.tierVersion !== 2) {
+  for (const previous of Object.values(activityState.wallets || {})) {
+    previous.diamond = false;
+  }
+  activityState.events = (activityState.events || []).filter(event => event.type !== "diamond");
+  activityState.tierVersion = 2;
+}
 const activityTierOrder = { Leaf: 0, Banana: 1, Plush: 2, Diamond: 3 };
 const activityRanked = [...holders].sort((a, b) =>
   (activityTierOrder[b.tier] ?? -1) - (activityTierOrder[a.tier] ?? -1) ||
@@ -1647,7 +1657,7 @@ if (scanCaughtUpThisRun) {
         previous.sevenDay = false;
       }
 
-      if (!previous.diamond && holder.tier === "Apple" && !holder.tierProvisional) {
+      if (!previous.diamond && holder.tier === "Diamond" && !holder.tierProvisional) {
         addActivityEvent("diamond", holder, rank);
         previous.diamond = true;
       }
