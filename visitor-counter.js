@@ -1,0 +1,154 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+(() => {
+  const SUPABASE_URL = "https://fmgtgqbkimnwahtlnbvc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_GhjVXGYEN3HsaRvDAWeBdg_boKb8Y3H";
+  const STORAGE_KEY = "punch-live-visitor-id";
+
+  function getVisitorId() {
+    try {
+      let id = localStorage.getItem(STORAGE_KEY);
+      if (!id) {
+        id = typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : "visitor-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem(STORAGE_KEY, id);
+      }
+      return id;
+    } catch (_) {
+      return "visitor-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+  }
+
+  function mountCounter() {
+    if (document.getElementById("punch-live-visitors")) return null;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      #punch-live-visitors {
+        position: fixed;
+        left: max(16px, env(safe-area-inset-left));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        z-index: 9998;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        max-width: calc(100vw - 32px);
+        padding: 9px 13px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 999px;
+        background: rgba(18, 20, 24, .88);
+        color: #f4f5f6;
+        box-shadow: 0 5px 22px rgba(0,0,0,.18);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font: 500 12px/1.2 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: .01em;
+        pointer-events: none;
+      }
+      #punch-live-visitors .punch-live-dot {
+        position: relative;
+        flex: 0 0 8px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #35d07f;
+        box-shadow: 0 0 0 3px rgba(53,208,127,.12);
+      }
+      #punch-live-visitors .punch-live-dot::after {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border: 1px solid rgba(53,208,127,.55);
+        border-radius: 50%;
+        animation: punch-live-pulse 2s ease-out infinite;
+      }
+      #punch-live-visitors[data-state="offline"] .punch-live-dot {
+        background: #9aa0a6;
+        box-shadow: none;
+      }
+      #punch-live-visitors[data-state="offline"] .punch-live-dot::after { display: none; }
+      #punch-live-visitors .punch-live-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      @keyframes punch-live-pulse {
+        0% { transform: scale(.65); opacity: .8; }
+        100% { transform: scale(1.65); opacity: 0; }
+      }
+      @media (max-width: 480px) {
+        #punch-live-visitors {
+          left: max(10px, env(safe-area-inset-left));
+          bottom: max(10px, env(safe-area-inset-bottom));
+          padding: 8px 11px;
+          font-size: 11px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #punch-live-visitors .punch-live-dot::after { animation: none; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    const badge = document.createElement("div");
+    badge.id = "punch-live-visitors";
+    badge.dataset.state = "connecting";
+    badge.setAttribute("role", "status");
+    badge.setAttribute("aria-live", "polite");
+    badge.innerHTML = '<span class="punch-live-dot" aria-hidden="true"></span><span class="punch-live-label">Connecting to live visitors…</span>';
+    document.body.appendChild(badge);
+    return badge;
+  }
+
+  async function start() {
+    const badge = mountCounter();
+    if (!badge) return;
+    const label = badge.querySelector(".punch-live-label");
+    const client = createClient(SUPABASE_URL, SUPABASE_KEY, {
+      realtime: { params: { eventsPerSecond: 10 } }
+    });
+    const visitorId = getVisitorId();
+    const channel = client.channel("punch-live-site-presence", {
+      config: { presence: { key: visitorId } }
+    });
+
+    const updateCount = () => {
+      const state = channel.presenceState();
+      const count = Object.keys(state).length;
+      badge.dataset.state = "online";
+      label.textContent = count + (count === 1
+        ? " person currently on the website"
+        : " people currently on the website");
+    };
+
+    channel
+      .on("presence", { event: "sync" }, updateCount)
+      .on("presence", { event: "join" }, updateCount)
+      .on("presence", { event: "leave" }, updateCount)
+      .subscribe(async (status) => {
+        if (status === "SUBSCRIBED") {
+          try {
+            await channel.track({ online_at: new Date().toISOString() });
+            updateCount();
+          } catch (_) {
+            badge.dataset.state = "offline";
+            label.textContent = "Live visitor count unavailable";
+          }
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          badge.dataset.state = "offline";
+          label.textContent = "Live visitor count unavailable";
+        }
+      });
+
+    window.addEventListener("pagehide", () => {
+      try { channel.untrack(); } catch (_) {}
+    }, { once: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
