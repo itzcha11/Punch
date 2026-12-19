@@ -619,16 +619,22 @@
 
     .hero-period{
       display:inline-block;
-      opacity:.16;
-      animation:period-pulse 3.2s ease-in-out infinite;
-      will-change:opacity;
+      padding-right:.12em;
+      margin-right:-.12em;
+      opacity:0;
+      transform:scale(.55);
+      transform-origin:50% 85%;
+      animation:period-pop 1.7s cubic-bezier(.2,.85,.25,1) infinite;
+      will-change:opacity,transform;
     }
-    @keyframes period-pulse{
-      0%,100%{opacity:.16}
-      50%{opacity:1}
+    @keyframes period-pop{
+      0%,8%{opacity:0;transform:scale(.55)}
+      17%{opacity:1;transform:scale(1.28)}
+      25%,72%{opacity:1;transform:scale(1)}
+      82%,100%{opacity:0;transform:scale(.72)}
     }
     @media(prefers-reduced-motion:reduce){
-      .hero-period{animation:none;opacity:1}
+      .hero-period{animation:none;opacity:1;transform:none}
     }
 
 
