@@ -76,7 +76,7 @@
     .eyebrow{border-color:rgba(239,111,64,.22);background:rgba(255,255,255,.78);color:#d65e2e;box-shadow:0 5px 20px rgba(93,69,57,.06)}
     .eyebrow i{background:#fa7540;box-shadow:0 0 12px rgba(250,117,64,.6)}
     h1{margin:17px 0 10px;color:#202136;font-size:clamp(3.4rem,7vw,5.8rem)}
-    h1 span{background:linear-gradient(100deg,#f06b3d 0%,#a16be9 48%,#22bca9 100%);background-size:180% 180%;animation:gradient-flow 8s ease infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1 span{background:linear-gradient(100deg,#ff9a62 0%,#f36c38 48%,#d94e27 100%);background-size:180% 180%;animation:gradient-flow 8s ease infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
     .intro{max-width:570px;color:#74788b;font-size:.96rem}
     .rule{margin:0 auto 19px;color:#85899a}
     .rule:before,.rule:after{background:linear-gradient(90deg,transparent,rgba(81,88,124,.22))}
@@ -100,6 +100,31 @@
     @keyframes float-orb{from{transform:translate3d(0,-12px,0) scale(.92)}to{transform:translate3d(45px,38px,0) scale(1.12)}}
     @keyframes gradient-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
+
+    /* Final composition: centred cards are the main event */
+    body{padding:0 24px 18px}
+    .wrap{min-height:100svh;justify-content:center;width:min(1240px,100%);padding:0 0 10px}
+    .topline{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 48px));padding:18px 0}
+    .hero{padding:0 0 22px;margin-top:44px}
+    h1{font-size:clamp(3.4rem,7.2vw,6rem);margin:13px 0 8px}
+    .intro{font-size:.9rem;line-height:1.6}
+    .rule{margin:0 auto 15px}
+    .links-grid{gap:22px}
+    .link-card{min-height:340px;padding:25px;border-radius:27px;justify-content:flex-start}
+    .card-top{margin-bottom:12px}
+    .number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid color-mix(in srgb,var(--accent) 28%,white);color:color-mix(in srgb,var(--accent) 80%,#333);font:700 .86rem var(--sans);box-shadow:0 4px 14px rgba(45,50,80,.07)}
+    .symbol{width:58px;height:58px;border-radius:18px;font-size:27px}
+    .card-copy{margin-top:17px}
+    .category{display:none}
+    .card-copy h2{font:800 clamp(1.65rem,2.5vw,2.15rem)/1.08 var(--display);letter-spacing:-.045em;color:#202136;min-height:2.25em;display:flex;align-items:flex-end}
+    .card-copy p{min-height:70px;margin:13px 0 0;color:#70758a;font-size:.9rem;line-height:1.7}
+    .card-site{display:inline-block;margin-top:8px;color:color-mix(in srgb,var(--accent) 75%,#555);font-size:.66rem;font-weight:800;letter-spacing:.14em}
+    .card-bottom{padding-top:17px;border-top:1px solid rgba(73,80,112,.09)}
+    .open{font-size:.8rem;padding:11px 16px}
+    .bottom-note{margin:15px auto 0}
+    .footer{margin:7px auto 0}
+    @media(max-height:820px) and (min-width:761px){.hero{margin-top:38px;padding-bottom:14px}h1{font-size:clamp(3.1rem,6.5vw,5rem)}.link-card{min-height:300px;padding:20px}.card-copy{margin-top:8px}.card-copy p{min-height:55px}.symbol{width:50px;height:50px}}
+
     @media(max-width:760px){.hero{padding:58px 0 40px}.links-grid{grid-template-columns:1fr;max-width:520px;margin:auto}.link-card{min-height:235px}.card-copy{margin-top:22px}.card-copy p{min-height:0}.card-bottom{padding-top:20px}}
     @media(max-width:480px){body{padding-inline:16px}.topline{padding:18px 0}.hero{padding:49px 0 35px}h1{font-size:clamp(3rem,15vw,4.3rem)}.intro{font-size:.9rem}.link-card{padding:21px;min-height:225px}.bottom-note{margin-top:35px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
@@ -120,18 +145,18 @@
     <div class="rule">Explore the community</div>
     <section class="links-grid" aria-label="Community websites">
       <a class="link-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><span class="number">LINK / 01</span><span class="symbol" aria-hidden="true">✳</span></div>
-        <div class="card-copy"><span class="category"><i></i> NFT Collection</span><h2>Punch Forever</h2><p>Explore the Punch Forever NFT collection and discover its place in the Punch universe.</p></div>
+        <div class="card-top"><span class="number">1</span><span class="symbol" aria-hidden="true">✳</span></div>
+        <div class="card-copy"><h2>NFT Collection</h2><p>Discover the Punch Forever NFT collection and explore the collection.</p><span class="card-site">PUNCH FOREVER</span></div>
         <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Visit site <b>↗</b></span></div>
       </a>
       <a class="link-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><span class="number">LINK / 02</span><span class="symbol" aria-hidden="true">✦</span></div>
-        <div class="card-copy"><span class="category"><i></i> Holders · Airdrops · Community</span><h2>Thank You Punch</h2><p>Your community hub for holder updates, airdrops and the community submission board.</p></div>
+        <div class="card-top"><span class="number">2</span><span class="symbol" aria-hidden="true">✦</span></div>
+        <div class="card-copy"><h2>Holder, Airdrop<br>&amp; Community</h2><p>Your home for holder updates, airdrops and community submissions.</p><span class="card-site">THANK YOU PUNCH</span></div>
         <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Visit site <b>↗</b></span></div>
       </a>
       <a class="link-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><span class="number">LINK / 03</span><span class="symbol" aria-hidden="true">◎</span></div>
-        <div class="card-copy"><span class="category"><i></i> Punch Gallery</span><h2>Punch Around The World</h2><p>A global gallery of Punch the monkey. Browse pictures shared by the community from all around the world.</p></div>
+        <div class="card-top"><span class="number">3</span><span class="symbol" aria-hidden="true">◎</span></div>
+        <div class="card-copy"><h2>Punch Gallery</h2><p>Photos of Punch the monkey shared by people all around the world.</p><span class="card-site">PUNCH AROUND THE WORLD</span></div>
         <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">Visit site <b>↗</b></span></div>
       </a>
     </section>
