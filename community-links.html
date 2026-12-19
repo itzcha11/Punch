@@ -175,6 +175,12 @@
     @media(max-width:760px){.hero{padding:58px 0 34px}.links-grid{grid-template-columns:1fr;max-width:520px;margin:auto;gap:19px}.link-card{min-height:390px;height:auto}.artwork{min-height:160px}.card-index{margin-bottom:7px}}
     @media(max-width:480px){body{padding-inline:16px}.topline{padding:18px 0}.hero{padding:49px 0 35px}h1{font-size:clamp(3rem,15vw,4.3rem)}.intro{font-size:.9rem}.link-card{padding:21px;min-height:225px}.bottom-note{margin-top:35px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  
+    /* Real website previews: retain the card's coloured frame and hover treatment. */
+    .screenshot-art{min-height:185px;padding:9px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,#fff),#fff 72%);border:1px solid color-mix(in srgb,var(--accent) 17%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+    .site-preview{display:block;width:100%;height:100%;min-height:165px;object-fit:contain;object-position:center;border-radius:12px;filter:drop-shadow(0 7px 13px rgba(35,38,55,.12));transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+    .link-card:hover .site-preview{transform:scale(1.035) translateY(-2px);filter:drop-shadow(0 12px 18px rgba(35,38,55,.19))}
+    @media(max-width:760px){.screenshot-art{min-height:205px}.site-preview{min-height:185px}}
   </style>
 </head>
 <body>
@@ -196,7 +202,7 @@
         <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
           <p>Discover the Punch Forever NFT collection.</p>
-          <div class="artwork nft-art" aria-hidden="true"><div class="nft-orbit"></div><div class="nft-tile tile-back">P</div><div class="nft-tile tile-front"><span>✦</span><b>PUNCH</b><small>FOREVER</small></div><div class="art-stamp">NFT<br>COLLECTIVE</div></div>
+          <div class="artwork nft-art screenshot-art"><img class="site-preview" src="images/nft.png" alt="Preview of the Punch Forever NFT website" loading="lazy"></div>
           <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Explore collection <b>↗</b></span></div>
         </a>
       </div>
@@ -205,7 +211,7 @@
         <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">YOUR COMMUNITY HUB</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
           <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
-          <div class="artwork holders-art" aria-hidden="true"><div class="mini-panel"><span class="mini-dot"></span><b>HOLDER BOARD</b><span class="mini-line"></span><span class="mini-line short"></span><div class="mini-pills"><i>HOLDERS</i><i>AIRDROPS</i><i>COMMUNITY</i></div></div><div class="float-star">✦</div></div>
+          <div class="artwork holders-art screenshot-art"><img class="site-preview" src="images/holderBoard.png" alt="Preview of the Punch holder board website" loading="lazy"></div>
           <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Enter community <b>↗</b></span></div>
         </a>
       </div>
@@ -214,7 +220,7 @@
         <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">PUNCH AROUND THE WORLD</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
           <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
-          <div class="artwork gallery-art" aria-hidden="true"><div class="photo photo-one">🐵</div><div class="photo photo-two">🌍</div><div class="photo photo-three">📸</div><div class="photo photo-four">🐒</div><span class="gallery-caption">PUNCH, EVERYWHERE.</span></div>
+          <div class="artwork gallery-art screenshot-art"><img class="site-preview" src="images/punchGallery.png" alt="Preview of the Punch community gallery website" loading="lazy"></div>
           <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
         </a>
       </div>
