@@ -90,6 +90,8 @@
     .big-sub{margin-top:2.4vh;color:#8c91a4;font:800 .72rem var(--sans);letter-spacing:.24em;will-change:transform,opacity}
     html.cine .scene-accounts .rule{margin:0 0 3vh;font-size:clamp(1rem,2.4vw,1.5rem);will-change:transform,opacity}
     html.cine .scene-accounts .x-accounts-grid{width:100%;margin:0}
+    html.cine .scene-accounts .bottom-note{margin:12px auto 0}
+    html.cine .scene-accounts .footer{margin:18px auto 0;padding:22px 24px 16px}
     html.cine .leader-card{will-change:transform,opacity}
     .directory-progress{position:fixed;z-index:30;left:18px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:24px;--p:0}
     .directory-progress:before,.directory-progress:after{content:"";position:absolute;left:5px;top:6px;width:2px;border-radius:2px}
@@ -517,6 +519,13 @@
       html.cine .scene-accounts .scene-stage{padding:72px 0 18px;gap:12px}
       html.cine .scene-accounts .rule{margin:0 0 8px;font-size:.95rem}
       html.cine .scene-accounts .x-accounts-grid{grid-template-columns:1fr;gap:9px;padding:10px}
+       html.cine .scene-accounts .bottom-note{margin:4px auto 0;font-size:.68rem}
+       html.cine .scene-accounts .footer{margin:8px auto 0;padding:12px 14px 10px}
+       html.cine .scene-accounts .footer-heading{margin-bottom:9px;font-size:.88rem}
+       html.cine .scene-accounts .footer-link-groups{gap:10px}
+       html.cine .scene-accounts .footer-group{gap:5px}
+       html.cine .scene-accounts .footer-group a{min-height:30px;padding:5px 8px}
+       html.cine .scene-accounts .footer-signoff{margin-top:9px;padding-top:8px}
       html.cine .scene-accounts .leader-card{min-height:88px;padding:11px;gap:11px}
       html.cine .scene-accounts .leader-avatar{width:46px;height:46px}
       html.cine .scene-accounts .leader-name{font-size:1rem}
@@ -813,7 +822,7 @@
         const track = document.createElement('div');
         track.className = 'scene-track scene-accounts';
         rule.parentNode.insertBefore(track, rule);
-        wrapStage(track, [rule, grid]);
+        wrapStage(track, [rule, grid, document.querySelector('.bottom-note'), document.querySelector('.footer')]);
         const cards = [...grid.querySelectorAll('.leader-card')];
         scenes.push({ el: track, update(p) {
           const t = ease(seg(p, 0, .24));
