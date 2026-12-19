@@ -369,35 +369,58 @@
     }
 
 
-    /* Final scroll-cue layout: quiet, centred at the bottom of the intro. */
+    /* Punch-branded title typography and an animated, centred scroll marker. */
+    html.cine .scene-sites .big-label{
+      margin-top:1.2vh;color:#242536;
+      font:800 clamp(1.55rem,4.2vw,3.45rem)/1 var(--display);
+      letter-spacing:-.035em;text-transform:uppercase;
+    }
+    html.cine .scene-sites .big-sub{
+      margin-top:1.5vh;color:#85899a;
+      font:800 .68rem/1.4 var(--sans);letter-spacing:.16em;
+    }
     html.cine .hero{padding-bottom:82px}
     html.cine .hero .scroll-cue{
       position:absolute;left:50%;right:auto;bottom:22px;top:auto;
       display:flex;flex-direction:column;align-items:center;justify-content:center;
-      gap:9px;width:max-content;margin:0;padding:0;
-      border:0;border-radius:0;background:none;box-shadow:none;
-      color:#85818a;font:700 .58rem/1 var(--sans);letter-spacing:.22em;
-      transform:translateX(-50%);animation:none;
+      gap:12px;width:max-content;margin:0;padding:8px 14px 5px;
+      border:0;border-radius:999px;background:rgba(255,255,255,.46);
+      box-shadow:0 5px 22px rgba(75,58,48,.045);
+      color:#777b8c;font:800 .59rem/1 var(--sans);letter-spacing:.17em;
+      transform:translateX(-50%);transition:color .25s,background .25s,box-shadow .25s;
     }
-    html.cine .hero .scroll-cue:hover{color:#df713f;transform:translateX(-50%)}
+    html.cine .hero .scroll-cue:hover{
+      color:#d96d3b;background:rgba(255,255,255,.82);
+      box-shadow:0 8px 25px rgba(213,103,54,.12);transform:translateX(-50%);
+    }
     html.cine .hero .scroll-cue b{
-      display:block;position:relative;width:1px;height:23px;margin:0;
-      border:0;border-radius:0;background:linear-gradient(to bottom,rgba(244,119,59,.18),#f4773b);
-      box-shadow:none;font-size:0;animation:scroll-line 1.8s ease-in-out infinite;
+      position:relative;display:block;width:24px;height:25px;margin:0;
+      border:0;border-radius:0;background:none;box-shadow:none;font-size:0;
+      animation:cue-chevron-bob 1.45s cubic-bezier(.45,0,.55,1) infinite;
+    }
+    html.cine .hero .scroll-cue b:before{
+      content:"";position:absolute;left:11px;top:1px;width:2px;height:15px;
+      border-radius:3px;background:linear-gradient(to bottom,rgba(244,119,59,.12),#f4773b);
+      animation:cue-travel 1.45s ease-in-out infinite;
     }
     html.cine .hero .scroll-cue b:after{
-      content:"";position:absolute;left:-3px;bottom:0;width:6px;height:6px;
-      border:0;border-right:1px solid #e97843;border-bottom:1px solid #e97843;
-      border-radius:0;background:none;transform:rotate(45deg);
+      content:"";position:absolute;left:7px;bottom:4px;width:9px;height:9px;
+      border-right:2px solid #e97843;border-bottom:2px solid #e97843;
+      border-radius:1px;transform:rotate(45deg);
     }
     html.cine .hero .scroll-cue b i{display:none}
+    @keyframes cue-chevron-bob{0%,100%{transform:translateY(-2px);opacity:.72}50%{transform:translateY(4px);opacity:1}}
+    @keyframes cue-travel{0%,100%{transform:scaleY(.62);transform-origin:top;opacity:.5}50%{transform:scaleY(1);transform-origin:top;opacity:1}}
     html.cine .scene-sites .scene-stage{transform:translateY(-5vh)}
-    html.cine .scene-sites .big-label{margin-top:1.2vh}
-    html.cine .scene-sites .big-sub{margin-top:1.5vh}
     @media(max-width:760px){
       html.cine .hero{padding-bottom:76px}
-      html.cine .hero .scroll-cue{bottom:18px;gap:8px;font-size:.54rem;letter-spacing:.18em}
+      html.cine .hero .scroll-cue{bottom:18px;gap:10px;padding:7px 12px 4px;font-size:.55rem;letter-spacing:.14em}
       html.cine .scene-sites .scene-stage{transform:translateY(-3vh)}
+      html.cine .scene-sites .big-label{font-size:clamp(1.35rem,5vw,2.4rem)}
+      html.cine .scene-sites .big-sub{font-size:.58rem;letter-spacing:.12em}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html.cine .hero .scroll-cue b,html.cine .hero .scroll-cue b:before{animation:none!important}
     }
   </style>
 </head>
