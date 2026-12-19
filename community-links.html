@@ -71,9 +71,9 @@
     .showcase-heading.in:hover .sh-emoji,.showcase-heading:hover .sh-emoji{transform:rotate(-8deg) scale(1.08)}
     @media(prefers-reduced-motion:reduce){html.js .reveal,html.js .showcase-heading .sh-emoji{opacity:1!important;transform:none!important}}
     html:not(.cine) .scroll-cue{display:none}
-    html.cine .hero{min-height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 40px;will-change:opacity,transform}
+    html.cine .hero{position:relative;min-height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 0 40px;will-change:opacity,transform}
     html.cine .rule#websites-heading{display:none}
-    html.cine .showcase-item{display:block;height:340vh;padding:0;border-bottom:0;scroll-margin-top:0}
+    html.cine .showcase-item{display:block;height:360vh;padding:0;border-bottom:0;scroll-margin-top:0}
     html.cine .scene-stage{position:sticky;top:0;z-index:1;height:100vh;padding:98px 0 26px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto;gap:10px clamp(24px,4vw,52px);align-content:center;align-items:center}
     html.cine .scene-stage .showcase-heading{margin:0 0 6px}
     html.cine .showcase-visual .artwork{height:min(clamp(260px,31vw,390px),42vh)}
@@ -103,9 +103,11 @@
     @media(min-width:1280px){.directory-progress{display:flex}}
     @media(min-width:1560px){.progress-item span{display:inline}}
     .intro{max-width:570px;margin:0 auto;color:#777b8c;font-size:.98rem;line-height:1.75}
-    .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;margin:26px auto 0;color:#8c91a4;text-decoration:none;font-size:.58rem;font-weight:800;letter-spacing:.2em}
-    .scroll-cue b{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(244,119,59,.28);border-radius:50%;color:#e97843;font-size:1.2rem;animation:scroll-bob 1.6s ease-in-out infinite}
-    @keyframes scroll-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    .scroll-cue{position:absolute;left:50%;bottom:clamp(24px,5vh,54px);display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;margin:0;color:#898b96;text-decoration:none;font-size:.58rem;font-weight:700;letter-spacing:.24em;transform:translateX(-50%);transition:color .25s;}
+    .scroll-cue:hover{color:#d96e3c}
+    .scroll-cue b{position:relative;display:block;width:1px;height:25px;overflow:visible;background:linear-gradient(to bottom,rgba(244,119,59,.25),#f4773b);font-size:0;transform-origin:top;animation:scroll-line 1.8s ease-in-out infinite}
+    .scroll-cue b:after{content:"";position:absolute;left:-3px;bottom:0;width:6px;height:6px;border-right:1px solid #e97843;border-bottom:1px solid #e97843;transform:rotate(45deg)}
+    @keyframes scroll-line{0%,100%{transform:scaleY(.72);opacity:.65}50%{transform:scaleY(1);opacity:1}}
     .rule{display:flex;align-items:center;justify-content:center;gap:18px;width:100%;margin:0 0 25px;padding:13px 0;color:#303247;font:800 .88rem/1 var(--sans);letter-spacing:.24em;text-align:center}
     .rule:before,.rule:after{content:"";height:2px;flex:1;max-width:240px;border-radius:4px;background:linear-gradient(90deg,transparent,#f4773b)}
     .rule:after{background:linear-gradient(90deg,#f4773b,transparent)}
@@ -616,25 +618,25 @@
         const copyTitle = copy.querySelector('h2');
         const copyDetails = [copy.querySelector(':scope > p'), copy.querySelector('.fact-strip'), copy.querySelector('.showcase-visit')];
         scenes.push({ el: item, update(p) {
-          const nIn = ease(seg(p, 0, .09)), nOut = ease(seg(p, .13, .23));
+          const nIn = ease(seg(p, .015, .12)), nOut = ease(seg(p, .29, .41));
           num.style.opacity = nIn * (1 - nOut);
           num.style.transform = 'scale(' + (1.32 - .32 * nIn - .12 * nOut) + ')';
           num.style.filter = 'blur(' + ((1 - nIn) * 10 + nOut * 10) + 'px)';
-          const h = ease(seg(p, .17, .29));
+          const h = ease(seg(p, .39, .49));
           heading.style.opacity = h;
           heading.style.transform = 'translateY(' + ((1 - h) * 30) + 'px) scale(' + (.96 + .04 * h) + ')';
-          const pp = pop(seg(p, .25, .39));
+          const pp = pop(seg(p, .45, .57));
           emoji.style.transform = 'scale(' + (.35 + .65 * pp) + ') rotate(' + ((1 - pp) * -22) + 'deg)';
-          const titleIn = ease(seg(p, .31, .43));
+          const titleIn = ease(seg(p, .51, .61));
           copyTitle.style.opacity = titleIn;
           copyTitle.style.transform = 'translateY(' + ((1 - titleIn) * 26) + 'px)';
-          const detailsIn = ease(seg(p, .39, .53));
+          const detailsIn = ease(seg(p, .60, .72));
           copyDetails.forEach(el => {
             if (!el) return;
             el.style.opacity = detailsIn;
             el.style.transform = 'translateY(' + ((1 - detailsIn) * 24) + 'px)';
           });
-          const v = ease(seg(p, .52, .72));
+          const v = ease(seg(p, .73, .87));
           visual.style.opacity = v;
           visual.style.transform = 'translateY(' + ((1 - v) * 55) + 'px) scale(' + (.94 + .06 * v) + ')';
         } });
