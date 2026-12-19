@@ -176,11 +176,46 @@
     @media(max-width:480px){body{padding-inline:16px}.topline{padding:18px 0}.hero{padding:49px 0 35px}h1{font-size:clamp(3rem,15vw,4.3rem)}.intro{font-size:.9rem}.link-card{padding:21px;min-height:225px}.bottom-note{margin-top:35px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   
-    /* Real website previews: retain the card's coloured frame and hover treatment. */
-    .screenshot-art{min-height:185px;padding:9px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 13%,#fff),#fff 72%);border:1px solid color-mix(in srgb,var(--accent) 17%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-    .site-preview{display:block;width:100%;height:100%;min-height:165px;object-fit:contain;object-position:center;border-radius:12px;filter:drop-shadow(0 7px 13px rgba(35,38,55,.12));transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
-    .link-card:hover .site-preview{transform:scale(1.035) translateY(-2px);filter:drop-shadow(0 12px 18px rgba(35,38,55,.19))}
-    @media(max-width:760px){.screenshot-art{min-height:205px}.site-preview{min-height:185px}}
+    /* Screenshot previews are treated as animated artwork, not flat images. */
+    .screenshot-art{min-height:190px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+    .preview-window{position:absolute;z-index:2;overflow:hidden;border:5px solid rgba(255,255,255,.94);border-radius:13px;background:#fff;box-shadow:0 17px 32px rgba(36,35,54,.2),0 3px 8px rgba(36,35,54,.09);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+    .preview-bar{height:17px;display:flex;align-items:center;gap:4px;padding:0 7px;background:#fff;border-bottom:1px solid rgba(40,40,55,.08)}
+    .preview-bar i{width:5px;height:5px;border-radius:50%;background:#ff9b83}.preview-bar i:nth-child(2){background:#f6c66b}.preview-bar i:nth-child(3){background:#83cfa2}
+    .preview-bar span{margin-left:auto;color:#9693a1;font:800 6px/1 var(--sans);letter-spacing:.13em}
+    .site-preview{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s}
+    .link-card:hover .preview-window{box-shadow:0 23px 38px rgba(36,35,54,.25),0 0 25px color-mix(in srgb,var(--accent) 23%,transparent)}
+    .link-card:hover .site-preview{transform:scale(1.045)}
+    .nft-scene{background:radial-gradient(ellipse at 50% 48%,#fff 0%,#ffe1d1 50%,#ffd0b9 100%)}
+    .nft-window{width:79%;height:75%;left:10%;top:13%;transform:rotate(-5deg);animation:preview-float 5.5s ease-in-out infinite}
+    .link-card:hover .nft-window{transform:rotate(-2deg) translateY(-8px) scale(1.045)}
+    .scene-orbit{position:absolute;border:1px solid rgba(229,111,62,.3);border-radius:50%;pointer-events:none}
+    .orbit-a{width:260px;height:110px;left:5%;top:18%;transform:rotate(-24deg)}
+    .orbit-b{width:220px;height:90px;right:-5%;bottom:2%;transform:rotate(26deg);border-color:rgba(229,111,62,.2)}
+    .scene-tag{position:absolute;z-index:3;padding:7px 10px;border:1px solid rgba(255,255,255,.85);border-radius:9px;background:rgba(255,255,255,.88);box-shadow:0 7px 18px rgba(150,77,47,.13);color:#bd603b;font:800 7px/1 var(--sans);letter-spacing:.12em}
+    .nft-tag{right:5%;bottom:12%;transform:rotate(5deg);animation:tag-drift 4.5s ease-in-out infinite}
+    .nft-tag b{margin-left:7px}
+    .scene-spark{position:absolute;z-index:3;right:14%;top:7%;color:#f28b56;font-size:27px;text-shadow:0 4px 12px #fff;animation:sparkle 2.8s ease-in-out infinite}
+    .holders-scene{background:radial-gradient(ellipse at 50% 50%,#fff 0%,#e9e0ff 54%,#d9cdfb 100%)}
+    .holders-window{width:83%;height:70%;left:8%;top:15%;transform:rotate(3deg);animation:preview-float 6s ease-in-out infinite reverse}
+    .link-card:hover .holders-window{transform:rotate(0deg) translateY(-8px) scale(1.045)}
+    .holders-glow,.gallery-halo{position:absolute;width:190px;height:190px;left:25%;top:0;border-radius:50%;background:var(--accent);filter:blur(48px);opacity:.2}
+    .float-chip{position:absolute;z-index:3;padding:7px 9px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 8px 18px rgba(91,68,150,.16);color:#7657b7;font:800 7px/1 var(--sans);letter-spacing:.07em;white-space:nowrap}
+    .chip-one{left:2%;bottom:10%;transform:rotate(-5deg);animation:tag-drift 4s ease-in-out infinite}
+    .chip-two{right:2%;top:9%;transform:rotate(5deg);animation:tag-drift 4.8s ease-in-out infinite reverse}
+    .chip-two b{color:#5ac69c;margin-left:4px}
+    .holders-spark{position:absolute;right:12%;bottom:8%;z-index:3;color:#9b7ae2;font-size:28px;animation:sparkle 3s ease-in-out infinite}
+    .gallery-scene{background:radial-gradient(ellipse at 50% 50%,#fff 0%,#d9f5ed 55%,#c2ece2 100%)}
+    .gallery-window{width:80%;height:75%;left:9%;top:12%;transform:rotate(-3deg);animation:preview-float 5.8s ease-in-out infinite}
+    .link-card:hover .gallery-window{transform:rotate(0deg) translateY(-8px) scale(1.045)}
+    .gallery-backprint{position:absolute;width:65%;height:67%;left:20%;top:19%;border:5px solid rgba(255,255,255,.88);border-radius:13px;background:linear-gradient(135deg,#f8d9bd,#d8e8ff);box-shadow:0 12px 25px rgba(38,135,119,.16);transform:rotate(8deg);transition:transform .5s}
+    .link-card:hover .gallery-backprint{transform:rotate(13deg) translate(9px,2px)}
+    .gallery-sticker{position:absolute;z-index:3;right:2%;bottom:7%;padding:8px 10px;border:1px solid rgba(255,255,255,.9);border-radius:10px;background:rgba(255,255,255,.92);box-shadow:0 8px 18px rgba(38,135,119,.16);color:#278f7f;font:800 7px/1.25 var(--sans);letter-spacing:.1em;transform:rotate(5deg);animation:tag-drift 4.5s ease-in-out infinite}
+    .gallery-glint{position:absolute;z-index:3;left:5%;top:8%;color:#32aa96;font-size:25px;animation:sparkle 3s ease-in-out infinite}
+    @keyframes preview-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+    @keyframes tag-drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+    @keyframes sparkle{0%,100%{opacity:.65;scale:.9;rotate:-8deg}50%{opacity:1;scale:1.15;rotate:12deg}}
+    @media(max-width:760px){.screenshot-art{min-height:205px}.preview-window{border-width:4px}.nft-window,.holders-window,.gallery-window{height:76%}}
+    @media(prefers-reduced-motion:reduce){.preview-window,.scene-tag,.scene-spark,.float-chip,.holders-spark,.gallery-sticker,.gallery-glint{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -202,7 +237,7 @@
         <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
           <p>Discover the Punch Forever NFT collection.</p>
-          <div class="artwork nft-art screenshot-art"><img class="site-preview" src="images/nft.png" alt="Preview of the Punch Forever NFT website" loading="lazy"></div>
+          <div class="artwork nft-art screenshot-art nft-scene" aria-label="Punch Forever NFT website preview"><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="preview-window nft-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH FOREVER</span></div><img class="site-preview" src="images/nft.png" alt="Punch Forever NFT website" loading="lazy"></div><span class="scene-tag nft-tag">THE COLLECTION <b>↗</b></span><span class="scene-spark">✦</span></div>
           <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Explore collection <b>↗</b></span></div>
         </a>
       </div>
@@ -211,7 +246,7 @@
         <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">YOUR COMMUNITY HUB</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
           <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
-          <div class="artwork holders-art screenshot-art"><img class="site-preview" src="images/holderBoard.png" alt="Preview of the Punch holder board website" loading="lazy"></div>
+          <div class="artwork holders-art screenshot-art holders-scene" aria-label="Punch holder board website preview"><div class="holders-glow"></div><div class="preview-window holders-window"><div class="preview-bar"><i></i><i></i><i></i><span>COMMUNITY DASHBOARD</span></div><img class="site-preview" src="images/holderBoard.png" alt="Punch holder board website" loading="lazy"></div><span class="float-chip chip-one">✦ HOLDER REWARDS</span><span class="float-chip chip-two">COMMUNITY <b>●</b></span><span class="holders-spark">✧</span></div>
           <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Enter community <b>↗</b></span></div>
         </a>
       </div>
@@ -220,7 +255,7 @@
         <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">PUNCH AROUND THE WORLD</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
           <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
-          <div class="artwork gallery-art screenshot-art"><img class="site-preview" src="images/punchGallery.png" alt="Preview of the Punch community gallery website" loading="lazy"></div>
+          <div class="artwork gallery-art screenshot-art gallery-scene" aria-label="Punch community gallery website preview"><div class="gallery-halo"></div><div class="gallery-backprint"></div><div class="preview-window gallery-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH GALLERY</span></div><img class="site-preview" src="images/punchGallery.png" alt="Punch community gallery website" loading="lazy"></div><span class="gallery-sticker">PUNCH<br>AROUND<br>THE WORLD</span><span class="gallery-glint">✳</span></div>
           <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
         </a>
       </div>
