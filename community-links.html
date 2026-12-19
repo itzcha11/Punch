@@ -262,6 +262,11 @@
     html.cine .scene-accounts{height:165vh}
     html.cine .scene-accounts .scene-stage{gap:20px}
     html.cine .scene-accounts .rule{color:#211c19}
+    .showcase-item{display:flex;flex-direction:column;align-items:center;gap:18px}
+    .showcase-copy{width:min(900px,100%);text-align:center}
+    .showcase-copy>p{margin-left:auto;margin-right:auto}
+    .showcase-visual{width:min(760px,82vw);margin:0 auto}
+    .showcase-visual .artwork{height:clamp(190px,25vw,300px)}
     .holders-art{background:linear-gradient(135deg,#fff0e6,#ffe3d1 55%,#fff8f2)}
     .holders-glow{background:#f4773b;opacity:.2}
     .float-chip{color:#a85b3b;box-shadow:0 7px 20px rgba(180,94,52,.1)}
@@ -499,6 +504,29 @@
           if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
         }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+        const toolbar = document.querySelector('.topline');
+        const heroSection = document.getElementById('intro');
+        const accountsHeading = document.getElementById('accounts-heading');
+        let toolbarQueued = false;
+        const updateMobileToolbar = () => {
+          toolbarQueued = false;
+          if (!toolbar || !heroSection || !accountsHeading) return;
+          const pastIntro = window.scrollY > heroSection.offsetTop + heroSection.offsetHeight * .86;
+          const atAccounts = accountsHeading.getBoundingClientRect().top < window.innerHeight * .9;
+          const show = !pastIntro || atAccounts;
+          toolbar.style.opacity = show ? '1' : '0';
+          toolbar.style.transform = show ? '' : 'translateY(-145%)';
+          toolbar.style.pointerEvents = show ? 'auto' : 'none';
+        };
+        const queueMobileToolbar = () => {
+          if (!toolbarQueued) {
+            toolbarQueued = true;
+            requestAnimationFrame(updateMobileToolbar);
+          }
+        };
+        window.addEventListener('scroll', queueMobileToolbar, { passive: true });
+        window.addEventListener('resize', queueMobileToolbar);
+        updateMobileToolbar();
         return;
       }
 
