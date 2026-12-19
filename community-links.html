@@ -22,7 +22,7 @@
       --sans:"Inter",sans-serif;
     }
     *{box-sizing:border-box}
-    html{min-height:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+    html{min-height:100%;scroll-behavior:smooth;scroll-padding-top:104px}
     body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--page);color:var(--ink);font:400 15px/1.6 var(--sans);padding:0 24px 42px}
     a{color:inherit}
     .ambient{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 8% 8%,rgba(255,177,137,.24),transparent 34%),radial-gradient(ellipse at 92% 16%,rgba(184,174,236,.2),transparent 34%),radial-gradient(ellipse at 55% 95%,rgba(148,222,210,.16),transparent 38%),#f7f6f3}
@@ -32,44 +32,63 @@
     .orb.two{background:#9380ff;right:-220px;top:42%;animation-delay:-7s}
     @keyframes float-orb{from{transform:translate3d(0,-12px,0) scale(.92)}to{transform:translate3d(45px,38px,0) scale(1.12)}}
     .wrap{display:block;width:min(1160px,100%);min-height:0;margin:0 auto;padding:0 0 12px}
-    .topline{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 0 16px;border-bottom:1px solid var(--line)}
-    .topline:before{content:"";position:absolute;z-index:-1;top:0;bottom:-1px;left:50%;width:100vw;margin-left:-50vw;background:rgba(247,246,243,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-    .brand{display:inline-flex;align-items:center;gap:10px;color:#242536;text-decoration:none;font:800 1.3rem var(--display);letter-spacing:-.02em;flex:none}
     .site-punch-logo{display:block;width:38px;height:38px;object-fit:cover;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1.5px var(--orange)}
-    .token-copy{display:flex;align-items:center;gap:12px;max-width:min(590px,70%);padding:10px 13px;border:1px solid rgba(73,79,111,.13);border-radius:14px;background:rgba(255,255,255,.82);box-shadow:0 5px 18px rgba(42,47,75,.045);color:#45495e;cursor:pointer;font:inherit;text-align:left;transition:border-color .2s,transform .2s,box-shadow .2s}
     .token-copy:hover{transform:translateY(-1px);border-color:rgba(244,119,59,.4);box-shadow:0 8px 22px rgba(42,47,75,.08)}
     .token-copy.copied{border-color:rgba(37,160,119,.45)}
+    .topline{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:40;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 8px 8px 14px;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ebe4d9;border-radius:999px;box-shadow:0 1px 2px rgba(29,23,18,.05),0 8px 28px rgba(29,23,18,.07)}
+    .brand{display:flex;align-items:center;gap:10px;flex:none;color:#1d1712;text-decoration:none;font:800 1.15rem var(--display);letter-spacing:-.01em}
+    nav.main{display:flex;gap:4px}
+    nav.main a{padding:7px 14px;border-radius:999px;color:#7b7166;text-decoration:none;font:500 .88rem var(--sans);transition:background .2s,color .2s}
+    nav.main a:hover{background:#faf6f0;color:#1d1712}
+    nav.main a.current{background:#faf6f0;color:#1d1712}
+    .token-copy{display:flex;align-items:center;gap:10px;min-width:0;max-width:min(430px,46%);padding:5px 6px 5px 14px;border:0;border-radius:999px;background:#faf6f0;color:#45495e;cursor:pointer;font:inherit;text-align:left;transition:background .2s,transform .2s}
+    .token-copy:hover{background:#f3ede3;transform:translateY(-1px)}
+    .token-copy.copied{background:#e6f4ec}
     .token-live{flex:none;color:#d36a3e;font-size:10px;font-weight:800;letter-spacing:.13em}
     .token-address{overflow:hidden;color:#53576b;font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;text-overflow:ellipsis;white-space:nowrap}
-    .token-copy-action{display:flex;align-items:center;gap:6px;flex:none;padding:6px 8px;border-radius:8px;background:#fff0e8;color:#d86a39;font-size:9px;font-weight:800;letter-spacing:.1em}
+    .token-copy-action{display:flex;align-items:center;gap:6px;flex:none;padding:8px 12px;border-radius:999px;background:#fff0e8;color:#d86a39;font-size:9px;font-weight:800;letter-spacing:.1em}
     .token-copy-action svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     .token-toast{position:fixed;z-index:60;left:50%;bottom:28px;transform:translate(-50%,12px);padding:11px 17px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(37,39,55,.94);box-shadow:0 10px 30px rgba(30,32,48,.2);color:#fff;font-size:.78rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}
     .token-toast.on{opacity:1;transform:translate(-50%,0)}
-    .hero{margin:0;padding:44px 0 34px;text-align:center}
+    .hero{margin:0;padding:56px 0 34px;text-align:center}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid rgba(239,111,64,.22);border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 5px 20px rgba(93,69,57,.06);color:#d65e2e;font-size:.68rem;font-weight:800;letter-spacing:.15em}
     .eyebrow i{width:6px;height:6px;border-radius:50%;background:#fa7540;box-shadow:0 0 12px rgba(250,117,64,.6)}
     h1{margin:0 0 14px;color:#202136;font:800 clamp(3.5rem,7vw,6rem)/.94 var(--display);letter-spacing:-.065em}
     @keyframes period-blink{0%,58%{opacity:1}59%,100%{opacity:0}}
     .hero h1 .grad{display:inline-block;padding:0 .07em .06em 0;background:linear-gradient(100deg,#24232a 35%,#f4773b 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero h1 .hero-period{display:inline-block;margin-left:.02em;color:#f4773b;-webkit-text-fill-color:#f4773b;letter-spacing:0;animation:period-blink 1.35s steps(1,end) infinite}
+    .hero h1 .hero-period{display:inline-block;margin-left:-.07em;color:#f4773b;-webkit-text-fill-color:#f4773b;letter-spacing:0;animation:period-blink 1.35s steps(1,end) infinite}
     .showcase-heading{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:18px;margin:0 0 -18px;text-align:left}
     .sh-emoji{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:20px;background:color-mix(in srgb,var(--accent) 13%,white);font-size:2.1rem;line-height:1;transition:transform .3s cubic-bezier(.2,.8,.2,1.4)}
     .showcase-heading:hover .sh-emoji{transform:rotate(-8deg) scale(1.08)}
     .sh-text{display:flex;flex-direction:column;gap:8px;min-width:0}
     .sh-title{color:#242536;font:800 clamp(1.3rem,2.6vw,1.85rem)/1 var(--display);letter-spacing:-.025em}
     .showcase-heading small{color:color-mix(in srgb,var(--accent) 85%,black);font:800 .66rem/1 var(--sans);letter-spacing:.22em}
-    .directory-progress{position:fixed;z-index:30;left:18px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:26px;--p:0}
+    @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    .hero h1,.hero .intro{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+    .hero .intro{animation-delay:.12s}
+    html.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+    html.js .reveal.from-left{transform:translateX(-46px)}
+    html.js .reveal.from-right{transform:translateX(46px)}
+    html.js .reveal.in{opacity:1;transform:none}
+    html.js .showcase-heading .sh-emoji{transform:scale(.4) rotate(-24deg);transition:transform .8s cubic-bezier(.2,.9,.3,1.5) .2s}
+    html.js .showcase-heading.in .sh-emoji{transform:none}
+    .showcase-heading.in:hover .sh-emoji,.showcase-heading:hover .sh-emoji{transform:rotate(-8deg) scale(1.08)}
+    @media(prefers-reduced-motion:reduce){html.js .reveal,html.js .showcase-heading .sh-emoji{opacity:1!important;transform:none!important}}
+    .directory-progress{position:fixed;z-index:30;left:18px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:24px;--p:0}
     .directory-progress:before,.directory-progress:after{content:"";position:absolute;left:5px;top:6px;width:2px;border-radius:2px}
     .directory-progress:before{bottom:6px;background:rgba(90,96,126,.16)}
     .directory-progress:after{height:calc((100% - 12px)*var(--p));background:var(--orange);transition:height .25s ease-out}
     .progress-item{position:relative;display:flex;align-items:center;gap:14px;color:#9296a6;text-decoration:none;font:800 .6rem/1 var(--sans);letter-spacing:.12em;transition:color .2s}
     .progress-item i{position:relative;z-index:1;flex:none;width:12px;height:12px;border:2px solid #c3c6d2;border-radius:50%;background:var(--page);transition:border-color .2s,background .2s,box-shadow .2s}
     .progress-item span{display:none;white-space:nowrap}
+    .progress-item.sub{padding-left:0}
+    .progress-item.sub i{width:8px;height:8px;margin:2px;border-width:2px}
+    .progress-item.sub span{margin-left:2px}
     .progress-item.done i{border-color:var(--orange)}
     .progress-item.active{color:#2c2e43}
     .progress-item.active i{border-color:var(--orange);background:var(--orange);box-shadow:0 0 0 4px rgba(244,119,59,.18)}
     @media(min-width:1280px){.directory-progress{display:flex}}
-    @media(min-width:1500px){.progress-item span{display:inline}}
+    @media(min-width:1560px){.progress-item span{display:inline}}
     .intro{max-width:570px;margin:0 auto;color:#777b8c;font-size:.98rem;line-height:1.75}
     .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;margin:26px auto 0;color:#8c91a4;text-decoration:none;font-size:.58rem;font-weight:800;letter-spacing:.2em}
     .scroll-cue b{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(244,119,59,.28);border-radius:50%;color:#e97843;font-size:1.2rem;animation:scroll-bob 1.6s ease-in-out infinite}
@@ -148,10 +167,11 @@
     @media(max-width:900px){.showcase-item{gap:30px}.showcase-copy h2{font-size:clamp(2rem,4.2vw,3rem)}}
     @media(max-width:760px){
       body{padding:0 17px 32px}
-      .topline{padding:16px 0;gap:10px}
-      .brand{gap:7px;font-size:.95rem}
+      nav.main{display:none}
+      .topline{gap:8px;padding:6px 6px 6px 10px}
+      .brand{gap:7px;font-size:1.02rem}
       .site-punch-logo{width:32px;height:32px}
-      .token-copy{max-width:74%;gap:8px;padding:8px 9px}
+      .token-copy{max-width:66%;gap:8px;padding:4px 4px 4px 10px}
       .token-live{font-size:9px}
       .token-address{font-size:9px}
       .token-copy-action{gap:4px;padding:5px}
@@ -176,7 +196,7 @@
       .leader-avatar{width:54px;height:54px}
     }
     @media(max-width:430px){
-      .token-copy{max-width:76%;gap:5px;padding:7px}
+      .token-copy{max-width:66%;gap:5px;padding:4px 4px 4px 8px}
       .token-address{font-size:8px}
       .token-copy-action{padding:4px}
       .token-copy-action svg{width:12px;height:12px}
@@ -194,25 +214,33 @@
   <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
   <nav class="directory-progress" aria-label="Page sections">
     <a class="progress-item active" href="#intro" data-progress="intro" title="Intro"><i></i><span>INTRO</span></a>
-    <a class="progress-item" href="#websites" data-progress="websites" title="Our websites"><i></i><span>OUR WEBSITES</span></a>
+    <a class="progress-item" href="#websites-heading" data-progress="websites" title="Community websites"><i></i><span>3 COMMUNITY WEBSITES</span></a>
+    <a class="progress-item sub" href="#section-nft" data-progress="nft" title="Punch Forever"><i></i><span>1 &nbsp;PUNCH FOREVER</span></a>
+    <a class="progress-item sub" href="#section-holders" data-progress="holders" title="The Holder Community"><i></i><span>2 &nbsp;HOLDER COMMUNITY</span></a>
+    <a class="progress-item sub" href="#section-gallery" data-progress="gallery" title="Punch Gallery"><i></i><span>3 &nbsp;PUNCH GALLERY</span></a>
     <a class="progress-item" href="#accounts-heading" data-progress="accounts" title="Our X accounts"><i></i><span>OUR X ACCOUNTS</span></a>
   </nav>
   <main class="wrap">
-    <div class="topline">
+    <header class="topline">
       <a class="brand" href="https://thankyoupunch.xyz/" aria-label="Punch home"><img class="site-punch-logo" src="data:image/webp;base64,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" alt="Punch the monkey">Punch</a>
+      <nav class="main" aria-label="Pages">
+        <a href="index.html">Home</a>
+        <a href="community-links.html" class="current" aria-current="page">Community Links</a>
+        <a href="community-submissions.html">Community Submissions</a>
+      </nav>
       <button class="token-copy" id="copy-token" type="button" aria-label="Copy Punch token address">
         <span class="token-live">CA:</span>
         <span class="token-address">DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump</span>
         <span class="token-copy-action"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path></svg><span>COPY</span></span>
       </button>
-    </div>
+    </header>
     <div class="token-toast" id="token-toast" role="status" aria-live="polite"></div>
     <section class="hero" id="intro">
       <h1>One community.<br><span class="grad">Many places</span><span class="hero-period">.</span></h1>
       <p class="intro">Explore the projects, people and memories that make up the Punch community.</p>
 
     </section>
-    <div class="rule">OUR WEBSITES</div>
+    <div class="rule" id="websites-heading">OUR WEBSITES</div>
     <section class="showcase-list" id="websites" aria-label="Community websites">
       <article class="showcase-item nft-feature" id="section-nft">
         <h2 class="showcase-heading"><span class="sh-emoji" aria-hidden="true">💎</span><span class="sh-text"><span class="sh-title">PUNCH FOREVER</span><small>THE COLLECTION</small></span></h2>
@@ -324,7 +352,7 @@
     (() => {
       const nav = document.querySelector('.directory-progress');
       const links = [...document.querySelectorAll('[data-progress]')];
-      const marks = ['intro', 'websites', 'accounts-heading']
+      const marks = ['intro', 'websites-heading', 'section-nft', 'section-holders', 'section-gallery', 'accounts-heading']
         .map((id, i) => ({ element: document.getElementById(id), key: links[i] && links[i].dataset.progress }))
         .filter(item => item.element && item.key);
       if (!nav || !marks.length) return;
@@ -348,6 +376,28 @@
       window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue);
       update();
+    })();
+  </script>
+  <script>
+    (() => {
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const root = document.documentElement;
+      root.classList.add('js');
+      const pick = (selector, extra, step) => [...document.querySelectorAll(selector)].forEach((el, i) => {
+        el.classList.add('reveal');
+        if (extra) el.classList.add(extra);
+        if (step) el.style.setProperty('--d', (i * step) + 's');
+      });
+      pick('.rule');
+      pick('.showcase-heading');
+      pick('.showcase-visual', 'from-left');
+      pick('.showcase-copy', 'from-right');
+      pick('.leader-card', '', .12);
+      pick('.bottom-note');
+      const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
     })();
   </script>
   <script type="module" src="visitor-counter.js"></script>
