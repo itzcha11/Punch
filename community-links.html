@@ -631,7 +631,30 @@
       .hero-period{animation:none;opacity:1}
     }
 
-  </style>
+
+    /* Refined contract-address control and more expressive card icons. */
+    .token-copy{
+      gap:12px;max-width:min(590px,70%);padding:10px 13px 10px 15px;
+      border:1px solid rgba(89,98,126,.15);border-radius:16px;
+      color:#34364a;background:rgba(255,255,255,.88);
+      box-shadow:0 8px 24px rgba(47,54,86,.08),inset 0 1px 0 #fff;
+      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    }
+    .token-copy:hover{transform:translateY(-2px);border-color:rgba(239,112,62,.38);background:#fff;box-shadow:0 11px 28px rgba(47,54,86,.12),0 0 0 3px rgba(239,112,62,.055)}
+    .token-live{color:#d5683d;font-size:10px;letter-spacing:.12em}
+    .token-address{color:#55596d;font-size:11px}
+    .token-copy-action{background:#fff0e8;color:#c65c31;border:1px solid rgba(239,112,62,.13)}
+    .token-copy.copied .token-copy-action{background:#e8f6ed;color:#26754c}
+    .kicker-emoji{display:inline-block;margin-right:5px;font-size:1.8rem;line-height:1;vertical-align:-.28em;filter:drop-shadow(0 3px 3px rgba(40,35,50,.12))}
+    .nft-card .kicker-emoji{font-size:2rem;filter:drop-shadow(0 3px 4px rgba(244,119,59,.24))}
+    .gallery-card .kicker-emoji{font-size:2rem;filter:drop-shadow(0 3px 4px rgba(7,143,145,.2))}
+    @media(max-width:600px){
+      .token-copy{max-width:74%;padding:8px 9px;gap:8px}
+      .token-live{font-size:9px}
+      .token-address{font-size:9px}
+      .kicker-emoji{font-size:1.55rem}
+    }
+\n  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
@@ -656,7 +679,7 @@
       <div class="card-wrap nft-wrap">
         <div class="card-index">01</div>
         <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker">💎 &nbsp; THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
+          <div class="card-heading"><div><div class="card-kicker"><span class="kicker-emoji">💎</span> THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
           <p>Discover the Punch Forever NFT collection.</p>
           <div class="artwork nft-art screenshot-art nft-scene" aria-label="Punch Forever NFT website preview"><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="preview-window nft-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH FOREVER</span></div><img class="site-preview" src="images/nft.png" alt="Punch Forever NFT website" loading="lazy"></div><span class="scene-tag nft-tag">THE COLLECTION <b>↗</b></span><span class="scene-spark">✦</span></div>
           <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Explore collection <b>↗</b></span></div>
@@ -665,7 +688,7 @@
       <div class="card-wrap holders-wrap">
         <div class="card-index">02</div>
         <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker">🎁 &nbsp; HOLDER REWARDS &amp; COMMUNITY</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
+          <div class="card-heading"><div><div class="card-kicker"><span class="kicker-emoji">🎁</span> HOLDER REWARDS &amp; COMMUNITY</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
           <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
           <div class="artwork holders-art screenshot-art holders-scene" aria-label="Punch holder board website preview"><div class="holders-glow"></div><div class="preview-window holders-window"><div class="preview-bar"><i></i><i></i><i></i><span>COMMUNITY DASHBOARD</span></div><img class="site-preview" src="images/holderBoard.png" alt="Punch holder board website" loading="lazy"></div><span class="float-chip chip-one">✦ HOLDER REWARDS</span><span class="float-chip chip-two">COMMUNITY <b>●</b></span><span class="holders-spark">✧</span></div>
           <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Enter community <b>↗</b></span></div>
@@ -674,7 +697,7 @@
       <div class="card-wrap gallery-wrap">
         <div class="card-index">03</div>
         <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
-          <div class="card-heading"><div><div class="card-kicker">📸 &nbsp; COMMUNITY PHOTO GALLERY</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
+          <div class="card-heading"><div><div class="card-kicker"><span class="kicker-emoji">📸</span> COMMUNITY PHOTO GALLERY</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
           <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
           <div class="artwork gallery-art screenshot-art gallery-scene" aria-label="Punch community gallery website preview"><div class="gallery-halo"></div><div class="gallery-backprint"></div><div class="preview-window gallery-window"><div class="preview-bar"><i></i><i></i><i></i><span>PUNCH GALLERY</span></div><img class="site-preview" src="images/punchGallery.png" alt="Punch community gallery website" loading="lazy"></div><span class="gallery-sticker">PUNCH<br>AROUND<br>THE WORLD</span><span class="gallery-glint">✳</span></div>
           <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
