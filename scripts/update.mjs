@@ -1588,15 +1588,18 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
 // existing holders are not incorrectly announced as newly joined.
 const activityNow = new Date().toISOString();
 const activityState = state.communityActivity;
-// Version 2 moves the Diamond milestone from 3 days to more than 6 days.
-// Remove historical Diamond events created under the old threshold and allow
-// qualifying wallets to earn the corrected milestone on the next complete scan.
-if (activityState.tierVersion !== 2) {
+// Version 3 aligns Community Activity tier milestones with the current holder tiers.
+// Old tier events are rebuilt from the next complete holder snapshot so stale
+// Diamond entries are removed and valid Plush/Diamond milestones are restored.
+if (activityState.tierVersion !== 3) {
   for (const previous of Object.values(activityState.wallets || {})) {
+    previous.plush = false;
     previous.diamond = false;
   }
-  activityState.events = (activityState.events || []).filter(event => event.type !== "diamond");
-  activityState.tierVersion = 2;
+  activityState.events = (activityState.events || []).filter(
+    event => event.type !== "plush" && event.type !== "diamond"
+  );
+  activityState.tierVersion = 3;
 }
 const activityTierOrder = { Leaf: 0, Banana: 1, Plush: 2, Diamond: 3 };
 const activityRanked = [...holders].sort((a, b) =>
@@ -1653,10 +1656,18 @@ if (scanCaughtUpThisRun) {
 
       if (previous.firstHeld !== (holder.firstHeld || null)) {
         previous.firstHeld = holder.firstHeld || null;
+        previous.plush = false;
         previous.diamond = false;
         previous.sevenDay = false;
       }
 
+      const isPlushOrAbove =
+        (holder.tier === "Plush" || holder.tier === "Diamond") &&
+        !holder.tierProvisional;
+      if (!previous.plush && isPlushOrAbove) {
+        addActivityEvent("plush", holder, rank);
+        previous.plush = true;
+      }
       if (!previous.diamond && holder.tier === "Diamond" && !holder.tierProvisional) {
         addActivityEvent("diamond", holder, rank);
         previous.diamond = true;
@@ -1684,6 +1695,17 @@ if (scanCaughtUpThisRun) {
     for (const [wallet, previous] of Object.entries(activityState.wallets)) {
       if (!currentWallets.has(wallet)) previous.active = false;
     }
+
+    // A tier milestone is only displayed while the current complete snapshot
+    // confirms that the wallet still qualifies for that tier.
+    const currentHolderByWallet = new Map(holders.map(holder => [holder.wallet, holder]));
+    activityState.events = activityState.events.filter(event => {
+      if (event.type !== "plush" && event.type !== "diamond") return true;
+      const holder = currentHolderByWallet.get(event.wallet);
+      if (!holder || holder.tierProvisional) return false;
+      if (event.type === "diamond") return holder.tier === "Diamond";
+      return holder.tier === "Plush" || holder.tier === "Diamond";
+    });
   }
   activityState.events = activityState.events.slice(0, 200);
 }
