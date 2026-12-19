@@ -230,8 +230,12 @@
     html.cine .hero{min-height:calc(100vh - 76px);padding:24px 0 52px}
     html.cine .hero h1{font-size:clamp(4.3rem,8.4vw,7.6rem);line-height:.91}
     html.cine .hero .intro{max-width:700px;margin-top:24px;color:#55505a;font-size:clamp(1.05rem,1.6vw,1.28rem);line-height:1.8}
-    .scroll-cue{gap:12px;margin-top:38px;color:#5e5960;font-size:.76rem;letter-spacing:.24em}
-    .scroll-cue b{width:48px;height:48px;border:1.5px solid rgba(244,119,59,.42);background:linear-gradient(145deg,#fff8f2,#ffe8d9);box-shadow:0 8px 22px rgba(244,119,59,.12);font-size:1.65rem}
+    .scroll-cue{position:absolute;left:50%;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:11px;width:max-content;margin:0;color:#77727a;font-size:.66rem;font-weight:700;letter-spacing:.25em;transform:translateX(-50%);transition:color .25s}
+    .scroll-cue:hover{color:#d96e3c}
+    .scroll-cue b{display:flex;align-items:center;justify-content:center;gap:6px;width:auto;height:12px;border:0;background:none;box-shadow:none;font-size:0}
+    .scroll-cue b i{display:block;width:4px;height:4px;border-radius:50%;background:#f4773b;opacity:.3;animation:cue-dot 1.35s ease-in-out infinite}
+    .scroll-cue b i:nth-child(2){animation-delay:.16s}.scroll-cue b i:nth-child(3){animation-delay:.32s}
+    @keyframes cue-dot{0%,65%,100%{opacity:.28;transform:translateY(0) scale(.85)}30%{opacity:1;transform:translateY(-3px) scale(1.15)}}
     .topline{transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
     .showcase-heading{justify-self:center;align-self:center;display:flex;align-items:center;justify-content:center;gap:18px;width:100%;margin:0 0 8px;text-align:center}
     .sh-text{align-items:center;text-align:center}
@@ -256,7 +260,7 @@
     html.cine .scene-stage .showcase-visual .artwork{height:clamp(150px,25vh,245px);border-color:rgba(244,119,59,.25);box-shadow:0 18px 48px rgba(55,36,25,.12)}
     html.cine .scene-stage .preview-window{width:88%;height:86%}
     html.cine .scene-stage .scene-num{position:absolute;inset:0;z-index:4}
-    html.cine .scene-sites{height:130vh}
+    html.cine .scene-sites{height:205vh}
     html.cine .scene-sites .scene-stage{gap:1.2vh}
     html.cine .scene-sites .big-count{font-size:clamp(14rem,35vw,38rem);line-height:.82;letter-spacing:-.04em;background:linear-gradient(155deg,#211c19 10%,#f4773b 78%);-webkit-background-clip:text;background-clip:text}
     html.cine .scene-sites .big-label{margin-top:0;color:#211c19;font-size:clamp(2rem,5vw,4.3rem);letter-spacing:.1em}
@@ -281,8 +285,8 @@
     .gallery-glint{color:#e97843}
     @media(max-width:900px){
       .hero-kicker{font-size:.58rem;letter-spacing:.14em}
-      .scroll-cue{font-size:.68rem;margin-top:30px}
-      .scroll-cue b{width:43px;height:43px}
+      .scroll-cue{bottom:16px;font-size:.62rem;margin:0}
+      .scroll-cue b{width:auto;height:12px;border:0;background:none;box-shadow:none}
       .showcase-heading{justify-self:center;gap:12px;margin:0 0 8px}
       .sh-emoji{width:52px;height:52px;font-size:1.75rem}
       .sh-title{font-size:clamp(1.2rem,4vw,1.7rem)}
@@ -389,7 +393,7 @@
       <div class="hero-kicker"><span></span> THE PUNCH COMMUNITY DIRECTORY <span></span></div>
       <h1>One community.<br><span class="grad">Many places</span><span class="hero-period">.</span></h1>
       <p class="intro">Explore the projects, people and memories that make up the Punch community.</p>
-      <a class="scroll-cue" href="#websites" aria-label="Scroll to explore the websites"><span>SCROLL TO EXPLORE</span><b aria-hidden="true">↓</b></a>
+      <a class="scroll-cue" href="#websites" aria-label="Scroll to explore the websites"><span>SCROLL TO EXPLORE</span><b aria-hidden="true"><i></i><i></i><i></i></b></a>
 
     </section>
     <div class="rule" id="websites-heading">OUR WEBSITES</div>
@@ -599,7 +603,7 @@
       websites.parentNode.insertBefore(sites, websites);
       scenes.push({ el: sites, update(p) {
         const q = sites.querySelector('.big-count'), l = sites.querySelector('.big-label'), u = sites.querySelector('.big-sub');
-        const a = ease(seg(p, 0, .16)), b = ease(seg(p, .13, .29)), c = ease(seg(p, .25, .4)), x = ease(seg(p, .62, .86));
+        const a = ease(seg(p, .12, .24)), b = ease(seg(p, .27, .39)), c = ease(seg(p, .40, .52)), x = ease(seg(p, .84, .98));
         q.style.opacity = a * (1 - x); q.style.transform = 'scale(' + (1.28 - .28 * a) + ')'; q.style.filter = 'blur(' + ((1 - a) * 16) + 'px)';
         l.style.opacity = b * (1 - x); l.style.transform = 'translateY(' + ((1 - b) * 40 - x * 30) + 'px)';
         u.style.opacity = c * (1 - x); u.style.transform = 'translateY(' + ((1 - c) * 24 - x * 20) + 'px)';
