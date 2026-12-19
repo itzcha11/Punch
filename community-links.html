@@ -185,6 +185,9 @@
     .site-preview{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .5s}
     .link-card:hover .preview-window{box-shadow:0 23px 38px rgba(36,35,54,.25),0 0 25px color-mix(in srgb,var(--accent) 23%,transparent)}
     .link-card:hover .site-preview{transform:scale(1.045)}
+    /* Show more of the holder board and gallery screenshots instead of cropping into them. */
+    .holders-window .site-preview,.gallery-window .site-preview{object-fit:contain;object-position:center;background:#fff}
+    .link-card:hover .holders-window .site-preview,.link-card:hover .gallery-window .site-preview{transform:scale(1)}
     .nft-scene{background:radial-gradient(ellipse at 50% 48%,#fff 0%,#ffe1d1 50%,#ffd0b9 100%)}
     .nft-window{width:79%;height:75%;left:10%;top:13%;transform:rotate(-5deg);animation:preview-float 5.5s ease-in-out infinite}
     .link-card:hover .nft-window{transform:rotate(-2deg) translateY(-8px) scale(1.045)}
