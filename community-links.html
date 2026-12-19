@@ -568,6 +568,7 @@
           const pastIntro = window.scrollY > heroSection.offsetTop + heroSection.offsetHeight * .86;
           const atAccounts = accountsHeading.getBoundingClientRect().top < window.innerHeight * .9;
           const show = !pastIntro || atAccounts;
+          document.documentElement.classList.toggle('directory-chrome-hidden', !show);
           toolbar.style.opacity = show ? '1' : '0';
           toolbar.style.transform = show ? '' : 'translateY(-145%)';
           toolbar.style.pointerEvents = show ? 'auto' : 'none';
@@ -682,6 +683,7 @@
         const accountsScene = scenes.find(scene => scene.el.classList.contains('scene-accounts'));
         const accountsProgress = accountsScene ? progress(accountsScene.el) : 0;
         const showToolbar = y < vh() * .9 || accountsProgress > .08;
+        document.documentElement.classList.toggle('directory-chrome-hidden', !showToolbar);
         if (toolbar) {
           toolbar.style.opacity = showToolbar ? '1' : '0';
           toolbar.style.transform = showToolbar ? '' : 'translateY(-145%)';
