@@ -76,7 +76,7 @@
     .eyebrow{border-color:rgba(239,111,64,.22);background:rgba(255,255,255,.78);color:#d65e2e;box-shadow:0 5px 20px rgba(93,69,57,.06)}
     .eyebrow i{background:#fa7540;box-shadow:0 0 12px rgba(250,117,64,.6)}
     h1{margin:17px 0 10px;color:#202136;font-size:clamp(3.4rem,7vw,5.8rem)}
-    h1 span{background:linear-gradient(100deg,#ff9a62 0%,#f36c38 48%,#d94e27 100%);background-size:180% 180%;animation:gradient-flow 8s ease infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero h1 span{display:inline-block;background:linear-gradient(100deg,#24232a 40%,#f4773b);-webkit-background-clip:text;background-clip:text;color:transparent}
     .intro{max-width:570px;color:#74788b;font-size:.96rem}
     .rule{margin:0 auto 19px;color:#85899a}
     .rule:before,.rule:after{background:linear-gradient(90deg,transparent,rgba(81,88,124,.22))}
@@ -125,7 +125,54 @@
     .footer{margin:7px auto 0}
     @media(max-height:820px) and (min-width:761px){.hero{margin-top:38px;padding-bottom:14px}h1{font-size:clamp(3.1rem,6.5vw,5rem)}.link-card{min-height:300px;padding:20px}.card-copy{margin-top:8px}.card-copy p{min-height:55px}.symbol{width:50px;height:50px}}
 
-    @media(max-width:760px){.hero{padding:58px 0 40px}.links-grid{grid-template-columns:1fr;max-width:520px;margin:auto}.link-card{min-height:235px}.card-copy{margin-top:22px}.card-copy p{min-height:0}.card-bottom{padding-top:20px}}
+
+    .site-punch-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block;border:2px solid #fff;box-shadow:0 0 0 1.5px #f4773b}
+    .brand{color:#24232a;gap:9px}
+    .hero h1 span{background:linear-gradient(100deg,#24232a 40%,#f4773b);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .links-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+    .card-wrap{min-width:0;position:relative;animation:card-in .8s both}
+    .card-wrap:nth-child(2){animation-delay:.12s}.card-wrap:nth-child(3){animation-delay:.24s}
+    .card-index{display:flex;align-items:center;gap:11px;margin:0 0 9px 5px;color:#343648;font:800 .72rem var(--sans);letter-spacing:.12em}
+    .card-index span{color:#999cac;font-size:.58rem;font-weight:700;letter-spacing:.16em}
+    .link-card{--accent:#f4773b;display:flex;min-height:440px;height:calc(100% - 28px);padding:24px 22px 20px;border:1px solid color-mix(in srgb,var(--accent) 28%,#e8e9ef);border-radius:26px;background:linear-gradient(155deg,#fff 0%,#fff 55%,color-mix(in srgb,var(--accent) 7%,#fff) 100%);box-shadow:0 16px 42px rgba(42,47,75,.09),0 3px 9px rgba(42,47,75,.04),inset 0 1px 0 #fff;color:#242536;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+    .nft-card{--accent:#f4773b}.holders-card{--accent:#9172dc}.gallery-card{--accent:#24ad9b}
+    .link-card:hover{transform:translateY(-9px);border-color:color-mix(in srgb,var(--accent) 52%,#fff);box-shadow:0 26px 60px rgba(42,47,75,.15),0 0 35px color-mix(in srgb,var(--accent) 16%,transparent)}
+    .card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;position:relative;z-index:1}
+    .card-kicker{margin-bottom:7px;color:color-mix(in srgb,var(--accent) 82%,#4b4d5d);font-size:.59rem;font-weight:800;letter-spacing:.15em}
+    .card-heading h2{margin:0;color:#222438;font:800 clamp(1.35rem,2vw,1.8rem)/1.08 var(--display);letter-spacing:-.045em}
+    .card-arrow{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,white);color:var(--accent);font-size:1.1rem;transition:transform .25s}
+    .link-card:hover .card-arrow{transform:translate(3px,-3px)}
+    .link-card>p{position:relative;z-index:1;min-height:52px;margin:11px 0 13px;color:#74788b;font-size:.79rem;line-height:1.6}
+    .artwork{position:relative;isolation:isolate;flex:1;min-height:155px;overflow:hidden;border-radius:19px;background:color-mix(in srgb,var(--accent) 10%,#f8f8fc)}
+    .artwork:before{content:"";position:absolute;width:180px;height:180px;right:-55px;top:-90px;border-radius:50%;background:var(--accent);opacity:.22;filter:blur(35px)}
+    .nft-art{display:grid;place-items:center;background:linear-gradient(135deg,#fff0e7,#ffe2d0 48%,#f9f2ef)}
+    .nft-orbit{position:absolute;width:170px;height:130px;border:1px solid rgba(222,105,54,.24);border-radius:50%;transform:rotate(-25deg)}
+    .nft-tile{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:112px;height:125px;border:5px solid #fff;border-radius:17px;box-shadow:0 14px 28px rgba(134,76,48,.18);background:linear-gradient(145deg,#ffb37e,#f16d3b);color:white}
+    .tile-back{transform:translate(-32px,-2px) rotate(-13deg);opacity:.75}
+    .tile-front{transform:translate(24px,5px) rotate(8deg);background:linear-gradient(145deg,#f58e53,#c84d2c)}
+    .tile-front span{font-size:2.4rem}.tile-front b{font-size:.72rem;letter-spacing:.16em}.tile-front small{font-size:.48rem;letter-spacing:.25em}
+    .art-stamp{position:absolute;right:12px;bottom:10px;color:#b96a48;font-size:.52rem;font-weight:800;letter-spacing:.12em;text-align:right}
+    .holders-art{display:grid;place-items:center;background:linear-gradient(135deg,#f0eaff,#e7e1fb 55%,#f8f5ff)}
+    .mini-panel{width:78%;padding:15px;border:1px solid rgba(145,114,220,.2);border-radius:15px;background:rgba(255,255,255,.8);box-shadow:0 12px 25px rgba(83,66,130,.1);transform:rotate(-3deg)}
+    .mini-panel b{color:#51436f;font-size:.58rem;letter-spacing:.13em}
+    .mini-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#8f72d9}
+    .mini-line{display:block;width:90%;height:5px;margin-top:10px;border-radius:5px;background:#e4def2}.mini-line.short{width:58%;margin-top:6px}
+    .mini-pills{display:flex;gap:5px;margin-top:13px;flex-wrap:wrap}.mini-pills i{padding:5px 6px;border-radius:6px;background:#f0eafd;color:#755cb0;font-size:.43rem;font-style:normal;font-weight:800;letter-spacing:.05em}
+    .float-star{position:absolute;right:12%;top:14%;color:#9a7bdf;font-size:2rem;animation:float-orb 5s ease-in-out infinite alternate}
+    .gallery-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:13px;background:linear-gradient(135deg,#e1f7f2,#d8f0eb 55%,#f3fbf9)}
+    .photo{display:grid;place-items:center;border:3px solid rgba(255,255,255,.95);border-radius:12px;background:linear-gradient(145deg,#fff,#d5f0e9);box-shadow:0 5px 12px rgba(39,128,113,.1);font-size:1.8rem;transition:transform .3s}
+    .photo-two{background:linear-gradient(145deg,#d4f3ec,#a9e1d6)}.photo-three{background:linear-gradient(145deg,#fff4e8,#f7dfc7)}.photo-four{background:linear-gradient(145deg,#e7e0ff,#d7cdf8)}
+    .link-card:hover .photo:nth-child(odd){transform:rotate(-4deg) scale(1.04)}.link-card:hover .photo:nth-child(even){transform:rotate(4deg) scale(1.04)}
+    .gallery-caption{position:absolute;right:13px;bottom:10px;color:#378f81;font-size:.48rem;font-weight:800;letter-spacing:.14em}
+    .card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(70,76,108,.09)}
+    .domain{color:#8b8fa0;font-size:.62rem}
+    .open{padding:9px 11px;border:1px solid color-mix(in srgb,var(--accent) 23%,white);border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,white);color:#38394b;font-size:.68rem;font-weight:800;white-space:nowrap}
+    .link-card:hover .open{background:color-mix(in srgb,var(--accent) 18%,white)}
+    .bottom-note{margin:10px auto 0}
+    .footer{margin:5px auto 0}
+    @media(max-height:850px) and (min-width:761px){.hero{margin-top:36px;padding-bottom:15px}.link-card{min-height:390px}.artwork{min-height:130px}.bottom-note{margin-top:8px}}
+
+    @media(max-width:760px){.hero{padding:58px 0 34px}.links-grid{grid-template-columns:1fr;max-width:520px;margin:auto;gap:19px}.link-card{min-height:390px;height:auto}.artwork{min-height:160px}.card-index{margin-bottom:7px}}
     @media(max-width:480px){body{padding-inline:16px}.topline{padding:18px 0}.hero{padding:49px 0 35px}h1{font-size:clamp(3rem,15vw,4.3rem)}.intro{font-size:.9rem}.link-card{padding:21px;min-height:225px}.bottom-note{margin-top:35px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
@@ -134,7 +181,7 @@
   <div class="ambient" aria-hidden="true"><span class="orb one"></span><span class="orb two"></span></div>
   <main class="wrap">
     <div class="topline">
-      <a class="brand" href="https://thankyoupunch.xyz/" aria-label="Punch home"><span class="brand-mark">✦</span>PUNCH</a>
+      <a class="brand" href="https://thankyoupunch.xyz/" aria-label="Punch home"><img class="site-punch-logo" src="data:image/webp;base64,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" alt="Punch the monkey">PUNCH</a>
       <a class="back" href="https://thankyoupunch.xyz/">← Back to main site</a>
     </div>
     <section class="hero">
@@ -144,21 +191,33 @@
     </section>
     <div class="rule">Explore the community</div>
     <section class="links-grid" aria-label="Community websites">
-      <a class="link-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><span class="number">1</span><span class="symbol" aria-hidden="true">✳</span></div>
-        <div class="card-copy"><h2>NFT Collection</h2><p>Discover the Punch Forever NFT collection and explore the collection.</p><span class="card-site">PUNCH FOREVER</span></div>
-        <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Visit site <b>↗</b></span></div>
-      </a>
-      <a class="link-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><span class="number">2</span><span class="symbol" aria-hidden="true">✦</span></div>
-        <div class="card-copy"><h2>Holder, Airdrop<br>&amp; Community</h2><p>Your home for holder updates, airdrops and community submissions.</p><span class="card-site">THANK YOU PUNCH</span></div>
-        <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Visit site <b>↗</b></span></div>
-      </a>
-      <a class="link-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
-        <div class="card-top"><span class="number">3</span><span class="symbol" aria-hidden="true">◎</span></div>
-        <div class="card-copy"><h2>Punch Gallery</h2><p>Photos of Punch the monkey shared by people all around the world.</p><span class="card-site">PUNCH AROUND THE WORLD</span></div>
-        <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">Visit site <b>↗</b></span></div>
-      </a>
+      <div class="card-wrap nft-wrap">
+        <div class="card-index">01 <span>EXPLORE</span></div>
+        <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
+          <div class="card-heading"><div><div class="card-kicker">THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
+          <p>Discover the Punch Forever NFT collection.</p>
+          <div class="artwork nft-art" aria-hidden="true"><div class="nft-orbit"></div><div class="nft-tile tile-back">P</div><div class="nft-tile tile-front"><span>✦</span><b>PUNCH</b><small>FOREVER</small></div><div class="art-stamp">NFT<br>COLLECTIVE</div></div>
+          <div class="card-bottom"><span class="domain">punchforever.xyz</span><span class="open">Explore collection <b>↗</b></span></div>
+        </a>
+      </div>
+      <div class="card-wrap holders-wrap">
+        <div class="card-index">02 <span>GET INVOLVED</span></div>
+        <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
+          <div class="card-heading"><div><div class="card-kicker">YOUR COMMUNITY HUB</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
+          <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
+          <div class="artwork holders-art" aria-hidden="true"><div class="mini-panel"><span class="mini-dot"></span><b>HOLDER BOARD</b><span class="mini-line"></span><span class="mini-line short"></span><div class="mini-pills"><i>HOLDERS</i><i>AIRDROPS</i><i>COMMUNITY</i></div></div><div class="float-star">✦</div></div>
+          <div class="card-bottom"><span class="domain">thankyoupunch.xyz</span><span class="open">Enter community <b>↗</b></span></div>
+        </a>
+      </div>
+      <div class="card-wrap gallery-wrap">
+        <div class="card-index">03 <span>TAKE A LOOK</span></div>
+        <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
+          <div class="card-heading"><div><div class="card-kicker">PUNCH AROUND THE WORLD</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
+          <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
+          <div class="artwork gallery-art" aria-hidden="true"><div class="photo photo-one">🐵</div><div class="photo photo-two">🌍</div><div class="photo photo-three">📸</div><div class="photo photo-four">🐒</div><span class="gallery-caption">PUNCH, EVERYWHERE.</span></div>
+          <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
+        </a>
+      </div>
     </section>
     <p class="bottom-note"><strong>Have a link to add?</strong> This directory can grow as the community does.</p>
     <div class="footer">MADE FOR THE PUNCH COMMUNITY · PUNCH</div>
