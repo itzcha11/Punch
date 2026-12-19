@@ -325,7 +325,7 @@ function renderFeed(){
   const wallet=String(event.wallet||""),suffix=event.type==="top_100"||event.type==="top_20"?" · #"+event.rank:"";
   let milestoneAt=event.at;
   if(event.type==="new_holder"&&event.firstHeld)milestoneAt=event.firstHeld;
-  if(event.type==="diamond"&&event.firstHeld){const heldAt=Date.parse(event.firstHeld);if(Number.isFinite(heldAt))milestoneAt=new Date(heldAt+72*60*60*1000).toISOString();}
+  if(event.type==="diamond"&&event.firstHeld){const heldAt=Date.parse(event.firstHeld);if(Number.isFinite(heldAt))milestoneAt=new Date(heldAt+144*60*60*1000).toISOString();}
   return '<div class="activity-item"><div class="activity-icon">'+(icons[event.type]||"✨")+'</div><div class="activity-copy"><a href="#" data-wallet-profile="'+escCard(wallet)+'">'+escCard(shortCard(wallet))+'</a> '+tr(event.type)+suffix+'</div><div class="activity-time">'+escCard(timeLabel(milestoneAt))+'</div></div>';
  }).join("");
  if(more){more.hidden=events.length<=activityShown;more.textContent="Show more";}
