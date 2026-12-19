@@ -1063,6 +1063,27 @@
       .token-address{font-size:9px}
       .kicker-emoji{font-size:1.55rem}
     }
+
+
+    /* Final headline punctuation treatment: simple, crisp blink. */
+    .hero h1 .hero-period{
+      display:inline!important;
+      margin:0!important;
+      padding:0!important;
+      background:none!important;
+      -webkit-text-fill-color:#f4773b!important;
+      color:#f4773b!important;
+      opacity:1;
+      transform:none!important;
+      animation:period-blink 1.35s steps(1,end) infinite!important;
+    }
+    @keyframes period-blink{
+      0%,58%{opacity:1}
+      59%,100%{opacity:0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero h1 .hero-period{animation:none!important;opacity:1}
+    }
 \n  </style>
 </head>
 <body>
