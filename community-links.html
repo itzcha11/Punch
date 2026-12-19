@@ -357,6 +357,53 @@
       .card-index{margin-left:3px}
     }
 
+
+    /* Subtle warm edge lighting fills the page without competing with the cards. */
+    .ambient{
+      background:
+        radial-gradient(ellipse at 0% 48%,rgba(242,91,39,.19),transparent 34%),
+        radial-gradient(ellipse at 100% 54%,rgba(35,27,29,.13),transparent 31%),
+        radial-gradient(ellipse at 50% 0%,rgba(255,170,112,.2),transparent 39%),
+        radial-gradient(ellipse at 50% 100%,rgba(230,103,57,.1),transparent 38%),
+        #f8f9fd;
+    }
+    .ambient:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(90deg,rgba(41,27,27,.045),transparent 13%,transparent 87%,rgba(41,27,27,.045));
+    }
+    .rule{
+      width:100%;
+      max-width:none;
+      margin:0 auto 16px;
+      padding:10px 0;
+      color:#c94e22;
+      font-size:clamp(.82rem,1.15vw,1rem);
+      font-weight:900;
+      letter-spacing:.17em;
+      text-align:center;
+      text-shadow:0 2px 14px rgba(235,105,57,.12);
+    }
+    .rule:before,.rule:after{
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(202,89,48,.34),rgba(202,89,48,.08));
+    }
+    .card-index{
+      width:100%;
+      justify-content:center;
+      margin:0 0 10px;
+      color:#77717a;
+      font:800 .82rem var(--sans);
+      letter-spacing:.16em;
+      text-align:center;
+    }
+    @media(max-width:760px){
+      .rule{font-size:.72rem;letter-spacing:.1em;padding:7px 0}
+      .card-index{margin-bottom:8px}
+    }
+
   </style>
 </head>
 <body>
@@ -373,7 +420,7 @@
     <div class="rule">3 SEPARATE WEBSITES · CHOOSE YOUR DESTINATION</div>
     <section class="links-grid" aria-label="Community websites">
       <div class="card-wrap nft-wrap">
-        <div class="card-index">01 <span>WEBSITE ONE</span></div>
+        <div class="card-index">01</div>
         <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
           <p>Discover the Punch Forever NFT collection.</p>
@@ -382,7 +429,7 @@
         </a>
       </div>
       <div class="card-wrap holders-wrap">
-        <div class="card-index">02 <span>WEBSITE TWO</span></div>
+        <div class="card-index">02</div>
         <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">YOUR COMMUNITY HUB</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
           <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
@@ -391,7 +438,7 @@
         </a>
       </div>
       <div class="card-wrap gallery-wrap">
-        <div class="card-index">03 <span>WEBSITE THREE</span></div>
+        <div class="card-index">03</div>
         <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">PUNCH AROUND THE WORLD</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
           <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
