@@ -129,6 +129,8 @@ h2{font:800 clamp(1.8rem,4.5vw,2.6rem)/1.1 var(--display);letter-spacing:-.035em
 #punch-submit-status{min-height:1.5em;margin:0;text-align:center;font-size:.86rem;font-weight:600;color:var(--green)}
 #punch-submit-status[data-state="error"]{color:var(--rose)}
 #punch-submit-status:empty{display:none}
+.submit-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));margin:0;max-width:calc(100vw - 32px);width:max-content;background:#198754;color:#fff;padding:12px 20px;border:0;border-radius:14px;font:600 .88rem/1.4 var(--sans);text-align:center;box-shadow:0 10px 32px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translate(-50%,20px);transition:opacity .25s,transform .25s;z-index:9999}
+.submit-toast.on{opacity:1;transform:translate(-50%,0)}
 .draft-note{display:none;border:1px solid #ead8c5;border-radius:12px;padding:12px 14px;color:var(--muted);background:rgba(255,255,255,.72);font-size:.82rem}
 .draft-note.show{display:block}
 footer{margin-top:64px;padding:26px 0 48px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.78rem}
@@ -194,6 +196,7 @@ footer{margin-top:64px;padding:26px 0 48px;border-top:1px solid var(--line);text
       </div>
       <button class="submit-button" type="submit" data-t="fButton"></button>
       <p id="punch-submit-status" role="status" aria-live="polite"></p>
+      <div class="submit-toast" id="punch-submit-toast" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -246,10 +249,12 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
   };
   var form=document.getElementById('punch-submit-form');
   var status=document.getElementById('punch-submit-status');
-  if(!form||!status)return;
+  var toast=document.getElementById('punch-submit-toast');
+  if(!form||!status||!toast)return;
   var button=form.querySelector('button[type="submit"]');
   function t(key){var lang=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0?'en':'ja';return MSG[lang][key]}
   function show(key,ok){status.textContent=t(key);status.dataset.state=ok?'success':'error'}
+  function showSuccessToast(){toast.textContent='Submitted successfully';toast.classList.remove('on');requestAnimationFrame(function(){toast.classList.add('on')});clearTimeout(showSuccessToast.timer);showSuccessToast.timer=setTimeout(function(){toast.classList.remove('on')},2200)}
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var f=form.elements;
@@ -262,7 +267,7 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
       .then(function(res){return res.json()})
       .then(function(result){
-        if(result.ok){form.reset();show('done',true)}
+        if(result.ok){form.reset();status.textContent='';status.removeAttribute('data-state');showSuccessToast()}
         else if(result.error==='duplicate'){show('duplicate')}
         else if(result.error==='busy'){show('busy')}
         else{show(MSG.ja[result.field]?result.field:'other')}
