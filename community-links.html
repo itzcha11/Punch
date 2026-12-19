@@ -314,6 +314,54 @@
       .topline{transition:none}
     }
 
+
+    /* Scroll cue: a more intentional Punch-branded control */
+    html.cine .scroll-cue{
+      position:relative;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;
+      gap:15px;margin:34px auto 0;padding:9px 10px 9px 20px;
+      border:1px solid rgba(244,119,59,.3);border-radius:999px;
+      color:#29221e;background:linear-gradient(110deg,rgba(255,255,255,.94),rgba(255,239,228,.94));
+      box-shadow:0 10px 30px rgba(87,48,28,.08),inset 0 1px 0 rgba(255,255,255,.9);
+      font:800 .68rem/1 var(--sans);letter-spacing:.2em;
+      transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+      animation:cue-float 2.8s ease-in-out infinite;
+    }
+    html.cine .scroll-cue:before{
+      content:"";position:absolute;inset:-5px;border:1px solid rgba(244,119,59,.12);
+      border-radius:inherit;pointer-events:none;
+    }
+    html.cine .scroll-cue b{
+      display:grid;place-items:center;width:42px;height:42px;flex:none;
+      border:0;border-radius:50%;color:#fff;
+      background:linear-gradient(145deg,#29221e 5%,#f4773b 100%);
+      box-shadow:0 5px 15px rgba(213,103,54,.28);
+      font:700 1.45rem/1 var(--sans);
+      animation:cue-arrow 1.5s ease-in-out infinite;
+    }
+    html.cine .scroll-cue:hover{
+      transform:translateY(-3px);border-color:rgba(244,119,59,.65);
+      box-shadow:0 15px 34px rgba(87,48,28,.13),0 0 0 4px rgba(244,119,59,.07);
+    }
+    @keyframes cue-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+    @keyframes cue-arrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+    /* Give the oversized 3 real breathing room so its right edge never clips. */
+    html.cine .scene-sites .scene-stage{overflow:visible;padding-left:24px;padding-right:24px}
+    html.cine .scene-sites .big-count{
+      display:block;width:max-content;max-width:calc(100vw - 48px);box-sizing:content-box;
+      overflow:visible;padding:.08em .2em .16em;margin:0 auto;
+      font-size:clamp(13rem,32vw,35rem);line-height:1.04;letter-spacing:-.025em;
+      text-align:center;
+    }
+    @media(max-width:760px){
+      html.cine .scroll-cue{gap:11px;margin-top:28px;padding:7px 8px 7px 15px;font-size:.61rem;letter-spacing:.16em}
+      html.cine .scroll-cue b{width:37px;height:37px;font-size:1.25rem}
+      html.cine .scene-sites .scene-stage{padding-left:14px;padding-right:14px}
+      html.cine .scene-sites .big-count{max-width:calc(100vw - 28px);font-size:clamp(10rem,54vw,20rem);padding:.1em .18em .18em}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html.cine .scroll-cue,html.cine .scroll-cue b{animation:none!important}
+    }
+
   </style>
 </head>
 <body>
@@ -339,7 +387,7 @@
       <div class="hero-kicker"><span></span> THE PUNCH COMMUNITY DIRECTORY <span></span></div>
       <h1>One community.<br><span class="grad">Many places</span><span class="hero-period">.</span></h1>
       <p class="intro">Explore the projects, people and memories that make up the Punch community.</p>
-      <a class="scroll-cue" href="#websites" aria-label="Scroll to the websites"><span>SCROLL</span><b>↓</b></a>
+      <a class="scroll-cue" href="#websites" aria-label="Scroll to explore the websites"><span>SCROLL TO EXPLORE</span><b aria-hidden="true">↓</b></a>
 
     </section>
     <div class="rule" id="websites-heading">OUR WEBSITES</div>
