@@ -248,6 +248,115 @@
       .artwork,.screenshot-art{min-height:92px}
       .card-copy{margin-top:5px}
     }
+
+    /* Three distinct Punch destinations: bold, playful, high-contrast identities.
+       The card structure, artwork, screenshots and content remain unchanged. */
+    .rule{
+      color:#d65b2d;
+      font-size:.67rem;
+      font-weight:900;
+      letter-spacing:.16em;
+      gap:18px;
+    }
+    .rule:before,.rule:after{
+      height:2px;
+      background:linear-gradient(90deg,transparent,rgba(231,103,49,.38));
+    }
+    .card-wrap{padding-top:2px}
+    .card-index{
+      margin:0 0 10px 5px;
+      color:#292536;
+      font-size:.72rem;
+      letter-spacing:.13em;
+    }
+    .card-index span{
+      color:#77798b;
+      font-size:.6rem;
+      letter-spacing:.17em;
+    }
+    .link-card{
+      position:relative;
+      isolation:isolate;
+      border-width:2px;
+      box-shadow:0 18px 44px rgba(42,38,55,.11),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .link-card:before{
+      z-index:-1;
+      width:300px;
+      height:300px;
+      filter:blur(52px);
+      opacity:.34;
+    }
+    .link-card:after{
+      z-index:0;
+      opacity:.58;
+      background-image:radial-gradient(rgba(255,255,255,.65) .8px,transparent .8px);
+      background-size:13px 13px;
+      mask-image:linear-gradient(135deg,rgba(0,0,0,.65),transparent 58%);
+    }
+    .nft-card{
+      --accent:#f05a24;
+      border-color:rgba(240,90,36,.36);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(255,111,48,.28),transparent 48%),
+        linear-gradient(145deg,#fff8f1 0%,#fff 48%,#ffe2d0 100%);
+      box-shadow:0 18px 44px rgba(155,73,38,.13),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .nft-card:before{background:#ff6a2e;opacity:.3}
+    .nft-card .artwork{
+      background:radial-gradient(circle at 50% 50%,#fff8ed 0%,#ffd0b2 52%,#ff9b69 100%);
+      border-color:rgba(232,91,37,.28);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 20px rgba(211,91,43,.12);
+    }
+    .nft-card .card-kicker,.nft-card .card-site{color:#c64c1e}
+    .nft-card .card-arrow{background:#ffe2d1;color:#e95b26}
+    .nft-card .open{background:#f15f29;color:#fff;border-color:#f15f29;box-shadow:0 5px 13px rgba(226,86,34,.2)}
+    .nft-card:hover .open{background:#cf481b;color:#fff}
+    .holders-card{
+      --accent:#7438d5;
+      border-color:rgba(116,56,213,.42);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(174,89,255,.3),transparent 48%),
+        radial-gradient(ellipse at 0% 100%,rgba(255,157,55,.17),transparent 45%),
+        linear-gradient(145deg,#f7f0ff 0%,#fff 48%,#eee2ff 100%);
+      box-shadow:0 18px 44px rgba(103,62,169,.14),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .holders-card:before{background:#a14dff;opacity:.34}
+    .holders-card .artwork{
+      background:radial-gradient(circle at 50% 45%,#fff8e8 0%,#e2caff 48%,#a981f3 100%);
+      border-color:rgba(116,56,213,.28);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 20px rgba(116,56,213,.13);
+    }
+    .holders-card .card-kicker,.holders-card .card-site{color:#7135c8}
+    .holders-card .card-arrow{background:#eadcff;color:#7438d5}
+    .holders-card .open{background:#7138cc;color:#fff;border-color:#7138cc;box-shadow:0 5px 13px rgba(116,56,213,.2)}
+    .holders-card:hover .open{background:#5425a5;color:#fff}
+    .gallery-card{
+      --accent:#078f91;
+      border-color:rgba(7,143,145,.42);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(22,204,190,.28),transparent 48%),
+        radial-gradient(ellipse at 0% 100%,rgba(255,126,95,.18),transparent 45%),
+        linear-gradient(145deg,#eafffa 0%,#fff 48%,#d8f7f0 100%);
+      box-shadow:0 18px 44px rgba(25,133,125,.14),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .gallery-card:before{background:#08b9a9;opacity:.34}
+    .gallery-card .artwork{
+      background:radial-gradient(circle at 50% 45%,#fff9e8 0%,#b9f0e4 48%,#64cdbb 100%);
+      border-color:rgba(7,143,145,.3);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 20px rgba(7,143,145,.13);
+    }
+    .gallery-card .card-kicker,.gallery-card .card-site{color:#087e7d}
+    .gallery-card .card-arrow{background:#d2f5ed;color:#078f91}
+    .gallery-card .open{background:#078f91;color:#fff;border-color:#078f91;box-shadow:0 5px 13px rgba(7,143,145,.2)}
+    .gallery-card:hover .open{background:#056d70;color:#fff}
+    .link-card .card-heading,.link-card>p,.link-card .artwork,.link-card .card-bottom{z-index:1}
+    .link-card:hover{filter:saturate(1.12)}
+    @media(max-width:760px){
+      .rule{max-width:520px;text-align:center;font-size:.59rem;letter-spacing:.1em}
+      .card-index{margin-left:3px}
+    }
+
   </style>
 </head>
 <body>
@@ -259,12 +368,12 @@
     <section class="hero">
       <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
       <h1>One community.<br><span>Many places.</span></h1>
-      <p class="intro">From the NFT collection to holder rewards and a gallery of memories, explore the different sides of the Punch community.</p>
+      <p class="intro">Three separate websites. Three different ways to explore Punch. Choose the destination you want to visit below.</p>
     </section>
-    <div class="rule">Explore the community</div>
+    <div class="rule">3 SEPARATE WEBSITES · CHOOSE YOUR DESTINATION</div>
     <section class="links-grid" aria-label="Community websites">
       <div class="card-wrap nft-wrap">
-        <div class="card-index">01 <span>EXPLORE</span></div>
+        <div class="card-index">01 <span>WEBSITE ONE</span></div>
         <a class="link-card nft-card" href="https://punchforever.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">THE COLLECTION</div><h2>NFT Collection</h2></div><span class="card-arrow">↗</span></div>
           <p>Discover the Punch Forever NFT collection.</p>
@@ -273,7 +382,7 @@
         </a>
       </div>
       <div class="card-wrap holders-wrap">
-        <div class="card-index">02 <span>GET INVOLVED</span></div>
+        <div class="card-index">02 <span>WEBSITE TWO</span></div>
         <a class="link-card holders-card" href="https://thankyoupunch.xyz/" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">YOUR COMMUNITY HUB</div><h2>Holders, Airdrops<br>&amp; Submissions</h2></div><span class="card-arrow">↗</span></div>
           <p>Holder activity, airdrop updates and the community submission board, all in one place.</p>
@@ -282,7 +391,7 @@
         </a>
       </div>
       <div class="card-wrap gallery-wrap">
-        <div class="card-index">03 <span>TAKE A LOOK</span></div>
+        <div class="card-index">03 <span>WEBSITE THREE</span></div>
         <a class="link-card gallery-card" href="https://thankyou-punch.pages.dev/?lang=en" target="_blank" rel="noopener noreferrer">
           <div class="card-heading"><div><div class="card-kicker">PUNCH AROUND THE WORLD</div><h2>Punch Gallery</h2></div><span class="card-arrow">↗</span></div>
           <p>Pictures of Punch the monkey, uploaded by the community from all around the world.</p>
