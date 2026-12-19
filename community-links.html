@@ -634,6 +634,409 @@
       82%,100%{opacity:0;transform:scale(.72)}
     }
     @media(prefers-reduced-motion:reduce){
+      .hero-period{
+      display:inline;
+      margin:0;
+      padding:0;
+      background:none!important;
+      -webkit-text-fill-color:#f4773b;
+      color:#f4773b;
+      animation:period-blink 1.35s steps(1,end) infinite;
+    }
+    @keyframes period-blink{
+      0%,58%{opacity:1}
+      59%,100%{opacity:0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero-period{animation:none;opacity:1}
+    }
+
+
+    /* Three distinct Punch destinations: bold, playful, high-contrast identities.
+       The card structure, artwork, screenshots and content remain unchanged. */
+    .rule{
+      color:#d65b2d;
+      font-size:.67rem;
+      font-weight:900;
+      letter-spacing:.16em;
+      gap:18px;
+    }
+    .rule:before,.rule:after{
+      height:2px;
+      background:linear-gradient(90deg,transparent,rgba(231,103,49,.38));
+    }
+    .card-wrap{padding-top:2px}
+    .card-index{
+      margin:0 0 10px 5px;
+      color:#292536;
+      font-size:.72rem;
+      letter-spacing:.13em;
+    }
+    .card-index span{
+      color:#77798b;
+      font-size:.6rem;
+      letter-spacing:.17em;
+    }
+    .link-card{
+      position:relative;
+      isolation:isolate;
+      border-width:2px;
+      box-shadow:0 18px 44px rgba(42,38,55,.11),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .link-card:before{
+      z-index:-1;
+      width:300px;
+      height:300px;
+      filter:blur(52px);
+      opacity:.34;
+    }
+    .link-card:after{
+      z-index:0;
+      opacity:.58;
+      background-image:radial-gradient(rgba(255,255,255,.65) .8px,transparent .8px);
+      background-size:13px 13px;
+      mask-image:linear-gradient(135deg,rgba(0,0,0,.65),transparent 58%);
+    }
+    .nft-card{
+      --accent:#f05a24;
+      border-color:rgba(240,90,36,.36);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(255,111,48,.28),transparent 48%),
+        linear-gradient(145deg,#fff8f1 0%,#fff 48%,#ffe2d0 100%);
+      box-shadow:0 18px 44px rgba(155,73,38,.13),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .nft-card:before{background:#ff6a2e;opacity:.3}
+    .nft-card .artwork{
+      background:radial-gradient(circle at 50% 50%,#fff8ed 0%,#ffd0b2 52%,#ff9b69 100%);
+      border-color:rgba(232,91,37,.28);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 20px rgba(211,91,43,.12);
+    }
+    .nft-card .card-kicker,.nft-card .card-site{color:#c64c1e}
+    .nft-card .card-arrow{background:#ffe2d1;color:#e95b26}
+    .nft-card .open{background:#f15f29;color:#fff;border-color:#f15f29;box-shadow:0 5px 13px rgba(226,86,34,.2)}
+    .nft-card:hover .open{background:#cf481b;color:#fff}
+    .holders-card{
+      --accent:#7438d5;
+      border-color:rgba(116,56,213,.42);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(174,89,255,.3),transparent 48%),
+        radial-gradient(ellipse at 0% 100%,rgba(255,157,55,.17),transparent 45%),
+        linear-gradient(145deg,#f7f0ff 0%,#fff 48%,#eee2ff 100%);
+      box-shadow:0 18px 44px rgba(103,62,169,.14),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .holders-card:before{background:#a14dff;opacity:.34}
+    .holders-card .artwork{
+      background:radial-gradient(circle at 50% 45%,#fff8e8 0%,#e2caff 48%,#a981f3 100%);
+      border-color:rgba(116,56,213,.28);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 20px rgba(116,56,213,.13);
+    }
+    .holders-card .card-kicker,.holders-card .card-site{color:#7135c8}
+    .holders-card .card-arrow{background:#eadcff;color:#7438d5}
+    .holders-card .open{background:#7138cc;color:#fff;border-color:#7138cc;box-shadow:0 5px 13px rgba(116,56,213,.2)}
+    .holders-card:hover .open{background:#5425a5;color:#fff}
+    .gallery-card{
+      --accent:#078f91;
+      border-color:rgba(7,143,145,.42);
+      background:
+        radial-gradient(ellipse at 100% 0%,rgba(22,204,190,.28),transparent 48%),
+        radial-gradient(ellipse at 0% 100%,rgba(255,126,95,.18),transparent 45%),
+        linear-gradient(145deg,#eafffa 0%,#fff 48%,#d8f7f0 100%);
+      box-shadow:0 18px 44px rgba(25,133,125,.14),0 5px 12px rgba(42,38,55,.05),inset 0 1px 0 #fff;
+    }
+    .gallery-card:before{background:#08b9a9;opacity:.34}
+    .gallery-card .artwork{
+      background:radial-gradient(circle at 50% 45%,#fff9e8 0%,#b9f0e4 48%,#64cdbb 100%);
+      border-color:rgba(7,143,145,.3);
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 8px 20px rgba(7,143,145,.13);
+    }
+    .gallery-card .card-kicker,.gallery-card .card-site{color:#087e7d}
+    .gallery-card .card-arrow{background:#d2f5ed;color:#078f91}
+    .gallery-card .open{background:#078f91;color:#fff;border-color:#078f91;box-shadow:0 5px 13px rgba(7,143,145,.2)}
+    .gallery-card:hover .open{background:#056d70;color:#fff}
+    .link-card .card-heading,.link-card>p,.link-card .artwork,.link-card .card-bottom{z-index:1}
+    .link-card:hover{filter:saturate(1.12)}
+    @media(max-width:760px){
+      .rule{max-width:520px;text-align:center;font-size:.59rem;letter-spacing:.1em}
+      .card-index{margin-left:3px}
+    }
+
+
+    /* Subtle warm edge lighting fills the page without competing with the cards. */
+    .ambient{
+      background:
+        radial-gradient(ellipse at 0% 48%,rgba(242,91,39,.19),transparent 34%),
+        radial-gradient(ellipse at 100% 54%,rgba(35,27,29,.13),transparent 31%),
+        radial-gradient(ellipse at 50% 0%,rgba(255,170,112,.2),transparent 39%),
+        radial-gradient(ellipse at 50% 100%,rgba(230,103,57,.1),transparent 38%),
+        #f8f9fd;
+    }
+    .ambient:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(90deg,rgba(41,27,27,.045),transparent 13%,transparent 87%,rgba(41,27,27,.045));
+    }
+    .rule{
+      width:100%;
+      max-width:none;
+      margin:0 auto 16px;
+      padding:10px 0;
+      color:#c94e22;
+      font-size:clamp(.82rem,1.15vw,1rem);
+      font-weight:900;
+      letter-spacing:.17em;
+      text-align:center;
+      text-shadow:0 2px 14px rgba(235,105,57,.12);
+    }
+    .rule:before,.rule:after{
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(202,89,48,.34),rgba(202,89,48,.08));
+    }
+    .card-index{
+      width:100%;
+      justify-content:center;
+      margin:0 0 10px;
+      color:#77717a;
+      font:800 .82rem var(--sans);
+      letter-spacing:.16em;
+      text-align:center;
+    }
+    @media(max-width:760px){
+      .rule{font-size:.72rem;letter-spacing:.1em;padding:7px 0}
+      .card-index{margin-bottom:8px}
+    }
+
+
+    /* Make each destination feel like its own live product, not a matching template. */
+    .rule{letter-spacing:.2em}
+    .link-card{overflow:hidden}
+    .nft-card{
+      background:
+        radial-gradient(ellipse at 85% 18%,rgba(255,112,45,.32),transparent 38%),
+        linear-gradient(145deg,#fff0e5 0%,#fffaf6 43%,#ffd4bb 100%);
+    }
+    .nft-card .card-heading h2{color:#9f3518}
+    .nft-card .artwork{min-height:145px;border-radius:15px}
+    .nft-card .nft-window{width:88%;height:82%;left:6%;top:9%;transform:rotate(-2deg);box-shadow:0 18px 34px rgba(133,58,28,.28)}
+    .nft-card .nft-window .site-preview{filter:saturate(1.12)}
+    .nft-card:hover .nft-window{transform:rotate(0) translateY(-5px) scale(1.035)}
+    .nft-card .scene-orbit{border-width:2px;border-color:rgba(221,91,37,.38)}
+    .nft-card .nft-tag{background:#fff;border:1px solid #f6a17a;color:#a53c1d}
+    .holders-card{
+      background:
+        radial-gradient(ellipse at 12% 90%,rgba(255,174,64,.22),transparent 38%),
+        radial-gradient(ellipse at 92% 8%,rgba(151,91,239,.3),transparent 43%),
+        linear-gradient(145deg,#eee5ff 0%,#fbf8ff 48%,#e2d4ff 100%);
+    }
+    .holders-card .card-heading h2{color:#4d278d}
+    .holders-card .artwork{min-height:145px;border-radius:12px;background:#e9defb}
+    .holders-card .holders-window{width:90%;height:83%;left:5%;top:8%;transform:rotate(1deg);box-shadow:0 18px 34px rgba(73,43,125,.27)}
+    .holders-card:hover .holders-window{transform:rotate(0) translateY(-5px) scale(1.035)}
+    .holders-card .float-chip{font-size:7px;border-color:#d8c4ff;background:#fff;color:#6335a8;box-shadow:0 6px 16px rgba(86,53,140,.2)}
+    .holders-card .chip-one{left:1%;bottom:5%}
+    .holders-card .chip-two{right:1%;top:4%}
+    .gallery-card{
+      background:
+        radial-gradient(ellipse at 8% 10%,rgba(255,151,117,.24),transparent 36%),
+        radial-gradient(ellipse at 92% 90%,rgba(26,187,166,.3),transparent 43%),
+        linear-gradient(145deg,#e0faf3 0%,#f8fffd 48%,#c8f0e7 100%);
+    }
+    .gallery-card .card-heading h2{color:#075f5d}
+    .gallery-card .artwork{min-height:145px;border-radius:23px;background:#c9eee6}
+    .gallery-card .gallery-window{width:87%;height:82%;left:6%;top:8%;transform:rotate(-1deg);box-shadow:0 18px 34px rgba(20,103,92,.25)}
+    .gallery-card:hover .gallery-window{transform:rotate(0) translateY(-5px) scale(1.035)}
+    .gallery-card .gallery-backprint{width:72%;height:78%;left:15%;top:12%;border:7px solid rgba(255,255,255,.95);background:linear-gradient(135deg,#ffd4bd,#c7f2e8,#ded5ff)}
+    .gallery-card .gallery-sticker{background:#fff;border:1px solid #a6e2d6;color:#08766e;font-size:7px}
+    .link-card .card-bottom{margin-top:12px}
+    @media(min-width:761px){
+      .artwork,.screenshot-art{min-height:132px}
+      .nft-card .artwork,.holders-card .artwork,.gallery-card .artwork{min-height:132px}
+    }
+    @media(max-width:760px){
+      .nft-card .artwork,.holders-card .artwork,.gallery-card .artwork{min-height:205px}
+      .rule{letter-spacing:.14em}
+    }
+
+
+    /* Compact token-address pill in the top-right corner. */
+    .topline{gap:18px}
+    .token-copy{
+      display:flex;align-items:center;gap:13px;min-width:0;max-width:min(570px,70%);
+      padding:9px 12px 9px 14px;border:1px solid rgba(239,112,62,.32);border-radius:14px;
+      color:#35251f;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(255,239,228,.96));
+      box-shadow:0 8px 28px rgba(174,83,43,.12),inset 0 1px rgba(255,255,255,.9);
+      cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s;
+    }
+    .token-copy:hover{transform:translateY(-2px);border-color:rgba(231,93,43,.7);box-shadow:0 12px 32px rgba(174,83,43,.2),0 0 0 3px rgba(239,112,62,.07)}
+    .token-copy:focus-visible{outline:3px solid rgba(231,93,43,.45);outline-offset:3px}
+    .token-live{display:flex;align-items:center;gap:6px;flex:none;color:#a64c2b;font:800 9px/1 var(--sans);letter-spacing:.12em;white-space:nowrap}
+    .token-live i{width:7px;height:7px;border-radius:50%;background:#ef713d;box-shadow:0 0 10px rgba(239,113,61,.75)}
+    .token-address{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#51433d;font:700 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.015em}
+    .token-copy-action{display:flex;align-items:center;gap:5px;flex:none;padding:6px 8px;border-radius:8px;background:#fce0d1;color:#a74725;font:900 9px/1 var(--sans);letter-spacing:.09em}
+    .token-copy-action svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .token-copy.copied .token-copy-action{background:#e1f5e9;color:#187348}
+    @media(max-width:600px){
+      .topline{align-items:flex-start;gap:10px}
+      .token-copy{max-width:72%;padding:8px;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+      .token-live{font-size:8px}
+      .token-address{order:3;width:100%;font-size:9px}
+      .token-copy-action{padding:5px 6px}
+    }
+    @media(max-width:380px){.token-copy{max-width:76%}.token-copy-action{font-size:8px}}
+
+
+    /* Community leader feature beneath the hero introduction. */
+    .leader-card{
+      display:inline-flex;align-items:center;gap:13px;margin:20px auto 0;padding:9px 17px 9px 9px;
+      border:1px solid rgba(239,112,62,.24);border-radius:999px;background:rgba(255,255,255,.82);
+      box-shadow:0 9px 28px rgba(67,48,39,.09),inset 0 1px 0 #fff;text-decoration:none;
+      transition:transform .22s,border-color .22s,box-shadow .22s;
+    }
+    .leader-card:hover{transform:translateY(-3px);border-color:rgba(231,93,43,.52);box-shadow:0 14px 34px rgba(174,83,43,.15)}
+    .leader-card:focus-visible{outline:3px solid rgba(231,93,43,.4);outline-offset:4px}
+    .leader-avatar{width:54px;height:54px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px #f4773b}
+    .leader-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+    .leader-label{color:#a64c2b;font-size:.62rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+    .leader-name{margin-top:4px;color:#252538;font:800 1rem var(--display)}
+    .leader-handle{margin-top:3px;color:#85899a;font-size:.72rem}
+    .leader-arrow{margin-left:7px;color:#d96535;font-size:1.15rem}
+    @media(max-width:600px){.leader-card{margin-top:16px}.leader-avatar{width:48px;height:48px}}
+
+ 
+    /* Dedicated X account directory, beneath the three website destinations. */
+    .accounts-rule{margin:34px auto 17px}
+    .x-accounts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(760px,100%);margin:0 auto}
+    .account-card{width:100%;max-width:none;min-width:0;margin:0;justify-content:flex-start;border-radius:20px;padding:12px 17px 12px 12px;text-align:left}
+    .account-card .leader-avatar{width:58px;height:58px}
+    .account-card .leader-copy{min-width:0}
+    .archive-description{max-width:390px;margin-top:7px;color:#777b8e;font-size:.72rem;line-height:1.5}
+    .account-card .leader-arrow{margin-left:auto}
+    @media(max-width:650px){
+      .x-accounts-grid{grid-template-columns:1fr;max-width:440px}
+      .accounts-rule{margin-top:27px}
+    }
+
+
+    /* Each destination gets its own visual language, with clear dividers between them. */
+    .links-grid{gap:0;align-items:stretch}
+    .card-wrap{padding:0 17px;position:relative}
+    .card-wrap:first-child{padding-left:0}
+    .card-wrap:last-child{padding-right:0}
+    .card-wrap:not(:last-child):after{
+      content:"";position:absolute;right:-1px;top:8%;height:84%;width:2px;
+      background:linear-gradient(180deg,transparent,rgba(91,91,112,.18) 15%,rgba(91,91,112,.18) 85%,transparent);
+      border-radius:2px;
+    }
+    .link-card{height:calc(100% - 22px)}
+    .nft-card{
+      border-radius:7px 29px 7px 29px;
+      border:2px solid #e95a27;
+      background:linear-gradient(145deg,#241b19 0%,#3a2119 48%,#17171d 100%);
+      box-shadow:0 18px 42px rgba(121,54,27,.2),inset 0 0 0 5px rgba(255,142,83,.08);
+      color:#fff;
+    }
+    .nft-card:before{background:#ff6b31;opacity:.35}
+    .nft-card:after{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px);opacity:.7}
+    .nft-card .card-heading h2{color:#fff3e9}
+    .nft-card .card-kicker{color:#ff9a6c}
+    .nft-card>p{color:#e3c6b8}
+    .nft-card .domain{color:#e0a78d}
+    .nft-card .card-bottom{border-color:rgba(255,174,132,.22)}
+    .nft-card .artwork{border:2px solid rgba(255,173,132,.65)}
+    .holders-card{
+      border-radius:30px;
+      border:2px solid #8050c9;
+      background:linear-gradient(155deg,#24183e 0%,#39235e 52%,#211a34 100%);
+      box-shadow:0 18px 42px rgba(80,49,127,.22),inset 0 1px rgba(255,255,255,.12);
+      color:#fff;
+    }
+    .holders-card:before{background:#bd8aff;opacity:.38}
+    .holders-card:after{background:radial-gradient(circle,rgba(255,224,157,.35) 1px,transparent 1.5px);background-size:18px 18px;mask-image:linear-gradient(135deg,#000,transparent 65%);opacity:.65}
+    .holders-card .card-heading h2{color:#fff8e9}
+    .holders-card .card-kicker{color:#e4c58a}
+    .holders-card>p{color:#d8c9ef}
+    .holders-card .domain{color:#c9b3e8}
+    .holders-card .card-bottom{border-color:rgba(224,197,138,.25)}
+    .holders-card .artwork{border:2px solid rgba(224,197,138,.65);background:linear-gradient(135deg,#f8edce,#c9a7f5 55%,#8b66c5)}
+    .holders-card .float-chip{border-color:#e5ce9b;background:#fff8e8;color:#5b3c85}
+    .holders-card .open{background:#e7c77f;color:#34234b;border-color:#e7c77f}
+    .holders-card:hover .open{background:#f4dfa8;color:#34234b}
+    .gallery-card{
+      border-radius:22px 22px 6px 22px;
+      border:2px solid #168f83;
+      background:linear-gradient(160deg,#fff 0%,#f0fffb 48%,#c8f0e6 100%);
+      box-shadow:0 18px 42px rgba(30,125,112,.17),inset 0 1px 0 #fff;
+    }
+    .gallery-card:before{background:#3dcdb3;opacity:.32}
+    .gallery-card:after{background:linear-gradient(120deg,rgba(255,255,255,.9),transparent 50%),radial-gradient(rgba(9,105,94,.12) .8px,transparent .8px);background-size:auto,12px 12px}
+    .gallery-card .card-heading h2{color:#075f59}
+    .gallery-card .card-kicker{color:#087e73}
+    .gallery-card>p{color:#527b77}
+    .gallery-card .artwork{border:7px solid #fff;box-shadow:0 8px 22px rgba(18,111,99,.15),0 0 0 1px rgba(8,127,112,.2)}
+    .gallery-card .gallery-window{border-radius:5px;transform:rotate(0)}
+    .gallery-card .gallery-backprint{border-radius:5px}
+    .gallery-card .card-bottom{border-color:rgba(7,115,105,.2)}
+    .gallery-card .open{background:#087f73;color:white;border-color:#087f73}
+    .gallery-card:hover .open{background:#055e57;color:white}
+    @media(max-width:760px){
+      .links-grid{gap:20px}
+      .card-wrap,.card-wrap:first-child,.card-wrap:last-child{padding:0}
+      .card-wrap:not(:last-child):after{display:none}
+      .link-card{height:auto}
+      .nft-card,.holders-card,.gallery-card{border-radius:22px}
+    }
+
+
+    /* Cool, understated contract-address control and leaderboard-style toast. */
+    .token-copy{
+      gap:12px;max-width:min(590px,72%);padding:9px 11px 9px 15px;
+      border:1px solid rgba(107,128,153,.3);border-radius:13px;
+      color:#e9f0f8;background:linear-gradient(120deg,rgba(27,37,52,.97),rgba(42,52,68,.94));
+      box-shadow:0 8px 25px rgba(27,38,54,.14),inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    }
+    .token-copy:hover{transform:translateY(-2px);border-color:rgba(133,178,205,.62);background:linear-gradient(120deg,#202d40,#34465a);box-shadow:0 12px 30px rgba(27,38,54,.2),0 0 0 3px rgba(113,170,196,.08)}
+    .token-live{color:#9bd0d8;font-size:10px;letter-spacing:.13em}
+    .token-address{color:#edf3fa;font-size:11px}
+    .token-copy-action{background:rgba(148,180,202,.15);color:#c4e6ee;border:1px solid rgba(156,198,211,.2)}
+    .token-copy-action svg{stroke:currentColor}
+    .token-copy.copied .token-copy-action{background:rgba(109,190,157,.17);color:#a7e4c5}
+    .token-toast{
+      position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+      z-index:9999;width:max-content;max-width:calc(100vw - 32px);
+      padding:12px 20px;border:0;border-radius:14px;
+      background:#17191f;color:#fff;
+      font:400 .88rem/1.4 var(--sans);text-align:center;
+      box-shadow:0 10px 32px rgba(0,0,0,.24);
+      opacity:0;pointer-events:none;transform:translate(-50%,20px);
+      transition:opacity .25s,transform .25s;
+    }
+    .token-toast.on{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:600px){
+      .token-copy{max-width:74%;padding:8px 9px;gap:8px}
+      .token-live{font-size:10px}
+      .token-address{font-size:9px}
+    }
+
+
+    .hero-period{
+      display:inline-block;
+      padding-right:.12em;
+      margin-right:-.12em;
+      opacity:0;
+      transform:scale(.55);
+      transform-origin:50% 85%;
+      animation:period-pop 1.7s cubic-bezier(.2,.85,.25,1) infinite;
+      will-change:opacity,transform;
+    }
+    @keyframes period-pop{
+      0%,8%{opacity:0;transform:scale(.55)}
+      17%{opacity:1;transform:scale(1.28)}
+      25%,72%{opacity:1;transform:scale(1)}
+      82%,100%{opacity:0;transform:scale(.72)}
+    }
+    @media(prefers-reduced-motion:reduce){
       .hero-period{animation:none;opacity:1;transform:none}
     }
 
