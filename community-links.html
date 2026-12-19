@@ -500,6 +500,20 @@
     .leader-arrow{margin-left:7px;color:#d96535;font-size:1.15rem}
     @media(max-width:600px){.leader-card{margin-top:16px}.leader-avatar{width:48px;height:48px}}
 
+ 
+    /* Dedicated X account directory, beneath the three website destinations. */
+    .accounts-rule{margin:34px auto 17px}
+    .x-accounts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(760px,100%);margin:0 auto}
+    .account-card{width:100%;max-width:none;min-width:0;margin:0;justify-content:flex-start;border-radius:20px;padding:12px 17px 12px 12px;text-align:left}
+    .account-card .leader-avatar{width:58px;height:58px}
+    .account-card .leader-copy{min-width:0}
+    .archive-description{max-width:390px;margin-top:7px;color:#777b8e;font-size:.72rem;line-height:1.5}
+    .account-card .leader-arrow{margin-left:auto}
+    @media(max-width:650px){
+      .x-accounts-grid{grid-template-columns:1fr;max-width:440px}
+      .accounts-rule{margin-top:27px}
+    }
+
   </style>
 </head>
 <body>
@@ -517,11 +531,7 @@
       <div class="eyebrow"><i></i> THE COMMUNITY DIRECTORY</div>
       <h1>One community.<br><span>Many places.</span></h1>
       <p class="intro">Three separate websites. Three different ways to explore Punch. Choose the destination you want to visit below.</p>
-      <a class="leader-card" href="https://x.com/MemememHen" target="_blank" rel="noopener noreferrer" aria-label="Our Leader, visit Haru on X">
-        <img class="leader-avatar" src="images/Haru.jpg" alt="Haru's X profile picture">
-        <span class="leader-copy"><span class="leader-label">Our Leader</span><span class="leader-name">Haru</span><span class="leader-handle">@MemememHen</span></span>
-        <span class="leader-arrow" aria-hidden="true">↗</span>
-      </a>
+
     </section>
     <div class="rule">3 SEPARATE WEBSITES</div>
     <section class="links-grid" aria-label="Community websites">
@@ -552,6 +562,19 @@
           <div class="card-bottom"><span class="domain">thankyou-punch.pages.dev</span><span class="open">View gallery <b>↗</b></span></div>
         </a>
       </div>
+    </section>
+    <div class="rule accounts-rule">OUR X ACCOUNTS</div>
+    <section class="x-accounts-grid" aria-label="Punch community X accounts">
+      <a class="leader-card account-card" href="https://x.com/MemememHen" target="_blank" rel="noopener noreferrer" aria-label="Our Leader, visit Haru on X">
+        <img class="leader-avatar" src="images/Haru.jpg" alt="Haru's X profile picture">
+        <span class="leader-copy"><span class="leader-label">Our Leader</span><span class="leader-name">Haru</span><span class="leader-handle">@MemememHen</span></span>
+        <span class="leader-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="leader-card account-card archive-card" href="https://x.com/Punch_forever_" target="_blank" rel="noopener noreferrer" aria-label="Our Community Archive, visit Punch Forever on X">
+        <img class="leader-avatar" src="images/punchArchive.jpg" alt="Punch community archive profile picture">
+        <span class="leader-copy"><span class="leader-label">Our Community Archive</span><span class="leader-name">Punch Forever</span><span class="leader-handle">@Punch_forever_</span><span class="archive-description">A home for archiving community work and preserving the things the Punch community creates.</span></span>
+        <span class="leader-arrow" aria-hidden="true">↗</span>
+      </a>
     </section>
     <p class="bottom-note"><strong>Have a link to add?</strong> This directory can grow as the community does.</p>
     <div class="footer">MADE FOR THE PUNCH COMMUNITY · PUNCH</div>
