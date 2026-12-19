@@ -404,6 +404,57 @@
       .card-index{margin-bottom:8px}
     }
 
+
+    /* Make each destination feel like its own live product, not a matching template. */
+    .rule{letter-spacing:.2em}
+    .link-card{overflow:hidden}
+    .nft-card{
+      background:
+        radial-gradient(ellipse at 85% 18%,rgba(255,112,45,.32),transparent 38%),
+        linear-gradient(145deg,#fff0e5 0%,#fffaf6 43%,#ffd4bb 100%);
+    }
+    .nft-card .card-heading h2{color:#9f3518}
+    .nft-card .artwork{min-height:145px;border-radius:15px}
+    .nft-card .nft-window{width:88%;height:82%;left:6%;top:9%;transform:rotate(-2deg);box-shadow:0 18px 34px rgba(133,58,28,.28)}
+    .nft-card .nft-window .site-preview{filter:saturate(1.12)}
+    .nft-card:hover .nft-window{transform:rotate(0) translateY(-5px) scale(1.035)}
+    .nft-card .scene-orbit{border-width:2px;border-color:rgba(221,91,37,.38)}
+    .nft-card .nft-tag{background:#fff;border:1px solid #f6a17a;color:#a53c1d}
+    .holders-card{
+      background:
+        radial-gradient(ellipse at 12% 90%,rgba(255,174,64,.22),transparent 38%),
+        radial-gradient(ellipse at 92% 8%,rgba(151,91,239,.3),transparent 43%),
+        linear-gradient(145deg,#eee5ff 0%,#fbf8ff 48%,#e2d4ff 100%);
+    }
+    .holders-card .card-heading h2{color:#4d278d}
+    .holders-card .artwork{min-height:145px;border-radius:12px;background:#e9defb}
+    .holders-card .holders-window{width:90%;height:83%;left:5%;top:8%;transform:rotate(1deg);box-shadow:0 18px 34px rgba(73,43,125,.27)}
+    .holders-card:hover .holders-window{transform:rotate(0) translateY(-5px) scale(1.035)}
+    .holders-card .float-chip{font-size:7px;border-color:#d8c4ff;background:#fff;color:#6335a8;box-shadow:0 6px 16px rgba(86,53,140,.2)}
+    .holders-card .chip-one{left:1%;bottom:5%}
+    .holders-card .chip-two{right:1%;top:4%}
+    .gallery-card{
+      background:
+        radial-gradient(ellipse at 8% 10%,rgba(255,151,117,.24),transparent 36%),
+        radial-gradient(ellipse at 92% 90%,rgba(26,187,166,.3),transparent 43%),
+        linear-gradient(145deg,#e0faf3 0%,#f8fffd 48%,#c8f0e7 100%);
+    }
+    .gallery-card .card-heading h2{color:#075f5d}
+    .gallery-card .artwork{min-height:145px;border-radius:23px;background:#c9eee6}
+    .gallery-card .gallery-window{width:87%;height:82%;left:6%;top:8%;transform:rotate(-1deg);box-shadow:0 18px 34px rgba(20,103,92,.25)}
+    .gallery-card:hover .gallery-window{transform:rotate(0) translateY(-5px) scale(1.035)}
+    .gallery-card .gallery-backprint{width:72%;height:78%;left:15%;top:12%;border:7px solid rgba(255,255,255,.95);background:linear-gradient(135deg,#ffd4bd,#c7f2e8,#ded5ff)}
+    .gallery-card .gallery-sticker{background:#fff;border:1px solid #a6e2d6;color:#08766e;font-size:7px}
+    .link-card .card-bottom{margin-top:12px}
+    @media(min-width:761px){
+      .artwork,.screenshot-art{min-height:132px}
+      .nft-card .artwork,.holders-card .artwork,.gallery-card .artwork{min-height:132px}
+    }
+    @media(max-width:760px){
+      .nft-card .artwork,.holders-card .artwork,.gallery-card .artwork{min-height:205px}
+      .rule{letter-spacing:.14em}
+    }
+
   </style>
 </head>
 <body>
@@ -417,7 +468,7 @@
       <h1>One community.<br><span>Many places.</span></h1>
       <p class="intro">Three separate websites. Three different ways to explore Punch. Choose the destination you want to visit below.</p>
     </section>
-    <div class="rule">3 SEPARATE WEBSITES · CHOOSE YOUR DESTINATION</div>
+    <div class="rule">3 SEPARATE WEBSITES</div>
     <section class="links-grid" aria-label="Community websites">
       <div class="card-wrap nft-wrap">
         <div class="card-index">01</div>
