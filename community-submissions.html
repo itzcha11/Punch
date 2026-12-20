@@ -124,6 +124,10 @@ h2{font:800 clamp(1.8rem,4.5vw,2.6rem)/1.1 var(--display);letter-spacing:-.035em
 .submit-inner{max-width:680px;margin:auto}
 
 .form{display:grid;gap:20px;margin-top:28px;padding:30px;background:rgba(255,255,255,.88);border:1px solid #eee8e0;border-radius:22px;box-shadow:0 8px 30px rgba(53,36,20,.045)}
+.form-language{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:-7px 0 0}
+.form-language-label{margin-right:7px;color:var(--muted);font-size:.74rem;font-weight:600}
+.form-language button{border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:999px;padding:6px 12px;font:600 .76rem var(--sans);cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+.form-language button[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
 .field{display:flex;flex-direction:column;gap:8px;font-weight:650;font-size:.82rem;color:#55483c;letter-spacing:.005em}
 .field input,.field select,.field textarea{appearance:none}
 .field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -191,6 +195,11 @@ footer{margin-top:64px;padding:26px 0 48px;border-top:1px solid var(--line);text
     <h2 data-t="formTitle"></h2>
     <p class="section-sub" data-t="formNote"></p>
     <form class="form" id="punch-submit-form" novalidate>
+      <div class="form-language" role="group" aria-label="Form language">
+        <span class="form-language-label" data-form-language-label>Form language</span>
+        <button type="button" data-form-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-form-lang="ja" aria-pressed="false">日本語</button>
+      </div>
       <label class="field"><span data-t="fUrl">Post URL</span><input name="url" type="url" required data-ph="pUrl" placeholder="https://x.com/..."></label>
       <div class="field-grid">
         <label class="field"><span data-t="fSns">Platform</span><select id="sns" name="sns" required></select></label>
@@ -238,17 +247,20 @@ examples:[
 sns:["X","TikTok","YouTube","Instagram"],
 kinds:[["イラスト・画像","Illustration / image"],["動画","Video"],["ミーム","Meme"],["記事","Article"],["Webツール","Web tool"]]};
 let lang="en";
+let formLang="en";
 const t=(ja,en)=>lang==="ja"?ja:en;
-function render(){const c=copy[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(c[k]!==undefined)el.textContent=c[k]});document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+function renderForm(){const c=copy[formLang];document.querySelectorAll("#punch-submit-form [data-t]").forEach(el=>{const k=el.dataset.t;if(c[k]!==undefined)el.textContent=c[k]});document.querySelectorAll("#punch-submit-form [data-ph]").forEach(el=>{const k=el.dataset.ph;if(c[k]!==undefined)el.placeholder=c[k]});document.querySelectorAll("[data-form-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.formLang===formLang)));const label=document.querySelector("[data-form-language-label]");if(label)label.textContent=formLang==="ja"?"フォームの言語":"Form language";}
+function render(){const c=copy[lang];document.documentElement.lang=lang;document.querySelectorAll("[data-t]:not(#punch-submit-form [data-t])").forEach(el=>{const k=el.dataset.t;if(c[k]!==undefined)el.textContent=c[k]});document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 document.getElementById("steps").innerHTML=data.steps.map(s=>'<article class="step"><div class="step-no">'+s.n+'</div><h3>'+s.title[lang==="ja"?0:1]+'</h3><p>'+s.body[lang==="ja"?0:1]+'</p></article>').join("");
 document.getElementById("criteria").innerHTML=data.criteria.map(x=>'<article class="criterion"><h3>'+x.name+'</h3><strong>'+x.main[lang==="ja"?0:1]+'</strong><p>'+x.sub[lang==="ja"?0:1]+'</p></article>').join("");
 document.getElementById("rulesList").innerHTML=data.rules.map(x=>'<li><span class="check" aria-hidden="true">✓</span><span>'+x[lang==="ja"?0:1]+'</span></li>').join("");
 document.getElementById("payCols").innerHTML=data.payCols.map(x=>'<th>'+x[lang==="ja"?0:1]+'</th>').join("");
 document.getElementById("examples").innerHTML=data.examples.map(e=>'<article class="example"><div class="example-image"><img src="'+e.img+'" alt="'+e.alt[lang==="ja"?0:1]+'"></div><div class="example-body"><div class="tags"><span class="tag">X</span><span class="tag kind">'+e.kind[lang==="ja"?0:1]+'</span><span class="tag cleared">'+c.cleared+'</span></div><div class="creator"><strong>'+e.name+'</strong><small>'+e.handle+' · '+e.date+'</small></div><p class="example-desc">'+e.desc[lang==="ja"?0:1]+'</p><div class="example-stats">'+e.stats.map(m=>'<div class="metric"><small>'+m[lang==="ja"?0:1]+'</small><strong>'+m[lang==="ja"?2:3]+'</strong></div>').join("")+'</div><a class="post-link" href="'+e.url+'" target="_blank" rel="noopener">'+c.viewPost+' →</a></div></article>').join("");
-document.getElementById("sns").innerHTML=data.sns.map(x=>'<option value="'+x+'">'+x+'</option>').join("");document.getElementById("kind").innerHTML=data.kinds.map((x,i)=>'<option value="'+["illustration","video","meme","article","webtool"][i]+'">'+x[lang==="ja"?0:1]+'</option>').join("");
-document.querySelectorAll("[data-ph]").forEach(el=>{const k=el.dataset.ph;if(c[k]!==undefined)el.placeholder=c[k]});
+document.getElementById("sns").innerHTML=data.sns.map(x=>'<option value="'+x+'">'+x+'</option>').join("");document.getElementById("kind").innerHTML=data.kinds.map((x,i)=>'<option value="'+["illustration","video","meme","article","webtool"][i]+'">'+x[formLang==="ja"?0:1]+'</option>').join("");
+renderForm();
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
+document.querySelectorAll("[data-form-lang]").forEach(b=>b.addEventListener("click",()=>{formLang=b.dataset.formLang;render()}));
 /* Live Creator Rewards submission form. */
 (function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbz-w8zm2HknR9xn5rSm7dcwVILzHbkrh4xiz49cBmCYhWWkkfSQwnHOVDThe-1mUG-jNA/exec';
@@ -261,9 +273,9 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",(
   var toast=document.getElementById('punch-submit-toast');
   if(!form||!status||!toast)return;
   var button=form.querySelector('button[type="submit"]');
-  function t(key){var lang=(document.documentElement.lang||'').toLowerCase().indexOf('en')===0?'en':'ja';return MSG[lang][key]}
+  function t(key){return MSG[formLang][key]}
   function show(key,ok){status.textContent=t(key);status.dataset.state=ok?'success':'error'}
-  function showSuccessToast(){toast.textContent='Submitted successfully';toast.classList.remove('on');requestAnimationFrame(function(){toast.classList.add('on')});clearTimeout(showSuccessToast.timer);showSuccessToast.timer=setTimeout(function(){toast.classList.remove('on')},2200)}
+  function showSuccessToast(){toast.textContent=formLang==='ja'?'送信が完了しました':'Submitted successfully';toast.classList.remove('on');requestAnimationFrame(function(){toast.classList.add('on')});clearTimeout(showSuccessToast.timer);showSuccessToast.timer=setTimeout(function(){toast.classList.remove('on')},2200)}
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var f=form.elements;
