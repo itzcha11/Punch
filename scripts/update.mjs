@@ -1475,8 +1475,8 @@ function getTier(firstHeld) {
   const hours = (Date.now() - heldAt) / HOUR;
 
   if (hours < 24) return "Leaf";
-  if (hours < 72) return "Banana";
-  if (hours <= 144) return "Plush";
+  if (hours < 96) return "Banana";
+  if (hours <= 168) return "Plush";
 
   return "Diamond";
 }
@@ -1588,10 +1588,10 @@ const holders = holdersNow.map(([wallet, rawBalance]) => {
 // existing holders are not incorrectly announced as newly joined.
 const activityNow = new Date().toISOString();
 const activityState = state.communityActivity;
-// Version 3 aligns Community Activity tier milestones with the current holder tiers.
+// Version 4 aligns Community Activity milestones with the 1/4/7-day tier thresholds.
 // Old tier events are rebuilt from the next complete holder snapshot so stale
 // Diamond entries are removed and valid Plush/Diamond milestones are restored.
-if (activityState.tierVersion !== 3) {
+if (activityState.tierVersion !== 4) {
   for (const previous of Object.values(activityState.wallets || {})) {
     previous.plush = false;
     previous.diamond = false;
@@ -1599,7 +1599,7 @@ if (activityState.tierVersion !== 3) {
   activityState.events = (activityState.events || []).filter(
     event => event.type !== "plush" && event.type !== "diamond"
   );
-  activityState.tierVersion = 3;
+  activityState.tierVersion = 4;
 }
 const activityTierOrder = { Leaf: 0, Banana: 1, Plush: 2, Diamond: 3 };
 const activityRanked = [...holders].sort((a, b) =>
